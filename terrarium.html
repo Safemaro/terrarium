@@ -323,7 +323,57 @@
         "fail": [
           "\"Mm, keep talking,\" Mara purrs. \"Your voice sounds funny from in there.\""
         ]
-      }
+      },
+      "taunts": {
+        "start": [
+          "\"There we go. Snug as a bug. A very small, very kickable bug.\"",
+          "\"Welcome to Terrarium, new girl. Please keep your arms and legs inside the allosaurus at all times.\"",
+          {
+            "text": "\"You again? You know, most people only make this mistake once.\"",
+            "if": {
+              "visited": [
+                "garden_caught"
+              ]
+            }
+          },
+          {
+            "text": "\"Don't look at me like that. You came to MY garden.\"",
+            "if": {
+              "relationship_below": {
+                "mara": 2
+              }
+            }
+          }
+        ],
+        "tease": [
+          "\"You're wriggling. It tickles. Keep it up, I'm enjoying this.\"",
+          "\"I could get used to this. Lying in the sun, nice full belly, a little voice complaining.\"",
+          "\"Mm, what was that? Can't hear you over how comfortable I am.\"",
+          "\"You know what's great about new hires? They always think they're the first one to try that.\"",
+          {
+            "text": "\"Lia warned you about me, didn't she? And here you are anyway. That's adorable.\"",
+            "if": {
+              "flags": [
+                "heard_about_mara"
+              ]
+            }
+          }
+        ],
+        "winning": [
+          "\"Shh, shh. Stop fighting. Nobody wins against the sunbathing spot.\"",
+          "\"Getting tired? That's alright. Have a little rest. In me.\"",
+          "\"You've stopped kicking. Does that mean you like it in there?\"",
+          "\"I'll tell the crew you were very brave. Right before I tell them you were delicious.\""
+        ],
+        "losing": [
+          "\"Hey! HEY! Where do you think you're going?\"",
+          "\"Okay, okay, you've made your point, now get BACK DOWN—\"",
+          "\"Ugh, you're strong. I hate that I like that.\""
+        ]
+      },
+      "digest_lines": [
+        "Your strength gives out. Mara stretches out in the sun with a deep, contented sigh, one hand resting on her round belly. \"Told you,\" she murmurs, already half asleep. \"Snackable.\"\n\nYou've been digested."
+      ]
     },
     "nell": {
       "name": "Nell",
@@ -414,7 +464,30 @@
         "fail": [
           "\"Shhh. Floaty time,\" Nell murmurs."
         ]
-      }
+      },
+      "taunts": {
+        "start": [
+          "\"Ooh, a visitor! No wait, crew. Even better, crew can't sue.\"",
+          "\"Welcome aboard! Lifejackets are under your seat. There are no seats.\""
+        ],
+        "tease": [
+          "\"You kick like a little tadpole. A cranky little tadpole.\"",
+          "\"Want to hear about fish? I know SO much about fish. You've got time.\"",
+          "\"The ducks are watching. Say hi to the ducks!\"",
+          "\"Floaty time! Everybody floats down here. Eventually.\""
+        ],
+        "winning": [
+          "\"Aww, you're slowing down. Good. Floaty time is better when it's quiet.\"",
+          "\"Just let the water rock you. Shhh. Nell's got you.\""
+        ],
+        "losing": [
+          "\"Nooo, don't go! You're the best thing that's happened to the lake in WEEKS!\"",
+          "\"Hey! No climbing! The lake has rules! I just made them up!\""
+        ]
+      },
+      "digest_lines": [
+        "Nell floats on her back in the middle of the lake, belly up to the sun, humming her fishing song. The ducks land on her. She lets them.\n\nYou've been digested."
+      ]
     },
     "ilsa": {
       "name": "Dr. Ilsa",
@@ -500,6 +573,26 @@
         ],
         "fail": [
           "\"Fascinating. Keep talking. Your heart rate is going up.\""
+        ]
+      },
+      "taunts": {
+        "start": [
+          "\"Subject is inside! Recording! Gerald, the timer, start the timer!\"",
+          "\"Oh, this is wonderful. For science. Mostly for science. A little bit for me.\""
+        ],
+        "tease": [
+          "\"Your kicks are very regular. Very rhythmic. Do you play drums?\"",
+          "\"Could you struggle a little to the left? I want to compare both sides.\"",
+          "\"I'm going to put you in a paper. Footnote, probably. Maybe an appendix.\"",
+          "\"You're a lot more fun than the fern.\""
+        ],
+        "winning": [
+          "\"Fatigue onset at minute six! Noted! You're doing great, by the way. For a subject.\"",
+          "\"Shh, rest. A tired subject is a stationary subject. Stationary subjects are easier to measure.\""
+        ],
+        "losing": [
+          "\"Wait, wait, I haven't finished the measurements!\"",
+          "\"No no no, escape trial isn't until NEXT week!\""
         ]
       }
     },
@@ -597,7 +690,55 @@
         "fail": [
           "Rook doesn't answer. Rook never answers."
         ]
-      }
+      },
+      "taunts": {
+        "start": [
+          "\"Patience. I have plenty.\"",
+          "\"Crew. Finally.\"",
+          {
+            "text": "\"Told you. Later is now.\"",
+            "if": {
+              "flags": [
+                "rook_grudge"
+              ]
+            }
+          },
+          {
+            "text": "\"Rival. Inside. Good.\"",
+            "if": {
+              "flags": [
+                "rook_rival"
+              ]
+            }
+          }
+        ],
+        "tease": [
+          "\"Kick. I don't mind.\"",
+          "\"Nobody comes to this side of the lake.\"",
+          "\"Hm.\"",
+          "\"You hunt? No. You get hunted.\""
+        ],
+        "winning": [
+          "\"Slower now. Good.\"",
+          "\"Sleep.\"",
+          "\"Every fish stops eventually.\""
+        ],
+        "losing": [
+          "\"...No.\"",
+          "\"Stay.\"",
+          {
+            "text": "\"Not again. NOT again.\"",
+            "if": {
+              "flags": [
+                "beat_rook"
+              ]
+            }
+          }
+        ]
+      },
+      "digest_lines": [
+        "The cold of the lake creeps back in, and then the warmth, and then nothing. Rook sinks to the bottom of the lake and lies there, still as a log, for a very long time.\n\nYou've been digested."
+      ]
     },
     "gwen": {
       "name": "Gwen",
@@ -694,7 +835,30 @@
         "fail": [
           "\"Manners won't save you, dear. But they're appreciated.\""
         ]
-      }
+      },
+      "taunts": {
+        "start": [
+          "\"There, there, dear. Shop's closed for lunch.\"",
+          "\"Thirty years of salad. You understand. You'd do the same.\""
+        ],
+        "tease": [
+          "\"You're a lot livelier than a cabbage, I'll give you that.\"",
+          "\"Don't kick the stockroom, dear, it's delicate.\"",
+          "\"Herbivore my tail. Do you know what a girl has to put up with?\"",
+          "\"Mm. You'd go lovely with a little tea.\""
+        ],
+        "winning": [
+          "\"There we go. All settled. Like a good loaf in the oven.\"",
+          "\"You just rest now. Gwen's got everything under control.\""
+        ],
+        "losing": [
+          "\"Oh! Oh, you naughty thing, no refunds!\"",
+          "\"Now, now, don't you go climbing out, I've got customers!\""
+        ]
+      },
+      "digest_lines": [
+        "Gwen pats her belly, pours herself a fresh cup of tea and goes back to her crossword. \"Seven letters,\" she murmurs. \"'Delicious.'\"\n\nYou've been digested."
+      ]
     },
     "theresa": {
       "name": "Theresa",
@@ -769,6 +933,22 @@
         "fail": [
           "Theresa snores."
         ]
+      },
+      "taunts": {
+        "start": [
+          "\"Mmf. Snack.\""
+        ],
+        "tease": [
+          "\"Mmmh... warm...\"",
+          "\"Leaves... crunchy leaves...\"",
+          "*snore*"
+        ],
+        "winning": [
+          "\"Shh... sleepy time...\""
+        ],
+        "losing": [
+          "\"Mrrf... noisy... stay...\""
+        ]
       }
     },
     "bertha": {
@@ -842,6 +1022,21 @@
         ],
         "fail": [
           "Bertha snores. She didn't hear a word."
+        ]
+      },
+      "taunts": {
+        "start": [
+          "\"Mm... somebody small...\""
+        ],
+        "tease": [
+          "\"Mmmm... nice...\"",
+          "A sleepy, gigantic hum fills everything."
+        ],
+        "winning": [
+          "\"Shh... it's alright... sleep...\""
+        ],
+        "losing": [
+          "\"Mm? ...Leaving already, dear...?\""
         ]
       }
     },
@@ -932,6 +1127,34 @@
         "fail": [
           "\"Nope! Not listening! La la la!\""
         ]
+      },
+      "taunts": {
+        "start": [
+          "\"Who's the intern NOW?\"",
+          "\"Look at that. The famous new hire. In ME. Somebody get a camera.\"",
+          {
+            "text": "\"Payback for the pier! How does it feel?\"",
+            "if": {
+              "flags": [
+                "ate_tess"
+              ]
+            }
+          }
+        ],
+        "tease": [
+          "\"You know what you are? You're a SNACK. A clipboard-carrying snack.\"",
+          "\"Everybody's going to hear about this. Everybody.\"",
+          "\"Wow. Five days of training and this is the best you've got?\"",
+          "\"I'm going to be employee of the month. You're going to be lunch of the month.\""
+        ],
+        "winning": [
+          "\"Aww. Tired? Should've stayed in bed, new hire.\"",
+          "\"See? This is what happens. This is the natural order. Me on top. You in here.\""
+        ],
+        "losing": [
+          "\"No! NO! I had you! I HAD you!\"",
+          "\"Ugh, stop that, it's so undignified! For ME!\""
+        ]
       }
     },
     "quill": {
@@ -1015,6 +1238,39 @@
           "text": "Ms. Quill eats a granola bar. It lands on your head. She reads her emails out loud to nobody, and the evening slides by.",
           "minutes": 20
         }
+      ],
+      "taunts": {
+        "start": [
+          "\"You are now a line item. Please remain still while you are processed.\"",
+          "\"How efficient. One problem, solved in one gulp.\"",
+          {
+            "text": "\"Asking questions got you here, new hire. Asking more won't get you out.\"",
+            "if": {
+              "flags": [
+                "quill_suspicious"
+              ]
+            }
+          }
+        ],
+        "tease": [
+          "\"Your crew costs this company eleven percent of the Terrarium budget. You're about to become a rounding error.\"",
+          "\"Do stop flailing. It's unprofessional.\"",
+          "\"I've already written your exit interview. It's very short.\"",
+          "\"Automated containment never kicks. That's what I like about it.\""
+        ],
+        "winning": [
+          "\"Good. Quieter. Much more efficient.\"",
+          "\"Your performance review: does not meet expectations.\"",
+          "\"Shh. Let the process work.\""
+        ],
+        "losing": [
+          "\"This is NOT in the schedule!\"",
+          "\"Stop that this instant! I outrank you!\"",
+          "\"Unacceptable. UNACCEPTABLE!\""
+        ]
+      },
+      "digest_lines": [
+        "You stop fighting. Ms. Quill adjusts her tie, makes a small tick on her clipboard, and walks on.\n\n\"Problem resolved,\" she says.\n\nYou've been digested."
       ]
     },
     "dot": {
@@ -1090,7 +1346,23 @@
           "text": "Dot climbs onto the festival stage out of pure habit and sings the first verse of the Terrarium anthem. Her voice is gorgeous. From inside, it's like standing inside a cathedral organ.",
           "minutes": 10
         }
-      ]
+      ],
+      "taunts": {
+        "start": [
+          "\"Oh no oh no oh no, I'm so sorry, it's the BELL!\""
+        ],
+        "tease": [
+          "\"Please don't kick, I have a show at three!\"",
+          "\"You're very nice. I'm so sorry. You're very nice and I'm so sorry.\"",
+          "\"Maybe if I sing it'll be less awkward? La la laaa...\""
+        ],
+        "winning": [
+          "\"Oh, you're calming down. Good. That's good. Is that good? I don't know if that's good.\""
+        ],
+        "losing": [
+          "\"Yes! Yes, go! Get out! I believe in you!\""
+        ]
+      }
     }
   },
   "scenes": {
@@ -1199,8 +1471,22 @@
       "text": "Anna sighs the sigh of someone who has seen this exact thing many, many times, and pulls a little tin box from under the desk.\n\n\"New hires. Always in a hurry. Always tripping on the root.\"\n\n\"You know about the root?\"\n\n\"Everyone knows about the root.\" She dabs your knee with something that stings, then sticks a band-aid with a cartoon stegosaurus on it. \"There. Good as new.\"",
       "options": [
         {
-          "text": "Thank her",
-          "goto": "lodge",
+          "text": "\"Thanks. So what does the crew actually do?\"",
+          "goto": "lodge_job",
+          "effects": {
+            "remove_condition": [
+              "bruised"
+            ],
+            "time": 5,
+            "health": 10,
+            "relationship": {
+              "anna": 1
+            }
+          }
+        },
+        {
+          "text": "\"Thanks. Where's my room?\"",
+          "goto": "lodge_keys",
           "effects": {
             "remove_condition": [
               "bruised"
@@ -1279,7 +1565,7 @@
     "garden": {
       "title": "Garden path",
       "character": "mara",
-      "text": "The garden path winds downhill between flower beds the size of swimming pools. Bees as big as your fist drift lazily from bloom to bloom. Through the glass roof, the morning sun turns everything gold and green.\n\nHalfway down, you see her.\n\nAn allosaurus girl is lying in the grass right next to the path, sunbathing, arms folded behind her head. She's big, even for an allosaurus, with a lazy smile and a tail that thumps slowly against the ground.\n\nAs you pass, she opens one eye.\n\n\"Hey. New girl.\" The eye looks you up and down. \"You look... snackable.\"\n\nShe stretches, slow and deliberate, like a cat in a sunbeam, and pats the grass beside her. \"Come sit. I don't bite.\" A pause. \"I swallow.\"",
+      "text": "The garden path winds downhill between flower beds the size of swimming pools. Bees as big as your fist drift lazily from bloom to bloom. Through the glass roof, the sun turns everything gold and green.\n\nHalfway down, you see her.\n\nAn allosaurus girl is lying in the grass right next to the path, sunbathing, arms folded behind her head. She's big, even for an allosaurus, with a lazy smile and a tail that thumps slowly against the ground.\n\nAs you pass, she opens one eye.\n\n\"Hey. New girl.\" The eye looks you up and down. \"You look... snackable.\"\n\nShe stretches, slow and deliberate, like a cat in a sunbeam, and pats the grass beside her. \"Come sit. I don't bite.\" A pause. \"I swallow.\"",
       "options": [
         {
           "text": "\"Lia warned me about you, Mara.\"",
@@ -1301,7 +1587,7 @@
         },
         {
           "text": "\"I'm staff! Rule one, staff are off-limits!\"",
-          "goto": "garden_caught",
+          "goto": "garden_rules",
           "if": {
             "flags": [
               "knows_rule_one"
@@ -1329,7 +1615,7 @@
     },
     "garden_caught": {
       "append": true,
-      "text": "\"Rules,\" Mara says, sitting up with a stretch, \"are more like suggestions.\"\n\nShe moves faster than anything that size has a right to. One moment she's lying in the grass, the next her shadow falls over you and her hands close around your shoulders.\n\n\"Don't take it personally,\" she says. \"I skipped breakfast.\"\n\nOne gulp later, the world goes dark, warm and very, very tight. The sounds of the garden turn muffled and far away, replaced by a slow, heavy heartbeat all around you.\n\nYou've been swallowed.",
+      "text": "Mara moves faster than anything that size has a right to. One moment she's lying in the grass, the next her shadow falls over you and her hands close around your shoulders.\n\n\"Don't take it personally,\" she says. \"I skipped breakfast.\"\n\nOne gulp later, the world goes dark, warm and very, very tight. The sounds of the garden turn muffled and far away, replaced by a slow, heavy heartbeat all around you.\n\nYou've been swallowed.",
       "struggle": {
         "enemy": "mara",
         "win": "garden_spat",
@@ -1551,8 +1837,8 @@
           "check": {
             "stat": "agility",
             "target": 5,
-            "pass": "garden_escape",
-            "fail": "garden_caught"
+            "pass": "garden_run_escape",
+            "fail": "garden_run_fail"
           }
         },
         {
@@ -1743,7 +2029,7 @@
     "day2_lake": {
       "title": "The lake",
       "character": "nell",
-      "text": "The lake is still and green, ringed with reeds. An old wooden dock juts out over the water, and at the very end of it, Pip in Pip in his yellow raincoat is crouching down to look at a duck.\n\nThe water under the dock moves.\n\nA long, sail-backed shape rises just beneath the surface, slow and silent. Two eyes break the water, then a snout full of very neat teeth. A spinosaurus girl, smiling up at Pip like he's a gift.\n\n\"Well, hello,\" she purrs. \"Did you come to feed the ducks? Or the Nell?\"",
+      "text": "The lake is still and green, ringed with reeds. An old wooden dock juts out over the water, and at the very end of it, Pip, in his yellow raincoat, is crouching down to look at a duck.\n\nThe water under the dock moves.\n\nA long, sail-backed shape rises just beneath the surface, slow and silent. Two eyes break the water, then a snout full of very neat teeth. A spinosaurus girl, smiling up at Pip like he's a gift.\n\n\"Well, hello,\" she purrs. \"Did you come to feed the ducks? Or the Nell?\"",
       "options": [
         {
           "text": "Dive for Pip and pull him back",
@@ -2028,7 +2314,7 @@
     },
     "nursery_mara": {
       "append": true,
-      "text": "Mara sits down on an upturned flowerpot, which creaks dangerously.\n\n\"Yesterday, the sign by the garden path. The one that says stay on the path. Somebody moved it. Pointed it right at my sunbathing spot. So you walked right up to me, and, well.\" She shrugs. \"Instinct.\"\n\n\"And now Ms. Rex thinks I did it on purpose. I'm on probation. No crew, no visitors, nothing bigger than a watermelon for a month.\" She looks genuinely miserable. \"A MONTH.\"\n\nShe leans closer.\n\n\"But I saw someone. Behind the ferns, while I had you. White coat. Clipboard. Taking notes. Watching us like we were a nature documentary.\"",
+      "text": "Mara sits down on an upturned flowerpot, which creaks dangerously.\n\n\"Yesterday, the sign by the garden path. The one that says stay on the path. Somebody moved it. Pointed it right at my sunbathing spot. So you walked right up to me, and, well.\" She shrugs. \"Instinct. Whatever happened next, it wasn't my plan.\"\n\n\"And now Ms. Rex thinks I did it on purpose. I'm on probation. No crew, no visitors, nothing bigger than a watermelon for a month.\" She looks genuinely miserable. \"A MONTH.\"\n\nShe leans closer.\n\n\"But I saw someone. Behind the ferns, that morning in the garden. White coat. Clipboard. Taking notes. Watching us like we were a nature documentary.\"",
       "options": [
         {
           "text": "\"Why tell me, and not the chief?\"",
@@ -2047,7 +2333,7 @@
     },
     "nursery_why": {
       "append": true,
-      "text": "Mara looks away, suddenly very interested in a tomato.\n\n\"Because the chief doesn't listen to residents. And because...\" She clicks her tongue. \"You're the first one in years who kicked her way out of me. That takes guts. I like guts.\" A slow grin. \"Figuratively. Mostly.\"\n\nShe flicks your forehead with one claw. \"Also you smell like pancakes. It's distracting.\"",
+      "text": "Mara looks away, suddenly very interested in a tomato.\n\n\"Because the chief doesn't listen to residents. And because...\" She clicks her tongue.",
       "options": [
         {
           "text": "\"I'll find out who it was. I promise.\"",
@@ -2057,6 +2343,36 @@
               "mara": 2
             }
           }
+        }
+      ],
+      "extra": [
+        {
+          "if": {
+            "flags": [
+              "beat_mara"
+            ]
+          },
+          "text": "\"You're the first one in years who kicked her way out of me. That takes guts. I like guts.\" A slow grin. \"Figuratively. Mostly.\""
+        },
+        {
+          "if": {
+            "visited": [
+              "infirmary"
+            ]
+          },
+          "text": "\"Most new hires I swallow quit by the end of the week. You came back to work the next morning like nothing happened. That takes guts. I like guts.\" A slow grin. \"Figuratively. Mostly.\""
+        },
+        {
+          "if": {
+            "any_visited": [
+              "garden_escape",
+              "garden_run_escape"
+            ]
+          },
+          "text": "\"You're the first new hire in years who didn't end up inside me. That takes brains. I like brains.\" A slow grin. \"Figuratively. Mostly.\""
+        },
+        {
+          "text": "She flicks your forehead with one claw. \"Also you smell like pancakes. It's distracting.\""
         }
       ]
     },
@@ -2111,7 +2427,7 @@
     },
     "nursery_notebook": {
       "append": true,
-      "text": "The notebook is soggy but readable. Neat handwriting, lots of little diagrams.\n\nFIELD STUDY #14: CREW RESPONSE UNDER PREDATION STRESS.\nSubject: {name} (new hire). Predator: Mara (allosaurus). Method: sign relocated to direct subject toward predator.\nResult: SUBJECT ESCAPED (?!). Fascinating. Repeat with Nell (lake). Then Ms. Rex??\n\nThe last page has a stamp: RESEARCH CENTER – PROPERTY OF DR. I.\n\nMara reads over your shoulder. \"Told you.\" She cracks her knuckles. \"So. Can I eat her?\"",
+      "text": "The notebook is soggy but readable. Neat handwriting, lots of little diagrams.\n\nFIELD STUDY #14: CREW RESPONSE UNDER PREDATION STRESS.\nSubject: {name} (new hire). Predator: Mara (allosaurus). Method: sign relocated to direct subject toward predator.",
       "options": [
         {
           "text": "\"No eating. We do this properly.\"",
@@ -2136,6 +2452,36 @@
               "mara": 2
             }
           }
+        }
+      ],
+      "extra": [
+        {
+          "if": {
+            "flags": [
+              "beat_mara"
+            ]
+          },
+          "text": "Result: SUBJECT ESCAPED FROM INSIDE (?!). Fascinating. Repeat with Nell (lake). Then Ms. Rex??"
+        },
+        {
+          "if": {
+            "visited": [
+              "infirmary"
+            ]
+          },
+          "text": "Result: subject consumed, recovered in infirmary. Adequate. Repeat with Nell (lake). Then Ms. Rex??"
+        },
+        {
+          "if": {
+            "any_visited": [
+              "garden_escape",
+              "garden_run_escape"
+            ]
+          },
+          "text": "Result: subject AVOIDED predator?! Unexpected. Repeat with Nell (lake). Then Ms. Rex??"
+        },
+        {
+          "text": "The last page has a stamp: RESEARCH CENTER – PROPERTY OF DR. I.\n\nMara reads over your shoulder. \"Told you.\" She cracks her knuckles. \"So. Can I eat her?\""
         }
       ]
     },
@@ -2885,18 +3231,22 @@
     },
     "day3_end": {
       "title": "Room 3 – night",
-      "text": "You fall into bed, exhausted, smiling at the ceiling. Three days in Terrarium. A mystery solved, a handful of new friends and a jacket that will never smell normal again.\n\nYou're almost asleep when the radio on your nightstand crackles.\n\nBeep. Beep. Beep.\n\nThree short beeps.\n\nSomewhere outside, very far away, something roars, so loud the glass roof of the whole city hums.",
+      "text": "You fall into bed, exhausted, smiling at the ceiling. Three days in Terrarium. A handful of new friends, and a jacket that will never smell normal again.",
       "options": [
         {
-          "text": "Grab the radio",
-          "goto": "d4_alarm",
-          "effects": {
-            "next_day": "04:40",
-            "stamina": 40
-          }
+          "text": "Close your eyes",
+          "goto": "day3_beeps"
         }
       ],
       "extra": [
+        {
+          "if": {
+            "visited": [
+              "lab_resolved"
+            ]
+          },
+          "text": "And one mystery solved: Dr. Ilsa and her sign."
+        },
         {
           "if": {
             "flags": [
@@ -3225,16 +3575,7 @@
       "options": [
         {
           "text": "Go look",
-          "random": [
-            {
-              "goto": "d4_market_kiki",
-              "weight": 3
-            },
-            {
-              "goto": "d4_market_gwen",
-              "weight": 1
-            }
-          ]
+          "goto": "d4_market_kiki"
         }
       ]
     },
@@ -3738,7 +4079,7 @@
     },
     "d4_bertha_lullaby": {
       "title": "The central plaza",
-      "text": "You start humming. It feels ridiculous. Then Lia joins in, and Anna, and even Vera, very quietly, looking at the ground.\n\nBertha stops swaying. Her huge head comes down, slowly, slowly, until one enormous eye opens right in front of you.\n\nShe smiles. And then, sleepily, affectionately, she licks you up like a sweet.",
+      "text": "You start humming. It feels ridiculous. Then Lia joins in, and the triceratops twins, and even Vera, very quietly, looking at the ground.\n\nBertha stops swaying. Her huge head comes down, slowly, slowly, until one enormous eye opens right in front of you.\n\nShe smiles. And then, sleepily, affectionately, she licks you up like a sweet.",
       "character": "bertha",
       "options": [
         {
@@ -3956,6 +4297,15 @@
             "relationship": {
               "quill": -1,
               "rex": 1
+            }
+          }
+        },
+        {
+          "text": "Sit with Mara by the window",
+          "goto": "d5_mara_tease",
+          "if": {
+            "relationship": {
+              "mara": 1
             }
           }
         },
@@ -5233,6 +5583,15 @@
           }
         },
         {
+          "text": "Visit Nell at the lake",
+          "goto": "d5_nell_visit",
+          "if": {
+            "flags": [
+              "nell_fond"
+            ]
+          }
+        },
+        {
           "text": "Take a nap",
           "goto": "d5_nap"
         }
@@ -5385,7 +5744,7 @@
       "options": [
         {
           "text": "Read the envelope",
-          "goto": "d5_locker_found",
+          "goto": "d5_letter_pocket",
           "effects": {
             "set_flag": [
               "tess_grudge"
@@ -5735,8 +6094,8 @@
       ]
     },
     "d5_night": {
-      "title": "Room 3 – night",
-      "text": "You lie in bed and stare at the ceiling. Tomorrow: three hundred visitors, every resident in the city, and an auditor waiting for something to go wrong.",
+      "title": "Night",
+      "text": "Late at night, your mind won't switch off. Tomorrow: three hundred visitors, every resident in the city, and an auditor waiting for something to go wrong.",
       "options": [
         {
           "text": "Sleep",
@@ -7183,6 +7542,15 @@
           }
         },
         {
+          "text": "Sit with Tess in the cafeteria",
+          "goto": "d6_tess_night",
+          "if": {
+            "flags": [
+              "tess_ally"
+            ]
+          }
+        },
+        {
           "text": "Go get a glass of water",
           "goto": "d6_corridor"
         }
@@ -7782,7 +8150,7 @@
       "options": [
         {
           "text": "Next",
-          "goto": "d7_speech",
+          "goto": "d7_witness_hub",
           "effects": {
             "set_flag": [
               "witness"
@@ -7801,7 +8169,7 @@
       "options": [
         {
           "text": "Next",
-          "goto": "d7_speech",
+          "goto": "d7_witness_hub",
           "effects": {
             "set_flag": [
               "witness"
@@ -7817,7 +8185,7 @@
       "options": [
         {
           "text": "Next",
-          "goto": "d7_speech",
+          "goto": "d7_witness_hub",
           "effects": {
             "set_flag": [
               "witness"
@@ -7833,7 +8201,7 @@
       "options": [
         {
           "text": "Next",
-          "goto": "d7_speech",
+          "goto": "d7_witness_hub",
           "effects": {
             "set_flag": [
               "witness"
@@ -7849,7 +8217,7 @@
       "options": [
         {
           "text": "Next",
-          "goto": "d7_speech",
+          "goto": "d7_witness_hub",
           "effects": {
             "set_flag": [
               "witness"
@@ -7865,7 +8233,7 @@
       "options": [
         {
           "text": "Next",
-          "goto": "d7_speech",
+          "goto": "d7_witness_hub",
           "effects": {
             "set_flag": [
               "witness"
@@ -7881,7 +8249,7 @@
       "options": [
         {
           "text": "Next",
-          "goto": "d7_speech",
+          "goto": "d7_witness_hub",
           "effects": {
             "set_flag": [
               "witness"
@@ -7897,7 +8265,7 @@
       "options": [
         {
           "text": "Next",
-          "goto": "d7_speech",
+          "goto": "d7_witness_hub",
           "effects": {
             "set_flag": [
               "witness"
@@ -8277,6 +8645,306 @@
       "text": "Your first week at Terrarium is over.\n\nYou came with a badge, a map and no idea what you'd signed up for. You leave it with a crew, a city full of residents who know your name, and a stomach-shaped punching bag in the gym with your initials carved into it.\n\nSomewhere out in the dark, something big is roaring. Somewhere, a sign is pointing the wrong way. Somewhere, a resident is lying in the grass, pretending to sunbathe.\n\nTomorrow's another shift.\n\nEnd of Week One. To be continued...",
       "options": [],
       "clock": "23:30"
+    },
+    "d5_mara_tease": {
+      "title": "The Lodge – cafeteria, by the window",
+      "text": "Mara isn't supposed to be in the cafeteria. Residents eat outside. She is, nevertheless, sitting by the window with a plate of eight pancakes, and nobody has had the courage to tell her.\n\n\"Morning, snack,\" she says as you sit down. She slides a pancake onto your plate. \"Fattening you up.\"\n\n\"Very funny.\"\n\n\"I'm hilarious.\" She looks across the room at Ms. Quill and her lip curls a little. \"That one smells like a filing cabinet. I don't trust anything that smells like a filing cabinet.\"\n\nShe's quiet for a moment, cutting her pancakes into very neat squares.\n\n\"You know why I sunbathe by the path?\" she says. \"Not for the new hires. Well. A bit for the new hires.\" A crooked grin. \"But mostly because it's the only place where people walk past me. Everyone else in this city, they cross the street. Twelve years. You get used to being the scary one.\" She pops a square of pancake into her mouth. \"And then some idiot kicks her way out of you and comes back to say hi.\"",
+      "character": "mara",
+      "options": [
+        {
+          "text": "\"This idiot likes having breakfast with you.\"",
+          "goto": "d5_assign",
+          "effects": {
+            "relationship": {
+              "mara": 2
+            },
+            "stamina": 20,
+            "time": 20
+          }
+        },
+        {
+          "text": "\"You're still scary. Just less.\"",
+          "goto": "d5_assign",
+          "effects": {
+            "relationship": {
+              "mara": 1
+            },
+            "stamina": 20,
+            "time": 20
+          }
+        }
+      ],
+      "extra": [
+        {
+          "if": {
+            "flags": [
+              "dating_mara"
+            ]
+          },
+          "text": "She bumps her knee against yours under the table. \"Also, you look cute in the morning. Gross. Eat your pancake.\""
+        }
+      ]
+    },
+    "d5_nell_visit": {
+      "title": "The lake – afternoon",
+      "text": "Nell is floating in the middle of the lake on her back, belly up to the sun, eyes closed. When she hears you on the pier, she rolls over and paddles closer until only her eyes and the top of her snout show above the water.\n\n\"Crew girl!\" she gurgles. \"Did you come to visit? Nobody visits. They come to the lake for the ducks.\"\n\nShe rests her chin on the end of the pier and looks up at you with enormous, hopeful eyes.\n\n\"You know what's lonely? Being the biggest thing in a lake. The fish are scared of you. The ducks just use you as a boat. Everyone on the shore points and says, 'Don't stand on the dock.'\" A long, bubbly sigh. \"Want to come for a float? Just a float. A little one. I'll keep you warm and tell you about fish and let you out before dinner. Promise on the lake.\"",
+      "character": "nell",
+      "options": [
+        {
+          "text": "\"...One float. Before dinner.\"",
+          "goto": "d5_nell_float"
+        },
+        {
+          "text": "Sit on the pier and talk instead",
+          "goto": "d5_nell_talk"
+        }
+      ]
+    },
+    "d5_nell_float": {
+      "title": "Inside Nell",
+      "text": "\"YAY,\" says Nell, and you're in.\n\nIt's warm, and dark, and slowly rocking, like a hammock on a boat. Through her, you hear the lake: the lap of water, the ducks, the far-off murmur of the city.\n\nNell keeps her promise. She tells you about fish. All of them. The one that got away in her first year. The trout she's been trying to catch for a decade, whom she has named Gerald, after Dr. Ilsa's fern, out of spite. She tells you about the lake in winter, when the glass fogs over and nobody comes, and how she counts the days until the buses come back.\n\n\"Thanks for floating with me,\" she says at the end, very quietly. \"It's nice. Having someone in here who's listening.\"\n\nShe lets you out on the pier just before dinner, as promised. You're damp, warm and, surprisingly, very relaxed.",
+      "character": "nell",
+      "options": [
+        {
+          "text": "\"Same time next week?\"",
+          "goto": "d5_afternoon_end",
+          "effects": {
+            "relationship": {
+              "nell": 3
+            },
+            "stamina": 40,
+            "add_condition": [
+              "slimy"
+            ],
+            "time": 150,
+            "set_flag": [
+              "floated_nell"
+            ]
+          }
+        }
+      ]
+    },
+    "d5_nell_talk": {
+      "title": "The lake – the pier",
+      "text": "You sit down on the pier with your boots dangling over the water, and Nell, delighted, floats beside you and talks for two hours straight.\n\nEvery so often she sneaks a hopeful look at you. \"Sure you don't want a float? Little one?\" And you say no, and she says \"okay!\", and five minutes later she asks again.\n\nWhen you leave, she waves both webbed hands. \"Come back! Bring snacks! Or be the snack! Either's fine!\"",
+      "character": "nell",
+      "options": [
+        {
+          "text": "Head back",
+          "goto": "d5_afternoon_end",
+          "effects": {
+            "relationship": {
+              "nell": 2
+            },
+            "time": 120
+          }
+        }
+      ]
+    },
+    "d6_tess_night": {
+      "title": "The Lodge – cafeteria, late",
+      "text": "You sit down across from Tess. She doesn't look up from her cold tea.\n\n\"Come to gloat?\" she says. There's no bite in it. \"Go ahead. I'd gloat. I'd gloat SO hard.\"\n\nFor a while neither of you says anything. Then, still staring at the tea:\n\n\"I'm the smallest raptor in my family. Five older sisters. All of them hunters, all of them scary, all of them with real jobs. I'm the one who 'tries her best.'\" She makes the air quotes with two claws. \"Ms. Quill said I was sharp. That I was wasted on an internship. That I could be somebody.\" She laughs, a short ugly laugh. \"Turns out somebody means 'the person you blame.'\"\n\nShe finally looks at you.\n\n\"And you. You got swallowed by every resident in town and everybody LOVES you for it. Do you know how annoying that is?\" A tiny, reluctant smirk. \"...You're alright, new hire. Don't tell anyone I said that.\"",
+      "character": "tess",
+      "options": [
+        {
+          "text": "\"You're alright too, Tess.\"",
+          "goto": "d6_corridor",
+          "effects": {
+            "relationship": {
+              "tess": 3
+            },
+            "time": 60
+          }
+        },
+        {
+          "text": "\"Next time someone promises you a contract, get it in writing.\"",
+          "goto": "d6_corridor",
+          "effects": {
+            "relationship": {
+              "tess": 2
+            },
+            "time": 60
+          }
+        }
+      ]
+    },
+    "garden_rules": {
+      "title": null,
+      "text": "\"Rules,\" Mara says, sitting up with a long, lazy stretch, \"are more like suggestions.\"",
+      "options": [
+        {
+          "text": "Uh oh.",
+          "goto": "garden_caught"
+        }
+      ],
+      "append": true
+    },
+    "garden_run_escape": {
+      "title": null,
+      "text": "You run. You run like you've never run before, down the path, through a flower bed, over a bench.\n\n\"One,\" Mara calls lazily behind you. \"Two...\" A long pause. \"...Eh. Three.\"\n\nShe doesn't follow. When you dare to look back, she's lying in the grass again, waving one hand at you without opening her eyes.\n\n\"Good legs,\" she calls. \"Next time.\"",
+      "options": [
+        {
+          "text": "Hurry to the observatory",
+          "goto": "observatory",
+          "effects": {
+            "time": 10,
+            "stamina": -10
+          }
+        }
+      ],
+      "append": true
+    },
+    "garden_run_fail": {
+      "title": null,
+      "text": "You run. You make it about four steps.\n\n\"Three,\" says Mara, right behind you.",
+      "options": [
+        {
+          "text": "Oh no.",
+          "goto": "garden_caught"
+        }
+      ],
+      "append": true
+    },
+    "day3_beeps": {
+      "title": null,
+      "text": "You're almost asleep when the radio on your nightstand crackles.\n\nBeep. Beep. Beep.\n\nThree short beeps.\n\nSomewhere outside, very far away, something roars, so loud the glass roof of the whole city hums.",
+      "options": [
+        {
+          "text": "Grab the radio",
+          "goto": "d4_alarm",
+          "effects": {
+            "next_day": "04:40",
+            "stamina": 40
+          }
+        }
+      ],
+      "append": true
+    },
+    "d5_letter_pocket": {
+      "title": "The staff room",
+      "text": "You tear the envelope open. The letter inside is short.\n\nT. –\nPhase 2 complete. Excellent work. The board was very concerned about the Bertha incident.\nPhase 3: the feeding bell, Open Day, noon. Three hundred visitors. Make it memorable.\nYour full-time contract will be waiting once my report is filed.\n– Q.\n\nYour hands are shaking a little. Ms. Quill isn't just auditing the crew. She's trying to destroy it. And Tess has been doing her dirty work all along.",
+      "options": [
+        {
+          "text": "Keep the letter",
+          "goto": "d5_afternoon_end",
+          "effects": {
+            "set_flag": [
+              "clue_letter",
+              "suspect_tess"
+            ],
+            "time": 30
+          }
+        }
+      ]
+    },
+    "d7_witness_hub": {
+      "title": "The observatory",
+      "text": "The board chair makes a note. Ms. Quill's tail twitches.\n\n\"Anyone else?\" the chair asks.",
+      "character": "rex",
+      "options": [
+        {
+          "text": "Call Mara",
+          "goto": "d7_w_mara",
+          "if": {
+            "relationship": {
+              "mara": 4
+            },
+            "not_visited": [
+              "d7_w_mara"
+            ]
+          }
+        },
+        {
+          "text": "Call Nell",
+          "goto": "d7_w_nell",
+          "if": {
+            "flags": [
+              "nell_fond"
+            ],
+            "not_visited": [
+              "d7_w_nell"
+            ]
+          }
+        },
+        {
+          "text": "Call Gwen",
+          "goto": "d7_w_gwen",
+          "if": {
+            "any_flags": [
+              "gwen_fond",
+              "contest_champ"
+            ],
+            "not_visited": [
+              "d7_w_gwen"
+            ]
+          }
+        },
+        {
+          "text": "Call Pip, the birdwatcher",
+          "goto": "d7_w_pip",
+          "if": {
+            "flags": [
+              "saved_pip"
+            ],
+            "not_visited": [
+              "d7_w_pip"
+            ]
+          }
+        },
+        {
+          "text": "Call Rook",
+          "goto": "d7_w_rook",
+          "if": {
+            "flags": [
+              "rook_rival"
+            ],
+            "not_visited": [
+              "d7_w_rook"
+            ]
+          }
+        },
+        {
+          "text": "Call Dot, the festival singer",
+          "goto": "d7_w_dot",
+          "if": {
+            "flags": [
+              "saved_visitors"
+            ],
+            "not_visited": [
+              "d7_w_dot"
+            ]
+          }
+        },
+        {
+          "text": "Call Dr. Ilsa",
+          "goto": "d7_w_ilsa",
+          "if": {
+            "any_flags": [
+              "clue_handwriting",
+              "ate_ilsa"
+            ],
+            "not_visited": [
+              "d7_w_ilsa"
+            ]
+          }
+        },
+        {
+          "text": "Call Ms. Rex",
+          "goto": "d7_w_rex",
+          "if": {
+            "relationship": {
+              "rex": 5
+            },
+            "not_visited": [
+              "d7_w_rex"
+            ]
+          }
+        },
+        {
+          "text": "\"That's all, members of the board.\"",
+          "goto": "d7_verdict_mixed"
+        }
+      ]
     }
   },
   "prey": {
@@ -8484,6 +9152,11 @@
   .opt input:checked + .box::before { content: "[x]"; color: var(--accent); }
   .opt input:focus-visible + .box { outline: 1px dotted var(--accent); }
   .hint { color: var(--muted); font-size: .85em; }
+  .slot { border: 1px solid var(--muted); border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; }
+  .slot .slot-info { font-size: .85em; color: var(--muted); margin: 2px 0 8px; }
+  .slot .slot-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .slot .slot-btns button { width: auto; padding: 6px 14px; }
+  .block.digested { font-style: italic; color: var(--danger); }
   .block.interlude { font-style: italic; border-left: 3px solid var(--muted); padding-left: .8em; }
 
   input[type=text], select {
@@ -8609,7 +9282,7 @@
     <h1>TERRARIUM</h1>
     <ul class="menu">
       <li><button data-action="new-game">New game</button></li>
-      <li><button data-action="import-save">Load save</button></li>
+      <li><button data-action="open-load">Load game</button></li>
       <li><button data-action="open-settings">Settings</button></li>
     </ul>
     <div class="errors hidden" id="script-errors"></div>
@@ -8639,6 +9312,18 @@
     <h2>Relationships</h2>
     <div id="rel-list"></div>
     <ul class="menu"><li><button data-action="close-rel">Back</button></li></ul>
+  </section>
+
+  <!-- ============ SAVE SLOTS ============ -->
+  <section class="screen" id="screen-saves">
+    <h2 id="saves-title">Save game</h2>
+    <p class="muted" id="saves-note"></p>
+    <div id="saves-list"></div>
+    <ul class="menu">
+      <li><button data-action="export-save" id="saves-export">Export to a file</button></li>
+      <li><button data-action="import-save">Import from a file</button></li>
+      <li><button data-action="close-saves">Back</button></li>
+    </ul>
   </section>
 
   <!-- ============ SCENE MAP ============ -->
@@ -8700,7 +9385,7 @@
         <div class="clock"><span class="lbl" id="day-val"></span><span class="val" id="time-val"></span></div>
         <div class="tbtns">
           <button class="tbtn" data-action="open-options">Options</button>
-          <button class="tbtn" data-action="export-save">Save</button>
+          <button class="tbtn" data-action="open-save">Save</button>
         </div>
       </header>
       <div class="main">
@@ -8726,7 +9411,8 @@
       <li><button data-action="close-options">Resume</button></li>
       <li><button data-action="open-rel">Relationships</button></li>
       <li><button data-action="open-settings">Settings</button></li>
-      <li><button data-action="export-save">Save</button></li>
+      <li><button data-action="open-save">Save game</button></li>
+      <li><button data-action="open-load">Load game</button></li>
       <li><button data-action="back-title">Quit to title</button></li>
     </ul>
   </div>
@@ -9180,6 +9866,12 @@ function goTo(sceneId, choiceLabel, restoring) {
   if (!scene) { toast("Scene not found: " + sceneId, true); return; }
   stopStruggle();
   state.scene = sceneId;
+  if (!restoring && (!state.dayStart || state.dayStart.day !== state.day)) {
+    // first scene of a new day: remember this moment (for "digested, back to the start of the day")
+    const snap = snapshot(); delete snap.dayStart;
+    state.dayStart = snap;
+    writeSlot(0, true);
+  }
   if (!restoring) {
     // "clock": move the time forward to this hour (never backward)
     if (scene.clock && toMinutes(scene.clock) > state.minutes) state.minutes = toMinutes(scene.clock);
@@ -9292,6 +9984,7 @@ function startStruggle(cfg) {
   fight = { cfg, def, intent, interlude: 0, grip, maxGrip: grip, angry: 0, drowsy: false, focus: false, opening: false, vuln: 0, alert: 30, last: null, repeat: 0, braced: null, resistPull: false, revealed: false, plan: null, busy: false, mg: null, turn: 1 };
   if (def.character) renderPortrait(def.character);
   fight.plan = pickMove();
+  setTimeout(() => { if (fight && fight.turn === 1) taunt("start"); }, 0);
   addLog([{ text: intent === "play"
     ? `${def.name} isn't trying to digest you. She just wants to show you who's in charge. Get out and prove her wrong.`
     : `${def.name} means to digest you. Push your way out before the acid gets you.`, cls: "bad" }]);
@@ -9576,6 +10269,7 @@ async function playerAction(action) {
   renderHud();
   if (state.stats.health <= 0) { await sleep(500); return endStruggle(false); }
   acidTick();
+  tauntTick();
   interludeTick();
   renderHud();
   if (state.stats.health <= 0) { await sleep(500); return endStruggle(false); }
@@ -9618,6 +10312,27 @@ const PLAY_LINES = {
 };
 /* Interludes: while you're inside, her life goes on. Every "interlude_every" turns (default 3)
  * the next entry of the enemy's "interludes" list is shown, and "minutes" pass on the clock. */
+/* Taunts: lines she says during the fight. Enemy field "taunts": { "start", "tease", "winning", "losing" }.
+ * "winning" = she's winning (you're weak), "losing" = you're almost out. Each entry is a text, or { "text", "if" }. */
+const TAUNTS_DEFAULT = {
+  start: ["\"Comfy? You'd better be. You're going to be in there a while.\""],
+  tease: ["\"Go on, wriggle. It's cute.\"", "\"Mm. You fit perfectly, you know.\""],
+  winning: ["\"Getting tired? Just relax. Let it happen.\"", "\"There we go. Much quieter.\""],
+  losing: ["\"Hey! Hey, no, get back down there!\"", "\"Don't you DARE.\""]
+};
+function taunt(kind) {
+  const f = fight;
+  const pool = ((f.def.taunts && f.def.taunts[kind]) || TAUNTS_DEFAULT[kind] || []).filter((t) => typeof t === "string" || meets(t.if));
+  if (!pool.length) return;
+  const t = pick(pool);
+  addLog([{ text: `${f.def.name}: `, cls: "muted" }, fillText((typeof t === "string" ? t : t.text).replaceAll("{enemy}", f.def.name))]);
+}
+function tauntTick() {
+  const f = fight;
+  if (!f || Math.random() > 0.55) return;
+  const weak = state.stats.health < state.max.health * 0.35 || /Exhausted|Spent/.test(staminaState(state.stats.stamina, state.max.stamina));
+  taunt(f.grip < f.maxGrip * 0.34 ? "losing" : weak ? "winning" : "tease");
+}
 function interludeTick() {
   const f = fight, def = f.def;
   const list = (f.cfg.interludes || def.interludes || []).filter((x) => meets(x.if));
@@ -9690,11 +10405,40 @@ function enemyMove(move, guard) {
   }
 }
 
+const DIGEST_LINES = [
+  "Your strength runs out. The warmth closes in, soft and heavy and final, and the slow heartbeat around you is the last thing you hear. Far away, {enemy} sighs happily and pats her belly.\n\nYou've been digested.",
+  "You stop fighting. It's so warm. So quiet. Somewhere outside, {enemy} hums to herself, and the world folds gently shut around you, like a book closing.\n\nYou've been digested.",
+  "The last of your energy melts away. {enemy} gives a long, satisfied sigh and settles down for a nap, and you settle with her, for good.\n\nYou've been digested."
+];
+function restartDay() {
+  const snap = state.dayStart;
+  state = buildState(Object.assign({}, snap, { dayStart: null }));
+  state.dayStart = snap;
+  $("story").textContent = "";
+  goTo(state.scene);
+  const note = el("div", "block interlude");
+  note.textContent = `You jolt awake, gasping. Day ${state.day}, morning, again. Was it a dream? In Terrarium, it's best not to ask.`;
+  $("story").prepend(note);
+  toast(`Back to the start of Day ${state.day}.`);
+}
 function endStruggle(won, talked) {
   const f = fight;
   if (!f) return;
   if (talked) state.flags.includes("talked_out_" + (f.cfg.enemy || "")) || state.flags.push("talked_out_" + f.cfg.enemy);
   const target = won ? f.cfg.win : (f.cfg.lose || R.knockout_scene);
+  // Losing to someone who wants to DIGEST you: you're digested and the day starts over.
+  // Turn it off for one fight with "restart": false (on the struggle or on the enemy).
+  if (!won && f.intent === "digest" && f.cfg.restart !== false && f.def.restart !== false && state.dayStart) {
+    fight = null;
+    const lines = (f.def.digest_lines && f.def.digest_lines.length) ? f.def.digest_lines : DIGEST_LINES;
+    addBlock(fillText(pick(lines).replaceAll("{enemy}", f.def.name)), "digested");
+    const box = $("interact");
+    box.textContent = "";
+    const ul = el("ul", "menu"), b = el("button", "", `Wake up – start Day ${state.dayStart.day} again`);
+    b.addEventListener("click", restartDay);
+    const li = el("li"); li.append(b); ul.append(li); box.append(ul);
+    return;
+  }
   addLog([won ? { text: talked ? `${f.def.name} lets you go.` : `You broke free from ${f.def.name}!`, cls: "good" }
     : { text: f.intent === "play" ? `You give up. ${f.def.name} has won, and she knows it.` : "Everything goes dark...", cls: "bad" }]);
   // consequences: "on_win" / "on_lose" on the enemy and on the scene's struggle (both apply)
@@ -10069,25 +10813,86 @@ function validSave(data) {
     && s.rel && typeof s.rel === "object" && Object.values(s.rel).every(Number.isFinite)
     && Number.isInteger(s.day) && Number.isInteger(s.minutes) && s.minutes >= 0 && s.minutes < 1440;
 }
+function buildState(s) {
+  const st = {
+    character: { name: s.character.name, species: s.character.species, aptitude: s.character.aptitude },
+    stats: Object.fromEntries(STAT_KEYS.map((k) => [k, s.stats[k]])),
+    max: { health: s.max.health, stamina: s.max.stamina },
+    scene: s.scene, visited: s.visited.slice(), flags: s.flags.slice(),
+    conditions: s.conditions.filter((id) => byId(R.conditions, id)),
+    rel: Object.fromEntries(Object.entries(s.rel).filter(([k]) => R.characters[k])),
+    day: s.day, minutes: s.minutes
+  };
+  // the snapshot taken at the start of the day (used when you get digested)
+  if (s.dayStart && validSave({ game: "terrarium", version: SAVE_VERSION, state: s.dayStart })) st.dayStart = buildState(Object.assign({}, s.dayStart, { dayStart: null }));
+  return st;
+}
+function loadState(s) {
+  state = buildState(s);
+  closeOptions();
+  toast(`Welcome back, ${state.character.name}.`);
+  $("story").textContent = "";
+  goTo(state.scene, null, true);
+}
+
+/* ---------- Save slots (kept in the browser). Slot 0 is the automatic "start of day" save. ---------- */
+const SLOTS_KEY = "terrarium-slots-v1", SLOT_COUNT = 6;
+let savesMode = "save", savesReturn = "screen-title";
+function readSlots() {
+  try { const a = JSON.parse(localStorage.getItem(SLOTS_KEY)); return Array.isArray(a) ? a : []; } catch { return null; }
+}
+function writeSlots(a) {
+  try { localStorage.setItem(SLOTS_KEY, JSON.stringify(a)); return true; } catch { return false; }
+}
+function snapshot() { return JSON.parse(JSON.stringify(state)); }
+function writeSlot(i, quiet) {
+  const a = readSlots();
+  if (!a) { if (!quiet) toast("This browser blocks saving here. Use \"Export to a file\" instead.", true); return; }
+  a[i] = { savedAt: new Date().toISOString(), title: R.scenes[state.scene]?.title || $("scene-title").textContent || "", state: snapshot() };
+  if (writeSlots(a) && !quiet) toast(i === 0 ? "Autosaved." : `Saved in slot ${i}.`);
+}
+function openSaves(mode) {
+  if (mode === "save" && (fight || meal)) { toast("You can't save in the middle of a struggle.", true); return; }
+  closeOptions();
+  if (currentScreen !== "screen-saves") savesReturn = currentScreen;
+  savesMode = mode;
+  renderSaves();
+  show("screen-saves");
+}
+function renderSaves() {
+  const a = readSlots();
+  $("saves-title").textContent = savesMode === "save" ? "Save game" : "Load game";
+  $("saves-note").textContent = a ? (savesMode === "save" ? "Pick a slot. Slot \"Start of day\" is saved automatically every morning." : "Pick a save to continue from.")
+    : "This browser doesn't allow saving here. You can still export your game to a file and import it later.";
+  $("saves-export").parentElement.style.display = savesMode === "save" ? "" : "none";
+  const box = $("saves-list");
+  box.textContent = "";
+  if (!a) return;
+  for (let i = 0; i < SLOT_COUNT; i++) {
+    const slot = a[i], row = el("div", "slot");
+    row.append(el("div", "", i === 0 ? "Start of day (auto)" : `Slot ${i}`));
+    const ok = slot && validSave({ game: "terrarium", version: SAVE_VERSION, state: slot.state });
+    const st = ok && slot.state;
+    row.append(el("div", "slot-info", ok ? `${st.character.name} · Day ${st.day}, ${toHHMM(st.minutes)} · ${slot.title} · saved ${new Date(slot.savedAt).toLocaleString()}` : "Empty"));
+    const btns = el("div", "slot-btns");
+    const add = (label, fn) => { const b = el("button", "", label); b.addEventListener("click", fn); btns.append(b); };
+    if (savesMode === "save" && i > 0 && currentGame()) add(ok ? "Overwrite" : "Save here", () => { writeSlot(i); renderSaves(); });
+    if (ok) add("Load", () => loadState(slot.state));
+    if (ok && i > 0) add("Delete", () => { const b = readSlots() || []; b[i] = null; writeSlots(b); renderSaves(); });
+    row.append(btns);
+    box.append(row);
+  }
+}
+const currentGame = () => !!(state.character && state.character.name && state.stats && Number.isFinite(state.stats.health));
+function toHHMM(m) { return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); }
+
 function importSave(file) {
   const reader = new FileReader();
   reader.onload = () => {
     let data;
     try { data = JSON.parse(reader.result); } catch { data = null; }
     if (!validSave(data)) { toast("Invalid save file.", true); return; }
-    const s = data.state;
-    state = {
-      character: { name: s.character.name, species: s.character.species, aptitude: s.character.aptitude },
-      stats: Object.fromEntries(STAT_KEYS.map((k) => [k, s.stats[k]])),
-      max: { health: s.max.health, stamina: s.max.stamina },
-      scene: s.scene, visited: s.visited.slice(), flags: s.flags.slice(),
-      conditions: s.conditions.filter((id) => byId(R.conditions, id)),
-      rel: Object.fromEntries(Object.entries(s.rel).filter(([k]) => R.characters[k])),
-      day: s.day, minutes: s.minutes
-    };
-    toast(`Welcome back, ${state.character.name}.`);
-    $("story").textContent = "";
-    goTo(s.scene, null, true);
+    loadState(data.state);
   };
   reader.readAsText(file);
 }
@@ -10111,7 +10916,10 @@ const ACTIONS = {
   "close-options": closeOptions,
   "back-title": () => { finishTyping(); stopStruggle(); closeOptions(); show("screen-title"); },
   "start-game": startGame,
-  "export-save": () => { closeOptions(); exportSave(); }
+  "export-save": () => { closeOptions(); exportSave(); },
+  "open-save": () => openSaves("save"),
+  "open-load": () => openSaves("load"),
+  "close-saves": () => show(savesReturn === "screen-saves" ? "screen-title" : savesReturn)
 };
 document.addEventListener("click", (e) => {
   const t = e.target.closest("[data-action]");

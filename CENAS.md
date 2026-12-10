@@ -358,6 +358,31 @@ Falas próprias por inimigo (opcional):
 
 Flags importantes: `clue_*` (pistas), `suspect_tess`, `bell_stopped`, `tess_confessed`, `tess_ally`, `tess_fled`, `tess_held`, `quill_folder`, `quill_caught`, `saved_visitors`, `contest_champ`, `show_hit`, `rook_rival`, `mara_promise`, `witness`.
 
+## Provocações: `taunts`
+
+Falas da predadora durante a briga. Aparecem no início e em mais ou menos metade dos turnos, conforme a situação:
+
+```json
+"taunts": {
+  "start":   ["\"Comfy? You're going to be in there a while.\""],
+  "tease":   ["\"Go on, wriggle. It's cute.\""],
+  "winning": ["\"Getting tired? Just relax.\""],
+  "losing":  ["\"Hey! Get back down there!\""]
+}
+```
+
+`winning` = ela está ganhando (você fraca). `losing` = você está quase saindo. Cada fala pode ser texto ou `{ "text": "...", "if": { ... } }` para lembrar o passado (ex.: `"if": { "flags": ["beat_mara"] }`).
+
+## Derrota: digerida e volta ao início do dia
+
+Se você perde para quem quer te **digerir** (`intent: digest`), aparece o texto de digestão e um botão para acordar no começo do dia, como estava naquela manhã. Texto próprio por inimigo: `"digest_lines": ["...You've been digested."]`. Para uma luta específica usar a cena de derrota normal (`lose`) em vez disso, coloque `"restart": false` na `struggle` (ou no inimigo). Lutas de brincadeira (`play`) sempre usam a cena `lose`.
+
+## Saves
+
+- **Save** (barra de cima ou Opções) abre os slots: 5 slots manuais + "Start of day", que é salvo sozinho toda manhã.
+- **Load game** na tela inicial ou nas Opções carrega qualquer slot.
+- Os slots ficam guardados no navegador. Para levar o jogo para outro aparelho, use **Export to a file** e depois **Import from a file**.
+
 ## Cuidados com o JSON
 
 - Itens separados por vírgula, mas **sem** vírgula depois do último.
