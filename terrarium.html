@@ -4160,13 +4160,13 @@ const MOVE_NAMES = { crush: "Crush", squeeze: "Squeeze", shake: "Shake", rest: "
 const STAGES = ["Deep inside", "Pushing up", "Almost out"];
 const stageOf = (f) => STAGES[Math.min(2, Math.floor(3 * (f.maxGrip - f.grip) / f.maxGrip))];
 const DEFAULT_LINES = {
-  crush: "{enemy} clenches down hard around you.",
-  squeeze: "{enemy} squeezes you from all sides.",
-  distracted: "{enemy} gets distracted.",
-  shake: "{enemy} shakes you around.",
-  rest: "{enemy} gulps, pulling you deeper.",
-  massage: "{enemy} rubs her belly. You start to feel sleepy.",
-  blame: "{enemy} blames you for everything."
+  crush: ["{enemy} clenches down hard around you. The walls press in from every side at once, squeezing the breath right out of you.", "{enemy} tightens every muscle she has. For a long moment there's no space at all, just pressure and heat."],
+  squeeze: ["{enemy} wraps her arms around her middle and squeezes, slow and steady, like wringing out a towel.", "{enemy} hugs herself. From the inside, it feels like the walls are closing in to keep you."],
+  distracted: ["{enemy} gets distracted by something outside. You feel her attention slide away from you, the walls going slack and lazy.", "{enemy} stops paying attention for a moment. The pressure eases. This is your chance."],
+  shake: ["{enemy} shakes you around like dice in a cup. Up, down, sideways. You lose track of which way is out.", "{enemy} starts moving: walking, bouncing, swaying. Every step throws you against the walls."],
+  rest: ["{enemy} gulps, long and slow, and you slide back down into the warm dark.", "{enemy} settles down and swallows, lazy and content. Everything you climbed slips away beneath you."],
+  massage: ["{enemy} rubs slow circles over her belly. The warmth gets heavier, softer, cozier. Your eyelids start to droop.", "{enemy} pats her belly and hums. It's a nice tune. It's a very, very nice tune. You yawn."],
+  blame: ["{enemy} starts complaining about you, loudly, to nobody in particular. It's all your fault, apparently. All of it.", "\"You know what? This is YOUR fault,\" {enemy} grumbles, and she gets worked up about it."]
 };
 
 let fight = null;
@@ -4257,30 +4257,100 @@ const pick = (x) => Array.isArray(x) ? x[Math.floor(Math.random() * x.length)] :
 /* Narration. Each outcome has several lines; one is picked at random. {enemy} = her name. */
 const NARRATION = {
   struggle: {
-    great: ["You plant your feet and shove upward with everything you have. Something gives.", "You find a fold to push against and haul yourself up, hand over hand.", "You twist, brace your back and push. The walls around you shift, just a little."],
-    good: ["You push against the walls around you and gain a little ground.", "You wriggle upward, slow but steady.", "You squirm and kick until you feel yourself slide a bit higher."],
-    weak: ["You push, but your hands keep slipping.", "You manage a half-hearted wriggle.", "You squirm, but there's nothing to grab onto."],
-    miss: ["You flail in the dark and get nowhere.", "Your timing is all wrong. You just tire yourself out.", "You lose your footing and slide back down."],
-    slip: ["You push hard, but {enemy} was ready for it. She just tenses and holds you in place.", "You heave upward, and {enemy} swallows lazily, undoing all your work.", "Your foot finds nothing but slick wall. All that effort, for nothing."],
-    crit: ["You find a weak spot and drive into it. {enemy} gasps.", "{enemy} wasn't paying attention, and you make her pay for it.", "You catch her off guard and surge upward in one big push."]
+    great: [
+      "You find a fold in the wall, dig your fingers in and pull. Then you plant both feet below you and shove, hard, the way you'd climb out of a pool. The walls resist, then give, and you slide upward a whole body-length. Fresh, cooler air brushes your face for a heartbeat.",
+      "You stop flailing and think. There: a ridge under your heel, a ripple above your head. You use one to push and the other to pull, and for once everything works together. You rise through the dark like a cork.",
+      "You twist sideways, wedge your shoulder against the wall and straighten your legs all at once. There's a long, wet groan from all around you, and suddenly you're higher than you've been since you went down.",
+      "You count her heartbeats. One. Two. On three, you push with everything: arms, legs, tail, stubbornness. The tight passage above you opens just enough, and you squeeze through it."
+    ],
+    good: [
+      "You brace your back against one wall and walk your feet up the other, slow and careful. It's hard work and your legs burn, but inch by inch you gain ground.",
+      "You wriggle upward, shoulders first, then hips, then shoulders again. It isn't pretty, but the walls slide past you and the heartbeat sounds a little farther below.",
+      "You squirm and kick until your foot finds something solid, then push off it. You slide up a little, and you hold the ground you've gained.",
+      "You get your elbows under you and drag yourself forward. The walls squeeze back, but you keep moving, and moving is what matters."
+    ],
+    weak: [
+      "You push, but your hands keep sliding on the slick walls. You gain a finger's width, maybe two, and spend more breath than you can spare doing it.",
+      "You manage a half-hearted wriggle. Your timing is just a little off, and most of the effort goes into the walls instead of up.",
+      "You squirm and squirm, but there's nothing to grab onto. You move a tiny bit. It's something. It isn't much.",
+      "You kick upward, but your foot skids and you spend the next moment just trying not to slide back. Barely any progress."
+    ],
+    miss: [
+      "You flail in the dark. An elbow here, a knee there, none of it in the same direction. When you stop, you're exactly where you started, and twice as tired.",
+      "Your timing is all wrong. You push just as she relaxes and pull just as she tenses, and the whole thing turns into a clumsy, breathless mess.",
+      "You lose your footing and slide back down, scrabbling at walls that won't hold you. You end up in a heap at the bottom, panting.",
+      "You try to push off, but there's nothing under you but soft, shifting warmth. You sink back into it with a frustrated groan."
+    ],
+    slip: [
+      "You push hard, and for a second it works. Then {enemy} simply tenses, a slow, lazy flex, and every bit of space you made closes again. She was ready for it.",
+      "You heave upward, almost there, and {enemy} swallows. Just once, without hurry. The whole world tilts and you slide right back where you started.",
+      "Your foot finds a ridge, you push... and the ridge isn't there anymore. {enemy} shifted her weight at exactly the wrong moment. Or the right one, for her.",
+      "You throw yourself upward and run straight into a wall that wasn't there a second ago. {enemy} is paying attention. She's been paying attention all along."
+    ],
+    crit: [
+      "{enemy} isn't paying attention. You feel her breathing slow and her muscles loosen, and you strike. One perfect shove into the softest spot, and she gasps out loud. The passage above you flexes wide open and you surge through it.",
+      "You find the weak spot you've been feeling for, the one place the walls always go slack, and drive both feet into it. {enemy} coughs, hard, and you rocket upward.",
+      "You catch her mid-breath, completely off guard. You push and she can't push back, and for one glorious moment you're moving faster than she can swallow."
+    ]
   },
   rage: {
-    great: ["You thrash like a wild animal. {enemy} lurches, groaning.", "You go berserk: kicking, clawing, shoving. The whole world rocks."],
-    good: ["You thrash around wildly and make real progress.", "You pound on the walls with both fists until they give a little."],
-    weak: ["You thrash, but most of it is wasted energy.", "You rage and kick, but there's no rhythm to it."],
-    miss: ["You throw a tantrum in the dark. It accomplishes nothing.", "You thrash until you're dizzy, getting nowhere."],
-    slip: ["You thrash, and {enemy} simply clenches down and waits it out.", "{enemy} saw that coming a mile away. She holds you still until you're done."],
-    crit: ["You explode into motion at the perfect moment. {enemy} chokes and you shoot upward."]
+    great: [
+      "Something in you snaps. You kick, claw, headbutt, shove, thrash, all at once and all at full strength. {enemy} lurches and groans, staggering, and the walls around you buckle. When the storm is over, you're a lot higher than you were.",
+      "You go absolutely wild. Elbows, knees, tail, teeth. You hear {enemy} yelp, feel her stumble, feel the whole world rock like a boat in a storm. The tight passage above you can't hold you anymore."
+    ],
+    good: [
+      "You thrash around like a cat in a bag, all fury and no plan. It works anyway. The walls shudder, {enemy} grunts, and you claw your way upward through the chaos.",
+      "You pound on the walls with both fists and kick with both feet until something gives. You've made real progress, and you're absolutely out of breath."
+    ],
+    weak: [
+      "You thrash and rage, but there's no rhythm to it. Half your kicks hit nothing, the other half hit you. You gain a little ground and lose a lot of breath.",
+      "You throw everything into it, but the walls just absorb it, soft and patient. A few hits land. Most of it is wasted."
+    ],
+    miss: [
+      "You throw a full-body tantrum in the dark. It's loud, it's exhausting and it accomplishes absolutely nothing except making you dizzy.",
+      "You thrash until your head spins. When it stops spinning, you realize you've been going in circles. Literally."
+    ],
+    slip: [
+      "You thrash, and {enemy} just clenches down around you and waits. Like holding a squirming kitten. When you finally run out of steam, you haven't moved at all.",
+      "{enemy} saw that coming a mile away. She tightens up the instant you start and holds you perfectly still until you're done. Then she pats her belly, smug."
+    ],
+    crit: [
+      "You explode into motion at the perfect moment, while she's relaxed and careless. {enemy} chokes, doubles over, and you shoot upward like you've been fired out of a cannon."
+    ]
   },
   care: {
-    great: ["You curl up tight, protecting your head and chest. You feel safe, for now.", "You find a pocket of space and settle into it, ready for anything."],
-    good: ["You tuck your knees in and brace yourself.", "You cover up and take a deep breath."],
-    weak: ["You try to brace, but you can't quite find a good position.", "You curl up, but awkwardly."],
-    miss: ["You can't get comfortable at all.", "Every position you try is worse than the last."]
+    great: [
+      "You stop fighting and get smart. Knees to chest, arms over your head, tail tucked in. You find the one pocket of space where the walls can't quite reach you and settle into it, breathing slow. Whatever she does next, you're ready.",
+      "You curl up tight and feel your heartbeat slow down. The warmth stops feeling like a threat and starts feeling like a blanket. You're safe here, for now, and you can feel a bit of your strength coming back."
+    ],
+    good: [
+      "You tuck your knees in, cover your head and brace your back against the softest wall you can find. It's not comfortable, but it's safe.",
+      "You take a deep breath, curl up and protect your middle. When the next squeeze comes, you'll be ready for at least some of it."
+    ],
+    weak: [
+      "You try to curl up, but there isn't quite enough room. Your elbow is in the wrong place, your tail is in the wrong place, everything is in the wrong place. You're only half covered.",
+      "You brace, but awkwardly, one shoulder jammed against a ridge. It's better than nothing. Not much better."
+    ],
+    miss: [
+      "You can't get comfortable at all. Every position you try just leaves another part of you exposed, and the walls keep shifting before you can settle.",
+      "You try to brace and end up upside down instead. By the time you're right side up, there's no time left to protect anything."
+    ]
   },
-  rest: ["You go limp and catch your breath. It's warm in here, at least.", "You stop moving and let your heart slow down.", "You lie still and conserve your strength."],
-  wait: ["You keep still and listen. Her heartbeat, her breathing, the shift of her weight...", "You stop struggling and pay attention to her rhythm.", "You wait in the dark, feeling for her next move."],
-  repeat: ["She's starting to expect that.", "She knows what you're going to do.", "Same trick again? She's ready for it."]
+  rest: [
+    "You go limp and let the warmth hold you. Your heartbeat slows down, your breath comes back, and for a moment you just float in the dark, listening to the slow, steady rumble all around you.",
+    "You stop moving. It's strangely peaceful in here when you're not fighting it: warm, dark and muffled, like being wrapped in a thick blanket on a winter night. You let your aching muscles rest.",
+    "You lie still and conserve your strength. Somewhere above you, {enemy} hums to herself. She thinks you've given up. Let her think that."
+  ],
+  wait: [
+    "You keep perfectly still and listen. Her heartbeat speeds up a little before she tenses. Her breathing hitches before she swallows. Her weight shifts before she moves. It's like learning the steps of a dance, and now you know what comes next.",
+    "You stop struggling and pay attention. The walls ripple in a pattern. Her stomach gurgles in a rhythm. She has habits, like anyone, and you're starting to learn them.",
+    "You wait in the dark, feeling for her next move. A tightening on the left. A deep breath, held. You know exactly what she's about to do."
+  ],
+  repeat: [
+    "She's starting to expect that, and she's ready before you even begin.",
+    "She knows what you're going to do. You can feel her tensing up in exactly the right places.",
+    "Same trick again? She's figured it out. You need something new."
+  ]
 };
 const REACTIONS = {
   hurt: ["\"Hey! Quit that!\"", "\"Oof. Okay, okay...\"", "\"Ow! Stop kicking!\""],
@@ -4388,10 +4458,10 @@ async function playerAction(action) {
 const ACID_STAGES = [[3, "Mild"], [6, "Stinging"], [9, "Burning"], [Infinity, "Searing"]];
 const acidName = (turn) => ACID_STAGES.find(([max]) => turn <= max)[1];
 const ACID_LINES = {
-  Mild: ["The air in here is warm and tingly.", "Your skin prickles a little."],
-  Stinging: ["The acid starts to sting.", "Everything around you is getting warmer, and it stings."],
-  Burning: ["The acid is burning now. You need to get out.", "It's getting hard to think through the heat."],
-  Searing: ["The acid is searing. Every second counts.", "You can't stay in here much longer."]
+  Mild: ["The air in here is warm and close, and it makes your skin tingle, like stepping into a bath that's slightly too hot.", "Your skin prickles a little. It's not painful yet, just a reminder that you shouldn't stay too long.", "Everything smells sweet and sour at once. You try not to think too hard about why."],
+  Stinging: ["The acid is starting to sting now, a sharp itch along your arms and tail. Every minute in here costs you something.", "The walls are slick and warm and getting warmer. Your eyes water. Your skin stings wherever it touches anything, which is everywhere.", "A slow, prickling heat is creeping in. You're starting to understand why everyone in Terrarium is so careful around lunchtime."],
+  Burning: ["The acid is burning now. It's hard to focus on anything but the heat, the closeness, the way the air itself seems to press against you. You need to get out.", "Your skin feels raw and the air is thick enough to chew. Thinking straight is getting harder with every breath.", "It's hot, so hot, and the heat isn't going away anymore. It's settled in. So, apparently, have you, and that's the problem."],
+  Searing: ["The acid is searing. Every second in here hurts. Your thoughts come slow and heavy, and a small, frightened part of you whispers that it might be nice to just stop fighting.", "You can't stay in here much longer. The heat is everywhere: in your skin, in your lungs, in your head. Get out. Get out now.", "The world has shrunk to heat and darkness and the slow, endless heartbeat. If you don't escape soon, you won't escape at all."]
 };
 function acidTick() {
   const f = fight, def = f.def;
@@ -4405,7 +4475,7 @@ function acidTick() {
 
 function enemyMove(move, guard) {
   const f = fight, def = f.def;
-  const line = fillText(pick((def.lines && def.lines[move]) || DEFAULT_LINES[move]).replaceAll("{enemy}", def.name)) + " ";
+  const line = fillText(pick((def.lines && def.lines[move]) || DEFAULT_LINES[move]).replaceAll("{enemy}", def.name)) + " " + (Math.random() < 0.75 ? pick(ENEMY_FOLLOW[move] || [""]) + " " : "");
   const ALERT_AFTER = { crush: 5, squeeze: 5, shake: 0, rest: -10, massage: -10, blame: -15, distracted: -35 };
   f.alert = clamp(f.alert + (ALERT_AFTER[move] || 0), 0, 100);
   const power = Number(def.power) || 1;
@@ -4484,11 +4554,38 @@ function endStruggle(won) {
  * ========================================================= */
 let meal = null;
 const MEAL_COST = { hold: 10, squeeze: 15, soothe: 5, rest: 0 };
+const ENEMY_FOLLOW = {
+  crush: ["Your ribs creak. Your ears pop. For a moment you can't tell where you end and the walls begin.", "The pressure squeezes a gasp out of you, and it takes a while to get it back.", "Everything goes tight and hot and very, very small."],
+  squeeze: ["It's not violent, just relentless, and it leaves you a little softer and a little easier to hold.", "You feel your guard slipping, your limbs pinned where she wants them.", "It's like being hugged by a mattress that has opinions."],
+  shake: ["Your stomach does somersaults inside her stomach. It's very confusing.", "By the time it stops, your arms ache from just holding on.", "You bounce off one wall, then another, then the first one again."],
+  rest: ["The heartbeat sounds louder now. Closer. Deeper.", "Somewhere far above, she sighs, satisfied.", "The dark folds over you again, warm and patient."],
+  massage: ["Her heartbeat slows to a lullaby, and your thoughts start to go fuzzy at the edges.", "It's warm. It's so warm. Maybe you could close your eyes. Just for a second...", "The walls rock you gently, like a hammock in summer."],
+  blame: ["You feel the walls flex with every angry word. She's getting worked up, and that makes her strong, but careless.", "Her heartbeat speeds up. She's mad now. Really mad.", "Her muscles twitch, tense, unsteady. She's not thinking straight."],
+  distracted: ["The walls go slack. She isn't holding you at all right now.", "You hear her voice, muffled, talking to someone else. Nobody is watching the exit.", "Her grip loosens. Go, go, go!"]
+};
 const MEAL_NARRATION = {
-  hold: { great: ["You clamp down and hold perfectly still. She has nowhere to go."], good: ["You tense up and hold on."], weak: ["You try to hold on, but she's slippery."], miss: ["You lose your grip on the situation."] },
-  squeeze: { great: ["You squeeze, slow and firm. You feel the fight going out of her."], good: ["You give your belly a firm squeeze."], weak: ["A half-hearted squeeze."], miss: ["You flex at the wrong moment."] },
-  soothe: ["You pat your belly and hum softly.", "You murmur something reassuring. It's probably not reassuring.", "You rub slow circles over your middle."],
-  rest: ["You sit down and catch your breath.", "You take a moment to rest. Your belly keeps squirming."]
+  hold: {
+    great: ["You go perfectly still and tense every muscle in your middle at once. Inside you, she pushes, and pushes, and finds nowhere to go. You can feel her realize it.", "You wrap both arms around your belly and hold on, steady as a rock. Whatever she tries next, she's going to try it from exactly where she is."],
+    good: ["You tense up and hold on. She squirms against you, but you've got her where you want her, more or less.", "You settle your weight and tighten your belly. It's like holding a squirming cat under a blanket, but you're managing."],
+    weak: ["You try to hold on, but she's slippery and you're not quite ready. She's still got a little room to move.", "You tense up a beat too late. She slips into a gap you didn't close."],
+    miss: ["You lose your grip on the situation entirely. Your belly relaxes at exactly the wrong moment, and you feel her scramble upward.", "You try to brace and hiccup instead. Not helpful. She takes full advantage."]
+  },
+  squeeze: {
+    great: ["You squeeze, slow and firm and patient, and keep squeezing. Inside, her pushing turns into wriggling, then into tired little shoves. You can feel the fight going out of her.", "You flex, hold it, release, and flex again. A muffled groan comes from somewhere below your ribs. She's running out of energy, fast."],
+    good: ["You give your belly a firm squeeze. She huffs, squished, and her next push is a little weaker.", "You tighten up, and the protesting inside you gets quieter and more breathless."],
+    weak: ["A half-hearted squeeze. She barely seems to notice, and immediately goes back to kicking.", "You flex, but she squirms out of the worst of it."],
+    miss: ["You flex at the wrong moment, while she's braced and ready. All you get for your trouble is a sore stomach.", "You try to squeeze and end up just holding your breath. She doesn't even slow down."]
+  },
+  soothe: ["You pat your belly and hum softly, the way someone once hummed to you when you couldn't sleep. The kicking slows down. Just a little.", "You murmur something reassuring through your own stomach. \"It's okay. It's warm. You can rest.\" It's probably not reassuring. It kind of works anyway.", "You rub slow circles over your middle, gentle and steady. Below your hands, the wriggling stops for a moment, as if she's listening."],
+  rest: ["You sit down, lean back and catch your breath. Your belly keeps squirming, round and heavy, but you let it squirm for a moment.", "You take a moment to rest. It's surprisingly hard work, holding on to someone from the inside. You breathe deep and let your strength come back."]
+};
+
+const PREY_FOLLOW = {
+  struggle: ["Your belly stretches with every push.", "You feel her get a little closer to the top."],
+  thrash: ["It takes everything you have just to stay standing.", "You hiccup, and she nearly makes it out."],
+  rest: ["Your belly settles for a moment, round and warm.", "It's almost peaceful. Almost."],
+  plead: ["You pat your belly. She huffs.", "She kicks once, sulkily, for emphasis."],
+  tickle: ["You're laughing too hard to concentrate.", "You can hear her giggling too. Traitor."]
 };
 const PREY_DEFAULT = {
   struggle: "{prey} pushes and kicks inside you.",
@@ -4507,7 +4604,7 @@ function startDevour(cfg) {
 }
 function mealLine(move) {
   const d = meal.def;
-  return fillText(pick((d.lines && d.lines[move]) || PREY_DEFAULT[move]).replaceAll("{prey}", d.name));
+  return fillText(pick((d.lines && d.lines[move]) || PREY_DEFAULT[move]).replaceAll("{prey}", d.name)) + (Math.random() < 0.7 ? " " + pick(PREY_FOLLOW[move] || [""]) : "");
 }
 function renderMeal() {
   const m = meal, box = $("interact");
