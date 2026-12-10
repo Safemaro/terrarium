@@ -22,7 +22,7 @@
   "start_day": 1,
   "start_time": "07:30",
   "starting_stats": {
-    "hearts": 5,
+    "health": 100,
     "stamina": 100,
     "strength": 5,
     "agility": 5
@@ -127,7 +127,7 @@
       "name": "Mara",
       "character": "mara",
       "grip": 100,
-      "power": 1,
+      "power": 14,
       "rest_heal": 12,
       "arrows": 6,
       "moves": {
@@ -194,7 +194,9 @@
           "\"You're NOT getting out that easily!\"",
           "\"Ugh, you're coming up, I can feel it...\""
         ]
-      }
+      },
+      "acid": 2,
+      "acid_growth": 1
     }
   },
   "scenes": {
@@ -243,11 +245,11 @@
           "text": "Get up and keep going",
           "goto": "lodge",
           "effects": {
-            "hearts": -0.5,
             "add_condition": [
               "bruised"
             ],
-            "time": 5
+            "time": 5,
+            "health": -10
           }
         }
       ]
@@ -303,11 +305,11 @@
           "text": "Thank her",
           "goto": "lodge",
           "effects": {
-            "hearts": 0.5,
             "remove_condition": [
               "bruised"
             ],
-            "time": 5
+            "time": 5,
+            "health": 10
           }
         }
       ]
@@ -460,13 +462,13 @@
           "text": "Get up and go to the observatory",
           "goto": "observatory",
           "effects": {
-            "hearts": 2,
             "stamina": 50,
             "add_condition": [
               "tired",
               "slimy"
             ],
-            "time": 120
+            "time": 120,
+            "health": 40
           }
         }
       ]
@@ -946,7 +948,7 @@
 /* =========================================================
  * SCRIPT LOADING AND VALIDATION
  * ========================================================= */
-const STAT_KEYS = ["hearts", "stamina", "strength", "agility"];
+const STAT_KEYS = ["health", "stamina", "strength", "agility"];
 const IF_KEYS = ["visited", "not_visited", "flags", "no_flags", "aptitude", "species", "stats", "condition", "no_condition"];
 const EFFECT_KEYS = [...STAT_KEYS, "set_flag", "clear_flag", "add_condition", "remove_condition", "time", "next_day"];
 const MOVES = ["crush", "squeeze", "shake", "rest", "massage", "blame", "distracted"];
@@ -968,7 +970,7 @@ R.characters = R.characters || {};
 R.enemies = R.enemies || {};
 R.start_day = Number(R.start_day) || 1;
 R.start_time = R.start_time || "08:00";
-R.starting_stats = Object.assign({ hearts: 5, stamina: 100, strength: 5, agility: 5 }, R.starting_stats);
+R.starting_stats = Object.assign({ health: 100, stamina: 100, strength: 5, agility: 5 }, R.starting_stats);
 
 function validate() {
   const has = (id) => Object.prototype.hasOwnProperty.call(R.scenes, id);
@@ -1025,7 +1027,7 @@ validate();
 /* =========================================================
  * STATE AND SETTINGS
  * ========================================================= */
-const SAVE_VERSION = 4;
+const SAVE_VERSION = 5;
 let state = newState();
 function newState() {
   return {
@@ -1115,8 +1117,8 @@ function startingStats(aptitudeId) {
 }
 function changeStat(k, delta) {
   let v = state.stats[k] + Number(delta);
-  if (k === "hearts") v = halfRound(v);
-  if (k === "hearts" || k === "stamina") v = Math.min(v, state.max[k]);
+  v = Math.round(v);
+  if (k === "health" || k === "stamina") v = Math.min(v, state.max[k]);
   state.stats[k] = Math.max(0, v);
 }
 function applyEffects(ef) {
@@ -1151,11 +1153,13 @@ function renderHud() {
   const s = state.stats, max = state.max;
   const box = $("hearts");
   box.textContent = "";
-  for (let i = 0; i < Math.ceil(max.hearts); i++) {
-    box.append(heartSvg(s.hearts >= i + 1 ? "full" : s.hearts >= i + 0.5 ? "half" : "empty"));
+  // Hearts are only a picture of health: 5 hearts, each half heart = 10% of max health.
+  const filled = s.health <= 0 ? 0 : Math.max(0.5, Math.ceil((s.health / max.health) * 10) / 2);
+  for (let i = 0; i < 5; i++) {
+    box.append(heartSvg(filled >= i + 1 ? "full" : filled >= i + 0.5 ? "half" : "empty"));
   }
-  box.setAttribute("aria-label", `Hearts ${s.hearts} of ${max.hearts}`);
-  $("mini-stats").textContent = `${staminaState(s.stamina, max.stamina)} · Strength ${s.strength} · Agility ${s.agility}`;
+  box.setAttribute("aria-label", `Health ${s.health} of ${max.health}`);
+  $("mini-stats").textContent = `Health ${s.health}/${max.health} · ${staminaState(s.stamina, max.stamina)} · Strength ${s.strength} · Agility ${s.agility}`;
   const cond = $("cond-val");
   cond.textContent = "";
   if (!state.conditions.length) cond.textContent = "Normal";
@@ -1234,7 +1238,7 @@ function updateCreate() {
   const c = state.character;
   c.name = $("char-name").value.trim();
   const s = startingStats(c.aptitude);
-  $("create-stats").textContent = `Hearts ${s.hearts} · Stamina ${s.stamina} · Strength ${s.strength} · Agility ${s.agility}`;
+  $("create-stats").textContent = `Health ${s.health} · Stamina ${s.stamina} · Strength ${s.strength} · Agility ${s.agility}`;
   const ready = c.name && c.species && c.aptitude && !errors.length;
   $("btn-start").disabled = !ready;
   $("char-summary").textContent = errors.length ? "The game script has errors. See the title screen."
@@ -1253,7 +1257,7 @@ function startGame() {
   state = newState();
   state.character = c;
   state.stats = s;
-  state.max = { hearts: s.hearts, stamina: s.stamina };
+  state.max = { health: s.health, stamina: s.stamina };
   $("story").textContent = "";
   goTo(R.start_scene);
 }
@@ -1306,7 +1310,7 @@ function choose(op, label) {
   let target = op.goto;
   applyEffects(op.effects);
   if (op.check) target = Math.random() * 100 < checkChance(op.check) ? op.check.pass : op.check.fail;
-  if (state.stats.hearts <= 0 && R.knockout_scene) target = R.knockout_scene;
+  if (state.stats.health <= 0 && R.knockout_scene) target = R.knockout_scene;
   goTo(target, label);
 }
 
@@ -1355,7 +1359,9 @@ function renderChoices(scene) {
  * STRUGGLE (combat)
  *
  * The player has been swallowed and must escape.
- * Win: the enemy's GRIP drops to 0.  Lose: the player's hearts drop to 0.
+ * Win: the enemy's GRIP drops to 0.  Lose: the player's health drops to 0.
+ * ACID: every turn inside, the acid gets stronger. It deals acid + acid_growth × (turn − 1)
+ * damage at the end of each turn, and boosts her attacks by +6% per turn.
  *
  * Each turn:
  *   1. The player picks an action. Every action except Wait plays the
@@ -1374,7 +1380,7 @@ function renderChoices(scene) {
  * Stamina is shown as a state: Rested, Fine, Tired, Exhausted, Spent.
  * Tired and Exhausted make the minigame harder.
  * Enemy moves
- *   Crush   – heavy damage (her "power", in hearts).
+ *   Crush   – heavy damage (her "power", in health points).
  *   Shake   – half damage and drains 15 stamina.
  *   Rest    – recovers grip ("rest_heal").
  *   Massage – no damage, but makes you Drowsy (+2 arrows next minigame).
@@ -1411,10 +1417,10 @@ let fight = null;
 function startStruggle(cfg) {
   const def = R.enemies[cfg.enemy];
   const grip = Number(def.grip) || 50;
-  fight = { cfg, def, grip, maxGrip: grip, angry: 0, drowsy: false, focus: false, opening: false, vuln: 0, alert: 30, last: null, repeat: 0, braced: null, resistPull: false, revealed: false, plan: null, busy: false, mg: null };
+  fight = { cfg, def, grip, maxGrip: grip, angry: 0, drowsy: false, focus: false, opening: false, vuln: 0, alert: 30, last: null, repeat: 0, braced: null, resistPull: false, revealed: false, plan: null, busy: false, mg: null, turn: 1 };
   if (def.character) renderPortrait(def.character);
   fight.plan = pickMove();
-  addLog([{ text: `Struggle against ${def.name}! Push your way out before you run out of hearts.`, cls: "bad" }]);
+  addLog([{ text: `Struggle against ${def.name}! Push your way out before the acid gets you.`, cls: "bad" }]);
   renderFight();
 }
 function stopStruggle() {
@@ -1451,6 +1457,7 @@ function renderFight() {
   if (f.opening) tags.push("She's distracted: opening!");
   if (f.vuln) tags.push(`Vulnerable ×${f.vuln}`);
   if (f.repeat) tags.push(`Repeating: ${f.last}`);
+  tags.unshift(`Acid: ${acidName(f.turn)} (turn ${f.turn})`);
   if (f.revealed) tags.push(`Her next move: ${MOVE_NAMES[f.plan]}`);
   foe.append(head, bar, el("div", "bar-lbl", `You: ${staminaState(state.stats.stamina, state.max.stamina)}`), sbar, el("div", "tags", tags.join(" · ")));
   box.append(foe);
@@ -1584,11 +1591,11 @@ async function playerAction(action) {
     guard = Math.min(1, mult * 0.66);
     if (mult > 0) f.vuln = 0;
     const heal = rating.mult >= 1.5 && repMult === 1;
-    if (heal) changeStat("hearts", 0.5);
+    if (heal) changeStat("health", 10);
     f.braced = mult >= 0.9 ? f.plan : null;
     addLog([...rt, narrate("care", outcome) + repNote + " ",
       { text: guard >= 1 ? "Fully protected" : guard > 0 ? `Blocking ${Math.round(guard * 100)}%` : "No protection", cls: guard > 0 ? "good" : "bad" },
-      heal ? { text: ", +½ heart.", cls: "good" } : "."]);
+      heal ? { text: ", +10 health.", cls: "good" } : "."]);
   } else if (action === "rest") {
     const gain = Math.round(30 * repMult);
     changeStat("stamina", gain);
@@ -1607,13 +1614,35 @@ async function playerAction(action) {
   if (fight !== f) return;
   enemyMove(f.plan, guard);
   renderHud();
-  if (state.stats.hearts <= 0) { await sleep(500); return endStruggle(false); }
+  if (state.stats.health <= 0) { await sleep(500); return endStruggle(false); }
+  acidTick();
+  renderHud();
+  if (state.stats.health <= 0) { await sleep(500); return endStruggle(false); }
 
   if (f.angry && f.plan !== "blame") f.angry--;
   f.plan = pickMove();
   f.revealed = action === "wait";
+  f.turn++;
   f.busy = false;
   renderFight();
+}
+
+const ACID_STAGES = [[3, "Mild"], [6, "Stinging"], [9, "Burning"], [Infinity, "Searing"]];
+const acidName = (turn) => ACID_STAGES.find(([max]) => turn <= max)[1];
+const ACID_LINES = {
+  Mild: ["The air in here is warm and tingly.", "Your skin prickles a little."],
+  Stinging: ["The acid starts to sting.", "Everything around you is getting warmer, and it stings."],
+  Burning: ["The acid is burning now. You need to get out.", "It's getting hard to think through the heat."],
+  Searing: ["The acid is searing. Every second counts.", "You can't stay in here much longer."]
+};
+function acidTick() {
+  const f = fight, def = f.def;
+  const base = def.acid === undefined ? 2 : Number(def.acid);
+  const growth = def.acid_growth === undefined ? 1 : Number(def.acid_growth);
+  const dmg = Math.max(0, Math.round(base + growth * (f.turn - 1)));
+  if (!dmg) return;
+  changeStat("health", -dmg);
+  addLog([{ text: `Acid (${acidName(f.turn)}): `, cls: "bad" }, pick(ACID_LINES[acidName(f.turn)]) + " ", { text: `−${dmg} health.`, cls: "bad" }]);
 }
 
 function enemyMove(move, guard) {
@@ -1624,11 +1653,11 @@ function enemyMove(move, guard) {
   const power = Number(def.power) || 1;
   const rage = f.angry ? 1.5 : 1;
   const hit = (base) => {
-    const dmg = halfRound(base * rage * (1 + 0.2 * f.vuln) * (1 - guard));
-    if (dmg > 0) { changeStat("hearts", -dmg); f.vuln = Math.min(5, f.vuln + 1); }
+    const dmg = Math.round(base * rage * (1 + 0.2 * f.vuln) * (1 + 0.06 * (f.turn - 1)) * (1 - guard));
+    if (dmg > 0) { changeStat("health", -dmg); f.vuln = Math.min(5, f.vuln + 1); }
     return dmg;
   };
-  const hearts = (d) => `−${d} heart${d === 1 ? "" : "s"}`;
+  const hearts = (d) => `−${d} health`;
   const countered = f.braced && f.braced === move && (move === "crush" || move === "squeeze");
   f.braced = null;
   if (countered) {
@@ -1671,7 +1700,7 @@ function endStruggle(won) {
   const target = won ? f.cfg.win : (f.cfg.lose || R.knockout_scene);
   addLog([won ? { text: `You broke free from ${f.def.name}!`, cls: "good" } : { text: "Everything goes dark...", cls: "bad" }]);
   fight = null;
-  if (!won) state.stats.hearts = Math.max(state.stats.hearts, 0.5);
+  if (!won) state.stats.health = Math.max(state.stats.health, 1);
   renderHud();
   const box = $("interact");
   box.textContent = "";
@@ -1834,7 +1863,7 @@ function validSave(data) {
     && byId(R.species, c.species) && byId(R.aptitudes, c.aptitude)
     && typeof s.scene === "string" && Object.prototype.hasOwnProperty.call(R.scenes, s.scene)
     && s.stats && STAT_KEYS.every((k) => Number.isFinite(s.stats[k]))
-    && s.max && Number.isFinite(s.max.hearts) && Number.isFinite(s.max.stamina)
+    && s.max && Number.isFinite(s.max.health) && Number.isFinite(s.max.stamina)
     && isStrList(s.visited) && isStrList(s.flags) && isStrList(s.conditions)
     && Number.isInteger(s.day) && Number.isInteger(s.minutes) && s.minutes >= 0 && s.minutes < 1440;
 }
@@ -1848,7 +1877,7 @@ function importSave(file) {
     state = {
       character: { name: s.character.name, species: s.character.species, aptitude: s.character.aptitude },
       stats: Object.fromEntries(STAT_KEYS.map((k) => [k, s.stats[k]])),
-      max: { hearts: s.max.hearts, stamina: s.max.stamina },
+      max: { health: s.max.health, stamina: s.max.stamina },
       scene: s.scene, visited: s.visited.slice(), flags: s.flags.slice(),
       conditions: s.conditions.filter((id) => byId(R.conditions, id)),
       day: s.day, minutes: s.minutes

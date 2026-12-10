@@ -18,7 +18,7 @@ Para ver o fluxograma, vá em **Settings → Scene map**.
   "knockout_scene": "infirmary",
   "start_day": 1,
   "start_time": "07:30",
-  "starting_stats": { "hearts": 5, "stamina": 100, "strength": 5, "agility": 5 },
+  "starting_stats": { "health": 100, "stamina": 100, "strength": 5, "agility": 5 },
   "species": [ ... ],
   "aptitudes": [ ... ],
   "conditions": [ ... ],
@@ -31,9 +31,9 @@ Para ver o fluxograma, vá em **Settings → Scene map**.
 | Campo | O que é |
 |---|---|
 | `start_scene` | Cena que abre depois da ficha. |
-| `knockout_scene` | Para onde o jogador vai se os corações chegarem a 0 (opcional). |
+| `knockout_scene` | Para onde o jogador vai se a vida chegar a 0 (opcional). |
 | `start_day`, `start_time` | Dia e hora iniciais (`"HH:MM"`). |
-| `starting_stats` | Status iniciais. `hearts` = corações. Corações e estamina iniciais também são o máximo. |
+| `starting_stats` | Status iniciais. `health` = vida (100). Os 5 corações da barra são só um desenho da vida (cada meio coração = 10%). Vida e estamina iniciais também são o máximo. |
 | `species` | Lista de `{ "id", "name" }`. |
 | `aptitudes` | Lista de `{ "id", "name", "hint", "bonus" }`. O `bonus` soma aos status, ex.: `{ "strength": 3 }`. |
 | `conditions` | Lista de `{ "id", "name" }`: debuffs mostrados no campo "Condition". |
@@ -124,7 +124,7 @@ num embate**: quem é ágil escapa mais.
 
 | Efeito | Exemplo | Significa |
 |---|---|---|
-| `hearts` | `-0.5` | Tira ou dá corações (0.5 = meio coração). |
+| `health` | `-10` | Tira ou dá vida (máximo 100). |
 | `stamina`, `strength`, `agility` | `-10` | Soma ou subtrai. |
 | `set_flag` / `clear_flag` | `["has_key"]` | Dá ou tira marcas (nomes livres). |
 | `add_condition` / `remove_condition` | `["tired"]` | Dá ou tira debuffs. |
@@ -165,7 +165,9 @@ Uma cena com `struggle` não tem opções: ela mostra o texto e começa o combat
 | Campo | O que é |
 |---|---|
 | `grip` | Quanto falta para escapar. A barra "Escape" mostra o progresso em 3 estágios: Deep inside, Pushing up, Almost out. |
-| `power` | Dano do Crush, em corações. |
+| `power` | Dano do Crush, em pontos de vida. |
+| `acid` | Dano do ácido no 1º turno (padrão 2). |
+| `acid_growth` | Quanto o ácido aumenta por turno (padrão 1). |
 | `rest_heal` | Quanto de progresso o jogador perde quando ela engole de novo (Gulp). |
 | `arrows` | Quantas setas acendem no minigame contra ela (dificuldade). |
 | `moves` | Peso de cada golpe: quanto maior, mais ela usa. 0 = nunca. |
@@ -183,6 +185,12 @@ Uma cena com `struggle` não tem opções: ela mostra o texto e começa o combat
 - **Repetição:** repetir a mesma ação seguida rende ×0.7, depois ×0.4 e ×0.2.
 - **Contra-ataques:** Take Care bem feito contra Crush ou Squeeze abre uma brecha. Fazer Struggle
   enquanto ela engole (Gulp) resiste a 60% do puxão. Descansar enquanto ela ataca dobra o dano.
+
+### Ácido
+
+Quanto mais tempo dentro, pior. No fim de cada turno o ácido causa `acid + acid_growth × (turno − 1)`
+de dano (com os padrões: 2, 3, 4, 5...), e os golpes dela ficam 6% mais fortes por turno.
+Estágios mostrados ao jogador: Mild (turnos 1–3), Stinging (4–6), Burning (7–9), Searing (10+).
 
 ### Vulnerabilidade
 
@@ -204,7 +212,7 @@ Exhausted dá +2 setas e deixa a janela 20% mais curta.
 |---|---|
 | **Struggle** | Avança a fuga: (6 + força × 1.5) × resultado. |
 | **Rage** | Custa 35. Avança 80% a mais, mas o minigame tem +2 setas. |
-| **Take Care** | Bloqueia parte do próximo golpe e zera a vulnerabilidade. Perfect bloqueia tudo e cura meio coração. |
+| **Take Care** | Bloqueia parte do próximo golpe e zera a vulnerabilidade. Perfect bloqueia tudo e cura 10 de vida. |
 | **Rest** | Sem minigame. Recupera 30 de estamina. |
 | **Wait** | Sem minigame. Mostra o próximo golpe dela e dá Focus (+25% na próxima ação). |
 
