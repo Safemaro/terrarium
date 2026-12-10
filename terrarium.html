@@ -20,7 +20,7 @@
   "start_scene": "arrival",
   "knockout_scene": "infirmary",
   "start_day": 1,
-  "start_time": "07:30",
+  "start_time": "11:00",
   "starting_stats": {
     "health": 100,
     "stamina": 100,
@@ -177,7 +177,7 @@
     },
     "pip": {
       "name": "Pip",
-      "description": "Visitor, age 9, human",
+      "description": "Visitor, birdwatcher, human",
       "color": "#c9a227"
     },
     "ilsa": {
@@ -290,7 +290,22 @@
         ]
       },
       "acid": 2,
-      "acid_growth": 1
+      "acid_growth": 1,
+      "intent": "digest",
+      "interludes": [
+        {
+          "text": "Outside, the garden goes on without you. Mara lies back down in the grass with a contented sigh, one hand resting on her round belly. A bee lands on her nose. She lets it. Somewhere nearby, a gardener asks if she's seen the new hire.\n\n\"Nope,\" Mara says. You sink a little deeper.",
+          "minutes": 15
+        },
+        {
+          "text": "Mara gets up and strolls down to the pond for a drink. Every step sways you from side to side. You hear her greet someone, chat about the weather, laugh at a joke you can't quite catch. Nobody asks why her belly is talking.",
+          "minutes": 20
+        },
+        {
+          "text": "She settles in for a proper nap. Her breathing slows. Her heartbeat goes deep and steady. Above you, the sun crawls across the glass roof, and the hours slip by without you.",
+          "minutes": 30
+        }
+      ]
     },
     "nell": {
       "name": "Nell",
@@ -353,7 +368,27 @@
           "\"Wait, no, come back!\"",
           "\"You're not leaving already?\""
         ]
-      }
+      },
+      "intent": "digest",
+      "on_win": {
+        "set_flag": [
+          "nell_fond"
+        ]
+      },
+      "interludes": [
+        {
+          "text": "Nell floats on her back in the middle of the lake, belly up to the sun like an island. On the shore, twenty-one visitors are taking photos. One of them asks if she does this every tour. \"Only the good ones,\" Nell calls back.",
+          "minutes": 10
+        },
+        {
+          "text": "Vera's voice, from very far away: \"NELL. SPIT. HER. OUT.\"\n\n\"Can't hear you,\" Nell sings, and dives. The water closes over everything, and the world goes green and quiet.",
+          "minutes": 10
+        },
+        {
+          "text": "Nell hums an old fishing song and paddles lazy circles around the dock. Ducks land on her back. She lets them. You can hear them quacking, muffled, somewhere above you.",
+          "minutes": 15
+        }
+      ]
     },
     "ilsa": {
       "name": "Dr. Ilsa",
@@ -416,7 +451,23 @@
         "stage": [
           "\"Wait, wait, I'm not done collecting!\""
         ]
-      }
+      },
+      "intent": "play",
+      "on_lose": {
+        "set_flag": [
+          "ilsa_data"
+        ]
+      },
+      "interludes": [
+        {
+          "text": "Dr. Ilsa wanders over to the coffee machine, still talking. \"Subject is very active. Very active! Gerald, are you writing this down?\" The fern does not reply. She pours a coffee and drinks it with you sloshing around underneath.",
+          "minutes": 10
+        },
+        {
+          "text": "Someone knocks on the lab door. Ilsa opens it a crack. \"Can't talk, running an experiment.\" A pause. \"No, nothing's wrong with my stomach. Goodbye.\" She closes the door and pats her belly. \"Close one.\"",
+          "minutes": 10
+        }
+      ]
     },
     "rook": {
       "name": "Rook",
@@ -476,7 +527,35 @@
         "stage": [
           "\"Get back down there.\""
         ]
-      }
+      },
+      "intent": "digest",
+      "on_win": {
+        "set_flag": [
+          "rook_grudge"
+        ],
+        "relationship": {
+          "rook": -3
+        }
+      },
+      "on_lose": {
+        "relationship": {
+          "rook": 1
+        }
+      },
+      "interludes": [
+        {
+          "text": "Rook glides away from the reeds, low and silent, to the far side of the lake where nobody goes. You feel the cold water slide past outside. She's taking you home.",
+          "minutes": 15
+        },
+        {
+          "text": "Vera's flashlight beam sweeps the water. \"Rook! I know you're in there!\" Rook goes perfectly still in the reeds, only her eyes above the surface, and waits. And waits. The beam moves on.",
+          "minutes": 15
+        },
+        {
+          "text": "Rook climbs onto a flat rock and settles in to digest, like a crocodile in the sun. She doesn't talk. She doesn't need to. She's done this a hundred times.",
+          "minutes": 20
+        }
+      ]
     },
     "gwen": {
       "name": "Gwen",
@@ -537,7 +616,35 @@
         "stage": [
           "\"No refunds!\""
         ]
-      }
+      },
+      "intent": "digest",
+      "on_win": {
+        "set_flag": [
+          "gwen_fond"
+        ],
+        "relationship": {
+          "gwen": 2
+        }
+      },
+      "on_lose": {
+        "relationship": {
+          "gwen": 1
+        }
+      },
+      "interludes": [
+        {
+          "text": "A customer comes to the stall. Gwen sells her three heads of lettuce and a bag of turnips, chatting about the weather, the Bertha mess and her bad back. Not once does she mention the new hire wriggling under her apron.",
+          "minutes": 10
+        },
+        {
+          "text": "Gwen sweeps the front of her stall, humming. \"Thirty years,\" she tells her broom. \"Thirty years of salad. A girl's allowed one treat.\" She pats her belly. \"Isn't she, dear?\"",
+          "minutes": 15
+        },
+        {
+          "text": "Gwen sits down with a fresh pot of tea and a crossword. \"Seven letters, 'trapped inside',\" she muses. \"Oh! That's you, isn't it?\" She chuckles.",
+          "minutes": 15
+        }
+      ]
     },
     "theresa": {
       "name": "Theresa",
@@ -593,7 +700,18 @@
         "stage": [
           "\"Mm... no... stay warm...\""
         ]
-      }
+      },
+      "intent": "digest",
+      "interludes": [
+        {
+          "text": "Theresa rolls over in her nest and mumbles about leaves. Somewhere outside, the lab door opens and Dr. Ilsa's voice says, \"Theresa? Have you eaten someone?\" Theresa snores in reply.",
+          "minutes": 15
+        },
+        {
+          "text": "The research center hums on without you. Fridges, fans, the tick of a clock on the wall. Theresa sleeps on, warm and heavy, perfectly content.",
+          "minutes": 20
+        }
+      ]
     },
     "bertha": {
       "name": "Big Bertha",
@@ -648,7 +766,18 @@
         "stage": [
           "The rumbling gets louder."
         ]
-      }
+      },
+      "intent": "digest",
+      "interludes": [
+        {
+          "text": "Bertha walks on through the city, fast asleep. You feel every step: the market, the monorail bridge, the long road past the lake. Far below, the crew is shouting at her ankles.",
+          "minutes": 15
+        },
+        {
+          "text": "Bertha stops to eat a whole palm tree. Fronds rain down around you. One of the card players catches a coconut and says, \"Huh. Lunch.\"",
+          "minutes": 15
+        }
+      ]
     },
     "tess": {
       "name": "Tess",
@@ -702,7 +831,34 @@
         "stage": [
           "\"No no no, stay down!\""
         ]
-      }
+      },
+      "intent": "play",
+      "on_win": {
+        "set_flag": [
+          "tess_grudge"
+        ],
+        "relationship": {
+          "tess": -3
+        }
+      },
+      "on_lose": {
+        "set_flag": [
+          "tess_bragging"
+        ],
+        "relationship": {
+          "tess": 1
+        }
+      },
+      "interludes": [
+        {
+          "text": "Tess struts down the pier, belly first. \"Vera! Vera, look! Look who's the predator now!\" Vera doesn't look. Tess takes a selfie instead. You can hear the camera click.",
+          "minutes": 5
+        },
+        {
+          "text": "\"Honestly, I'll let you out,\" Tess says, patting her belly. \"Eventually. After everyone's seen. It's about respect, you know? Interns get no respect.\"",
+          "minutes": 10
+        }
+      ]
     }
   },
   "scenes": {
@@ -828,7 +984,7 @@
     },
     "lodge_keys": {
       "append": true,
-      "text": "Anna slides a heavy ring of keys across the desk.\n\n\"Room 3, top floor, end of the hall. You're sharing with Lia. She's nice. Loud, but nice.\n\n\"And the chief, Ms. Rex, wants to see you at the observatory before lunch. Take the garden path. It's the fastest way.\" She pauses. \"Stay on it. Don't stop to chat with anyone lying in the grass. Don't make eye contact with anyone lying in the grass. Honestly, just don't look at the grass.\"",
+      "text": "Anna slides a heavy ring of keys across the desk.\n\n\"Room 3, top floor, end of the hall. You're sharing with Lia. She's nice. Loud, but nice.\n\n\"And the chief, Ms. Rex, wants to see you at the observatory this afternoon. Take the garden path. It's the fastest way.\" She pauses. \"Stay on it. Don't stop to chat with anyone lying in the grass. Don't make eye contact with anyone lying in the grass. Honestly, just don't look at the grass.\"",
       "options": [
         {
           "text": "Go to Room 3",
@@ -974,7 +1130,7 @@
     "infirmary": {
       "title": "Research center – infirmary",
       "character": "lia",
-      "text": "You wake up on a narrow cot. The air smells of antiseptic and old paper. Above you, a ceiling fan turns slowly, and somewhere nearby a machine beeps in a calm, steady rhythm.\n\nThe research center infirmary.\n\nLia is sitting in a chair next to you, feet up on the bed, eating an apple.\n\n\"Morning, sleepyhead.\" She takes a bite. \"Mara, huh? Don't worry, she always coughs the new ones up eventually. Anna sent me to fetch you when you didn't show up at the observatory. You were out for a couple of hours.\"\n\nShe hands you a towel. \"You might want this. You're, um. Still a bit slimy.\"",
+      "text": "You wake up on a narrow cot. The air smells of antiseptic and old paper. Above you, a ceiling fan turns slowly, and somewhere nearby a machine beeps in a calm, steady rhythm.\n\nThe research center infirmary.\n\nLia is sitting in a chair next to you, feet up on the bed, eating an apple.\n\n\"Hey, sleepyhead.\" She takes a bite. \"Mara, huh? Don't worry, she always coughs the new ones up eventually. Anna sent me to fetch you when you didn't show up at the observatory. You were out for a couple of hours.\"\n\nShe hands you a towel. \"You might want this. You're, um. Still a bit slimy.\"",
       "options": [
         {
           "text": "Get up and go to the observatory",
@@ -1088,7 +1244,8 @@
             "stamina": -10
           }
         }
-      ]
+      ],
+      "clock": "12:00"
     },
     "cafeteria_eat": {
       "append": true,
@@ -1198,7 +1355,7 @@
     "day2_wake": {
       "title": "Room 3 – morning",
       "character": "lia",
-      "text": "You wake up to Lia hanging upside down over your bed, her face about ten centimeters from yours.\n\n\"Morning, rookie! Big day. First tour!\" She drops onto her own bed. \"Also, Vera's looking for you. She wasn't happy about the tooth pin thing.\"\n\n\"Who's Vera?\"\n\n\"Velociraptor. Five years on the crew. Thinks new hires are a waste of uniforms.\" Lia shrugs. \"She's not wrong about most of them.\"",
+      "text": "You wake up to Lia hanging upside down over your bed, her face about ten centimeters from yours.\n\n\"Morning, rookie! Big day. First tour!\" She drops onto her own bed. \"Also, Vera's looking for you. Heads up.\"\n\n\"Who's Vera?\"\n\n\"Velociraptor. Five years on the crew. Thinks new hires are a waste of uniforms.\" Lia shrugs. \"She's not wrong about most of them.\"",
       "options": [
         {
           "text": "Go down to breakfast",
@@ -1207,12 +1364,22 @@
             "time": 20
           }
         }
+      ],
+      "extra": [
+        {
+          "if": {
+            "flags": [
+              "tooth_pin"
+            ]
+          },
+          "text": "\"She heard about your tooth pin,\" Lia adds. \"She's been grumpy about it since breakfast. HER breakfast. She gets up at five.\""
+        }
       ]
     },
     "day2_breakfast": {
       "title": "The Lodge – cafeteria",
       "character": "vera",
-      "text": "The cafeteria smells of pancakes and burnt coffee. You've barely sat down with your tray when a shadow falls over the table.\n\nA velociraptor in a sleeveless crew vest, arms crossed, scar across one eyebrow. She looks at you the way you'd look at a leaky pipe.\n\n\"So you're the one who crawled out of Mara.\" Vera snorts. \"Beginner's luck. She was probably half asleep.\"\n\nShe leans down. \"Listen, rookie. This job isn't about being brave. It's about not being stupid. Stay out of my way on the tour, and nobody gets eaten.\"",
+      "text": "The cafeteria smells of pancakes and burnt coffee. You've barely sat down with your tray when a shadow falls over the table.\n\nA velociraptor in a sleeveless crew vest, arms crossed, scar across one eyebrow. She looks at you the way you'd look at a leaky pipe.\n\n\"So you're the rookie who ran into Mara on day one.\" Vera snorts.\n\nShe leans down. \"Listen, rookie. This job isn't about being brave. It's about not being stupid. Stay out of my way on the tour, and nobody gets eaten.\"",
       "options": [
         {
           "text": "\"I'll do my job. You do yours.\"",
@@ -1246,7 +1413,34 @@
             }
           }
         }
-      ]
+      ],
+      "extra": [
+        {
+          "if": {
+            "flags": [
+              "beat_mara"
+            ]
+          },
+          "text": "Her eyes flick to your jacket. \"Crawled out on your own, I heard. Don't let it go to your head. Beginner's luck. She was probably half asleep.\""
+        },
+        {
+          "if": {
+            "visited": [
+              "infirmary"
+            ]
+          },
+          "text": "\"Carried to the infirmary, coughed up and slimy, I heard.\" She doesn't smile. \"Classic.\""
+        },
+        {
+          "if": {
+            "visited": [
+              "garden_escape"
+            ]
+          },
+          "text": "\"Walked away from her, I heard. She must not have been hungry. Don't count on that twice.\""
+        }
+      ],
+      "clock": "07:00"
     },
     "day2_breakfast_firm": {
       "append": true,
@@ -1263,7 +1457,7 @@
     },
     "day2_breakfast_tips": {
       "append": true,
-      "text": "Vera blinks. She clearly expected you to argue.\n\n\"...Count the visitors. Every five minutes. Kids wander. Adults wander more.\" She taps the table. \"And never, ever stand on the dock at the lake. Nell lives under it. She's lazy, but she's fast.\"\n\nShe walks off without another word. Lia whispers, \"That's the nicest she's ever been to anyone.\"",
+      "text": "Vera blinks. She clearly expected you to argue.\n\n\"...Count the visitors. Every five minutes. Visitors wander. Birdwatchers wander more.\" She taps the table. \"And never, ever stand on the dock at the lake. Nell lives under it. She's lazy, but she's fast.\"\n\nShe walks off without another word. Lia whispers, \"That's the nicest she's ever been to anyone.\"",
       "options": [
         {
           "text": "Finish breakfast and head to the gates",
@@ -1280,7 +1474,7 @@
     "day2_tour": {
       "title": "Terrarium gates – the tour",
       "character": "pip",
-      "text": "The tour bus unloads twenty-two visitors: families with cameras, a school group in matching hats, an old man with binoculars who keeps saying \"magnificent\" to nobody.\n\nVera takes the front of the group. You take the back.\n\nThe tour goes well at first. The visitors gasp at the brachiosaurus watering the treetops, laugh at the raptors arguing over the newspaper, and take a hundred photos of the monorail.\n\nThen you count heads. Twenty-one.\n\nA small boy in a yellow raincoat is missing. You spot him at the edge of the path, already halfway down the slope toward the lake, following a duck.",
+      "text": "The tour bus unloads twenty-two visitors: families with cameras, a birdwatching club in matching hats, an old man with binoculars who keeps saying \"magnificent\" to nobody.\n\nVera takes the front of the group. You take the back.\n\nThe tour goes well at first. The visitors gasp at the brachiosaurus watering the treetops, laugh at the raptors arguing over the newspaper, and take a hundred photos of the monorail.\n\nThen you count heads. Twenty-one.\n\nPip is missing: a skinny young man from the birdwatching club, yellow raincoat, binoculars bouncing on his chest. You spot him at the edge of the path, already halfway down the slope toward the lake, following a duck.",
       "options": [
         {
           "text": "Run after him",
@@ -1293,7 +1487,8 @@
             "time": 2
           }
         }
-      ]
+      ],
+      "clock": "09:00"
     },
     "day2_radio": {
       "append": true,
@@ -1316,10 +1511,10 @@
     "day2_lake": {
       "title": "The lake",
       "character": "nell",
-      "text": "The lake is still and green, ringed with reeds. An old wooden dock juts out over the water, and at the very end of it, the boy in the yellow raincoat is crouching down to look at a duck.\n\nThe water under the dock moves.\n\nA long, sail-backed shape rises just beneath the surface, slow and silent. Two eyes break the water, then a snout full of very neat teeth. A spinosaurus girl, smiling up at the boy like he's a gift.\n\n\"Well, hello,\" she purrs. \"Did you come to feed the ducks? Or the Nell?\"",
+      "text": "The lake is still and green, ringed with reeds. An old wooden dock juts out over the water, and at the very end of it, Pip in Pip in his yellow raincoat is crouching down to look at a duck.\n\nThe water under the dock moves.\n\nA long, sail-backed shape rises just beneath the surface, slow and silent. Two eyes break the water, then a snout full of very neat teeth. A spinosaurus girl, smiling up at Pip like he's a gift.\n\n\"Well, hello,\" she purrs. \"Did you come to feed the ducks? Or the Nell?\"",
       "options": [
         {
-          "text": "Dive for the boy and pull him back",
+          "text": "Dive for Pip and pull him back",
           "check": {
             "stat": "agility",
             "target": 6,
@@ -1349,10 +1544,10 @@
     },
     "day2_talk": {
       "append": true,
-      "text": "Nell pouts, chin on the dock.\n\n\"Off-limits, off-limits. Everyone's always off-limits.\" Her eyes slide from the boy to you. \"You know what's not off-limits? Crew who stand on my dock.\"\n\nYou look down. You are standing on the dock.",
+      "text": "Nell pouts, chin on the dock.\n\n\"Off-limits, off-limits. Everyone's always off-limits.\" Her eyes slide from Pip to you. \"You know what's not off-limits? Crew who stand on my dock.\"\n\nYou look down. You are standing on the dock.",
       "options": [
         {
-          "text": "Shove the boy toward the shore",
+          "text": "Shove Pip toward the shore",
           "goto": "day2_swallowed",
           "effects": {
             "set_flag": [
@@ -1365,7 +1560,7 @@
     "day2_rescue": {
       "title": "The lake",
       "character": "pip",
-      "text": "You sprint down the dock, grab the boy by the hood of his raincoat and haul him backward just as a pair of jaws snaps shut where he was crouching.\n\nYou both land in the reeds, soaked. The boy stares at the lake, then at you.\n\n\"That,\" he says, \"was the coolest thing I've ever seen.\"\n\nOut on the water, Nell sighs and sinks back under the dock. \"Spoilsport.\"",
+      "text": "You sprint down the dock, grab Pip by the hood of his raincoat and haul him backward just as a pair of jaws snaps shut where he was crouching.\n\nYou both land in the reeds, soaked. Pip stares at the lake, then at you.\n\n\"That,\" he says, \"was the coolest thing I've ever seen.\"\n\nOut on the water, Nell sighs and sinks back under the dock. \"Spoilsport.\"",
       "options": [
         {
           "text": "Bring him back to the group",
@@ -1385,7 +1580,7 @@
     "day2_swallowed": {
       "append": true,
       "title": "The lake",
-      "text": "You push the boy back toward the shore. He tumbles into the reeds, safe.\n\nYou are not.\n\nNell surges out of the water in a spray of green, and the last thing you see is the boy's open mouth and the sky turning to teeth. Then a gulp, a splash and the cold of the lake becomes something warm, dark and tight.\n\nFrom far away, muffled, you hear the boy yelling, \"SHE ATE THE TOUR GUIDE!\"",
+      "text": "You push Pip back toward the shore. He tumbles into the reeds, safe.\n\nYou are not.\n\nNell surges out of the water in a spray of green, and the last thing you see is Pip's open mouth and the sky turning to teeth. Then a gulp, a splash and the cold of the lake becomes something warm, dark and tight.\n\nFrom far away, muffled, you hear Pip yelling, \"SHE ATE THE TOUR GUIDE!\"",
       "struggle": {
         "enemy": "nell",
         "win": "day2_escaped",
@@ -1395,7 +1590,7 @@
     "day2_escaped": {
       "title": "The lake shore",
       "character": "vera",
-      "text": "You fight your way up and out and land face-first in the shallows, coughing up lake water.\n\nWhen you look up, Vera is standing on the shore with the entire tour group behind her. Twenty-two visitors, all with their cameras out.\n\nThey start clapping.\n\nVera doesn't clap. But she offers you a hand and pulls you to your feet.\n\n\"Stupid,\" she says quietly. \"Brave, but stupid.\" A pause. \"The kid's fine. Good work, rookie.\"",
+      "text": "You fight your way up and out and land face-first in the shallows, coughing up lake water.\n\nWhen you look up, Vera is standing on the shore with the entire tour group behind her. Twenty-two visitors, all with their cameras out.\n\nThey start clapping.\n\nVera doesn't clap. But she offers you a hand and pulls you to your feet.\n\n\"Stupid,\" she says quietly. \"Brave, but stupid.\" A pause. \"Your birdwatcher's fine. Good work, rookie.\"",
       "options": [
         {
           "text": "Finish the tour, dripping",
@@ -1444,7 +1639,7 @@
     "day2_back": {
       "title": "The garden path",
       "character": "vera",
-      "text": "Vera is waiting at the top of the slope, arms crossed. She looks at the boy, then at you, then at the lake.\n\n\"You went to the dock.\"\n\n\"I got him back.\"\n\n\"You got lucky.\" But she takes the boy's hand and leads him back to his parents, and when she passes you, she mutters, \"...Nice catch.\"",
+      "text": "Vera is waiting at the top of the slope, arms crossed. She looks at Pip, then at you, then at the lake.\n\n\"You went to the dock.\"\n\n\"I got him back.\"\n\n\"You got lucky.\" But she takes Pip's hand and leads him back to his club, and when she passes you, she mutters, \"...Nice catch.\"",
       "options": [
         {
           "text": "Finish the tour",
@@ -1471,7 +1666,8 @@
           "text": "Go talk to Anna",
           "goto": "day2_anna"
         }
-      ]
+      ],
+      "clock": "19:00"
     },
     "day2_rumor": {
       "append": true,
@@ -1559,7 +1755,8 @@
             }
           }
         }
-      ]
+      ],
+      "clock": "23:50"
     },
     "nursery_lia": {
       "title": "The nursery – midnight",
@@ -1584,7 +1781,8 @@
             }
           }
         }
-      ]
+      ],
+      "clock": "23:50"
     },
     "nursery_trap": {
       "append": true,
@@ -1794,7 +1992,8 @@
             "time": 30
           }
         }
-      ]
+      ],
+      "clock": "07:45"
     },
     "day3_rex_notebook": {
       "append": true,
@@ -1852,7 +2051,8 @@
             }
           }
         }
-      ]
+      ],
+      "clock": "08:30"
     },
     "day3_scar": {
       "append": true,
@@ -1916,7 +2116,8 @@
             "time": 30
           }
         }
-      ]
+      ],
+      "clock": "12:00"
     },
     "day3_lunch": {
       "title": "The Lodge – cafeteria",
@@ -1942,7 +2143,8 @@
             "time": 30
           }
         }
-      ]
+      ],
+      "clock": "12:30"
     },
     "day3_lunch_yes": {
       "append": true,
@@ -1982,7 +2184,8 @@
             "stamina": 40
           }
         }
-      ]
+      ],
+      "clock": "13:30"
     },
     "day3_mara_visit": {
       "title": "Garden path",
@@ -2045,7 +2248,8 @@
             }
           }
         }
-      ]
+      ],
+      "clock": "14:00"
     },
     "lab_tour": {
       "append": true,
@@ -2172,7 +2376,8 @@
             "time": 60
           }
         }
-      ]
+      ],
+      "clock": "15:30"
     },
     "day3_tell_mara": {
       "title": "Garden path – sunset",
@@ -2189,7 +2394,8 @@
             "time": 30
           }
         }
-      ]
+      ],
+      "clock": "18:00"
     },
     "day3_evening": {
       "title": "The Lodge – evening",
@@ -2229,7 +2435,8 @@
             "time": 120
           }
         }
-      ]
+      ],
+      "clock": "19:30"
     },
     "lia_stars": {
       "title": "The observatory roof",
@@ -2254,7 +2461,8 @@
             }
           }
         }
-      ]
+      ],
+      "clock": "21:30"
     },
     "lia_confess": {
       "append": true,
@@ -2324,11 +2532,12 @@
             }
           }
         }
-      ]
+      ],
+      "clock": "20:00"
     },
     "vera_confess": {
       "append": true,
-      "text": "Vera is quiet for a long time.\n\n\"Because you stood between a kid and Nell. Because you didn't back down at breakfast. Because you're stupid in exactly the way I used to be.\" She stares at the water bottle. \"And because I've been thinking about you way too much for someone I've known three days, and I don't know what to do about it, so I made up a training session.\"\n\nShe finally looks at you, jaw set, like she's bracing for a hit.\n\n\"So. That's it. That's why.\"",
+      "text": "Vera is quiet for a long time.\n\n\"Because you stood between a visitor and Nell. Because you didn't back down at breakfast. Because you're stupid in exactly the way I used to be.\" She stares at the water bottle. \"And because I've been thinking about you way too much for someone I've known three days, and I don't know what to do about it, so I made up a training session.\"\n\nShe finally looks at you, jaw set, like she's bracing for a hit.\n\n\"So. That's it. That's why.\"",
       "options": [
         {
           "text": "Lean in and kiss her cheek",
@@ -2394,7 +2603,8 @@
             }
           }
         }
-      ]
+      ],
+      "clock": "19:45"
     },
     "mara_confess": {
       "append": true,
@@ -2443,13 +2653,44 @@
     },
     "day3_end": {
       "title": "Room 3 – night",
-      "text": "You fall into bed, exhausted, smiling at the ceiling. Three days in Terrarium. Swallowed twice, maybe three times. A mystery solved.\n\nYou're almost asleep when the radio on your nightstand crackles.\n\nBeep. Beep. Beep.\n\nThree short beeps.\n\nSomewhere outside, very far away, something roars, so loud the glass roof of the whole city hums.\n\nTo be continued...",
+      "text": "You fall into bed, exhausted, smiling at the ceiling. Three days in Terrarium. A mystery solved, a handful of new friends and a jacket that will never smell normal again.\n\nYou're almost asleep when the radio on your nightstand crackles.\n\nBeep. Beep. Beep.\n\nThree short beeps.\n\nSomewhere outside, very far away, something roars, so loud the glass roof of the whole city hums.",
       "options": [
         {
           "text": "Grab the radio",
-          "goto": "d4_alarm"
+          "goto": "d4_alarm",
+          "effects": {
+            "next_day": "04:40",
+            "stamina": 40
+          }
         }
-      ]
+      ],
+      "extra": [
+        {
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          },
+          "text": "Across the room, Lia is already asleep, one wing hanging off the bed, still smiling."
+        },
+        {
+          "if": {
+            "flags": [
+              "dating_vera"
+            ]
+          },
+          "text": "Your radio buzzes once. A message from Vera: \"Night, rookie.\" Then, a minute later: \"Don't make it weird.\""
+        },
+        {
+          "if": {
+            "flags": [
+              "dating_mara"
+            ]
+          },
+          "text": "Somewhere out in the garden, very faintly, someone big is humming."
+        }
+      ],
+      "clock": "23:30"
     },
     "d4_alarm": {
       "title": "The Lodge – before dawn",
@@ -2502,7 +2743,8 @@
           "text": "Stay on the path",
           "goto": "d4_lake_tess"
         }
-      ]
+      ],
+      "clock": "05:15"
     },
     "d4_lake_ambush": {
       "title": "The reeds",
@@ -2741,7 +2983,8 @@
             }
           }
         }
-      ]
+      ],
+      "clock": "05:15"
     },
     "d4_market_crowd": {
       "title": "The market",
@@ -2771,7 +3014,8 @@
         "enemy": "gwen",
         "win": "d4_gwen_spat",
         "lose": "d4_gwen_lose"
-      }
+      },
+      "extra": []
     },
     "d4_gwen_spat": {
       "title": "Gwen's Greens",
@@ -2921,6 +3165,17 @@
           "text": "Ask about Bertha first",
           "goto": "d4_lab_ask"
         }
+      ],
+      "clock": "05:15",
+      "extra": [
+        {
+          "if": {
+            "visited": [
+              "lab_won"
+            ]
+          },
+          "text": "She squints at you, and despite everything, brightens. \"Oh, it's you. The escape artist. Still my favorite data point.\""
+        }
       ]
     },
     "d4_lab_ask": {
@@ -2994,7 +3249,7 @@
     },
     "d4_in_lia": {
       "title": "Inside Theresa",
-      "text": "\"Hi,\" Lia says sheepishly. \"So. I came to say good morning to Theresa. Two hours ago. Before the alarm. Funny story.\"\n\nShe finds your hand in the dark.\n\n\"Honestly? Best date we've had.\"",
+      "text": "\"Hi,\" Lia says sheepishly. \"So. Ms. Rex sent me to grab the sedative logs before I go to the market. Theresa woke up. Funny story.\"\n\nShe finds your hand in the dark.\n\n\"Honestly? Best date we've had.\"",
       "character": "lia",
       "options": [
         {
@@ -3010,7 +3265,7 @@
     },
     "d4_in_vera": {
       "title": "Inside Theresa",
-      "text": "\"Don't,\" Vera says. \"Don't say anything.\"\n\nYou don't. You just start laughing, and after a while she does too, and it's very cramped and very warm and she doesn't let go of your arm.",
+      "text": "\"Don't,\" Vera says. \"Don't say anything. I came for the logs before the lake run. She was faster than she looks.\"\n\nYou don't. You just start laughing, and after a while she does too, and it's very cramped and very warm and she doesn't let go of your arm.",
       "character": "vera",
       "options": [
         {
@@ -3026,7 +3281,7 @@
     },
     "d4_in_mara": {
       "title": "Inside Theresa",
-      "text": "\"Oh, good, it's you,\" Mara purrs, completely relaxed. \"I snuck in for a nap. In the lab. Then the lab took a nap on me. Very poetic.\"\n\nShe pulls you close. \"No rush, really.\"",
+      "text": "\"Oh, good, it's you,\" Mara purrs, completely relaxed. \"I heard the alarm and figured the lab was the safest place to nap. Then the lab took a nap on me. Very poetic.\"\n\nShe pulls you close. \"No rush, really.\"",
       "character": "mara",
       "options": [
         {
@@ -3042,7 +3297,7 @@
     },
     "d4_in_anna": {
       "title": "Inside Theresa",
-      "text": "\"Hi,\" says Anna, small and embarrassed. \"I came to check on Theresa's vitals. She checked on mine.\"\n\nShe holds up a clipboard you can't see. \"Her vitals are great, by the way.\"",
+      "text": "\"Hi,\" says Anna, small and embarrassed. \"I ran over right after the briefing to check on Theresa's vitals. She checked on mine.\"\n\nShe holds up a clipboard you can't see. \"Her vitals are great, by the way.\"",
       "character": "anna",
       "options": [
         {
@@ -3179,6 +3434,49 @@
           "text": "Get her attention. Directly.",
           "goto": "d4_bertha_gulp"
         }
+      ],
+      "clock": "06:30",
+      "extra": [
+        {
+          "if": {
+            "flags": [
+              "rook_grudge"
+            ]
+          },
+          "text": "At the edge of the plaza, half hidden behind a fountain, Rook is watching. Not Bertha. You. When she sees you looking, she slowly drags one claw across the cobbles. Later, she mouths."
+        },
+        {
+          "if": {
+            "flags": [
+              "gwen_fond"
+            ]
+          },
+          "text": "Gwen has set up a tea stand at the corner of the plaza, of course. She waves at you with a ladle. \"Good luck, wriggly one! Come by the stall after. I'll try again next week!\""
+        },
+        {
+          "if": {
+            "flags": [
+              "tess_grudge"
+            ]
+          },
+          "text": "Tess glares at you from behind Vera. She's written your name on her clipboard and underlined it twice."
+        },
+        {
+          "if": {
+            "flags": [
+              "tess_bragging"
+            ]
+          },
+          "text": "Tess is telling anyone who'll listen how she ate the new hire. The story gets bigger every time."
+        },
+        {
+          "if": {
+            "flags": [
+              "nell_fond"
+            ]
+          },
+          "text": "Out on the edge of the lake, Nell's head pokes out of the water, watching the show. She gives you a little wave."
+        }
       ]
     },
     "d4_bertha_bottle": {
@@ -3219,7 +3517,7 @@
     },
     "d4_bertha_gulp": {
       "title": "Inside Big Bertha",
-      "text": "It's a long way down. Long enough to wonder about things. Long enough to wave at a startled hadrosaur going past in the other direction.\n\nYou land in a warm, enormous, cathedral-sized dark full of tree branches, three residents playing cards, and Tess, who is somehow here too and looks miserable.\n\n\"Don't,\" Tess says.\n\nTime to get everyone out.",
+      "text": "It's a long way down. Long enough to wonder about things. Long enough to wave at a startled hadrosaur going past in the other direction.\n\nYou land in a warm, enormous, cathedral-sized dark full of tree branches, three residents playing cards, and a confused tourist in a sun hat, who waves.\n\n\"Is this part of the tour?\" she asks.\n\nTime to get everyone out.",
       "character": "bertha",
       "struggle": {
         "enemy": "bertha",
@@ -3242,7 +3540,7 @@
     },
     "d4_bertha_wake": {
       "title": "The central plaza",
-      "text": "Bertha wakes up.\n\nShe blinks. She looks around at the broken trees, the trampled market, the hole in the greenhouse wall. Then she looks down at her belly, which is still complaining in several voices.\n\n\"Oh no,\" she says, in a voice like a cello. \"Not again. I'm so sorry. Hold on.\"\n\nOne very polite hiccup later, the plaza is full of slightly sticky residents: the hadrosaur, the card players, two gardeners, a confused tourist and Tess, who lies face-down on the cobbles and announces she is quitting.\n\nMs. Rex puts a hand on your shoulder. Just for a second.\n\n\"Good work,\" she says. Then, lower: \"Somebody did this on purpose. Somebody with a crew key.\"\n\nShe looks at the crew, one by one.",
+      "text": "Bertha wakes up.\n\nShe blinks. She looks around at the broken trees, the trampled market, the hole in the greenhouse wall. Then she looks down at her belly, which is still complaining in several voices.\n\n\"Oh no,\" she says, in a voice like a cello. \"Not again. I'm so sorry. Hold on.\"\n\nOne very polite hiccup later, the plaza is full of slightly sticky residents: the hadrosaur, the card players, two gardeners and a confused tourist in a sun hat, who asks if this happens often.\n\nMs. Rex puts a hand on your shoulder. Just for a second.\n\n\"Good work,\" she says. Then, lower: \"Somebody did this on purpose. Somebody with a crew key.\"\n\nShe looks at the crew, one by one.",
       "character": "rex",
       "options": [
         {
@@ -3254,12 +3552,37 @@
         "relationship": {
           "rex": 1
         }
-      }
+      },
+      "extra": [
+        {
+          "if": {
+            "flags": [
+              "ate_tess"
+            ]
+          },
+          "text": "Your own belly gurgles, loudly. Right. You let Tess and Kiki out onto the cobbles too. Tess lies face-down and announces she is quitting. Nobody believes her. Kiki has already stolen the tourist's sun hat."
+        }
+      ],
+      "clock": "07:30"
     },
     "d4_end": {
-      "title": "The Lodge – morning",
-      "text": "You sleep through breakfast, lunch and most of dinner.\n\nWhen you wake up, there's an envelope under your door. No name. One line, in neat, careful handwriting with a very bad S:\n\nSTOP ASKING QUESTIONS, NEW HIRE.\n\nTo be continued...",
-      "options": []
+      "title": "The Lodge – evening",
+      "text": "You sleep through what's left of the morning, all of lunch and most of the afternoon.\n\nWhen you wake up, there's an envelope under your door. No name. One line, in neat, careful handwriting with a very bad S:\n\nSTOP ASKING QUESTIONS, NEW HIRE.",
+      "options": [],
+      "clock": "18:00",
+      "extra": [
+        {
+          "if": {
+            "flags": [
+              "rook_grudge"
+            ]
+          },
+          "text": "Next to the envelope there's something else: a single long, wet baryonyx scale. Rook doesn't forget."
+        },
+        {
+          "text": "To be continued..."
+        }
+      ]
     }
   },
   "prey": {
@@ -3295,6 +3618,19 @@
         "tickle": [
           "Tess finds a ticklish spot and grins in the dark. You can FEEL her grinning."
         ]
+      },
+      "on_lose": {
+        "set_flag": [
+          "tess_grudge"
+        ],
+        "relationship": {
+          "tess": -2
+        }
+      },
+      "on_win": {
+        "relationship": {
+          "tess": -1
+        }
       }
     },
     "kiki": {
@@ -3326,6 +3662,11 @@
           "Kiki's tiny claws find every ticklish spot you have.",
           "\"Tickle tickle tickle!\" Kiki yells, gleeful."
         ]
+      },
+      "on_lose": {
+        "relationship": {
+          "kiki": -1
+        }
       }
     },
     "ilsa": {
@@ -3354,6 +3695,11 @@
           "\"This is a gross ethics violation. Fascinating, but gross.\"",
           "\"I have a seminar at three!\""
         ]
+      },
+      "on_win": {
+        "relationship": {
+          "ilsa": 1
+        }
       }
     }
   }
@@ -3409,6 +3755,7 @@
   .opt input:checked + .box::before { content: "[x]"; color: var(--accent); }
   .opt input:focus-visible + .box { outline: 1px dotted var(--accent); }
   .hint { color: var(--muted); font-size: .85em; }
+  .block.interlude { font-style: italic; border-left: 3px solid var(--muted); padding-left: .8em; }
 
   input[type=text], select {
     font: inherit; color: var(--text); background: transparent;
@@ -3703,8 +4050,30 @@ function validate() {
     if (e.character && !R.characters[e.character]) errors.push(`Enemy "${id}": character "${e.character}" does not exist.`);
     for (const m of Object.keys(e.moves || {})) if (!MOVES.includes(m)) errors.push(`Enemy "${id}": unknown move "${m}". Use ${MOVES.join(", ")}.`);
   }
+  const checkIfEf = (where, c, ef) => {
+    c = c || {}; ef = ef || {};
+    const L = (v) => v === undefined ? [] : [].concat(v);
+    for (const k of Object.keys(c)) if (!IF_KEYS.includes(k)) errors.push(`${where}: unknown requirement "${k}".`);
+    for (const k of ["visited", "not_visited"]) for (const s of c[k] || []) if (!has(s)) errors.push(`${where}: "${k}" names scene "${s}", which does not exist.`);
+    for (const k of Object.keys(ef)) if (!EFFECT_KEYS.includes(k)) errors.push(`${where}: unknown effect "${k}".`);
+    for (const s of [...L(c.condition), ...L(c.no_condition), ...L(ef.add_condition), ...L(ef.remove_condition)])
+      if (!cIds.includes(s)) errors.push(`${where}: condition "${s}" is not in the "conditions" list.`);
+    for (const k of [...Object.keys(c.relationship || {}), ...Object.keys(c.relationship_below || {}), ...Object.keys(ef.relationship || {})])
+      if (!R.characters[k]) errors.push(`${where}: relationship names "${k}", who is not in "characters".`);
+    if (ef.next_day && !HOUR_RE.test(ef.next_day)) errors.push(`${where}: "next_day" must be a time like "06:30".`);
+  };
+  for (const [id, e] of Object.entries(R.enemies)) {
+    if (e.intent && !["digest", "play"].includes(e.intent)) errors.push(`Enemy "${id}": "intent" must be "digest" or "play".`);
+    checkIfEf(`Enemy "${id}" on_win`, null, e.on_win); checkIfEf(`Enemy "${id}" on_lose`, null, e.on_lose);
+    (e.interludes || []).forEach((it, i) => { if (typeof it.text !== "string") errors.push(`Enemy "${id}", interlude ${i + 1}: missing "text".`); checkIfEf(`Enemy "${id}", interlude ${i + 1}`, it.if, it.effects); });
+  }
+  for (const [id, p] of Object.entries(R.prey)) { checkIfEf(`Prey "${id}" on_win`, null, p.on_win); checkIfEf(`Prey "${id}" on_lose`, null, p.on_lose); }
   for (const [id, sc] of Object.entries(R.scenes)) {
     if (typeof sc.text !== "string") errors.push(`Scene "${id}": missing "text".`);
+    if (sc.clock && !HOUR_RE.test(sc.clock)) errors.push(`Scene "${id}": "clock" must be a time like "07:30".`);
+    checkIfEf(`Scene "${id}" effects`, null, sc.effects);
+    (sc.extra || []).forEach((x, i) => { if (typeof x.text !== "string") errors.push(`Scene "${id}", extra ${i + 1}: missing "text".`); checkIfEf(`Scene "${id}", extra ${i + 1}`, x.if, null); });
+    for (const k of ["struggle", "devour"]) if (sc[k]) { checkIfEf(`Scene "${id}" ${k} on_win`, null, sc[k].on_win); checkIfEf(`Scene "${id}" ${k} on_lose`, null, sc[k].on_lose); }
     if (sc.character && !R.characters[sc.character]) errors.push(`Scene "${id}": character "${sc.character}" does not exist.`);
     if (sc.devour) {
       const d = sc.devour;
@@ -3862,10 +4231,11 @@ function changeStat(k, delta) {
 function applyEffects(ef) {
   if (!ef) return;
   for (const k of STAT_KEYS) if (ef[k] !== undefined) changeStat(k, ef[k]);
-  for (const f of ef.set_flag || []) if (!state.flags.includes(f)) state.flags.push(f);
-  state.flags = state.flags.filter((f) => !(ef.clear_flag || []).includes(f));
-  for (const s of ef.add_condition || []) if (!state.conditions.includes(s)) state.conditions.push(s);
-  state.conditions = state.conditions.filter((s) => !(ef.remove_condition || []).includes(s));
+  const list = (v) => v === undefined ? [] : [].concat(v);
+  for (const f of list(ef.set_flag)) if (!state.flags.includes(f)) state.flags.push(f);
+  state.flags = state.flags.filter((f) => !list(ef.clear_flag).includes(f));
+  for (const s of list(ef.add_condition)) if (!state.conditions.includes(s)) state.conditions.push(s);
+  state.conditions = state.conditions.filter((s) => !list(ef.remove_condition).includes(s));
   if (ef.time) {
     const total = state.minutes + Number(ef.time);
     state.day += Math.floor(total / 1440);
@@ -4069,11 +4439,16 @@ function choose(op, label) {
   goTo(target, label);
 }
 
-function goTo(sceneId, choiceLabel) {
+function goTo(sceneId, choiceLabel, restoring) {
   const scene = R.scenes[sceneId];
   if (!scene) { toast("Scene not found: " + sceneId, true); return; }
   stopStruggle();
   state.scene = sceneId;
+  if (!restoring) {
+    // "clock": move the time forward to this hour (never backward)
+    if (scene.clock && toMinutes(scene.clock) > state.minutes) state.minutes = toMinutes(scene.clock);
+    applyEffects(scene.effects);
+  }
   if (!state.visited.includes(sceneId)) state.visited.push(sceneId);
   show("screen-scene");
   renderHud();
@@ -4086,7 +4461,10 @@ function goTo(sceneId, choiceLabel) {
     clearStory(fillText(scene.title));
     renderPortrait(scene.character);
   }
-  addBlock(fillText(scene.text));
+  // "extra": paragraphs that only show when their "if" is true
+  const extra = (scene.extra || []).filter((x) => meets(x.if)).map((x) => x.text);
+  addBlock(fillText([scene.text, ...extra].join("\n\n")));
+  renderHud();
   flushRel();
   if (scene.devour) startDevour(scene.devour);
   else if (scene.struggle) startStruggle(scene.struggle);
@@ -4174,10 +4552,13 @@ let fight = null;
 function startStruggle(cfg) {
   const def = R.enemies[cfg.enemy];
   const grip = Number(def.grip) || 50;
-  fight = { cfg, def, grip, maxGrip: grip, angry: 0, drowsy: false, focus: false, opening: false, vuln: 0, alert: 30, last: null, repeat: 0, braced: null, resistPull: false, revealed: false, plan: null, busy: false, mg: null, turn: 1 };
+  const intent = cfg.intent || def.intent || "digest";
+  fight = { cfg, def, intent, interlude: 0, grip, maxGrip: grip, angry: 0, drowsy: false, focus: false, opening: false, vuln: 0, alert: 30, last: null, repeat: 0, braced: null, resistPull: false, revealed: false, plan: null, busy: false, mg: null, turn: 1 };
   if (def.character) renderPortrait(def.character);
   fight.plan = pickMove();
-  addLog([{ text: `Struggle against ${def.name}! Push your way out before the acid gets you.`, cls: "bad" }]);
+  addLog([{ text: intent === "play"
+    ? `${def.name} isn't trying to digest you. She just wants to show you who's in charge. Get out and prove her wrong.`
+    : `${def.name} means to digest you. Push your way out before the acid gets you.`, cls: "bad" }]);
   renderFight();
 }
 function stopStruggle() {
@@ -4215,7 +4596,7 @@ function renderFight() {
   if (f.opening) tags.push("She's distracted: opening!");
   if (f.vuln) tags.push("You're Vulnerable");
   if (f.repeat) tags.push(`Repeating: ${f.last}`);
-  tags.unshift(`Acid: ${acidName(f.turn)}`);
+  tags.unshift(f.intent === "play" ? `She's ${playName(f.turn)}` : `Acid: ${acidName(f.turn)}`);
   if (f.revealed) tags.push(`Her next move: ${MOVE_NAMES[f.plan]}`);
   foe.append(head, bar, el("div", "bar-lbl", `You: ${staminaState(state.stats.stamina, state.max.stamina)}`), sbar, el("div", "tags", tags.join(" · ")));
   box.append(foe);
@@ -4444,6 +4825,7 @@ async function playerAction(action) {
   renderHud();
   if (state.stats.health <= 0) { await sleep(500); return endStruggle(false); }
   acidTick();
+  interludeTick();
   renderHud();
   if (state.stats.health <= 0) { await sleep(500); return endStruggle(false); }
 
@@ -4463,8 +4845,31 @@ const ACID_LINES = {
   Burning: ["The acid is burning now. It's hard to focus on anything but the heat, the closeness, the way the air itself seems to press against you. You need to get out.", "Your skin feels raw and the air is thick enough to chew. Thinking straight is getting harder with every breath.", "It's hot, so hot, and the heat isn't going away anymore. It's settled in. So, apparently, have you, and that's the problem."],
   Searing: ["The acid is searing. Every second in here hurts. Your thoughts come slow and heavy, and a small, frightened part of you whispers that it might be nice to just stop fighting.", "You can't stay in here much longer. The heat is everywhere: in your skin, in your lungs, in your head. Get out. Get out now.", "The world has shrunk to heat and darkness and the slow, endless heartbeat. If you don't escape soon, you won't escape at all."]
 };
+const PLAY_STAGES = [[3, "playing with you"], [6, "showing off"], [9, "getting smug"], [Infinity, "getting bored"]];
+const playName = (turn) => PLAY_STAGES.find(([max]) => turn <= max)[1];
+const PLAY_LINES = {
+  "playing with you": ["She hums to herself, pleased, and gives her belly a smug little pat. She isn't hungry. She's having fun.", "You can hear her laughing, a muffled rumble all around you. To her, this is a game."],
+  "showing off": ["She's telling someone about you. \"Look at this. Look how easy.\" Your face burns.", "She bounces you around a little, just to prove she can."],
+  "getting smug": ["\"Ready to admit who's boss?\" she asks sweetly. She doesn't wait for an answer.", "She stretches, slow and lazy, completely sure of herself."],
+  "getting bored": ["She yawns. If you don't do something interesting soon, she'll just keep you as a souvenir until she gets bored.", "\"Mm. You're less fun than I hoped,\" she sighs. That stings more than any acid."]
+};
+/* Interludes: while you're inside, her life goes on. Every "interlude_every" turns (default 3)
+ * the next entry of the enemy's "interludes" list is shown, and "minutes" pass on the clock. */
+function interludeTick() {
+  const f = fight, def = f.def;
+  const list = (f.cfg.interludes || def.interludes || []).filter((x) => meets(x.if));
+  const every = Number(f.cfg.interlude_every || def.interlude_every) || 3;
+  if (!list.length || f.turn % every !== 0 || f.interlude >= list.length) return;
+  const it = list[f.interlude++];
+  addBlock(fillText(it.text.replaceAll("{enemy}", def.name)), "interlude");
+  if (it.minutes) applyEffects({ time: Number(it.minutes) });
+  applyEffects(it.effects);
+  flushRel();
+}
 function acidTick() {
   const f = fight, def = f.def;
+  applyEffects({ time: Number(f.cfg.minutes_per_turn || def.minutes_per_turn) || 2 });
+  if (f.intent === "play") { addLog([{ text: pick(PLAY_LINES[playName(f.turn)]), cls: "muted" }]); return; }
   const base = def.acid === undefined ? 2 : Number(def.acid);
   const growth = def.acid_growth === undefined ? 1 : Number(def.acid_growth);
   const dmg = Math.max(0, Math.round((base + growth * (f.turn - 1)) * mod("acid")));
@@ -4481,7 +4886,7 @@ function enemyMove(move, guard) {
   const power = Number(def.power) || 1;
   const rage = f.angry ? 1.5 : 1;
   const hit = (base) => {
-    const dmg = Math.round(base * rage * mod("damage_taken") * (1 + 0.2 * f.vuln) * (1 + 0.06 * (f.turn - 1)) * (1 - guard));
+    const dmg = Math.round(base * rage * (f.intent === "play" ? 0.5 : 1) * mod("damage_taken") * (1 + 0.2 * f.vuln) * (1 + 0.06 * (f.turn - 1)) * (1 - guard));
     if (dmg > 0) { changeStat("health", -dmg); f.vuln = Math.min(5, f.vuln + 1); }
     return dmg;
   };
@@ -4526,7 +4931,11 @@ function endStruggle(won) {
   const f = fight;
   if (!f) return;
   const target = won ? f.cfg.win : (f.cfg.lose || R.knockout_scene);
-  addLog([won ? { text: `You broke free from ${f.def.name}!`, cls: "good" } : { text: "Everything goes dark...", cls: "bad" }]);
+  addLog([won ? { text: `You broke free from ${f.def.name}!`, cls: "good" }
+    : { text: f.intent === "play" ? `You give up. ${f.def.name} has won, and she knows it.` : "Everything goes dark...", cls: "bad" }]);
+  // consequences: "on_win" / "on_lose" on the enemy and on the scene's struggle (both apply)
+  const k = won ? "on_win" : "on_lose";
+  applyEffects(f.def[k]); applyEffects(f.cfg[k]);
   fight = null;
   if (!won) state.stats.health = Math.max(state.stats.health, 1);
   renderHud();
@@ -4697,6 +5106,8 @@ function endDevour(won) {
   const m = meal;
   if (!m) return;
   addLog([won ? { text: `${m.def.name} finally gives up and settles down inside you.`, cls: "good" } : { text: `${m.def.name} wriggles free!`, cls: "bad" }]);
+  const k = won ? "on_win" : "on_lose";
+  applyEffects(m.def[k]); applyEffects(m.cfg[k]);
   meal = null;
   const box = $("interact");
   box.textContent = "";
@@ -4912,7 +5323,7 @@ function importSave(file) {
     };
     toast(`Welcome back, ${state.character.name}.`);
     $("story").textContent = "";
-    goTo(s.scene);
+    goTo(s.scene, null, true);
   };
   reader.readAsText(file);
 }

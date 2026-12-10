@@ -283,6 +283,60 @@ Suas ações: Hold tight (minigame, segura ela), Squeeze (minigame, cansa ela), 
 
 Dica para surpresas: na cena `win`, revele algo inesperado (alguém que ela já tinha comido, um objeto roubado, uma pista) e use `set_flag` para lembrar depois.
 
+## Relógio: `clock` e `time`
+
+- Na cena, `"clock": "19:00"` adianta o relógio até essa hora ao entrar (nunca volta no tempo). Use para marcar momentos fixos: café da manhã, tour às 9h, jantar, meia-noite.
+- Nos efeitos, `"time": 30` soma 30 minutos. `"next_day": "07:00"` pula para o dia seguinte.
+- Dentro de um estômago, cada turno passa 2 minutos (mude com `minutes_per_turn` no inimigo) e cada interlúdio passa os `minutes` dele.
+
+## Efeitos ao entrar na cena: `effects`
+
+Uma cena pode ter `effects` próprios, aplicados quando o jogador chega nela (ex.: marcar uma flag porque viu algo). `set_flag`, `add_condition` etc. aceitam texto ou lista.
+
+## Texto condicional: `extra`
+
+Parágrafos que só aparecem se a condição for verdadeira, colados no fim do texto. Ótimo para manter a história coerente sem duplicar cenas:
+
+```json
+"extra": [
+  { "if": { "flags": ["beat_mara"] }, "text": "Her eyes flick to your pin. \"Beginner's luck.\"" },
+  { "if": { "visited": ["infirmary"] }, "text": "\"Carried to the infirmary, I heard.\"" },
+  { "text": "To be continued..." }
+]
+```
+
+## Tipos de devoração: `intent`
+
+No inimigo (ou na `struggle` da cena, que tem prioridade):
+
+- `"intent": "digest"` (padrão): ela quer te digerir. O ácido cresce a cada turno.
+- `"intent": "play"`: ela só está brincando, mostrando quem manda. Sem ácido, dano pela metade, e o texto fala do humor dela (brincando, se exibindo, convencida, entediada).
+
+## Consequências: `on_win` e `on_lose`
+
+Efeitos aplicados quando a luta acaba. Valem no inimigo (sempre que ele luta) e na `struggle` da cena (só naquela luta). Os dois se somam.
+
+```json
+"rook": { "intent": "digest",
+  "on_win":  { "set_flag": ["rook_grudge"], "relationship": { "rook": -3 } },
+  "on_lose": { "relationship": { "rook": 1 } } }
+```
+
+Depois use a flag (`rook_grudge`) num `extra` ou num `if` para ela aparecer de marcação. No modo predador (`prey`), `on_win` = você segurou a presa; `on_lose` = ela escapou.
+
+## A vida continua lá fora: `interludes`
+
+Enquanto você está no estômago, a cada 3 turnos (mude com `interlude_every`) aparece o próximo interlúdio da lista, em itálico, e o relógio anda:
+
+```json
+"interludes": [
+  { "text": "Mara strolls down to the pond for a drink...", "minutes": 20 },
+  { "text": "She settles in for a nap...", "minutes": 30, "if": { "flags": ["dating_mara"] } }
+]
+```
+
+Cada item pode ter `if` e `effects`. `{enemy}` e `{name}` funcionam no texto. Também dá para colocar `interludes` direto na `struggle` de uma cena, para uma luta específica.
+
 ## Cuidados com o JSON
 
 - Itens separados por vírgula, mas **sem** vírgula depois do último.
