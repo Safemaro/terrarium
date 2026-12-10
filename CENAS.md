@@ -169,7 +169,20 @@ Uma cena com `struggle` não tem opções: ela mostra o texto e começa o combat
 | `rest_heal` | Quanto de progresso o jogador perde quando ela engole de novo (Gulp). |
 | `arrows` | Quantas setas acendem no minigame contra ela (dificuldade). |
 | `moves` | Peso de cada golpe: quanto maior, mais ela usa. 0 = nunca. |
-| `lines` | Frase de cada golpe (opcional). Sem ela, usa uma frase padrão. |
+| `lines` | Frase de cada golpe (opcional). Pode ser um texto ou uma **lista** de textos (sorteia um). |
+| `reactions` | Falas dela depois da sua ação (opcional): `hurt` (você avançou), `slip` (falhou), `stage` (mudou de estágio). Listas. |
+| `narration` | (Opcional) troca a narração das suas ações contra ela: `{ "struggle": { "great": [...], "good": [...], "weak": [...], "miss": [...], "slip": [...], "crit": [...] } }`. |
+
+### Estratégia (não dá para repetir a mesma ação)
+
+- **Vigilância** da inimiga (Calm, Wary, Alert, On guard): Struggle +25, Rage +40, Take Care −10,
+  Rest −20, Wait −25. Golpes dela também mudam (Distracted −35, Blame −15, Gulp/Massage −10).
+- **Chance de falhar (slip):** mesmo acertando o minigame, o Struggle pode não ter efeito.
+  A chance é 8% + até 45% conforme a vigilância (+10% no Rage, −50% com brecha, −15% com Focus).
+- **Ponto fraco:** com ela Calm, o Struggle tem 30% de chance de crítico (×1.6).
+- **Repetição:** repetir a mesma ação seguida rende ×0.7, depois ×0.4 e ×0.2.
+- **Contra-ataques:** Take Care bem feito contra Crush ou Squeeze abre uma brecha. Fazer Struggle
+  enquanto ela engole (Gulp) resiste a 60% do puxão. Descansar enquanto ela ataca dobra o dano.
 
 ### Vulnerabilidade
 

@@ -126,7 +126,7 @@
     "mara": {
       "name": "Mara",
       "character": "mara",
-      "grip": 90,
+      "grip": 100,
       "power": 1,
       "rest_heal": 12,
       "arrows": 6,
@@ -140,13 +140,60 @@
         "distracted": 2
       },
       "lines": {
-        "crush": "Mara clenches down hard around you.",
-        "squeeze": "Mara presses on her belly, squeezing you from all sides.",
-        "distracted": "Mara gets distracted by a butterfly.",
-        "shake": "Mara hops in place, tossing you around inside.",
-        "rest": "Mara gulps, pulling you deeper.",
-        "massage": "Mara hums and rubs her belly. It's oddly soothing.",
-        "blame": "\"This is YOUR fault for walking past me!\" Mara snaps."
+        "crush": [
+          "Mara clenches down hard around you. The walls press in from every side.",
+          "Mara folds her arms over her belly and squeezes. Hard.",
+          "\"Settle DOWN,\" Mara growls, and the walls crush in."
+        ],
+        "squeeze": [
+          "Mara presses on her belly, squeezing you from all sides.",
+          "Mara rolls onto her stomach. The weight is unbearable.",
+          "Mara hugs her middle, slow and deliberate, like wringing out a towel."
+        ],
+        "shake": [
+          "Mara hops in place, tossing you around inside.",
+          "Mara stands up and stomps around the garden. You bounce off every wall.",
+          "Mara does a little dance. You do not enjoy it."
+        ],
+        "rest": [
+          "Mara gulps, pulling you deeper.",
+          "Mara swallows again, lazily, and you slide back down.",
+          "\"Back you go,\" Mara hums, and gulps."
+        ],
+        "massage": [
+          "Mara hums and rubs her belly. It's oddly soothing.",
+          "Mara pats her belly in slow circles. Your eyelids get heavy.",
+          "Mara starts singing a lullaby. Badly. It still works."
+        ],
+        "blame": [
+          "\"This is YOUR fault for walking past me!\" Mara snaps.",
+          "\"You know I skipped breakfast because of the new-hire meeting? YOUR meeting?\"",
+          "\"Why do you new girls always taste like nervous sweat?\" Mara grumbles."
+        ],
+        "distracted": [
+          "Mara gets distracted by a butterfly.",
+          "Someone calls Mara's name from across the garden. She turns to wave.",
+          "Mara notices a visitor wandering off the path and licks her lips. She's not thinking about you right now."
+        ]
+      },
+      "reactions": {
+        "hurt": [
+          "\"Hey! Quit that!\"",
+          "\"Oof. You're feistier than you look.\"",
+          "\"Ow! Stop kicking, that's my lunch you're kicking!\"",
+          "\"Okay, rude.\""
+        ],
+        "slip": [
+          "\"Nice try.\"",
+          "\"Mm-hm. Keep going, it tickles.\"",
+          "\"Is that all you've got, new girl?\"",
+          "\"Aw. Cute.\""
+        ],
+        "stage": [
+          "\"No, no, no, get back down there!\"",
+          "\"You're NOT getting out that easily!\"",
+          "\"Ugh, you're coming up, I can feel it...\""
+        ]
       }
     }
   },
@@ -291,6 +338,13 @@
           "goto": "room_advice"
         },
         {
+          "text": "\"Want to grab lunch before I see the chief?\"",
+          "goto": "cafeteria",
+          "effects": {
+            "time": 15
+          }
+        },
+        {
           "text": "Head to the observatory through the garden",
           "goto": "garden",
           "effects": {
@@ -322,6 +376,15 @@
       "character": "mara",
       "text": "The garden path winds downhill between flower beds the size of swimming pools. Bees as big as your fist drift lazily from bloom to bloom. Through the glass roof, the morning sun turns everything gold and green.\n\nHalfway down, you see her.\n\nAn allosaurus girl is lying in the grass right next to the path, sunbathing, arms folded behind her head. She's big, even for an allosaurus, with a lazy smile and a tail that thumps slowly against the ground.\n\nAs you pass, she opens one eye.\n\n\"Hey. New girl.\" The eye looks you up and down. \"You look... snackable.\"",
       "options": [
+        {
+          "text": "\"Lia warned me about you, Mara.\"",
+          "goto": "garden_warned",
+          "if": {
+            "flags": [
+              "heard_about_mara"
+            ]
+          }
+        },
         {
           "text": "Back away slowly",
           "check": {
@@ -419,6 +482,18 @@
           "if": {
             "visited": [
               "garden_caught"
+            ],
+            "no_flags": [
+              "beat_mara"
+            ]
+          }
+        },
+        {
+          "text": "\"Mara tried to eat me, but I fought my way out.\"",
+          "goto": "observatory_won",
+          "if": {
+            "flags": [
+              "beat_mara"
             ]
           }
         },
@@ -442,6 +517,132 @@
       "title": "End of preview",
       "text": "Ms. Rex hands you a clipboard, a radio and a map with far too many red X's on it.\n\n\"Your first shift starts tomorrow at seven. Visitors at nine. Talk at eleven. Try not to get eaten before lunch.\"\n\nThis is the end of the test preview. Thanks for playing!",
       "options": []
+    },
+    "cafeteria": {
+      "title": "The Lodge – cafeteria",
+      "character": "lia",
+      "text": "The cafeteria is a long hall of mismatched tables under a ceiling hung with drying herbs. It's loud, crowded and smells amazing. A stegosaurus cook in a hairnet ladles stew from a pot big enough to bathe in.\n\nCrew members wave at Lia as you pass. A parasaurolophus girl is telling a story so loudly that her crest honks at the punchlines. Two triceratops twins are arm-wrestling over the last bread roll.\n\nLia grabs two trays and steers you to a corner table by the window.\n\n\"Rule number two,\" she says, sliding a bowl in front of you. \"Always eat lunch. Hungry crew get careless. And careless crew get eaten.\"",
+      "options": [
+        {
+          "text": "Eat everything on the tray",
+          "goto": "cafeteria_eat",
+          "effects": {
+            "stamina": 40,
+            "time": 20
+          }
+        },
+        {
+          "text": "\"Who should I watch out for?\"",
+          "goto": "cafeteria_gossip",
+          "effects": {
+            "time": 10
+          }
+        },
+        {
+          "text": "Skip lunch and go to the observatory",
+          "goto": "garden",
+          "effects": {
+            "time": 10,
+            "stamina": -10
+          }
+        }
+      ]
+    },
+    "cafeteria_eat": {
+      "append": true,
+      "text": "The stew is thick and peppery, full of roots you don't recognize. You finish the bowl, then a second one, then half of Lia's bread.\n\nLia watches you with something like respect. \"Okay. You'll survive here.\"\n\nYou feel warm, full and ready for anything.",
+      "options": [
+        {
+          "text": "\"Who should I watch out for?\"",
+          "goto": "cafeteria_gossip",
+          "if": {
+            "not_visited": [
+              "cafeteria_gossip"
+            ]
+          },
+          "effects": {
+            "time": 10
+          }
+        },
+        {
+          "text": "Head to the observatory through the garden",
+          "goto": "garden",
+          "effects": {
+            "time": 20,
+            "remove_condition": [
+              "tired"
+            ]
+          }
+        }
+      ]
+    },
+    "cafeteria_gossip": {
+      "append": true,
+      "text": "Lia leans in and lowers her voice.\n\n\"Okay. Anna's harmless, unless you lose your keys. Ms. Rex is scary, but fair, and she hasn't eaten a crew member in, like, a year.\n\n\"The one you really have to watch is Mara. Big allosaurus, hangs out in the garden, always 'sunbathing.'\" Lia makes air quotes with her wingtips. \"She ambushes the new hires. Every. Single. Time. It's practically a tradition.\"\n\nShe points her spoon at you.\n\n\"If she gets you, don't just keep struggling the same way. She reads you. Mix it up. Brace when she's about to squeeze, wait and watch her rhythm, and hit hard when she's distracted. And when she gets calm and lazy, that's when you find the weak spot.\"",
+      "options": [
+        {
+          "text": "Eat everything on the tray",
+          "goto": "cafeteria_eat",
+          "if": {
+            "not_visited": [
+              "cafeteria_eat"
+            ]
+          },
+          "effects": {
+            "stamina": 40,
+            "time": 20
+          }
+        },
+        {
+          "text": "Head to the observatory through the garden",
+          "goto": "garden",
+          "effects": {
+            "time": 20,
+            "set_flag": [
+              "heard_about_mara"
+            ]
+          }
+        }
+      ]
+    },
+    "garden_warned": {
+      "append": true,
+      "text": "Mara's other eye opens.\n\n\"Lia, huh? That little flying gossip.\" She sits up slowly, stretching until her joints pop. \"Then you know how this goes, new girl. It's tradition.\"\n\nShe gives you a lazy, toothy grin.\n\n\"I'll give you a head start, since you did your homework. Three seconds.\"",
+      "options": [
+        {
+          "text": "Run!",
+          "check": {
+            "stat": "agility",
+            "target": 5,
+            "pass": "garden_escape",
+            "fail": "garden_caught"
+          }
+        },
+        {
+          "text": "Stand your ground",
+          "goto": "garden_caught",
+          "effects": {
+            "set_flag": [
+              "stood_ground"
+            ]
+          }
+        }
+      ]
+    },
+    "observatory_won": {
+      "append": true,
+      "text": "Ms. Rex turns from the telescope so fast her tie swings.\n\n\"You got out? On your own?\" She looks you up and down: the slime, the scratches, the grin you can't quite hide. \"On your first day?\"\n\nFor a moment, something like a smile crosses her enormous face.\n\n\"Mara's going to be sulking for a week.\" She hands you a small enamel pin shaped like a broken tooth. \"Crew tradition. For anyone who escapes on their own. Most people take months to earn it.\"",
+      "options": [
+        {
+          "text": "Pin it to your jacket",
+          "goto": "end_preview",
+          "effects": {
+            "set_flag": [
+              "tooth_pin"
+            ]
+          }
+        }
+      ]
     }
   }
 }
@@ -1210,7 +1411,7 @@ let fight = null;
 function startStruggle(cfg) {
   const def = R.enemies[cfg.enemy];
   const grip = Number(def.grip) || 50;
-  fight = { cfg, def, grip, maxGrip: grip, angry: 0, drowsy: false, focus: false, opening: false, vuln: 0, revealed: false, plan: null, busy: false, mg: null };
+  fight = { cfg, def, grip, maxGrip: grip, angry: 0, drowsy: false, focus: false, opening: false, vuln: 0, alert: 30, last: null, repeat: 0, braced: null, resistPull: false, revealed: false, plan: null, busy: false, mg: null };
   if (def.character) renderPortrait(def.character);
   fight.plan = pickMove();
   addLog([{ text: `Struggle against ${def.name}! Push your way out before you run out of hearts.`, cls: "bad" }]);
@@ -1238,7 +1439,7 @@ function renderFight() {
   box.textContent = "";
   const foe = el("div", "foe");
   const head = el("div", "foe-head");
-  head.append(el("span", "", `Escape: ${stageOf(f)}`), el("span", "muted", f.def.name));
+  head.append(el("span", "", `Escape: ${stageOf(f)}`), el("span", "muted", `${f.def.name}: ${alertName(f.alert)}`));
   const bar = el("div", "bar"), fill = el("div");
   fill.style.width = (100 * (f.maxGrip - f.grip) / f.maxGrip) + "%"; fill.style.background = "var(--accent)"; bar.append(fill);
   const sbar = el("div", "bar stam"), sfill = el("div");
@@ -1249,6 +1450,7 @@ function renderFight() {
   if (f.focus) tags.push("You're Focused");
   if (f.opening) tags.push("She's distracted: opening!");
   if (f.vuln) tags.push(`Vulnerable ×${f.vuln}`);
+  if (f.repeat) tags.push(`Repeating: ${f.last}`);
   if (f.revealed) tags.push(`Her next move: ${MOVE_NAMES[f.plan]}`);
   foe.append(head, bar, el("div", "bar-lbl", `You: ${staminaState(state.stats.stamina, state.max.stamina)}`), sbar, el("div", "tags", tags.join(" · ")));
   box.append(foe);
@@ -1272,6 +1474,68 @@ function renderFight() {
   box.append(ul);
 }
 
+/* ---------- Strategy layer ----------
+ * Alertness: how closely she is paying attention (0–100).
+ *   Struggling raises it, resting/waiting/bracing lowers it. The higher it is,
+ *   the bigger the chance that a struggle SLIPS (no effect, even with a good minigame).
+ *   When she is Calm, struggles can hit a weak spot (critical, ×1.6).
+ * Repetition: doing the same action again in a row is less effective (×0.7, ×0.4, ×0.2).
+ * Counters: brace well against a Crush or Squeeze and she overextends (opening).
+ *   Struggle while she Gulps and you resist the pull. Rest while she attacks and you get hit harder.
+ */
+const ALERT_CHANGE = { struggle: 25, rage: 40, care: -10, rest: -20, wait: -25 };
+const REPEAT_MULT = [1, 0.7, 0.4, 0.2];
+const ALERT_NAMES = [[25, "Calm"], [50, "Wary"], [75, "Alert"], [101, "On guard"]];
+const alertName = (v) => ALERT_NAMES.find(([max]) => v < max)[1];
+const pick = (x) => Array.isArray(x) ? x[Math.floor(Math.random() * x.length)] : x;
+
+/* Narration. Each outcome has several lines; one is picked at random. {enemy} = her name. */
+const NARRATION = {
+  struggle: {
+    great: ["You plant your feet and shove upward with everything you have. Something gives.", "You find a fold to push against and haul yourself up, hand over hand.", "You twist, brace your back and push. The walls around you shift, just a little."],
+    good: ["You push against the walls around you and gain a little ground.", "You wriggle upward, slow but steady.", "You squirm and kick until you feel yourself slide a bit higher."],
+    weak: ["You push, but your hands keep slipping.", "You manage a half-hearted wriggle.", "You squirm, but there's nothing to grab onto."],
+    miss: ["You flail in the dark and get nowhere.", "Your timing is all wrong. You just tire yourself out.", "You lose your footing and slide back down."],
+    slip: ["You push hard, but {enemy} was ready for it. She just tenses and holds you in place.", "You heave upward, and {enemy} swallows lazily, undoing all your work.", "Your foot finds nothing but slick wall. All that effort, for nothing."],
+    crit: ["You find a weak spot and drive into it. {enemy} gasps.", "{enemy} wasn't paying attention, and you make her pay for it.", "You catch her off guard and surge upward in one big push."]
+  },
+  rage: {
+    great: ["You thrash like a wild animal. {enemy} lurches, groaning.", "You go berserk: kicking, clawing, shoving. The whole world rocks."],
+    good: ["You thrash around wildly and make real progress.", "You pound on the walls with both fists until they give a little."],
+    weak: ["You thrash, but most of it is wasted energy.", "You rage and kick, but there's no rhythm to it."],
+    miss: ["You throw a tantrum in the dark. It accomplishes nothing.", "You thrash until you're dizzy, getting nowhere."],
+    slip: ["You thrash, and {enemy} simply clenches down and waits it out.", "{enemy} saw that coming a mile away. She holds you still until you're done."],
+    crit: ["You explode into motion at the perfect moment. {enemy} chokes and you shoot upward."]
+  },
+  care: {
+    great: ["You curl up tight, protecting your head and chest. You feel safe, for now.", "You find a pocket of space and settle into it, ready for anything."],
+    good: ["You tuck your knees in and brace yourself.", "You cover up and take a deep breath."],
+    weak: ["You try to brace, but you can't quite find a good position.", "You curl up, but awkwardly."],
+    miss: ["You can't get comfortable at all.", "Every position you try is worse than the last."]
+  },
+  rest: ["You go limp and catch your breath. It's warm in here, at least.", "You stop moving and let your heart slow down.", "You lie still and conserve your strength."],
+  wait: ["You keep still and listen. Her heartbeat, her breathing, the shift of her weight...", "You stop struggling and pay attention to her rhythm.", "You wait in the dark, feeling for her next move."],
+  repeat: ["She's starting to expect that.", "She knows what you're going to do.", "Same trick again? She's ready for it."]
+};
+const REACTIONS = {
+  hurt: ["\"Hey! Quit that!\"", "\"Oof. Okay, okay...\"", "\"Ow! Stop kicking!\""],
+  slip: ["\"Nice try.\"", "\"Mm-hm. Keep going, it tickles.\"", "\"Is that all you've got?\""],
+  stage: ["\"No, no, no, get back down there!\"", "\"You're NOT getting out that easily.\""]
+};
+function narrate(key, outcome) {
+  const f = fight;
+  const custom = f.def.narration && f.def.narration[key];
+  const base = NARRATION[key];
+  const src = custom ? (outcome ? custom[outcome] : custom) : null;
+  const line = pick(src || (outcome ? base[outcome] : base));
+  return fillText(line.replaceAll("{enemy}", f.def.name));
+}
+function react(kind) {
+  const f = fight;
+  const list = (f.def.reactions && f.def.reactions[kind]) || REACTIONS[kind];
+  return Math.random() < 0.6 ? " " + f.def.name + ": " + fillText(pick(list)) : "";
+}
+
 async function playerAction(action) {
   const f = fight;
   if (!f || f.busy) return;
@@ -1286,37 +1550,55 @@ async function playerAction(action) {
     if (fight !== f) return;
     f.drowsy = false;
   }
-  const mult = rating ? rating.mult * (f.focus ? 1.25 : 1) * (f.opening ? 1.5 : 1) : 0;
+  // repetition
+  f.repeat = f.last === action ? f.repeat + 1 : 0;
+  f.last = action;
+  const repMult = REPEAT_MULT[Math.min(f.repeat, 3)];
+  const opening = f.opening, focus = f.focus;
+  let mult = rating ? rating.mult * (focus ? 1.25 : 1) * (opening ? 1.5 : 1) * repMult : 0;
   if (action !== "wait" && action !== "rest") f.focus = false;
   f.opening = false;
-  const name = f.def.name;
   const rt = rating ? [{ text: rating.name, cls: rating.cls }, " "] : [];
+  const outcome = !rating ? null : rating.mult >= 1.5 ? "great" : rating.mult >= 1 ? "good" : rating.mult > 0 ? "weak" : "miss";
+  const repNote = f.repeat ? " " + pick(NARRATION.repeat) : "";
 
   let guard = 0;
+  f.resistPull = false;
   changeStat("stamina", -ACTION_COST[action]);
   if (action === "struggle" || action === "rage") {
+    const slipChance = clamp(0.08 + (f.alert / 100) * 0.45 + (action === "rage" ? 0.1 : 0) - (opening ? 0.5 : 0) - (focus ? 0.15 : 0), 0.02, 0.7);
+    const crit = f.alert < 25 && mult > 0 && Math.random() < 0.3;
+    const slipped = mult > 0 && Math.random() < slipChance;
+    if (slipped) mult = 0;
+    if (crit && !slipped) mult *= 1.6;
     const dmg = Math.round((6 + state.stats.strength * 1.5) * mult * (f.angry ? 1.5 : 1) * (action === "rage" ? 1.8 : 1));
     const before = stageOf(f);
     f.grip = Math.max(0, f.grip - dmg);
-    const moved = f.grip > 0 && stageOf(f) !== before ? ` You're ${stageOf(f).toLowerCase()}!` : "";
-    addLog([action === "rage" ? "You thrash wildly. " : "You struggle. ", ...rt,
-      dmg ? { text: `Escape +${dmg}.${moved}`, cls: "good" } : "It does nothing."]);
+    f.resistPull = dmg > 0;
+    const moved = f.grip > 0 && stageOf(f) !== before;
+    const text = narrate(action, slipped ? "slip" : crit ? "crit" : outcome);
+    addLog([...rt, text + repNote + " ",
+      dmg ? { text: `Escape +${dmg}.${moved ? ` You're ${stageOf(f).toLowerCase()}!` : ""}`, cls: "good" } : { text: "No progress.", cls: "bad" },
+      dmg ? (moved ? react("stage") : react("hurt")) : slipped ? react("slip") : ""]);
   } else if (action === "care") {
     guard = Math.min(1, mult * 0.66);
     if (mult > 0) f.vuln = 0;
-    const heal = rating.mult >= 1.5;
+    const heal = rating.mult >= 1.5 && repMult === 1;
     if (heal) changeStat("hearts", 0.5);
-    addLog(["You curl up and brace yourself. ", ...rt,
-      guard >= 1 ? "You're fully protected" : guard > 0 ? `You'll block ${Math.round(guard * 100)}% of her next hit` : "You can't get comfortable",
-      heal ? " and recover half a heart." : "."]);
+    f.braced = mult >= 0.9 ? f.plan : null;
+    addLog([...rt, narrate("care", outcome) + repNote + " ",
+      { text: guard >= 1 ? "Fully protected" : guard > 0 ? `Blocking ${Math.round(guard * 100)}%` : "No protection", cls: guard > 0 ? "good" : "bad" },
+      heal ? { text: ", +½ heart.", cls: "good" } : "."]);
   } else if (action === "rest") {
-    const gain = 30;
+    const gain = Math.round(30 * repMult);
     changeStat("stamina", gain);
-    addLog(["You go limp and catch your breath. ", { text: "You feel a little better.", cls: "good" }]);
+    if (f.plan === "crush" || f.plan === "squeeze" || f.plan === "shake") guard = -0.5;
+    addLog([narrate("rest") + repNote + " ", { text: gain >= 20 ? "You feel better." : "It barely helps.", cls: gain >= 20 ? "good" : "bad" }]);
   } else {
     f.focus = true;
-    addLog(["You keep still and watch for an opening. ", { text: "Focused.", cls: "good" }]);
+    addLog([narrate("wait") + " ", { text: "Focused. You can tell what she'll do next.", cls: "good" }]);
   }
+  f.alert = clamp(f.alert + ALERT_CHANGE[action] * (action === "struggle" || action === "rage" ? 1 : 1), 0, 100);
   renderHud();
 
   if (f.grip <= 0) { await sleep(500); return endStruggle(true); }
@@ -1336,7 +1618,9 @@ async function playerAction(action) {
 
 function enemyMove(move, guard) {
   const f = fight, def = f.def;
-  const line = fillText((def.lines && def.lines[move]) || DEFAULT_LINES[move].replaceAll("{enemy}", def.name)) + " ";
+  const line = fillText(pick((def.lines && def.lines[move]) || DEFAULT_LINES[move]).replaceAll("{enemy}", def.name)) + " ";
+  const ALERT_AFTER = { crush: 5, squeeze: 5, shake: 0, rest: -10, massage: -10, blame: -15, distracted: -35 };
+  f.alert = clamp(f.alert + (ALERT_AFTER[move] || 0), 0, 100);
   const power = Number(def.power) || 1;
   const rage = f.angry ? 1.5 : 1;
   const hit = (base) => {
@@ -1345,14 +1629,22 @@ function enemyMove(move, guard) {
     return dmg;
   };
   const hearts = (d) => `−${d} heart${d === 1 ? "" : "s"}`;
+  const countered = f.braced && f.braced === move && (move === "crush" || move === "squeeze");
+  f.braced = null;
+  if (countered) {
+    f.opening = true;
+    f.alert = clamp(f.alert - 20, 0, 100);
+  }
+  const counterNote = countered ? [" ", { text: "You were ready for it: she overextends and leaves an opening!", cls: "good" }] : [];
+  if (guard < 0 && (move === "crush" || move === "squeeze" || move === "shake")) addLog([{ text: "She catches you resting!", cls: "bad" }]);
   if (move === "crush") {
     const d = hit(power);
-    addLog([line, d ? { text: hearts(d) + ".", cls: "bad" } : { text: "You're unharmed.", cls: "good" }]);
+    addLog([line, d ? { text: hearts(d) + ".", cls: "bad" } : { text: "You're unharmed.", cls: "good" }, ...counterNote]);
   } else if (move === "squeeze") {
     const d = hit(power * 0.5);
     f.vuln = Math.min(5, f.vuln + 1);
     changeStat("stamina", -5);
-    addLog([line, { text: `${d ? hearts(d) + ", " : ""}you're more vulnerable.`, cls: "bad" }]);
+    addLog([line, { text: `${d ? hearts(d) + ", " : ""}you're more vulnerable.`, cls: "bad" }, ...counterNote]);
   } else if (move === "distracted") {
     f.opening = true;
     addLog([line, { text: "Opening! Your next action is 50% stronger.", cls: "good" }]);
@@ -1361,9 +1653,9 @@ function enemyMove(move, guard) {
     changeStat("stamina", -15);
     addLog([line, { text: `${d ? hearts(d) + ", " : ""}it wears you out.`, cls: "bad" }]);
   } else if (move === "rest") {
-    const heal = Number(def.rest_heal) || 10;
+    const heal = Math.round((Number(def.rest_heal) || 10) * (f.resistPull ? 0.4 : 1));
     f.grip = Math.min(f.maxGrip, f.grip + heal);
-    addLog([line, { text: `Escape −${heal}.`, cls: "bad" }]);
+    addLog([line, { text: `Escape −${heal}.`, cls: "bad" }, f.resistPull ? { text: " You were pushing, so you resist most of the pull.", cls: "good" } : ""]);
   } else if (move === "massage") {
     f.drowsy = true;
     addLog([line, { text: "You're Drowsy: the next minigame is longer.", cls: "bad" }]);
