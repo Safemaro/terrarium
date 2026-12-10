@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
+<title>Terrarium</title>
+<style>
+  :root {
+    --bg: #1d2a1f;
+    --panel: #26382a;
+    --panel-2: #2f4633;
+    --text: #e9f0e2;
+    --muted: #a9bba4;
+    --accent: #e0b04a;
+    --accent-2: #8fcf7a;
+    --danger: #d9674e;
+    --radius: 12px;
+    --font-size: 18px;
+  }
+  body.light {
+    --bg: #eef3e6;
+    --panel: #ffffff;
+    --panel-2: #e3ecd9;
+    --text: #1f2a1d;
+    --muted: #5d6e58;
+    --accent: #b9801b;
+    --accent-2: #3f8a32;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: var(--font-size);
+    line-height: 1.5;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 24px 16px;
+  }
+  #app { width: 100%; max-width: 760px; }
+  .screen { display: none; }
+  .screen.active { display: block; animation: fade .25s ease-out; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .panel {
+    background: var(--panel);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: 0 6px 24px rgba(0,0,0,.25);
+  }
+  h1, h2, h3 { font-weight: normal; margin: 0 0 12px; }
+  h1 { font-size: 2.6em; letter-spacing: .04em; color: var(--accent); }
+  h2 { font-size: 1.5em; color: var(--accent); }
+  p { margin: 0 0 12px; }
+  .muted { color: var(--muted); font-size: .9em; }
+
+  .title-wrap { text-align: center; padding: 48px 24px; }
+  .title-art { font-size: 3em; margin-bottom: 8px; }
+  .menu { display: flex; flex-direction: column; gap: 12px; max-width: 320px; margin: 32px auto 0; }
+
+  button, .btn {
+    font: inherit;
+    color: var(--text);
+    background: var(--panel-2);
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+    padding: 12px 18px;
+    cursor: pointer;
+    text-align: center;
+    transition: border-color .15s, transform .05s;
+  }
+  button:hover, button:focus-visible { border-color: var(--accent); outline: none; }
+  button:active { transform: translateY(1px); }
+  button.primary { background: var(--accent); color: #1d1a10; }
+  button:disabled { opacity: .45; cursor: not-allowed; border-color: transparent; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: space-between; margin-top: 20px; }
+
+  label.field { display: block; margin-bottom: 20px; }
+  label.field > span { display: block; margin-bottom: 6px; color: var(--muted); }
+  input[type=text], select {
+    font: inherit; width: 100%;
+    background: var(--panel-2); color: var(--text);
+    border: 2px solid transparent; border-radius: var(--radius);
+    padding: 10px 14px;
+  }
+  input[type=text]:focus, select:focus { border-color: var(--accent); outline: none; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+  .card {
+    text-align: left; padding: 14px;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .card .icon { font-size: 1.6em; }
+  .card .name { font-weight: bold; }
+  .card .desc { font-size: .85em; color: var(--muted); }
+  .card.selected { border-color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 18%, var(--panel-2)); }
+
+  .summary { background: var(--panel-2); border-radius: var(--radius); padding: 14px 16px; margin-top: 8px; }
+
+  .scene-text { white-space: pre-wrap; min-height: 6em; }
+  .choices { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+  .choices button { text-align: left; }
+  .statusbar { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; color: var(--muted); font-size: .85em; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+    background: var(--panel-2); color: var(--text); padding: 10px 18px;
+    border-radius: var(--radius); border-left: 4px solid var(--accent);
+    box-shadow: 0 6px 24px rgba(0,0,0,.3); display: none;
+  }
+  .toast.error { border-left-color: var(--danger); }
+  .toast.show { display: block; animation: fade .2s ease-out; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ TELA INICIAL ============ -->
+  <section class="screen active" id="screen-title">
+    <div class="panel title-wrap">
+      <div class="title-art" aria-hidden="true">🌿🦕🌿</div>
+      <h1>Terrarium</h1>
+      <p class="muted">Uma vida tranquila entre dinossauros</p>
+      <nav class="menu">
+        <button class="primary" data-action="new-game">Novo jogo</button>
+        <button data-action="import-save">Importar save</button>
+        <button data-action="open-settings">Configurações</button>
+      </nav>
+      <input type="file" id="import-file" accept=".json,application/json" class="hidden">
+    </div>
+  </section>
+
+  <!-- ============ CONFIGURAÇÕES ============ -->
+  <section class="screen" id="screen-settings">
+    <div class="panel">
+      <h2>Configurações</h2>
+      <label class="field">
+        <span>Tema</span>
+        <select id="set-theme">
+          <option value="dark">Escuro</option>
+          <option value="light">Claro</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Tamanho do texto</span>
+        <select id="set-font">
+          <option value="16">Pequeno</option>
+          <option value="18">Médio</option>
+          <option value="21">Grande</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Velocidade do texto</span>
+        <select id="set-speed">
+          <option value="0">Instantâneo</option>
+          <option value="25">Rápido</option>
+          <option value="50">Normal</option>
+        </select>
+      </label>
+      <div class="row">
+        <button data-action="back-title">Voltar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CRIAÇÃO DE PERSONAGEM ============ -->
+  <section class="screen" id="screen-create">
+    <div class="panel">
+      <h2>Quem é você?</h2>
+      <p class="muted">Monte seu dinossauro antes de começar a história.</p>
+
+      <label class="field">
+        <span>Nome</span>
+        <input type="text" id="char-name" maxlength="24" placeholder="Ex.: Pipoca" autocomplete="off">
+      </label>
+
+      <div class="field">
+        <span class="muted">Espécie</span>
+        <div class="cards" id="species-list" role="radiogroup" aria-label="Espécie"></div>
+      </div>
+
+      <div class="field" style="margin-top:20px">
+        <span class="muted">Aptidão</span>
+        <div class="cards" id="aptitude-list" role="radiogroup" aria-label="Aptidão"></div>
+      </div>
+
+      <div class="summary" id="char-summary">Escolha nome, espécie e aptidão.</div>
+
+      <div class="row">
+        <button data-action="back-title">Voltar</button>
+        <button class="primary" id="btn-start" data-action="start-game" disabled>Começar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CENA ============ -->
+  <section class="screen" id="screen-scene">
+    <div class="panel">
+      <div class="statusbar">
+        <span id="status-char"></span>
+        <span>
+          <button data-action="export-save" style="padding:6px 12px">Salvar</button>
+          <button data-action="back-title" style="padding:6px 12px">Menu</button>
+        </span>
+      </div>
+      <h2 id="scene-title"></h2>
+      <div class="scene-text" id="scene-text"></div>
+      <div class="choices" id="scene-choices"></div>
+    </div>
+  </section>
+
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+
+/* =========================================================
+ * DADOS DO JOGO
+ * Espécies e aptidões são PROVISÓRIAS: serão trocadas
+ * quando chegarem as referências.
+ * ========================================================= */
+const SPECIES = [
+  { id: "triceratops", icon: "🦕", name: "Triceratops", desc: "Calmo e teimoso. Ninguém tira ele do caminho." },
+  { id: "velociraptor", icon: "🦖", name: "Velociraptor", desc: "Rápido, curioso e um pouco ansioso." },
+  { id: "brachiosaurus", icon: "🦕", name: "Braquiossauro", desc: "Gentil, alto, enxerga longe." },
+  { id: "ankylosaurus", icon: "🐢", name: "Anquilossauro", desc: "Caseiro, resistente, adora uma rotina." },
+  { id: "pteranodon", icon: "🪽", name: "Pteranodonte", desc: "Livre, viajante, conhece todo mundo." },
+  { id: "stegosaurus", icon: "🌵", name: "Estegossauro", desc: "Artístico e sonhador." }
+];
+
+const APTITUDES = [
+  { id: "cooking", icon: "🍲", name: "Culinária", desc: "Transforma folhas e frutas em pratos memoráveis." },
+  { id: "gardening", icon: "🌱", name: "Jardinagem", desc: "As plantas crescem melhor perto de você." },
+  { id: "crafting", icon: "🪵", name: "Artesanato", desc: "Constrói e conserta quase tudo." },
+  { id: "music", icon: "🎶", name: "Música", desc: "Seu canto acalma até os mais rabugentos." },
+  { id: "foraging", icon: "🧺", name: "Coleta", desc: "Sabe onde encontrar o que ninguém acha." },
+  { id: "social", icon: "💬", name: "Conversa", desc: "Faz amizade com qualquer um." }
+];
+
+/* Cenas: cada uma tem título, texto e escolhas.
+ * O texto aceita {name}, {species} e {aptitude}.
+ * "next" aponta para outra cena. "when" opcional filtra por aptidão/espécie. */
+const SCENES = {
+  intro: {
+    title: "Um novo começo",
+    text: "O sol nasce sobre o vale de samambaias. {name}, um(a) jovem {species}, acaba de chegar à pequena vila de Terrarium com nada além de uma bolsa e um talento para {aptitude}.\n\nA vila está acordando. O que você faz primeiro?",
+    choices: [
+      { label: "Procurar onde morar", next: "wip" },
+      { label: "Ir até a praça conhecer os moradores", next: "wip" },
+      { label: "Usar seu talento logo de cara", next: "wip" }
+    ]
+  },
+  wip: {
+    title: "Continua...",
+    text: "Esta parte da história ainda está sendo escrita.",
+    choices: [
+      { label: "Voltar ao início da cena", next: "intro" }
+    ]
+  }
+};
+
+const SAVE_VERSION = 1;
+
+/* =========================================================
+ * ESTADO
+ * ========================================================= */
+const state = {
+  character: { name: "", species: null, aptitude: null },
+  scene: "intro",
+  flags: {}
+};
+
+const SETTINGS_KEY = "terrarium.settings";
+const settings = Object.assign({ theme: "dark", font: "18", speed: "25" }, loadSettings());
+
+function loadSettings() {
+  try { return JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {}; }
+  catch { return {}; }
+}
+function saveSettings() {
+  try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch { /* arquivo local pode bloquear storage */ }
+}
+function applySettings() {
+  document.body.classList.toggle("light", settings.theme === "light");
+  document.documentElement.style.setProperty("--font-size", settings.font + "px");
+  document.getElementById("set-theme").value = settings.theme;
+  document.getElementById("set-font").value = settings.font;
+  document.getElementById("set-speed").value = settings.speed;
+}
+
+/* =========================================================
+ * UTILITÁRIOS
+ * ========================================================= */
+const $ = (id) => document.getElementById(id);
+
+function show(screenId) {
+  document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("active", s.id === screenId));
+  window.scrollTo(0, 0);
+}
+
+let toastTimer;
+function toast(msg, isError) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.toggle("error", !!isError);
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2800);
+}
+
+const byId = (list, id) => list.find((x) => x.id === id);
+
+function fillText(str) {
+  const c = state.character;
+  return str
+    .replaceAll("{name}", c.name)
+    .replaceAll("{species}", byId(SPECIES, c.species)?.name ?? "")
+    .replaceAll("{aptitude}", (byId(APTITUDES, c.aptitude)?.name ?? "").toLowerCase());
+}
+
+/* =========================================================
+ * CRIAÇÃO DE PERSONAGEM
+ * ========================================================= */
+function renderCards(containerId, list, key) {
+  const box = $(containerId);
+  box.textContent = "";
+  for (const item of list) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "card";
+    b.setAttribute("role", "radio");
+    b.dataset.id = item.id;
+    const icon = document.createElement("span"); icon.className = "icon"; icon.textContent = item.icon;
+    const name = document.createElement("span"); name.className = "name"; name.textContent = item.name;
+    const desc = document.createElement("span"); desc.className = "desc"; desc.textContent = item.desc;
+    b.append(icon, name, desc);
+    b.addEventListener("click", () => {
+      state.character[key] = item.id;
+      updateCreate();
+    });
+    box.appendChild(b);
+  }
+}
+
+function updateCreate() {
+  const c = state.character;
+  c.name = $("char-name").value.trim();
+  for (const [boxId, key] of [["species-list", "species"], ["aptitude-list", "aptitude"]]) {
+    $(boxId).querySelectorAll(".card").forEach((el) => {
+      const sel = el.dataset.id === c[key];
+      el.classList.toggle("selected", sel);
+      el.setAttribute("aria-checked", sel);
+    });
+  }
+  const ready = c.name && c.species && c.aptitude;
+  $("btn-start").disabled = !ready;
+  const sp = byId(SPECIES, c.species), ap = byId(APTITUDES, c.aptitude);
+  $("char-summary").textContent = ready
+    ? `${c.name}, ${sp.name} com talento para ${ap.name.toLowerCase()}.`
+    : "Escolha nome, espécie e aptidão.";
+}
+
+function openCreate() {
+  state.character = { name: "", species: null, aptitude: null };
+  state.scene = "intro";
+  state.flags = {};
+  $("char-name").value = "";
+  updateCreate();
+  show("screen-create");
+  $("char-name").focus();
+}
+
+/* =========================================================
+ * MOTOR DE CENAS
+ * ========================================================= */
+let typingTimer;
+function typeText(el, text) {
+  clearInterval(typingTimer);
+  const speed = Number(settings.speed);
+  if (!speed) { el.textContent = text; return; }
+  el.textContent = "";
+  let i = 0;
+  typingTimer = setInterval(() => {
+    el.textContent = text.slice(0, ++i);
+    if (i >= text.length) clearInterval(typingTimer);
+  }, speed);
+  el.onclick = () => { clearInterval(typingTimer); el.textContent = text; };
+}
+
+function goTo(sceneId) {
+  const scene = SCENES[sceneId];
+  if (!scene) { toast("Cena não encontrada: " + sceneId, true); return; }
+  state.scene = sceneId;
+  const c = state.character;
+  $("status-char").textContent = `${c.name} · ${byId(SPECIES, c.species)?.name} · ${byId(APTITUDES, c.aptitude)?.name}`;
+  $("scene-title").textContent = fillText(scene.title);
+  typeText($("scene-text"), fillText(scene.text));
+  const box = $("scene-choices");
+  box.textContent = "";
+  for (const ch of scene.choices) {
+    if (ch.when && !ch.when(state)) continue;
+    const b = document.createElement("button");
+    b.textContent = fillText(ch.label);
+    b.addEventListener("click", () => goTo(ch.next));
+    box.appendChild(b);
+  }
+  show("screen-scene");
+}
+
+/* =========================================================
+ * SAVE (arquivo .json baixado pelo jogador)
+ * ========================================================= */
+function exportSave() {
+  const data = { game: "terrarium", version: SAVE_VERSION, savedAt: new Date().toISOString(), state };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `terrarium-${state.character.name || "save"}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast("Save baixado.");
+}
+
+function validSave(data) {
+  if (!data || data.game !== "terrarium" || typeof data.version !== "number") return false;
+  const s = data.state, c = s && s.character;
+  return c && typeof c.name === "string" && c.name.length <= 24
+    && byId(SPECIES, c.species) && byId(APTITUDES, c.aptitude)
+    && typeof s.scene === "string" && Object.prototype.hasOwnProperty.call(SCENES, s.scene);
+}
+
+function importSave(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    let data;
+    try { data = JSON.parse(reader.result); } catch { data = null; }
+    if (!validSave(data)) { toast("Arquivo de save inválido.", true); return; }
+    state.character = { name: data.state.character.name, species: data.state.character.species, aptitude: data.state.character.aptitude };
+    state.flags = (data.state.flags && typeof data.state.flags === "object") ? data.state.flags : {};
+    toast(`Bem-vindo de volta, ${state.character.name}!`);
+    goTo(data.state.scene);
+  };
+  reader.readAsText(file);
+}
+
+/* =========================================================
+ * EVENTOS
+ * ========================================================= */
+const actions = {
+  "new-game": openCreate,
+  "import-save": () => $("import-file").click(),
+  "open-settings": () => show("screen-settings"),
+  "back-title": () => { clearInterval(typingTimer); show("screen-title"); },
+  "start-game": () => goTo("intro"),
+  "export-save": exportSave
+};
+
+document.addEventListener("click", (e) => {
+  const el = e.target.closest("[data-action]");
+  if (el && !el.disabled && actions[el.dataset.action]) actions[el.dataset.action]();
+});
+
+$("import-file").addEventListener("change", (e) => {
+  const f = e.target.files[0];
+  if (f) importSave(f);
+  e.target.value = "";
+});
+
+$("char-name").addEventListener("input", updateCreate);
+
+for (const [id, key] of [["set-theme", "theme"], ["set-font", "font"], ["set-speed", "speed"]]) {
+  $(id).addEventListener("change", (e) => { settings[key] = e.target.value; saveSettings(); applySettings(); });
+}
+
+renderCards("species-list", SPECIES, "species");
+renderCards("aptitude-list", APTITUDES, "aptitude");
+applySettings();
+</script>
+</body>
+</html>
