@@ -167,36 +167,38 @@ Uma cena com `struggle` não tem opções: ela mostra o texto e começa o combat
 | `grip` | A "vida" do inimigo. O jogador escapa quando chega a 0. |
 | `power` | Dano do Crush, em corações. |
 | `rest_heal` | Quanto de grip ela recupera com Rest. |
-| `arrows` | Quantas setas tem o minigame contra ela (dificuldade). |
+| `arrows` | Quantas setas acendem no minigame contra ela (dificuldade). |
 | `moves` | Peso de cada golpe: quanto maior, mais ela usa. 0 = nunca. |
 | `lines` | Frase de cada golpe (opcional). Sem ela, usa uma frase padrão. |
 
 ### Como um turno funciona
 
-1. O jogador escolhe uma ação. Toda ação menos Wait abre o **minigame de setas**: aparece uma
-   sequência (↑ ↓ ← →) e uma barra de tempo, e o jogador aperta as setas na ordem (teclado,
-   WASD ou os botões na tela). O resultado é **Perfect** (tudo certo e rápido, ×1.5), **Good**
-   (75% ou mais, ×1), **Weak** (50% ou mais, ×0.5) ou **Miss** (×0).
-2. A inimiga faz o golpe dela.
-3. Repete até alguém vencer.
+1. O jogador escolhe uma ação. **Toda ação gasta estamina** (Struggle 20, Take Care 10, Rest 5, Wait 5).
+   Toda ação menos Wait abre o **minigame**: quatro setas em cruz; uma acende por vez e o jogador
+   precisa apertá-la antes de apagar (teclado, WASD ou toque). Errar ou demorar conta como falha.
+   Resultado: **Perfect** (todas e rápido, ×1.5), **Good** (80%+, ×1), **Weak** (50%+, ×0.5), **Miss** (×0).
+2. A inimiga faz o golpe dela. 3. Repete até alguém vencer.
 
-| Ação do jogador | Efeito |
+A estamina aparece como estado: **Rested, Fine, Tired, Exhausted, Spent**. Tired dá +1 seta;
+Exhausted dá +2 setas e deixa a janela 20% mais curta.
+
+| Ação | Efeito |
 |---|---|
-| **Struggle** | Gasta 15 de estamina e tira grip: (8 + força × 2) × resultado. |
-| **Take Care** | Se protege: bloqueia parte do próximo golpe. Perfect bloqueia tudo e cura meio coração. |
-| **Rest** | Recupera 5 + 30 × resultado de estamina. |
-| **Wait** | Sem minigame. +10 estamina, mostra o próximo golpe dela e dá Focus (+25% na próxima ação). |
+| **Struggle** | Tira grip: (6 + força × 1.5) × resultado. |
+| **Take Care** | Bloqueia parte do próximo golpe. Perfect bloqueia tudo e cura meio coração. |
+| **Rest** | Recupera 8 + 32 × resultado de estamina. |
+| **Wait** | Sem minigame. Mostra o próximo golpe dela e dá Focus (+25% na próxima ação). |
 
-| Golpe da inimiga | Efeito |
+| Golpe | Efeito |
 |---|---|
 | **Crush** | Tira `power` corações. |
 | **Shake** | Tira metade do `power` e 15 de estamina. |
 | **Rest** | Recupera `rest_heal` de grip. |
-| **Massage** | Sem dano, mas deixa o jogador Drowsy: +2 setas no próximo minigame. |
-| **Blame** | Ela fica Angry por 2 turnos: o dano dela sobe 50%, mas o Struggle do jogador também. |
+| **Massage** | Deixa o jogador Drowsy: +2 setas no próximo minigame. |
+| **Blame** | Angry por 2 turnos: o dano dela sobe 50%, e o Struggle do jogador também. |
 
-**Dificuldade:** o número de setas vem do `arrows` do inimigo (+2 se Drowsy, +1 com menos de 30
-de estamina). O tempo por seta depende de Settings → Arrow minigame difficulty e da agilidade.
+**Para criar uma nova briga:** adicione um inimigo em `enemies` e uma cena com
+`"struggle": { "enemy": "...", "win": "...", "lose": "..." }`. Só isso.
 
 ## Cuidados com o JSON
 

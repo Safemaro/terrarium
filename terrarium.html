@@ -60,7 +60,7 @@
       "grip": 90,
       "power": 1,
       "rest_heal": 12,
-      "arrows": 4,
+      "arrows": 6,
       "moves": { "crush": 3, "shake": 3, "rest": 1, "massage": 2, "blame": 1 },
       "lines": {
         "crush": "Mara squeezes down hard around you.",
@@ -342,24 +342,18 @@
   .tags { font-size: .75em; color: var(--warn); min-height: 1.3em; }
   .mg { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
   .mg-title { font-size: .85em; color: var(--muted); }
-  .seq { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
-  .arrow {
-    width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
-    border: 1px solid var(--line); font-family: "Courier New", monospace; font-size: 1.4em; color: var(--muted);
-  }
-  .arrow.cur { border-color: var(--text); color: var(--text); transform: scale(1.12); }
-  .arrow.hit { border-color: var(--accent); color: var(--accent); }
-  .arrow.miss { border-color: var(--danger); color: var(--danger); }
-  .timer { width: 100%; max-width: 320px; height: 6px; background: var(--line); }
-  .timer > div { height: 100%; background: var(--warn); width: 100%; }
-  .pad { display: grid; grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(2, 56px); gap: 6px; }
+  .mg-count { font-family: "Courier New", monospace; font-size: .8em; color: var(--muted); }
+  .pad { display: grid; grid-template-columns: repeat(3, 76px); grid-template-rows: repeat(3, 76px); gap: 8px; }
   .pad button {
-    font: inherit; font-size: 1.5em; color: var(--text); background: none; cursor: pointer;
+    font: inherit; font-size: 1.7em; color: var(--muted); background: none; cursor: pointer;
     border: 1px solid var(--line); touch-action: manipulation; user-select: none;
+    transition: transform .08s, background .08s, color .08s;
   }
-  .pad button:active { border-color: var(--accent); color: var(--accent); }
+  .pad button.pop { color: var(--bg); background: var(--warn); border-color: var(--warn); transform: scale(1.12); }
+  .pad button.hit { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+  .pad button.miss { color: var(--bg); background: var(--danger); border-color: var(--danger); }
   .pad .u { grid-column: 2; grid-row: 1; } .pad .l { grid-column: 1; grid-row: 2; }
-  .pad .d { grid-column: 2; grid-row: 2; } .pad .r { grid-column: 3; grid-row: 2; }
+  .pad .d { grid-column: 2; grid-row: 3; } .pad .r { grid-column: 3; grid-row: 2; }
   .rating { font-size: 1.4em; letter-spacing: .05em; min-height: 1.6em; }
 
   @media (max-width: 760px) {
@@ -678,6 +672,15 @@ function svgEl(tag, attrs) {
   return e;
 }
 const halfRound = (v) => Math.round(v * 2) / 2;
+/* Stamina is shown to the player as a state, not a number. */
+const STAMINA_STATES = [
+  { min: 80, name: "Rested" }, { min: 55, name: "Fine" }, { min: 30, name: "Tired" },
+  { min: 1, name: "Exhausted" }, { min: -Infinity, name: "Spent" }
+];
+function staminaState(v, max) {
+  const pct = max ? (100 * v) / max : 0;
+  return STAMINA_STATES.find((s) => pct >= s.min).name;
+}
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -732,7 +735,7 @@ function renderHud() {
     box.append(heartSvg(s.hearts >= i + 1 ? "full" : s.hearts >= i + 0.5 ? "half" : "empty"));
   }
   box.setAttribute("aria-label", `Hearts ${s.hearts} of ${max.hearts}`);
-  $("mini-stats").textContent = `Stamina ${s.stamina}/${max.stamina} · Strength ${s.strength} · Agility ${s.agility}`;
+  $("mini-stats").textContent = `${staminaState(s.stamina, max.stamina)} · Strength ${s.strength} · Agility ${s.agility}`;
   const cond = $("cond-val");
   cond.textContent = "";
   if (!state.conditions.length) cond.textContent = "Normal";
@@ -941,13 +944,15 @@ function renderChoices(scene) {
  *   2. The enemy performs the move she planned for this turn.
  *   3. Repeat until someone wins.
  *
- * Player actions
- *   Struggle  – costs 15 stamina, damages her grip (scales with Strength).
+ * Player actions (every action costs stamina, see ACTION_COST)
+ *   Struggle  – damages her grip (scales with Strength).
  *   Take Care – brace yourself: blocks part of this turn's damage.
  *               A Perfect also recovers half a heart.
- *   Rest      – recover stamina.
- *   Wait      – no minigame. +10 stamina, reveals her next move,
- *               and gives Focus (+25% on your next action).
+ *   Rest      – recover stamina (more than it costs, if you do well).
+ *   Wait      – no minigame. Reveals her next move and gives
+ *               Focus (+25% on your next action).
+ * Stamina is shown as a state: Rested, Fine, Tired, Exhausted, Spent.
+ * Tired and Exhausted make the minigame harder.
  * Enemy moves
  *   Crush   – heavy damage (her "power", in hearts).
  *   Shake   – half damage and drains 15 stamina.
@@ -955,11 +960,13 @@ function renderChoices(scene) {
  *   Massage – no damage, but makes you Drowsy (+2 arrows next minigame).
  *   Blame   – she gets Angry for 2 turns: her damage +50%,
  *             and your Struggle damage +50% too.
- * Minigame: the enemy's "arrows" count (+2 if Drowsy, +1 under 30 stamina).
- * Time per arrow depends on the difficulty setting and on Agility.
+ * Minigame: four arrows; one pops at a time and must be hit before it fades.
+ * Pops = the enemy's "arrows" (+2 if Drowsy, +1 Tired, +2 Exhausted).
+ * The time window depends on the difficulty setting and on Agility,
+ * and shrinks when you are Exhausted.
  * ========================================================= */
-const STRUGGLE_COST = 15;
-const DIFF = { easy: 1100, normal: 800, hard: 560 };
+const ACTION_COST = { struggle: 20, care: 10, rest: 5, wait: 5 };
+const DIFF = { easy: 950, normal: 680, hard: 470 };
 const RATINGS = [
   { name: "Perfect!", mult: 1.5, cls: "good" },
   { name: "Good", mult: 1, cls: "good" },
@@ -1018,15 +1025,16 @@ function renderFight() {
   if (f.drowsy) tags.push("You're Drowsy");
   if (f.focus) tags.push("You're Focused");
   if (f.revealed) tags.push(`Her next move: ${MOVE_NAMES[f.plan]}`);
-  foe.append(head, bar, el("div", "bar-lbl", `Your stamina ${state.stats.stamina}/${state.max.stamina}`), sbar, el("div", "tags", tags.join(" · ")));
+  foe.append(head, bar, el("div", "bar-lbl", `You: ${staminaState(state.stats.stamina, state.max.stamina)}`), sbar, el("div", "tags", tags.join(" · ")));
   box.append(foe);
 
   const ul = el("ul", "menu");
+  const st = state.stats.stamina;
   const acts = [
-    ["struggle", "Struggle", `−${STRUGGLE_COST} stamina, weakens her grip`, state.stats.stamina < STRUGGLE_COST],
-    ["care", "Take Care", "brace yourself and block damage", false],
-    ["rest", "Rest", "recover stamina", false],
-    ["wait", "Wait", "no minigame: see her next move, gain focus", false]
+    ["struggle", "Struggle", "weakens her grip · heavy effort", st < ACTION_COST.struggle],
+    ["care", "Take Care", "brace yourself and block damage · some effort", st < ACTION_COST.care],
+    ["rest", "Rest", "catch your breath · light effort", false],
+    ["wait", "Wait", "no minigame: see her next move, gain focus · light effort", st < ACTION_COST.wait]
   ];
   for (const [id, name, sub, disabled] of acts) {
     const b = el("button", "", name);
@@ -1044,9 +1052,11 @@ async function playerAction(action) {
   f.busy = true;
   let rating = null;
   if (action !== "wait") {
-    const arrows = (Number(f.def.arrows) || 4) + (f.drowsy ? 2 : 0) + (state.stats.stamina < 30 ? 1 : 0);
-    const perArrow = DIFF[settings.diff] + state.stats.agility * 20;
-    rating = await runMinigame(arrows, arrows * perArrow, action);
+    const fatigue = staminaState(state.stats.stamina, state.max.stamina);
+    const pops = (Number(f.def.arrows) || 6) + (f.drowsy ? 2 : 0)
+      + (fatigue === "Tired" ? 1 : 0) + (fatigue === "Exhausted" || fatigue === "Spent" ? 2 : 0);
+    const windowMs = (DIFF[settings.diff] + state.stats.agility * 12) * (fatigue === "Exhausted" || fatigue === "Spent" ? 0.8 : 1);
+    rating = await runMinigame(pops, windowMs, action);
     if (fight !== f) return;
     f.drowsy = false;
   }
@@ -1056,9 +1066,9 @@ async function playerAction(action) {
   const rt = rating ? [{ text: rating.name, cls: rating.cls }, " "] : [];
 
   let guard = 0;
+  changeStat("stamina", -ACTION_COST[action]);
   if (action === "struggle") {
-    changeStat("stamina", -STRUGGLE_COST);
-    const dmg = Math.round((8 + state.stats.strength * 2) * mult * (f.angry ? 1.5 : 1));
+    const dmg = Math.round((6 + state.stats.strength * 1.5) * mult * (f.angry ? 1.5 : 1));
     f.grip = Math.max(0, f.grip - dmg);
     addLog(["You struggle. ", ...rt, dmg ? { text: `${name}'s grip −${dmg}.`, cls: "good" } : "It does nothing."]);
   } else if (action === "care") {
@@ -1069,13 +1079,12 @@ async function playerAction(action) {
       guard >= 1 ? "You're fully protected" : guard > 0 ? `You'll block ${Math.round(guard * 100)}% of her next hit` : "You can't get comfortable",
       heal ? " and recover half a heart." : "."]);
   } else if (action === "rest") {
-    const gain = Math.round(5 + 30 * mult);
+    const gain = Math.round(8 + 32 * mult);
     changeStat("stamina", gain);
     addLog(["You try to catch your breath. ", ...rt, { text: `+${gain} stamina.`, cls: "good" }]);
   } else {
-    changeStat("stamina", 10);
     f.focus = true;
-    addLog(["You keep still and watch for an opening. ", { text: "+10 stamina, Focused.", cls: "good" }]);
+    addLog(["You keep still and watch for an opening. ", { text: "Focused.", cls: "good" }]);
   }
   renderHud();
 
@@ -1111,7 +1120,7 @@ function enemyMove(move, guard) {
   } else if (move === "shake") {
     const d = hit(power * 0.5);
     changeStat("stamina", -15);
-    addLog([line, { text: `${d ? hearts(d) + ", " : ""}−15 stamina.`, cls: "bad" }]);
+    addLog([line, { text: `${d ? hearts(d) + ", " : ""}it wears you out.`, cls: "bad" }]);
   } else if (move === "rest") {
     const heal = Number(def.rest_heal) || 10;
     f.grip = Math.min(f.maxGrip, f.grip + heal);
@@ -1140,79 +1149,89 @@ function endStruggle(won) {
   const li = el("li"); li.append(b); ul.append(li); box.append(ul);
 }
 
-/* ---------- Arrow minigame ---------- */
+/* ---------- Arrow minigame ----------
+ * Four arrows. One "pops" (lights up) at a time; hit it before it fades.
+ * Wrong arrow or too slow = miss. Keyboard (arrows / WASD) or tap. */
 const ARROWS = [
   { key: "up", cls: "u", glyph: "↑", keys: ["ArrowUp", "w", "W"] },
   { key: "left", cls: "l", glyph: "←", keys: ["ArrowLeft", "a", "A"] },
   { key: "down", cls: "d", glyph: "↓", keys: ["ArrowDown", "s", "S"] },
   { key: "right", cls: "r", glyph: "→", keys: ["ArrowRight", "d", "D"] }
 ];
-function runMinigame(count, timeMs, action) {
+function runMinigame(count, windowMs, action) {
   return new Promise((resolve) => {
-    const seq = Array.from({ length: count }, () => ARROWS[Math.floor(Math.random() * 4)]);
     const box = $("interact");
     box.textContent = "";
     const mg = el("div", "mg");
     const label = { struggle: "Struggle", care: "Take Care", rest: "Rest" }[action];
-    mg.append(el("div", "mg-title", `${label}: press the arrows in order (keyboard or buttons)`));
-    const row = el("div", "seq");
-    const cells = seq.map((a) => { const c = el("div", "arrow", a.glyph); row.append(c); return c; });
-    const timer = el("div", "timer"), tfill = el("div"); timer.append(tfill);
-    const rating = el("div", "rating");
+    const counter = el("div", "mg-count");
+    mg.append(el("div", "mg-title", `${label}: hit each arrow as it lights up`), counter);
     const pad = el("div", "pad");
+    const btns = {};
     for (const a of ARROWS) {
       const b = el("button", a.cls, a.glyph);
       b.setAttribute("aria-label", a.key);
       b.addEventListener("pointerdown", (e) => { e.preventDefault(); press(a.key); });
+      btns[a.key] = b;
       pad.append(b);
     }
-    mg.append(row, timer, rating, pad);
+    const rating = el("div", "rating");
+    mg.append(pad, rating);
     box.append(mg);
 
-    let i = 0, hits = 0, done = false, raf;
-    const start = performance.now();
-    cells[0].classList.add("cur");
+    let n = 0, hits = 0, speedSum = 0, current = null, popAt = 0, timer = null, done = false, last = null;
+    const showCount = () => { counter.textContent = `${Math.min(n + 1, count)} / ${count}   hits ${hits}`; };
 
-    function press(k) {
+    function pop() {
       if (done) return;
-      const ok = seq[i].key === k;
-      cells[i].classList.remove("cur");
-      cells[i].classList.add(ok ? "hit" : "miss");
-      if (ok) hits++;
-      i++;
-      if (i >= seq.length) finish();
-      else cells[i].classList.add("cur");
+      if (n >= count) return finish();
+      const choices = ARROWS.filter((a) => a.key !== last);
+      current = choices[Math.floor(Math.random() * choices.length)].key;
+      last = current;
+      showCount();
+      btns[current].className = ARROWS.find((a) => a.key === current).cls + " pop";
+      popAt = performance.now();
+      timer = setTimeout(() => resolvePop(null), windowMs);
     }
+    function resolvePop(k) {
+      if (done || current === null) return;
+      clearTimeout(timer);
+      const ok = k === current;
+      if (ok) { hits++; speedSum += (performance.now() - popAt) / windowMs; }
+      const b = btns[k && !ok ? k : current];
+      const base = (key) => ARROWS.find((a) => a.key === key).cls;
+      btns[current].className = base(current) + (ok ? " hit" : " miss");
+      if (k && !ok) b.className = base(k) + " miss";
+      const shown = [current, k];
+      current = null;
+      n++;
+      setTimeout(() => {
+        for (const key of shown) if (key) btns[key].className = base(key);
+        setTimeout(pop, 120 + Math.random() * 220);
+      }, 160);
+    }
+    function press(k) { if (current !== null) resolvePop(k); }
     function onKey(e) {
       const a = ARROWS.find((x) => x.keys.includes(e.key));
       if (!a || e.repeat) return;
       e.preventDefault();
       press(a.key);
     }
-    function tick(now) {
-      const left = 1 - (now - start) / timeMs;
-      tfill.style.width = Math.max(0, left * 100) + "%";
-      if (left <= 0) {
-        for (; i < seq.length; i++) { cells[i].classList.remove("cur"); cells[i].classList.add("miss"); }
-        finish();
-        return;
-      }
-      raf = requestAnimationFrame(tick);
-    }
-    function cleanup() { done = true; cancelAnimationFrame(raf); document.removeEventListener("keydown", onKey); }
+    function cleanup() { done = true; clearTimeout(timer); document.removeEventListener("keydown", onKey); }
     function finish() {
       if (done) return;
       cleanup();
-      const ratio = hits / seq.length;
-      const fast = (performance.now() - start) < timeMs * 0.55;
-      const r = ratio === 1 && fast ? RATINGS[0] : ratio >= 0.75 ? RATINGS[1] : ratio >= 0.5 ? RATINGS[2] : RATINGS[3];
+      const ratio = hits / count;
+      const quick = hits && speedSum / hits < 0.5;
+      const r = ratio === 1 && quick ? RATINGS[0] : ratio >= 0.8 ? RATINGS[1] : ratio >= 0.5 ? RATINGS[2] : RATINGS[3];
+      counter.textContent = `${hits} / ${count} hits`;
       rating.textContent = r.name;
       rating.style.color = r.cls === "good" ? "var(--accent)" : "var(--danger)";
-      setTimeout(() => resolve(r), 650);
+      setTimeout(() => resolve(r), 700);
     }
     document.addEventListener("keydown", onKey);
-    raf = requestAnimationFrame(tick);
     if (fight) fight.mg = { cancel: cleanup };
+    setTimeout(pop, 500);
   });
 }
 
