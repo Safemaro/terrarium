@@ -21,38 +21,107 @@
   "knockout_scene": "infirmary",
   "start_day": 1,
   "start_time": "07:30",
-
-  "starting_stats": { "hearts": 5, "stamina": 100, "strength": 5, "agility": 5 },
-
-  "species": [
-    { "id": "triceratops",   "name": "Triceratops" },
-    { "id": "velociraptor",  "name": "Velociraptor" },
-    { "id": "brachiosaurus", "name": "Brachiosaurus" },
-    { "id": "ankylosaurus",  "name": "Ankylosaurus" },
-    { "id": "pteranodon",    "name": "Pteranodon" },
-    { "id": "stegosaurus",   "name": "Stegosaurus" }
-  ],
-
-  "aptitudes": [
-    { "id": "strength",    "name": "Strength",    "hint": "power and endurance",               "bonus": { "strength": 3 } },
-    { "id": "agility",     "name": "Agility",     "hint": "speed and reflexes",                "bonus": { "agility": 3 } },
-    { "id": "flexibility", "name": "Flexibility", "hint": "a middle ground between the two",   "bonus": { "strength": 1, "agility": 2 } },
-    { "id": "none",        "name": "None",        "hint": "no starting advantage",             "bonus": {} }
-  ],
-
-  "conditions": [
-    { "id": "bruised", "name": "Bruised" },
-    { "id": "tired",   "name": "Tired" },
-    { "id": "slimy",   "name": "Slimy" }
-  ],
-
-  "characters": {
-    "anna": { "name": "Anna",     "description": "Receptionist, ankylosaurus", "color": "#b08968" },
-    "lia":  { "name": "Lia",      "description": "Maintenance Crew, pteranodon", "color": "#6c8ebf" },
-    "rex":  { "name": "Ms. Rex",  "description": "Crew chief, tyrannosaurus", "color": "#8a5a44" },
-    "mara": { "name": "Mara",     "description": "Resident, allosaurus", "color": "#9b6b9e" }
+  "starting_stats": {
+    "hearts": 5,
+    "stamina": 100,
+    "strength": 5,
+    "agility": 5
   },
-
+  "species": [
+    {
+      "id": "triceratops",
+      "name": "Triceratops"
+    },
+    {
+      "id": "velociraptor",
+      "name": "Velociraptor"
+    },
+    {
+      "id": "brachiosaurus",
+      "name": "Brachiosaurus"
+    },
+    {
+      "id": "ankylosaurus",
+      "name": "Ankylosaurus"
+    },
+    {
+      "id": "pteranodon",
+      "name": "Pteranodon"
+    },
+    {
+      "id": "stegosaurus",
+      "name": "Stegosaurus"
+    }
+  ],
+  "aptitudes": [
+    {
+      "id": "strength",
+      "name": "Strength",
+      "hint": "power and endurance",
+      "bonus": {
+        "strength": 3
+      }
+    },
+    {
+      "id": "agility",
+      "name": "Agility",
+      "hint": "speed and reflexes",
+      "bonus": {
+        "agility": 3
+      }
+    },
+    {
+      "id": "flexibility",
+      "name": "Flexibility",
+      "hint": "a middle ground between the two",
+      "bonus": {
+        "strength": 1,
+        "agility": 2
+      }
+    },
+    {
+      "id": "none",
+      "name": "None",
+      "hint": "no starting advantage",
+      "bonus": {}
+    }
+  ],
+  "conditions": [
+    {
+      "id": "bruised",
+      "name": "Bruised"
+    },
+    {
+      "id": "tired",
+      "name": "Tired"
+    },
+    {
+      "id": "slimy",
+      "name": "Slimy"
+    }
+  ],
+  "characters": {
+    "anna": {
+      "name": "Anna",
+      "description": "Receptionist, ankylosaurus",
+      "color": "#b08968"
+    },
+    "lia": {
+      "name": "Lia",
+      "description": "Maintenance Crew, pteranodon",
+      "color": "#6c8ebf"
+    },
+    "rex": {
+      "name": "Ms. Rex",
+      "description": "Crew chief, tyrannosaurus",
+      "color": "#8a5a44"
+    },
+    "mara": {
+      "name": "Mara",
+      "description": "Resident, allosaurus",
+      "color": "#9b6b9e"
+    }
+  },
   "enemies": {
     "mara": {
       "name": "Mara",
@@ -61,7 +130,15 @@
       "power": 1,
       "rest_heal": 12,
       "arrows": 6,
-      "moves": { "crush": 3, "squeeze": 3, "shake": 2, "rest": 2, "massage": 2, "blame": 1, "distracted": 2 },
+      "moves": {
+        "crush": 3,
+        "squeeze": 3,
+        "shake": 2,
+        "rest": 2,
+        "massage": 2,
+        "blame": 1,
+        "distracted": 2
+      },
       "lines": {
         "crush": "Mara clenches down hard around you.",
         "squeeze": "Mara presses on her belly, squeezing you from all sides.",
@@ -73,157 +150,297 @@
       }
     }
   },
-
   "scenes": {
     "arrival": {
       "title": "Terrarium gates",
-      "text": "The company bus drops {name} off at the gates of Terrarium, a city built inside a gigantic greenhouse, where dinosaur girls live, work and, occasionally, eat each other.\n\nYour new badge reads: {name} – {species} – Maintenance Crew.",
+      "text": "The company bus coughs to a stop and the doors hiss open. Warm, wet air rolls in, thick with the smell of moss and something sweet, like overripe fruit.\n\n{name} steps down onto a gravel road at the gates of Terrarium: a city built inside a greenhouse so huge that its glass roof disappears into a haze of mist. Somewhere far above, sprinklers tick on and a fine rain drifts down through the light.\n\nBeyond the gates, dinosaur girls go about their morning. A triceratops pushes a cart of melons. Two raptors argue over a newspaper. A brachiosaurus waters the treetops without needing a ladder. They live here, work here, and, as your offer letter politely put it, occasionally eat each other.\n\nYour new badge is clipped to your jacket. It reads: {name} – {species} – Maintenance Crew.",
       "options": [
-        { "text": "Look around", "goto": "arrival_look" },
-        { "text": "Walk to the Lodge", "goto": "lodge", "effects": { "time": 10 } },
-        { "text": "Run to the Lodge so you're not late", "goto": "trip", "effects": { "time": 3 } }
+        {
+          "text": "Look around",
+          "goto": "arrival_look"
+        },
+        {
+          "text": "Walk to the Lodge",
+          "goto": "lodge",
+          "effects": {
+            "time": 10
+          }
+        },
+        {
+          "text": "Run to the Lodge so you're not late",
+          "goto": "trip",
+          "effects": {
+            "time": 3
+          }
+        }
       ]
     },
-
     "arrival_look": {
       "append": true,
-      "text": "Ferns taller than houses. A monorail humming somewhere above the canopy. A sign by the gate, in big red letters: VISITORS MUST STAY ON THE PATH. THE RESIDENTS ARE HUNGRY.\n\nSomeone has scribbled underneath: \"staff too.\"",
+      "text": "You take a moment to look around.\n\nFerns taller than houses lean over the road. A monorail hums somewhere above the canopy, its single car gliding between the treetops. Stone paths wind off in every direction, each one marked with a little wooden sign: MARKET, LAKE, NURSERY, THE LODGE.\n\nBy the gate stands a much bigger sign, painted in big red letters:\n\nVISITORS MUST STAY ON THE PATH.\nTHE RESIDENTS ARE HUNGRY.\n\nUnderneath, in smaller handwriting, someone has scribbled with a marker: \"staff too.\"\n\nYou decide not to think too hard about that.",
       "options": [
-        { "text": "Walk to the Lodge", "goto": "lodge", "effects": { "time": 10 } }
+        {
+          "text": "Walk to the Lodge",
+          "goto": "lodge",
+          "effects": {
+            "time": 10
+          }
+        }
       ]
     },
-
     "trip": {
       "title": "In a hurry",
-      "text": "You sprint, catch your foot on a root and skin your knee. Great start.",
+      "text": "You check the time on your badge, panic, and break into a sprint.\n\nYou make it about twenty meters. Then a root that was definitely not there a second ago catches your foot, and the world tips sideways. You land hard on the gravel, palms first, knee second.\n\nA passing pachycephalosaurus girl stops, looks at you, and says, \"Nice.\" Then she keeps walking.\n\nYour knee is skinned and stinging. Great start.",
       "options": [
-        { "text": "Get up and keep going", "goto": "lodge",
-          "effects": { "hearts": -0.5, "add_condition": ["bruised"], "time": 5 } }
+        {
+          "text": "Get up and keep going",
+          "goto": "lodge",
+          "effects": {
+            "hearts": -0.5,
+            "add_condition": [
+              "bruised"
+            ],
+            "time": 5
+          }
+        }
       ]
     },
-
     "lodge": {
       "title": "The Lodge – reception",
       "character": "anna",
-      "text": "The Maintenance Crew lives in the Lodge: a huge wooden cabin with an observatory on top, a cafeteria, a research center and a row of cramped offices.\n\nAn elderly ankylosaurus looks up from the front desk.\n\n\"Ah, the new girl. {name}, right? You're late. Or I'm early. Doesn't matter.\"",
+      "text": "The Lodge is impossible to miss: a huge wooden cabin built around the trunk of an ancient tree, with a glass dome perched on top like a hat. That's the observatory. A wing to the left smells of coffee and frying eggs (the cafeteria), and a newer wing to the right hums with machinery (the research center). In between, a long corridor of cramped offices, each door covered in sticky notes.\n\nInside, the reception is warm and cluttered. Maps of the city cover the walls, half of them marked with red X's and notes like \"DO NOT FEED\" and \"FED. DO NOT ENTER.\"\n\nBehind the front desk sits an elderly ankylosaurus in a cardigan, peering at you over a pair of tiny glasses.\n\n\"Ah, the new girl. {name}, right? You're late.\" She checks the clock. \"Or I'm early. Doesn't matter. I'm Anna. I run the desk, the keys, the schedule and, most days, everyone's lives.\"",
       "options": [
-        { "text": "\"Good morning! What does the crew actually do?\"", "goto": "lodge_job" },
-        { "text": "\"Do you have a band-aid? I fell outside.\"", "goto": "lodge_bandaid",
-          "if": { "condition": ["bruised"] } },
-        { "text": "\"Where's my room?\"", "goto": "lodge_keys", "effects": { "time": 5 } }
+        {
+          "text": "\"Good morning! What does the crew actually do?\"",
+          "goto": "lodge_job"
+        },
+        {
+          "text": "\"Do you have a band-aid? I fell outside.\"",
+          "goto": "lodge_bandaid",
+          "if": {
+            "condition": [
+              "bruised"
+            ]
+          }
+        },
+        {
+          "text": "\"Where's my room?\"",
+          "goto": "lodge_keys",
+          "effects": {
+            "time": 5
+          }
+        }
       ]
     },
-
     "lodge_job": {
       "append": true,
-      "text": "\"Three things,\" Anna says, counting on her stubby fingers. \"We welcome the visitors who come to look at the dinos. We fix whatever breaks in the city. And we give talks about the residents, so the visitors know what not to do.\"\n\nShe leans in. \"Rule number one: never stop paying attention. Around here, the residents eat visitors. And each other. And, now and then, the crew.\"",
+      "text": "\"Three things,\" Anna says, counting on her stubby fingers.\n\n\"One: visitors. They come in by the busload to look at the residents. We welcome them, give them the rules, and make sure they come back out in the same number they went in.\n\n\"Two: maintenance. Pipes burst, sprinklers jam, someone sits on a bench and the bench doesn't survive. We fix it.\n\n\"Three: talks. Twice a day, one of us stands in front of the visitors and explains the residents. What they eat, how they live, and what not to do around them.\"\n\nShe leans in, lowering her voice.\n\n\"Which brings me to rule number one: never stop paying attention. Around here, the residents eat visitors. They eat each other. And now and then, when they're bored or hungry or just feeling mischievous, they eat the crew.\"\n\nShe leans back and smiles sweetly. \"Most people come back out. Eventually.\"",
       "options": [
-        { "text": "\"...Right. Where's my room?\"", "goto": "lodge_keys", "effects": { "time": 5, "set_flag": ["knows_rule_one"] } }
+        {
+          "text": "\"...Right. Where's my room?\"",
+          "goto": "lodge_keys",
+          "effects": {
+            "time": 5,
+            "set_flag": [
+              "knows_rule_one"
+            ]
+          }
+        }
       ]
     },
-
     "lodge_bandaid": {
       "append": true,
-      "text": "Anna sighs and pulls a little box from under the desk. \"New hires. Always in a hurry.\"",
+      "text": "Anna sighs the sigh of someone who has seen this exact thing many, many times, and pulls a little tin box from under the desk.\n\n\"New hires. Always in a hurry. Always tripping on the root.\"\n\n\"You know about the root?\"\n\n\"Everyone knows about the root.\" She dabs your knee with something that stings, then sticks a band-aid with a cartoon stegosaurus on it. \"There. Good as new.\"",
       "options": [
-        { "text": "Thank her", "goto": "lodge",
-          "effects": { "hearts": 0.5, "remove_condition": ["bruised"], "time": 5 } }
+        {
+          "text": "Thank her",
+          "goto": "lodge",
+          "effects": {
+            "hearts": 0.5,
+            "remove_condition": [
+              "bruised"
+            ],
+            "time": 5
+          }
+        }
       ]
     },
-
     "lodge_keys": {
       "append": true,
-      "text": "\"Room 3. You're sharing with Lia. And the chief wants to see you at the observatory before lunch. Take the garden path. Stay on it.\"\n\nShe hands you a ring of keys.",
+      "text": "Anna slides a heavy ring of keys across the desk.\n\n\"Room 3, top floor, end of the hall. You're sharing with Lia. She's nice. Loud, but nice.\n\n\"And the chief, Ms. Rex, wants to see you at the observatory before lunch. Take the garden path. It's the fastest way.\" She pauses. \"Stay on it. Don't stop to chat with anyone lying in the grass. Don't make eye contact with anyone lying in the grass. Honestly, just don't look at the grass.\"",
       "options": [
-        { "text": "Go to Room 3", "goto": "room", "effects": { "set_flag": ["has_key"], "time": 5 } }
+        {
+          "text": "Go to Room 3",
+          "goto": "room",
+          "effects": {
+            "set_flag": [
+              "has_key"
+            ],
+            "time": 5
+          }
+        }
       ]
     },
-
     "room": {
       "title": "Room 3",
       "character": "lia",
-      "text": "A small room with two straw beds. A pteranodon girl is hanging upside down from the curtain rod, reading a magazine.\n\n\"Oh hey! You must be {name}. I'm Lia. Welcome to Terrarium, the weirdest job I've ever had.\"",
+      "text": "Room 3 is small and smells of pine. Two straw beds, two desks, one window looking out over a sea of ferns. One side of the room is neat and empty, clearly yours. The other side is covered in posters, magazines, a guitar with two strings and at least four half-finished mugs of tea.\n\nHanging upside down from the curtain rod, wings folded, is a pteranodon girl reading a magazine.\n\nShe lowers it. \"Oh hey! You must be {name}!\" She drops off the rod, flips mid-air and lands on her bed with a bounce. \"I'm Lia. Maintenance Crew, second year. Welcome to Terrarium, the weirdest job I've ever had, and I used to deliver mail by air.\"",
       "options": [
-        { "text": "\"Any advice for the first day?\"", "goto": "room_advice" },
-        { "text": "Head to the observatory through the garden", "goto": "garden", "effects": { "time": 20, "stamina": -10 } }
+        {
+          "text": "\"Any advice for the first day?\"",
+          "goto": "room_advice"
+        },
+        {
+          "text": "Head to the observatory through the garden",
+          "goto": "garden",
+          "effects": {
+            "time": 20,
+            "stamina": -10
+          }
+        }
       ]
     },
-
     "room_advice": {
       "append": true,
-      "text": "\"If someone gulps you down, don't panic.\" She flips a page. \"Struggle when she's distracted, rest when she's resting, and if she starts blaming you for stuff, that's your chance. Angry girls lose focus.\"",
+      "text": "Lia thinks about it, chewing on the end of a pencil.\n\n\"Okay. If someone gulps you down, and someone will, don't panic. Panicking burns your stamina, and stamina is everything in there.\n\n\"Struggle when she's distracted. Rest when you're running low. If she starts squeezing, brace yourself, or every hit after that is going to hurt more.\n\n\"And if she starts blaming you for stuff?\" Lia grins. \"That's your chance. Angry girls hit harder, but they lose focus, and you hit harder too.\"\n\nShe goes back to her magazine. \"Also, the cafeteria does pancakes on Fridays.\"",
       "options": [
-        { "text": "Head to the observatory through the garden", "goto": "garden", "effects": { "time": 20, "stamina": -10, "set_flag": ["heard_advice"] } }
+        {
+          "text": "Head to the observatory through the garden",
+          "goto": "garden",
+          "effects": {
+            "time": 20,
+            "stamina": -10,
+            "set_flag": [
+              "heard_advice"
+            ]
+          }
+        }
       ]
     },
-
     "garden": {
       "title": "Garden path",
       "character": "mara",
-      "text": "Halfway down the garden path, an allosaurus girl is lying in the grass, sunbathing. She opens one eye as you pass.\n\n\"Hey, new girl. You look... snackable.\"",
+      "text": "The garden path winds downhill between flower beds the size of swimming pools. Bees as big as your fist drift lazily from bloom to bloom. Through the glass roof, the morning sun turns everything gold and green.\n\nHalfway down, you see her.\n\nAn allosaurus girl is lying in the grass right next to the path, sunbathing, arms folded behind her head. She's big, even for an allosaurus, with a lazy smile and a tail that thumps slowly against the ground.\n\nAs you pass, she opens one eye.\n\n\"Hey. New girl.\" The eye looks you up and down. \"You look... snackable.\"",
       "options": [
-        { "text": "Back away slowly", "check": { "stat": "agility", "target": 7, "pass": "garden_escape", "fail": "garden_caught" } },
-        { "text": "\"I'm staff! Rule one, staff are off-limits!\"", "goto": "garden_caught",
-          "if": { "flags": ["knows_rule_one"] } },
-        { "text": "Freeze and hope she goes back to sleep", "goto": "garden_caught" }
+        {
+          "text": "Back away slowly",
+          "check": {
+            "stat": "agility",
+            "target": 7,
+            "pass": "garden_escape",
+            "fail": "garden_caught"
+          }
+        },
+        {
+          "text": "\"I'm staff! Rule one, staff are off-limits!\"",
+          "goto": "garden_caught",
+          "if": {
+            "flags": [
+              "knows_rule_one"
+            ]
+          }
+        },
+        {
+          "text": "Freeze and hope she goes back to sleep",
+          "goto": "garden_caught"
+        }
       ]
     },
-
     "garden_escape": {
       "append": true,
-      "text": "You keep your eyes on her and step back, one careful step at a time, until the ferns swallow her from view instead of the other way around.",
+      "text": "You don't run. Running is what prey does.\n\nInstead, you keep your eyes on her and step back, slowly, one careful step at a time. She watches you, still smiling, tail thumping. For a long moment neither of you moves.\n\nThen she yawns, closes her eye again and mutters, \"Too much effort.\"\n\nYou keep backing away until the ferns swallow her from view, instead of the other way around.",
       "options": [
-        { "text": "Hurry to the observatory", "goto": "observatory", "effects": { "time": 10 } }
+        {
+          "text": "Hurry to the observatory",
+          "goto": "observatory",
+          "effects": {
+            "time": 10
+          }
+        }
       ]
     },
-
     "garden_caught": {
       "append": true,
-      "text": "\"Rules are more like suggestions,\" Mara says, and lunges.\n\nOne gulp later, everything is dark, warm and very, very tight. You've been swallowed.",
-      "struggle": { "enemy": "mara", "win": "garden_spat", "lose": "infirmary" }
+      "text": "\"Rules,\" Mara says, sitting up with a stretch, \"are more like suggestions.\"\n\nShe moves faster than anything that size has a right to. One moment she's lying in the grass, the next her shadow falls over you and her hands close around your shoulders.\n\n\"Don't take it personally,\" she says. \"I skipped breakfast.\"\n\nOne gulp later, the world goes dark, warm and very, very tight. The sounds of the garden turn muffled and far away, replaced by a slow, heavy heartbeat all around you.\n\nYou've been swallowed.",
+      "struggle": {
+        "enemy": "mara",
+        "win": "garden_spat",
+        "lose": "infirmary"
+      }
     },
-
     "garden_spat": {
       "title": "Garden path",
       "character": "mara",
-      "text": "With one last shove, Mara gags and spits you out onto the grass, soaked and furious.\n\n\"Ugh. Fine. You're too much work anyway.\" She rolls over and goes back to sunbathing.",
+      "text": "With one last shove, you feel Mara lurch. She gags, coughs, and the world turns upside down.\n\nYou land on the grass in a heap, soaked, blinking in the sunlight.\n\nMara sits there for a moment, rubbing her throat and glaring at you.\n\n\"Ugh. Fine. You win.\" She flops back down onto the grass. \"You're too much work anyway. Next time I'm eating a visitor. Visitors don't kick.\"\n\nShe closes her eyes. The conversation is clearly over.",
       "options": [
-        { "text": "Wipe yourself off and go to the observatory", "goto": "observatory",
-          "effects": { "add_condition": ["slimy"], "time": 15, "set_flag": ["beat_mara"] } }
+        {
+          "text": "Wipe yourself off and go to the observatory",
+          "goto": "observatory",
+          "effects": {
+            "add_condition": [
+              "slimy"
+            ],
+            "time": 15,
+            "set_flag": [
+              "beat_mara"
+            ]
+          }
+        }
       ]
     },
-
     "infirmary": {
       "title": "Research center – infirmary",
       "character": "lia",
-      "text": "You wake up on a cot that smells of antiseptic. Lia is sitting next to you, eating an apple.\n\n\"Mara again, huh? Don't worry, she always coughs the new ones up eventually. You were out for a couple of hours.\"",
+      "text": "You wake up on a narrow cot. The air smells of antiseptic and old paper. Above you, a ceiling fan turns slowly, and somewhere nearby a machine beeps in a calm, steady rhythm.\n\nThe research center infirmary.\n\nLia is sitting in a chair next to you, feet up on the bed, eating an apple.\n\n\"Morning, sleepyhead.\" She takes a bite. \"Mara, huh? Don't worry, she always coughs the new ones up eventually. Anna sent me to fetch you when you didn't show up at the observatory. You were out for a couple of hours.\"\n\nShe hands you a towel. \"You might want this. You're, um. Still a bit slimy.\"",
       "options": [
-        { "text": "Get up and go to the observatory", "goto": "observatory",
-          "effects": { "hearts": 2, "stamina": 50, "add_condition": ["tired", "slimy"], "time": 120 } }
+        {
+          "text": "Get up and go to the observatory",
+          "goto": "observatory",
+          "effects": {
+            "hearts": 2,
+            "stamina": 50,
+            "add_condition": [
+              "tired",
+              "slimy"
+            ],
+            "time": 120
+          }
+        }
       ]
     },
-
     "observatory": {
       "title": "The observatory",
       "character": "rex",
-      "text": "At the top of the Lodge, under a dome of glass, a tyrannosaurus woman in a tie is studying the city through a telescope. She doesn't turn around.\n\n\"{name}. You made it.\"",
+      "text": "The stairs to the observatory spiral up around the trunk of the ancient tree, past offices, storage rooms and a door marked SCIENCE (DO NOT KNOCK). At the top, they open onto a wide round room under a dome of glass.\n\nThe whole city spreads out below: the market, the lake, the monorail, the rooftops of the nursery, all of it shimmering in the greenhouse haze.\n\nIn the middle of the room, a tyrannosaurus woman in a crisp shirt and tie is studying the city through a brass telescope. She is enormous, and she doesn't turn around.\n\n\"{name},\" she says. \"You made it.\"",
       "options": [
-        { "text": "\"Mara tried to eat me.\"", "goto": "observatory_mara", "if": { "visited": ["garden_caught"] } },
-        { "text": "\"Reporting for duty, chief.\"", "goto": "end_preview" }
+        {
+          "text": "\"Mara tried to eat me.\"",
+          "goto": "observatory_mara",
+          "if": {
+            "visited": [
+              "garden_caught"
+            ]
+          }
+        },
+        {
+          "text": "\"Reporting for duty, chief.\"",
+          "goto": "end_preview"
+        }
       ]
     },
-
     "observatory_mara": {
       "append": true,
-      "text": "\"Tried?\" Ms. Rex finally turns, looking you up and down. \"Then you're tougher than the last three. Good. You'll fit right in.\"",
+      "text": "\"Mara tried to eat me,\" you say.\n\nMs. Rex finally turns. She looks you up and down slowly, taking in the state of your clothes.\n\n\"Tried?\" One eyebrow rises. \"Then you're tougher than the last three hires. Two of them quit. The third is still in the infirmary, refusing to come out.\"\n\nShe turns back to the telescope.\n\n\"Good. You'll fit right in.\"",
       "options": [
-        { "text": "\"...Thanks?\"", "goto": "end_preview" }
+        {
+          "text": "\"...Thanks?\"",
+          "goto": "end_preview"
+        }
       ]
     },
-
     "end_preview": {
       "title": "End of preview",
-      "text": "This is the end of the test preview.\n\nThanks for playing!",
+      "text": "Ms. Rex hands you a clipboard, a radio and a map with far too many red X's on it.\n\n\"Your first shift starts tomorrow at seven. Visitors at nine. Talk at eleven. Try not to get eaten before lunch.\"\n\nThis is the end of the test preview. Thanks for playing!",
       "options": []
     }
   }
@@ -1042,7 +1259,7 @@ function renderFight() {
     ["struggle", "Struggle", "push toward the exit · heavy effort", st < ACTION_COST.struggle],
     ["rage", "Rage", "thrash with everything you have · huge effort, harder minigame", st < ACTION_COST.rage],
     ["care", "Take Care", "brace: block damage, clear vulnerability · some effort", st < ACTION_COST.care],
-    ["rest", "Rest", "catch your breath · light effort", false],
+    ["rest", "Rest", "no minigame: catch your breath", false],
     ["wait", "Wait", "no minigame: see her next move, gain focus · light effort", st < ACTION_COST.wait]
   ];
   for (const [id, name, sub, disabled] of acts) {
@@ -1060,7 +1277,7 @@ async function playerAction(action) {
   if (!f || f.busy) return;
   f.busy = true;
   let rating = null;
-  if (action !== "wait") {
+  if (action !== "wait" && action !== "rest") {
     const fatigue = staminaState(state.stats.stamina, state.max.stamina);
     const pops = (Number(f.def.arrows) || 6) + (f.drowsy ? 2 : 0) + (action === "rage" ? 2 : 0)
       + (fatigue === "Tired" ? 1 : 0) + (fatigue === "Exhausted" || fatigue === "Spent" ? 2 : 0);
@@ -1070,7 +1287,7 @@ async function playerAction(action) {
     f.drowsy = false;
   }
   const mult = rating ? rating.mult * (f.focus ? 1.25 : 1) * (f.opening ? 1.5 : 1) : 0;
-  if (action !== "wait") f.focus = false;
+  if (action !== "wait" && action !== "rest") f.focus = false;
   f.opening = false;
   const name = f.def.name;
   const rt = rating ? [{ text: rating.name, cls: rating.cls }, " "] : [];
@@ -1093,9 +1310,9 @@ async function playerAction(action) {
       guard >= 1 ? "You're fully protected" : guard > 0 ? `You'll block ${Math.round(guard * 100)}% of her next hit` : "You can't get comfortable",
       heal ? " and recover half a heart." : "."]);
   } else if (action === "rest") {
-    const gain = Math.round(8 + 32 * mult);
+    const gain = 30;
     changeStat("stamina", gain);
-    addLog(["You try to catch your breath. ", ...rt, { text: `+${gain} stamina.`, cls: "good" }]);
+    addLog(["You go limp and catch your breath. ", { text: "You feel a little better.", cls: "good" }]);
   } else {
     f.focus = true;
     addLog(["You keep still and watch for an opening. ", { text: "Focused.", cls: "good" }]);

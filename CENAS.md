@@ -179,7 +179,7 @@ Take Care bem-sucedido zera a vulnerabilidade.
 ### Como um turno funciona
 
 1. O jogador escolhe uma ação. **Toda ação gasta estamina** (Struggle 20, Take Care 10, Rest 5, Wait 5).
-   Toda ação menos Wait abre o **minigame**: quatro setas em cruz; uma acende por vez e o jogador
+   Struggle, Rage e Take Care abrem o **minigame**: quatro setas em cruz; uma acende por vez e o jogador
    precisa apertá-la antes de apagar (teclado, WASD ou toque). Errar ou demorar conta como falha.
    Resultado: **Perfect** (todas e rápido, ×1.5), **Good** (80%+, ×1), **Weak** (50%+, ×0.5), **Miss** (×0).
 2. A inimiga faz o golpe dela. 3. Repete até alguém vencer.
@@ -192,7 +192,7 @@ Exhausted dá +2 setas e deixa a janela 20% mais curta.
 | **Struggle** | Avança a fuga: (6 + força × 1.5) × resultado. |
 | **Rage** | Custa 35. Avança 80% a mais, mas o minigame tem +2 setas. |
 | **Take Care** | Bloqueia parte do próximo golpe e zera a vulnerabilidade. Perfect bloqueia tudo e cura meio coração. |
-| **Rest** | Recupera 8 + 32 × resultado de estamina. |
+| **Rest** | Sem minigame. Recupera 30 de estamina. |
 | **Wait** | Sem minigame. Mostra o próximo golpe dela e dá Focus (+25% na próxima ação). |
 
 | Golpe | Efeito |
