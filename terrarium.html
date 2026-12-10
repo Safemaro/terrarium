@@ -9,18 +9,20 @@
 <!--
 =====================================================================
   ROTEIRO DO JOGO
-  Edite apenas o JSON abaixo para criar cenas, espécies e aptidões.
-  O guia completo está em CENAS.md.
+  Edite apenas o JSON abaixo para criar cenas, personagens, espécies,
+  aptidões e estados. O guia completo está em CENAS.md.
   Dica: cole o JSON em https://jsonlint.com para achar erros de vírgula.
   Não escreva "</script>" dentro dos textos.
 =====================================================================
 -->
 <script type="application/json" id="roteiro">
 {
-  "cena_inicial": "recepcao",
+  "cena_inicial": "chegada",
   "cena_sem_vida": "desmaio",
+  "dia_inicial": 1,
+  "hora_inicial": "07:30",
 
-  "status_iniciais": { "vida": 100, "estamina": 100, "forca": 5, "agilidade": 5 },
+  "status_iniciais": { "vida": 5, "estamina": 100, "forca": 5, "agilidade": 5 },
 
   "especies": [
     { "id": "triceratops",   "nome": "Triceratops" },
@@ -32,29 +34,71 @@
   ],
 
   "aptidoes": [
-    { "id": "forca",         "nome": "Força física",    "dica": "potência e resistência",            "bonus": { "forca": 3 } },
-    { "id": "agilidade",     "nome": "Agilidade",       "dica": "velocidade e reflexos",             "bonus": { "agilidade": 3 } },
+    { "id": "forca",         "nome": "Força física",    "dica": "potência e resistência",             "bonus": { "forca": 3 } },
+    { "id": "agilidade",     "nome": "Agilidade",       "dica": "velocidade e reflexos",              "bonus": { "agilidade": 3 } },
     { "id": "flexibilidade", "nome": "Flexibilidade",   "dica": "meio-termo entre força e agilidade", "bonus": { "forca": 1, "agilidade": 2 } },
-    { "id": "nenhuma",       "nome": "Nenhuma aptidão", "dica": "sem vantagem inicial",              "bonus": {} }
+    { "id": "nenhuma",       "nome": "Nenhuma aptidão", "dica": "sem vantagem inicial",               "bonus": {} }
   ],
 
+  "estados": [
+    { "id": "cansado",    "nome": "Cansado" },
+    { "id": "empoeirado", "nome": "Empoeirado" },
+    { "id": "machucado",  "nome": "Machucado" }
+  ],
+
+  "personagens": {
+    "ana": { "nome": "Dona Ana", "descricao": "Recepcionista, anquilossaura", "cor": "#b08968" },
+    "rex": { "nome": "Sr. Rex",  "descricao": "Supervisor, tiranossauro",     "cor": "#8a5a44" },
+    "lia": { "nome": "Lia",      "descricao": "Colega de alojamento, pteranodonte", "cor": "#6c8ebf" }
+  },
+
   "cenas": {
-    "recepcao": {
-      "titulo": "Primeiro dia",
-      "texto": "O ônibus da empresa deixa {nome} no portão das instalações Terrarium. Um crachá novo traz escrito: {nome} – {especie}.\n\nNa recepção, ninguém parece esperar por você.",
+    "chegada": {
+      "titulo": "Portão das instalações",
+      "texto": "O ônibus da empresa deixa {nome} no portão das instalações Terrarium. Um crachá novo traz escrito: {nome} – {especie}.\n\nO portão está aberto. Ao fundo, um prédio baixo coberto de samambaias.",
       "opcoes": [
-        { "texto": "Tocar a campainha do balcão", "vai_para": "campainha" },
-        { "texto": "Procurar alguém pelos corredores", "vai_para": "corredores", "efeitos": { "estamina": -10 } },
-        { "texto": "Pular o balcão e pegar a chave do alojamento", "vai_para": "chave",
-          "condicao": { "aptidao": ["agilidade", "flexibilidade"] } }
+        { "texto": "Entrar na recepção", "vai_para": "recepcao", "efeitos": { "tempo": 10 } },
+        { "texto": "Correr até a porta para não se atrasar", "vai_para": "tropeco", "efeitos": { "tempo": 2 } }
       ]
     },
 
-    "campainha": {
-      "titulo": "Recepção",
-      "texto": "Uma anquilossaura idosa aparece arrastando os pés. \"Ah, o novato. Você está atrasado... ou eu estou adiantada. Tanto faz.\"\n\nEla entrega um molho de chaves.",
+    "tropeco": {
+      "titulo": "Pressa",
+      "texto": "Você corre, tropeça numa raiz e rala o joelho. Ótimo começo.",
       "opcoes": [
-        { "texto": "Agradecer e seguir para o alojamento", "vai_para": "alojamento", "efeitos": { "marcar": ["tem_chave"] } }
+        { "texto": "Levantar e entrar", "vai_para": "recepcao",
+          "efeitos": { "vida": -0.5, "aplicar_estado": ["machucado"], "tempo": 5 } }
+      ]
+    },
+
+    "recepcao": {
+      "titulo": "Recepção",
+      "personagem": "ana",
+      "texto": "Uma anquilossaura idosa ergue os olhos do balcão.\n\n\"Ah, o novato. {nome}, não é? Você está atrasado... ou eu estou adiantada. Tanto faz.\"",
+      "opcoes": [
+        { "texto": "\"Bom dia! Onde fica o alojamento?\"", "vai_para": "chaves", "efeitos": { "tempo": 5 } },
+        { "texto": "\"Tem algum curativo? Eu caí lá fora.\"", "vai_para": "curativo",
+          "condicao": { "estado": ["machucado"] } },
+        { "texto": "Explorar os corredores sozinho", "vai_para": "corredores", "efeitos": { "estamina": -15, "tempo": 20 } }
+      ]
+    },
+
+    "curativo": {
+      "titulo": "Recepção",
+      "personagem": "ana",
+      "texto": "Ela suspira e tira uma caixinha de baixo do balcão.\n\n\"Novatos. Sempre com pressa.\"",
+      "opcoes": [
+        { "texto": "Agradecer", "vai_para": "recepcao",
+          "efeitos": { "vida": 0.5, "remover_estado": ["machucado"], "tempo": 5 } }
+      ]
+    },
+
+    "chaves": {
+      "titulo": "Recepção",
+      "personagem": "ana",
+      "texto": "\"Alojamento 3. Você vai dividir com a Lia. E o Sr. Rex quer te ver amanhã cedo. Não se atrase.\"\n\nEla entrega um molho de chaves.",
+      "opcoes": [
+        { "texto": "Ir para o alojamento", "vai_para": "alojamento", "efeitos": { "marcar": ["tem_chave"], "tempo": 10 } }
       ]
     },
 
@@ -63,42 +107,57 @@
       "texto": "Os corredores são longos e úmidos. Uma porta pesada, escrita \"DEPÓSITO\", está emperrada.",
       "opcoes": [
         { "texto": "Forçar a porta", "vai_para": "deposito",
-          "condicao": { "status": { "forca": 7 } }, "efeitos": { "estamina": -20 } },
-        { "texto": "Voltar para a recepção", "vai_para": "recepcao" }
+          "condicao": { "status": { "forca": 7 } }, "efeitos": { "estamina": -20, "tempo": 5 } },
+        { "texto": "Passar pela janelinha de ventilação", "vai_para": "deposito",
+          "condicao": { "status": { "agilidade": 7 } }, "efeitos": { "estamina": -10, "tempo": 5 } },
+        { "texto": "Voltar para a recepção", "vai_para": "recepcao", "efeitos": { "tempo": 10 } }
       ]
     },
 
     "deposito": {
       "titulo": "Depósito",
-      "texto": "A porta cede. Lá dentro, entre caixas de ração, você encontra um capacete de obra esquecido.",
+      "texto": "Lá dentro, entre caixas de ração e muita poeira, você encontra um capacete de obra esquecido. Você não para de espirrar.",
       "opcoes": [
-        { "texto": "Pegar o capacete e voltar", "vai_para": "recepcao", "efeitos": { "marcar": ["tem_capacete"], "vida": 10 } }
-      ]
-    },
-
-    "chave": {
-      "titulo": "Atalho",
-      "texto": "Você salta o balcão com facilidade e pega a chave marcada \"ALOJAMENTO 3\". Ninguém viu.",
-      "opcoes": [
-        { "texto": "Ir para o alojamento", "vai_para": "alojamento", "efeitos": { "marcar": ["tem_chave"] } }
+        { "texto": "Pegar o capacete e voltar", "vai_para": "recepcao",
+          "efeitos": { "marcar": ["tem_capacete"], "aplicar_estado": ["empoeirado"], "tempo": 15 } }
       ]
     },
 
     "alojamento": {
       "titulo": "Alojamento 3",
-      "texto": "Um quarto pequeno, com uma cama de palha e uma janela para as samambaias.",
+      "personagem": "lia",
+      "texto": "Um quarto pequeno, duas camas de palha. Uma pteranodonte está pendurada de cabeça para baixo no varal.\n\n\"Opa! Você deve ser {nome}. Eu sou a Lia. Bem-vindo à Terrarium, o lugar mais estranho em que já trabalhei.\"",
       "opcoes": [
-        { "texto": "Pendurar o capacete na parede", "vai_para": "fim_dia",
+        { "texto": "Mostrar o capacete que achou", "vai_para": "capacete",
           "condicao": { "marcas": ["tem_capacete"] } },
-        { "texto": "Dormir", "vai_para": "fim_dia", "efeitos": { "estamina": 100 } },
-        { "texto": "Voltar aos corredores, você ainda não os explorou", "vai_para": "corredores",
-          "condicao": { "nao_visitou": ["corredores"] } }
+        { "texto": "\"Vou tomar um banho.\"", "vai_para": "alojamento",
+          "condicao": { "estado": ["empoeirado"] },
+          "efeitos": { "remover_estado": ["empoeirado"], "tempo": 20 } },
+        { "texto": "Dormir", "vai_para": "manha", "efeitos": { "proximo_dia": "06:30", "estamina": 100, "remover_estado": ["cansado"] } }
       ]
     },
 
-    "fim_dia": {
-      "titulo": "Fim do primeiro dia",
-      "texto": "Amanhã começa o trabalho de verdade.\n\n(Esta parte da história ainda está sendo escrita.)",
+    "capacete": {
+      "titulo": "Alojamento 3",
+      "personagem": "lia",
+      "texto": "\"Isso é do depósito? Ninguém entra lá há anos!\" Lia ri. \"Você vai se dar bem aqui.\"",
+      "opcoes": [
+        { "texto": "Dormir", "vai_para": "manha", "efeitos": { "proximo_dia": "06:30", "estamina": 100, "desmarcar": ["tem_capacete"], "marcar": ["amiga_lia"] } }
+      ]
+    },
+
+    "manha": {
+      "titulo": "Segundo dia",
+      "personagem": "rex",
+      "texto": "Batidas fortes na porta. Um tiranossauro de gravata ocupa todo o batente.\n\n\"{nome}. Escritório. Agora.\"",
+      "opcoes": [
+        { "texto": "Seguir o Sr. Rex", "vai_para": "fim_teste", "efeitos": { "tempo": 15, "aplicar_estado": ["cansado"] } }
+      ]
+    },
+
+    "fim_teste": {
+      "titulo": "Fim da prévia",
+      "texto": "Aqui termina a prévia de teste.\n\nO espaço à direita, abaixo do retrato, é onde as escolhas aparecem e onde futuramente ficarão os minigames.",
       "opcoes": []
     },
 
@@ -113,18 +172,23 @@
 
 <style>
   :root {
-    --bg: #111; --text: #e8e8e8; --muted: #9a9a9a; --line: #333;
-    --accent: #8fcf7a; --danger: #e0715a; --font-size: 18px;
+    --bg: #111; --panel: #181818; --text: #e8e8e8; --muted: #9a9a9a; --line: #333;
+    --accent: #8fcf7a; --danger: #e0715a; --heart: #e0525a; --heart-empty: #3a3a3a; --font-size: 18px;
   }
-  body.light { --bg: #fafafa; --text: #1a1a1a; --muted: #666; --line: #ccc; --accent: #2f7a24; --danger: #b3381d; }
-  * { box-sizing: border-box; }
+  body.light {
+    --bg: #fafafa; --panel: #fff; --text: #1a1a1a; --muted: #666; --line: #ccc;
+    --accent: #2f7a24; --danger: #b3381d; --heart: #d23a44; --heart-empty: #ddd;
+  }
+  * { box-sizing: border-box; min-width: 0; }
   html, body { margin: 0; }
   body {
     background: var(--bg); color: var(--text);
     font-family: Georgia, "Times New Roman", serif; font-size: var(--font-size);
     line-height: 1.6; padding: 32px 20px;
   }
+  body.ingame { padding: 12px; }
   #app { max-width: 640px; margin: 0 auto; }
+  body.ingame #app { max-width: 1280px; }
   .screen { display: none; }
   .screen.active { display: block; }
   h1, h2 { font-weight: normal; margin: 0 0 16px; }
@@ -167,26 +231,80 @@
   .mail-head { font-family: "Courier New", monospace; font-size: .8em; color: var(--muted); line-height: 1.5; }
   .mail-head b { color: var(--text); font-weight: normal; }
   .sign { margin-top: 20px; }
+  .stats { font-family: "Courier New", monospace; font-size: .8em; color: var(--muted); }
 
-  .scene-text { white-space: pre-wrap; min-height: 5em; }
-  .statusbar { display: flex; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; color: var(--muted); font-size: .85em; }
-  .statusbar button { font: inherit; color: var(--muted); background: none; border: 0; cursor: pointer; padding: 0 0 0 12px; }
-  .statusbar button:hover { color: var(--accent); }
-  .stats { font-family: "Courier New", monospace; font-size: .8em; color: var(--muted); margin-top: 6px; }
-  .stats .low { color: var(--danger); }
+  /* ---------- TELA DE JOGO ---------- */
+  .game { display: flex; flex-direction: column; gap: 12px; height: calc(100vh - 24px); height: calc(100dvh - 24px); }
+  .topbar {
+    display: flex; align-items: center; gap: 10px 22px; flex-wrap: wrap;
+    border: 1px solid var(--line); background: var(--panel); padding: 8px 14px;
+  }
+  .logo { font-size: 1.05em; letter-spacing: .12em; white-space: nowrap; }
+  .vitals { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .hearts { display: flex; gap: 2px; flex-wrap: wrap; justify-content: center; }
+  .hearts svg { width: 26px; height: 26px; display: block; }
+  .mini { font-family: "Courier New", monospace; font-size: .68em; color: var(--muted); white-space: nowrap; }
+  .cond, .clock { font-size: .8em; text-align: center; line-height: 1.3; }
+  .cond .lbl, .clock .lbl { display: block; color: var(--muted); font-size: .8em; }
+  .cond .bad { color: var(--danger); }
+  .clock .val { font-family: "Courier New", monospace; white-space: nowrap; }
+  .tbtns { display: flex; gap: 6px; }
+  .tbtn {
+    font: inherit; font-size: .8em; color: var(--text); background: none; cursor: pointer;
+    border: 1px solid var(--line); padding: 6px 12px; min-height: 36px;
+  }
+  .tbtn:hover, .tbtn:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+
+  .main { flex: 1; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 12px; min-height: 0; }
+  .pane { border: 1px solid var(--line); background: var(--panel); padding: 16px 20px; overflow: auto; }
+  .textpane .scene-title { color: var(--muted); font-size: .85em; letter-spacing: .05em; margin-bottom: 12px; }
+  .scene-text { white-space: pre-wrap; }
+  .side { display: grid; grid-template-rows: minmax(160px, 38%) minmax(0, 1fr); gap: 12px; min-height: 0; }
+  .portrait { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 10px; }
+  .portrait .pic { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+  .portrait .pic svg, .portrait .pic img { max-height: 100%; max-width: 100%; height: 100%; }
+  .portrait .pname { font-size: .9em; }
+  .portrait .pdesc { font-size: .72em; color: var(--muted); }
+  .interact .menu { margin: 0; }
+  .interact .menu button { padding: 8px 0; }
+
+  @media (max-width: 760px) {
+    .game { height: auto; }
+    .topbar { justify-content: space-between; }
+    .vitals { order: 5; flex-basis: 100%; }
+    .main { grid-template-columns: 1fr; }
+    .side { display: contents; }
+    .portrait { order: -1; height: 180px; }
+    .interact { min-height: 240px; }
+  }
+
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .modal { background: var(--bg); border: 1px solid var(--line); padding: 20px 26px; width: 100%; max-width: 360px; }
 
   .errors { color: var(--danger); border: 1px solid var(--danger); padding: 10px 14px; margin-top: 24px; font-size: .85em; }
   .errors ul { margin: 6px 0 0; padding-left: 18px; }
   .map { white-space: pre-wrap; font-family: "Courier New", monospace; font-size: .8em; line-height: 1.5; }
 
   .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--bg);
-    border: 1px solid var(--line); padding: 8px 16px; display: none; }
+    border: 1px solid var(--line); padding: 8px 16px; display: none; z-index: 10; }
   .toast.error { color: var(--danger); }
   .toast.show { display: block; }
   .hidden { display: none !important; }
 </style>
 </head>
 <body>
+<!-- Desenho do coração com cauda de dinossauro (reutilizado em cada coração) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="heart-shape">
+      <path d="M15 21.5 C8.5 16.5 5.5 13 5.5 9.3 A4.6 4.6 0 0 1 15 7 A4.6 4.6 0 0 1 24.5 9.3 C24.5 13 21.5 16.5 15 21.5 Z"/>
+      <path d="M8.6 14.6 C6.4 18.4 3.6 20.6 0.6 20.2 C2.4 22.6 7 23.6 11.6 18.4 Z"/>
+    </g>
+    <path id="heart-spikes" d="M5.9 17.9 L5.6 15.2 L7.6 16.4 Z M3.3 19.7 L2.3 17.6 L4.8 18.9 Z"/>
+    <clipPath id="half-clip"><rect x="0" y="0" width="15" height="28"/></clipPath>
+  </defs>
+</svg>
+
 <div id="app">
 
   <!-- ============ TELA INICIAL ============ -->
@@ -215,7 +333,7 @@
     </label>
     <ul class="menu">
       <li><button data-action="open-map">Mapa de cenas (para quem escreve o roteiro)</button></li>
-      <li><button data-action="back-title">Voltar</button></li>
+      <li><button data-action="close-settings">Voltar</button></li>
     </ul>
   </section>
 
@@ -224,7 +342,7 @@
     <h2>Mapa de cenas</h2>
     <p class="muted">Cada cena e para onde suas opções levam. Opções com condição aparecem com [se ...].</p>
     <div class="map" id="map-text"></div>
-    <ul class="menu"><li><button data-action="open-settings">Voltar</button></li></ul>
+    <ul class="menu"><li><button data-action="open-settings-keep">Voltar</button></li></ul>
   </section>
 
   <!-- ============ CARTA DE ADMISSÃO ============ -->
@@ -264,19 +382,50 @@
     </ul>
   </section>
 
-  <!-- ============ CENA ============ -->
+  <!-- ============ TELA DE JOGO ============ -->
   <section class="screen" id="screen-scene">
-    <div class="statusbar">
-      <span id="status-char"></span>
-      <span><button data-action="export-save">Salvar</button><button data-action="back-title">Menu</button></span>
+    <div class="game">
+      <header class="topbar">
+        <div class="logo">TERRARIUM</div>
+        <div class="vitals">
+          <div class="hearts" id="hearts" role="img"></div>
+          <div class="mini" id="mini-stats"></div>
+        </div>
+        <div class="cond"><span class="lbl">Condição</span><span id="cond-val"></span></div>
+        <div class="clock"><span class="lbl" id="day-val"></span><span class="val" id="time-val"></span></div>
+        <div class="tbtns">
+          <button class="tbtn" data-action="open-options">Opções</button>
+          <button class="tbtn" data-action="export-save">Salvar</button>
+        </div>
+      </header>
+      <div class="main">
+        <article class="pane textpane">
+          <div class="scene-title" id="scene-title"></div>
+          <div class="scene-text" id="scene-text"></div>
+        </article>
+        <div class="side">
+          <div class="pane portrait" id="portrait"></div>
+          <div class="pane interact" id="interact">
+            <ul class="menu" id="scene-choices"></ul>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="stats" id="scene-stats"></div>
-    <hr>
-    <h2 id="scene-title"></h2>
-    <div class="scene-text" id="scene-text"></div>
-    <ul class="menu" id="scene-choices"></ul>
   </section>
 
+</div>
+
+<!-- ============ MENU DE OPÇÕES (durante o jogo) ============ -->
+<div class="overlay hidden" id="options">
+  <div class="modal" role="dialog" aria-label="Opções">
+    <h2>Opções</h2>
+    <ul class="menu">
+      <li><button data-action="close-options">Continuar</button></li>
+      <li><button data-action="open-settings">Configurações</button></li>
+      <li><button data-action="export-save">Salvar</button></li>
+      <li><button data-action="back-title">Sair para o menu principal</button></li>
+    </ul>
+  </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -287,9 +436,9 @@
  * LEITURA E VALIDAÇÃO DO ROTEIRO
  * ========================================================= */
 const STAT_KEYS = ["vida", "estamina", "forca", "agilidade"];
-const STAT_NAMES = { vida: "Vida", estamina: "Estamina", forca: "Força", agilidade: "Agilidade" };
-const COND_KEYS = ["visitou", "nao_visitou", "marcas", "sem_marcas", "aptidao", "especie", "status"];
-const EFFECT_KEYS = [...STAT_KEYS, "marcar", "desmarcar"];
+const COND_KEYS = ["visitou", "nao_visitou", "marcas", "sem_marcas", "aptidao", "especie", "status", "estado", "sem_estado"];
+const EFFECT_KEYS = [...STAT_KEYS, "marcar", "desmarcar", "aplicar_estado", "remover_estado", "tempo", "proximo_dia"];
+const HOUR_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
 
 const errors = [];
 let R;
@@ -297,34 +446,46 @@ try {
   R = JSON.parse(document.getElementById("roteiro").textContent);
 } catch (e) {
   errors.push("O JSON do roteiro tem um erro de sintaxe: " + e.message);
-  R = { cena_inicial: "", status_iniciais: {}, especies: [], aptidoes: [], cenas: {} };
+  R = {};
 }
 R.cenas = R.cenas || {};
 R.especies = R.especies || [];
 R.aptidoes = R.aptidoes || [];
-R.status_iniciais = Object.assign({ vida: 100, estamina: 100, forca: 5, agilidade: 5 }, R.status_iniciais);
+R.estados = R.estados || [];
+R.personagens = R.personagens || {};
+R.dia_inicial = Number(R.dia_inicial) || 1;
+R.hora_inicial = R.hora_inicial || "08:00";
+R.status_iniciais = Object.assign({ vida: 5, estamina: 100, forca: 5, agilidade: 5 }, R.status_iniciais);
 
 function validate() {
   const has = (id) => Object.prototype.hasOwnProperty.call(R.cenas, id);
   if (!has(R.cena_inicial)) errors.push(`"cena_inicial" aponta para "${R.cena_inicial}", que não existe.`);
   if (R.cena_sem_vida && !has(R.cena_sem_vida)) errors.push(`"cena_sem_vida" aponta para "${R.cena_sem_vida}", que não existe.`);
+  if (!HOUR_RE.test(R.hora_inicial)) errors.push(`"hora_inicial" precisa ser no formato "HH:MM".`);
   if (!R.especies.length) errors.push("Nenhuma espécie definida.");
   if (!R.aptidoes.length) errors.push("Nenhuma aptidão definida.");
-  const aptIds = R.aptidoes.map((a) => a.id), spIds = R.especies.map((s) => s.id);
+  const aptIds = R.aptidoes.map((a) => a.id), spIds = R.especies.map((s) => s.id), stIds = R.estados.map((s) => s.id);
+  for (const [id, p] of Object.entries(R.personagens)) {
+    if (p.imagem && !/^data:image\//.test(p.imagem)) errors.push(`Personagem "${id}": "imagem" precisa começar com "data:image/".`);
+  }
   for (const [id, cena] of Object.entries(R.cenas)) {
     if (typeof cena.texto !== "string") errors.push(`Cena "${id}": falta o "texto".`);
+    if (cena.personagem && !R.personagens[cena.personagem]) errors.push(`Cena "${id}": personagem "${cena.personagem}" não existe.`);
     if (!Array.isArray(cena.opcoes)) { errors.push(`Cena "${id}": "opcoes" precisa ser uma lista [ ].`); cena.opcoes = []; continue; }
     cena.opcoes.forEach((op, i) => {
       const where = `Cena "${id}", opção ${i + 1}`;
       if (!op.texto) errors.push(`${where}: falta o "texto".`);
       if (!has(op.vai_para)) errors.push(`${where}: "vai_para" aponta para "${op.vai_para}", que não existe.`);
-      const c = op.condicao || {};
+      const c = op.condicao || {}, ef = op.efeitos || {};
       for (const k of Object.keys(c)) if (!COND_KEYS.includes(k)) errors.push(`${where}: condição desconhecida "${k}".`);
       for (const k of ["visitou", "nao_visitou"]) for (const s of c[k] || []) if (!has(s)) errors.push(`${where}: "${k}" cita a cena "${s}", que não existe.`);
       for (const a of c.aptidao || []) if (!aptIds.includes(a)) errors.push(`${where}: aptidão "${a}" não existe.`);
       for (const s of c.especie || []) if (!spIds.includes(s)) errors.push(`${where}: espécie "${s}" não existe.`);
       for (const k of Object.keys(c.status || {})) if (!STAT_KEYS.includes(k)) errors.push(`${where}: status "${k}" não existe.`);
-      for (const k of Object.keys(op.efeitos || {})) if (!EFFECT_KEYS.includes(k)) errors.push(`${where}: efeito desconhecido "${k}".`);
+      for (const k of Object.keys(ef)) if (!EFFECT_KEYS.includes(k)) errors.push(`${where}: efeito desconhecido "${k}".`);
+      for (const s of [...(c.estado || []), ...(c.sem_estado || []), ...(ef.aplicar_estado || []), ...(ef.remover_estado || [])])
+        if (!stIds.includes(s)) errors.push(`${where}: estado "${s}" não existe na lista "estados".`);
+      if (ef.proximo_dia && !HOUR_RE.test(ef.proximo_dia)) errors.push(`${where}: "proximo_dia" precisa ser uma hora "HH:MM".`);
     });
   }
 }
@@ -333,11 +494,16 @@ validate();
 /* =========================================================
  * ESTADO E CONFIGURAÇÕES
  * ========================================================= */
-const SAVE_VERSION = 2;
+const SAVE_VERSION = 3;
 let state = newState();
 function newState() {
-  return { character: { name: "", species: null, aptitude: null }, stats: {}, max: {}, scene: R.cena_inicial, visited: [], flags: [] };
+  return {
+    character: { name: "", species: null, aptitude: null }, stats: {}, max: {},
+    scene: R.cena_inicial, visited: [], flags: [], conditions: [],
+    day: R.dia_inicial, minutes: toMinutes(R.hora_inicial)
+  };
 }
+function toMinutes(hhmm) { const [h, m] = String(hhmm).split(":").map(Number); return (h * 60 + m) || 0; }
 
 const SETTINGS_KEY = "terrarium.settings";
 const settings = Object.assign({ theme: "dark", font: "18", speed: "25" }, loadSettings());
@@ -355,8 +521,11 @@ function applySettings() {
  * UTILITÁRIOS
  * ========================================================= */
 function $(id) { return document.getElementById(id); }
+let currentScreen = "screen-title", settingsReturn = "screen-title";
 function show(screenId) {
+  currentScreen = screenId;
   document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("active", s.id === screenId));
+  document.body.classList.toggle("ingame", screenId === "screen-scene");
   window.scrollTo(0, 0);
 }
 let toastTimer;
@@ -376,9 +545,15 @@ function fillText(str) {
     .replaceAll("{especie}", byId(R.especies, c.species)?.nome ?? "")
     .replaceAll("{aptidao}", (byId(R.aptidoes, c.aptitude)?.nome ?? "").toLowerCase());
 }
+const SVG_NS = "http://www.w3.org/2000/svg";
+function svgEl(tag, attrs) {
+  const el = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, v);
+  return el;
+}
 
 /* =========================================================
- * STATUS
+ * STATUS, ESTADOS E TEMPO
  * ========================================================= */
 function startingStats(aptitudeId) {
   const s = Object.assign({}, R.status_iniciais);
@@ -386,28 +561,97 @@ function startingStats(aptitudeId) {
   for (const k of STAT_KEYS) s[k] = (Number(s[k]) || 0) + (Number(bonus[k]) || 0);
   return s;
 }
-function renderStats(el, stats, max) {
-  el.textContent = "";
-  STAT_KEYS.forEach((k, i) => {
-    const v = stats[k];
-    const isBar = k === "vida" || k === "estamina";
-    if (i) el.append(" · ");
-    const span = document.createElement("span");
-    span.textContent = `${STAT_NAMES[k]} ${v}${isBar ? "/" + max[k] : ""}`;
-    if (isBar && v <= max[k] * 0.25) span.className = "low";
-    el.append(span);
-  });
-}
 function applyEffects(ef) {
   if (!ef) return;
   for (const k of STAT_KEYS) {
     if (ef[k] === undefined) continue;
     let v = state.stats[k] + Number(ef[k]);
+    if (k === "vida") v = Math.round(v * 2) / 2;
     if (k === "vida" || k === "estamina") v = Math.min(v, state.max[k]);
     state.stats[k] = Math.max(0, v);
   }
   for (const f of ef.marcar || []) if (!state.flags.includes(f)) state.flags.push(f);
   state.flags = state.flags.filter((f) => !(ef.desmarcar || []).includes(f));
+  for (const s of ef.aplicar_estado || []) if (!state.conditions.includes(s)) state.conditions.push(s);
+  state.conditions = state.conditions.filter((s) => !(ef.remover_estado || []).includes(s));
+  if (ef.tempo) {
+    const total = state.minutes + Number(ef.tempo);
+    state.day += Math.floor(total / 1440);
+    state.minutes = ((total % 1440) + 1440) % 1440;
+  }
+  if (ef.proximo_dia) { state.day += 1; state.minutes = toMinutes(ef.proximo_dia); }
+}
+
+function heartSvg(kind) {
+  const svg = svgEl("svg", { viewBox: "0 0 28 28" });
+  const empty = svgEl("g", { fill: "var(--heart-empty)" });
+  empty.append(svgEl("use", { href: "#heart-shape" }), svgEl("use", { href: "#heart-spikes" }));
+  svg.append(empty);
+  if (kind !== "empty") {
+    const full = svgEl("g", { fill: "var(--heart)" });
+    if (kind === "half") full.setAttribute("clip-path", "url(#half-clip)");
+    full.append(svgEl("use", { href: "#heart-shape" }), svgEl("use", { href: "#heart-spikes" }));
+    svg.append(full);
+  }
+  return svg;
+}
+function renderHud() {
+  const s = state.stats, max = state.max;
+  const box = $("hearts");
+  box.textContent = "";
+  for (let i = 0; i < Math.ceil(max.vida); i++) {
+    box.append(heartSvg(s.vida >= i + 1 ? "full" : s.vida >= i + 0.5 ? "half" : "empty"));
+  }
+  box.setAttribute("aria-label", `Vida ${s.vida} de ${max.vida}`);
+  $("mini-stats").textContent = `Estamina ${s.estamina}/${max.estamina} · Força ${s.forca} · Agilidade ${s.agilidade}`;
+  const cond = $("cond-val");
+  cond.textContent = "";
+  if (!state.conditions.length) cond.textContent = "Normal";
+  else {
+    const span = document.createElement("span");
+    span.className = "bad";
+    span.textContent = state.conditions.map((id) => byId(R.estados, id)?.nome ?? id).join(", ");
+    cond.append(span);
+  }
+  $("day-val").textContent = `Dia ${state.day}`;
+  const h = Math.floor(state.minutes / 60), m = state.minutes % 60;
+  $("time-val").textContent = `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+}
+
+/* Retrato provisório: silhueta de dinossauro na cor do personagem.
+ * Se o personagem tiver "imagem" (data:image/...), ela é usada no lugar. */
+function renderPortrait(personId) {
+  const box = $("portrait");
+  box.textContent = "";
+  const p = personId && R.personagens[personId];
+  if (!p) {
+    const em = document.createElement("span");
+    em.className = "muted";
+    em.style.fontSize = ".8em";
+    em.textContent = "Ninguém por perto.";
+    box.append(em);
+    return;
+  }
+  const pic = document.createElement("div");
+  pic.className = "pic";
+  if (p.imagem) {
+    const img = document.createElement("img");
+    img.src = p.imagem; img.alt = p.nome || personId;
+    pic.append(img);
+  } else {
+    const svg = svgEl("svg", { viewBox: "0 0 120 100", fill: p.cor || "#888" });
+    svg.append(
+      svgEl("path", { d: "M18 78 C14 58 30 44 52 44 C66 44 74 36 76 24 C78 14 86 10 96 12 C106 14 110 22 106 28 C102 33 94 32 90 34 C88 46 84 60 72 70 C60 80 36 84 18 78 Z" }),
+      svgEl("path", { d: "M18 78 C8 76 2 70 2 66 C10 70 16 70 22 68 Z" }),
+      svgEl("rect", { x: 34, y: 74, width: 9, height: 18, rx: 3 }),
+      svgEl("rect", { x: 58, y: 70, width: 9, height: 22, rx: 3 }),
+      svgEl("circle", { cx: 98, cy: 19, r: 2.2, fill: "var(--panel)" })
+    );
+    pic.append(svg);
+  }
+  const name = document.createElement("div"); name.className = "pname"; name.textContent = p.nome || personId;
+  box.append(pic, name);
+  if (p.descricao) { const d = document.createElement("div"); d.className = "pdesc"; d.textContent = p.descricao; box.append(d); }
 }
 
 /* =========================================================
@@ -420,6 +664,8 @@ function meets(c) {
   if ((c.nao_visitou || []).some((s) => st.visited.includes(s))) return false;
   if ((c.marcas || []).some((f) => !st.flags.includes(f))) return false;
   if ((c.sem_marcas || []).some((f) => st.flags.includes(f))) return false;
+  if ((c.estado || []).some((s) => !st.conditions.includes(s))) return false;
+  if ((c.sem_estado || []).some((s) => st.conditions.includes(s))) return false;
   if (c.aptidao && !c.aptidao.includes(st.character.aptitude)) return false;
   if (c.especie && !c.especie.includes(st.character.species)) return false;
   for (const [k, min] of Object.entries(c.status || {})) if ((st.stats[k] ?? 0) < Number(min)) return false;
@@ -451,7 +697,7 @@ function updateCreate() {
   const c = state.character;
   c.name = $("char-name").value.trim();
   const s = startingStats(c.aptitude);
-  renderStats($("create-stats"), s, s);
+  $("create-stats").textContent = `Vida ${s.vida} corações · Estamina ${s.estamina} · Força ${s.forca} · Agilidade ${s.agilidade}`;
   const ready = c.name && c.species && c.aptitude && !errors.length;
   $("btn-start").disabled = !ready;
   $("char-summary").textContent = errors.length ? "O roteiro tem erros. Veja a tela inicial."
@@ -466,10 +712,11 @@ function openLetter() {
 }
 function startGame() {
   const s = startingStats(state.character.aptitude);
+  const c = state.character;
+  state = newState();
+  state.character = c;
   state.stats = s;
   state.max = { vida: s.vida, estamina: s.estamina };
-  state.visited = [];
-  state.flags = [];
   goTo(R.cena_inicial);
 }
 
@@ -500,9 +747,8 @@ function goTo(sceneId) {
   if (!scene) { toast("Cena não encontrada: " + sceneId, true); return; }
   state.scene = sceneId;
   if (!state.visited.includes(sceneId)) state.visited.push(sceneId);
-  const c = state.character;
-  $("status-char").textContent = `${c.name} · ${byId(R.especies, c.species)?.nome} · ${byId(R.aptidoes, c.aptitude)?.nome}`;
-  renderStats($("scene-stats"), state.stats, state.max);
+  renderHud();
+  renderPortrait(scene.personagem);
   $("scene-title").textContent = fillText(scene.titulo);
   typeText($("scene-text"), fillText(scene.texto));
   const box = $("scene-choices");
@@ -519,12 +765,13 @@ function goTo(sceneId) {
   if (!available.length) {
     const li = document.createElement("li");
     const b = document.createElement("button");
-    b.textContent = "Voltar ao menu";
+    b.textContent = "Voltar ao menu principal";
     b.dataset.action = "back-title";
     li.appendChild(b);
     box.appendChild(li);
   }
   show("screen-scene");
+  $("scene-text").parentElement.scrollTop = 0;
 }
 
 /* =========================================================
@@ -537,6 +784,8 @@ function condText(c) {
   if (c.nao_visitou) parts.push("não visitou " + c.nao_visitou.join(", "));
   if (c.marcas) parts.push("tem " + c.marcas.join(", "));
   if (c.sem_marcas) parts.push("sem " + c.sem_marcas.join(", "));
+  if (c.estado) parts.push("está " + c.estado.join(", "));
+  if (c.sem_estado) parts.push("não está " + c.sem_estado.join(", "));
   if (c.aptidao) parts.push("aptidão " + c.aptidao.join("/"));
   if (c.especie) parts.push("espécie " + c.especie.join("/"));
   for (const [k, v] of Object.entries(c.status || {})) parts.push(`${k} ≥ ${v}`);
@@ -584,7 +833,8 @@ function validSave(data) {
     && typeof s.scene === "string" && Object.prototype.hasOwnProperty.call(R.cenas, s.scene)
     && s.stats && STAT_KEYS.every((k) => Number.isFinite(s.stats[k]))
     && s.max && Number.isFinite(s.max.vida) && Number.isFinite(s.max.estamina)
-    && isStrList(s.visited) && isStrList(s.flags);
+    && isStrList(s.visited) && isStrList(s.flags) && isStrList(s.conditions)
+    && Number.isInteger(s.day) && Number.isInteger(s.minutes) && s.minutes >= 0 && s.minutes < 1440;
 }
 function importSave(file) {
   const reader = new FileReader();
@@ -597,7 +847,9 @@ function importSave(file) {
       character: { name: s.character.name, species: s.character.species, aptitude: s.character.aptitude },
       stats: Object.fromEntries(STAT_KEYS.map((k) => [k, s.stats[k]])),
       max: { vida: s.max.vida, estamina: s.max.estamina },
-      scene: s.scene, visited: s.visited.slice(), flags: s.flags.slice()
+      scene: s.scene, visited: s.visited.slice(), flags: s.flags.slice(),
+      conditions: s.conditions.filter((id) => byId(R.estados, id)),
+      day: s.day, minutes: s.minutes
     };
     toast(`Bem-vindo de volta, ${state.character.name}.`);
     goTo(s.scene);
@@ -608,20 +860,29 @@ function importSave(file) {
 /* =========================================================
  * EVENTOS
  * ========================================================= */
+const closeOptions = () => $("options").classList.add("hidden");
 const actions = {
   "new-game": openLetter,
   "open-letter": () => show("screen-letter"),
   "open-form": () => show("screen-create"),
   "import-save": () => $("import-file").click(),
-  "open-settings": () => show("screen-settings"),
+  "open-settings": () => { settingsReturn = currentScreen; closeOptions(); show("screen-settings"); },
+  "open-settings-keep": () => show("screen-settings"),
+  "close-settings": () => show(settingsReturn),
   "open-map": renderMap,
-  "back-title": () => { clearInterval(typingTimer); show("screen-title"); },
+  "open-options": () => $("options").classList.remove("hidden"),
+  "close-options": closeOptions,
+  "back-title": () => { clearInterval(typingTimer); closeOptions(); show("screen-title"); },
   "start-game": startGame,
-  "export-save": exportSave
+  "export-save": () => { closeOptions(); exportSave(); }
 };
 document.addEventListener("click", (e) => {
   const el = e.target.closest("[data-action]");
   if (el && !el.disabled && actions[el.dataset.action]) actions[el.dataset.action]();
+  else if (e.target.id === "options") closeOptions();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && currentScreen === "screen-scene") $("options").classList.toggle("hidden");
 });
 $("import-file").addEventListener("change", (e) => {
   const f = e.target.files[0];

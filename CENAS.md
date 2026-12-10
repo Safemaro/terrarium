@@ -14,11 +14,15 @@ Para ver o fluxograma do jogo, vá em **Configurações → Mapa de cenas**.
 
 ```json
 {
-  "cena_inicial": "recepcao",
+  "cena_inicial": "chegada",
   "cena_sem_vida": "desmaio",
-  "status_iniciais": { "vida": 100, "estamina": 100, "forca": 5, "agilidade": 5 },
+  "dia_inicial": 1,
+  "hora_inicial": "07:30",
+  "status_iniciais": { "vida": 5, "estamina": 100, "forca": 5, "agilidade": 5 },
   "especies": [ ... ],
   "aptidoes": [ ... ],
+  "estados": [ ... ],
+  "personagens": { ... },
   "cenas": { ... }
 }
 ```
@@ -27,9 +31,24 @@ Para ver o fluxograma do jogo, vá em **Configurações → Mapa de cenas**.
 |---|---|
 | `cena_inicial` | Cena que abre depois da ficha de admissão. |
 | `cena_sem_vida` | Cena para onde o jogador vai se a vida chegar a 0. Opcional. |
-| `status_iniciais` | Status de todo personagem novo. Vida e estamina iniciais também são o máximo. |
+| `dia_inicial`, `hora_inicial` | Dia e hora em que o jogo começa (hora no formato `"HH:MM"`). |
+| `status_iniciais` | Status de todo personagem novo. **Vida é em corações** (5 = cinco corações). Vida e estamina iniciais também são o máximo. |
 | `especies` | Lista de `{ "id", "nome" }`. |
 | `aptidoes` | Lista de `{ "id", "nome", "dica", "bonus" }`. O `bonus` soma aos status iniciais, ex.: `{ "forca": 3 }`. |
+| `estados` | Lista de `{ "id", "nome" }`: condições como Cansado ou Machucado, mostradas no campo "Condição" da barra. Sem estados, aparece "Normal". |
+| `personagens` | Quem aparece no quadro de retrato. Veja abaixo. |
+
+## Personagens
+
+```json
+"personagens": {
+  "ana": { "nome": "Dona Ana", "descricao": "Recepcionista, anquilossaura", "cor": "#b08968" }
+}
+```
+
+Enquanto não houver desenho, aparece uma silhueta de dinossauro na `cor` escolhida.
+Para usar um desenho, adicione `"imagem": "data:image/png;base64,..."`. Sites como
+"image to base64" convertem um PNG nesse texto, e assim o jogo continua sendo um arquivo só.
 
 ## Uma cena
 
@@ -48,6 +67,7 @@ Para ver o fluxograma do jogo, vá em **Configurações → Mapa de cenas**.
 
 - O nome antes dos dois-pontos (`"corredores"`) é o **id** da cena. Use letras minúsculas,
   sem espaço e sem acento, e use esse id no `vai_para` de outras cenas.
+- `personagem` (opcional) é o id de quem aparece no quadro de retrato nessa cena.
 - `texto` aceita `{nome}`, `{especie}` e `{aptidao}`, e `\n` para quebrar linha.
   Aspas dentro do texto são escritas como `\"`.
 - `opcoes` é a lista de escolhas. Uma cena com `"opcoes": []` é um **fim**: aparece só
@@ -70,6 +90,8 @@ Para ver o fluxograma do jogo, vá em **Configurações → Mapa de cenas**.
 | `nao_visitou` | `["corredores"]` | Ainda não passou por nenhuma dessas cenas. |
 | `marcas` | `["tem_chave"]` | Tem todas essas marcas. |
 | `sem_marcas` | `["tem_chave"]` | Não tem nenhuma dessas marcas. |
+| `estado` | `["machucado"]` | Está com todos esses estados. |
+| `sem_estado` | `["cansado"]` | Não está com nenhum desses estados. |
 | `aptidao` | `["agilidade", "flexibilidade"]` | A aptidão é uma dessas. |
 | `especie` | `["velociraptor"]` | A espécie é uma dessas. |
 | `status` | `{ "forca": 7 }` | O status é **pelo menos** esse valor. |
@@ -80,7 +102,12 @@ Pode combinar várias: `"condicao": { "visitou": ["deposito"], "status": { "esta
 
 | Efeito | Exemplo | Significa |
 |---|---|---|
-| `vida`, `estamina`, `forca`, `agilidade` | `{ "estamina": -10, "forca": 1 }` | Soma (ou subtrai) do status. Vida e estamina não passam do máximo nem ficam abaixo de 0. |
+| `vida` | `{ "vida": -0.5 }` | Tira ou dá corações. Use `0.5` para meio coração. |
+| `estamina`, `forca`, `agilidade` | `{ "estamina": -10, "forca": 1 }` | Soma (ou subtrai) do status. Vida e estamina não passam do máximo nem ficam abaixo de 0. |
+| `aplicar_estado` | `["cansado"]` | Coloca estados (aparecem em "Condição"). |
+| `remover_estado` | `["cansado"]` | Tira estados. |
+| `tempo` | `{ "tempo": 30 }` | Avança o relógio em minutos. Passando da meia-noite, muda o dia. |
+| `proximo_dia` | `{ "proximo_dia": "06:30" }` | Pula para o dia seguinte, nesse horário (ex.: dormir). |
 | `marcar` | `["tem_chave"]` | Dá marcas ao jogador. Marcas são livres: invente o nome que quiser. |
 | `desmarcar` | `["tem_chave"]` | Remove marcas. |
 
