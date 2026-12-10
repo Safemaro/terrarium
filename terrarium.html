@@ -61,11 +61,13 @@
       "power": 1,
       "rest_heal": 12,
       "arrows": 6,
-      "moves": { "crush": 3, "shake": 3, "rest": 1, "massage": 2, "blame": 1 },
+      "moves": { "crush": 3, "squeeze": 3, "shake": 2, "rest": 2, "massage": 2, "blame": 1, "distracted": 2 },
       "lines": {
-        "crush": "Mara squeezes down hard around you.",
+        "crush": "Mara clenches down hard around you.",
+        "squeeze": "Mara presses on her belly, squeezing you from all sides.",
+        "distracted": "Mara gets distracted by a butterfly.",
         "shake": "Mara hops in place, tossing you around inside.",
-        "rest": "Mara pats her belly and settles down for a moment.",
+        "rest": "Mara gulps, pulling you deeper.",
         "massage": "Mara hums and rubs her belly. It's oddly soothing.",
         "blame": "\"This is YOUR fault for walking past me!\" Mara snaps."
       }
@@ -529,7 +531,7 @@
 const STAT_KEYS = ["hearts", "stamina", "strength", "agility"];
 const IF_KEYS = ["visited", "not_visited", "flags", "no_flags", "aptitude", "species", "stats", "condition", "no_condition"];
 const EFFECT_KEYS = [...STAT_KEYS, "set_flag", "clear_flag", "add_condition", "remove_condition", "time", "next_day"];
-const MOVES = ["crush", "shake", "rest", "massage", "blame"];
+const MOVES = ["crush", "squeeze", "shake", "rest", "massage", "blame", "distracted"];
 const HOUR_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
 
 const errors = [];
@@ -965,7 +967,7 @@ function renderChoices(scene) {
  * The time window depends on the difficulty setting and on Agility,
  * and shrinks when you are Exhausted.
  * ========================================================= */
-const ACTION_COST = { struggle: 20, care: 10, rest: 5, wait: 5 };
+const ACTION_COST = { struggle: 20, rage: 35, care: 10, rest: 5, wait: 5 };
 const DIFF = { easy: 950, normal: 680, hard: 470 };
 const RATINGS = [
   { name: "Perfect!", mult: 1.5, cls: "good" },
@@ -973,11 +975,15 @@ const RATINGS = [
   { name: "Weak", mult: 0.5, cls: "bad" },
   { name: "Miss", mult: 0, cls: "bad" }
 ];
-const MOVE_NAMES = { crush: "Crush", shake: "Shake", rest: "Rest", massage: "Massage", blame: "Blame" };
+const MOVE_NAMES = { crush: "Crush", squeeze: "Squeeze", shake: "Shake", rest: "Gulp", massage: "Massage", blame: "Blame", distracted: "Distracted" };
+const STAGES = ["Deep inside", "Pushing up", "Almost out"];
+const stageOf = (f) => STAGES[Math.min(2, Math.floor(3 * (f.maxGrip - f.grip) / f.maxGrip))];
 const DEFAULT_LINES = {
-  crush: "{enemy} squeezes down hard around you.",
+  crush: "{enemy} clenches down hard around you.",
+  squeeze: "{enemy} squeezes you from all sides.",
+  distracted: "{enemy} gets distracted.",
   shake: "{enemy} shakes you around.",
-  rest: "{enemy} relaxes for a moment.",
+  rest: "{enemy} gulps, pulling you deeper.",
   massage: "{enemy} rubs her belly. You start to feel sleepy.",
   blame: "{enemy} blames you for everything."
 };
@@ -987,10 +993,10 @@ let fight = null;
 function startStruggle(cfg) {
   const def = R.enemies[cfg.enemy];
   const grip = Number(def.grip) || 50;
-  fight = { cfg, def, grip, maxGrip: grip, angry: 0, drowsy: false, focus: false, revealed: false, plan: null, busy: false, mg: null };
+  fight = { cfg, def, grip, maxGrip: grip, angry: 0, drowsy: false, focus: false, opening: false, vuln: 0, revealed: false, plan: null, busy: false, mg: null };
   if (def.character) renderPortrait(def.character);
   fight.plan = pickMove();
-  addLog([{ text: `Struggle against ${def.name}! Bring her grip down to zero to escape.`, cls: "bad" }]);
+  addLog([{ text: `Struggle against ${def.name}! Push your way out before you run out of hearts.`, cls: "bad" }]);
   renderFight();
 }
 function stopStruggle() {
@@ -1015,15 +1021,17 @@ function renderFight() {
   box.textContent = "";
   const foe = el("div", "foe");
   const head = el("div", "foe-head");
-  head.append(el("span", "", f.def.name), el("span", "muted", `Grip ${f.grip}/${f.maxGrip}`));
+  head.append(el("span", "", `Escape: ${stageOf(f)}`), el("span", "muted", f.def.name));
   const bar = el("div", "bar"), fill = el("div");
-  fill.style.width = (100 * f.grip / f.maxGrip) + "%"; bar.append(fill);
+  fill.style.width = (100 * (f.maxGrip - f.grip) / f.maxGrip) + "%"; fill.style.background = "var(--accent)"; bar.append(fill);
   const sbar = el("div", "bar stam"), sfill = el("div");
   sfill.style.width = (100 * state.stats.stamina / state.max.stamina) + "%"; sbar.append(sfill);
   const tags = [];
   if (f.angry) tags.push(`She's Angry (${f.angry})`);
   if (f.drowsy) tags.push("You're Drowsy");
   if (f.focus) tags.push("You're Focused");
+  if (f.opening) tags.push("She's distracted: opening!");
+  if (f.vuln) tags.push(`Vulnerable ×${f.vuln}`);
   if (f.revealed) tags.push(`Her next move: ${MOVE_NAMES[f.plan]}`);
   foe.append(head, bar, el("div", "bar-lbl", `You: ${staminaState(state.stats.stamina, state.max.stamina)}`), sbar, el("div", "tags", tags.join(" · ")));
   box.append(foe);
@@ -1031,8 +1039,9 @@ function renderFight() {
   const ul = el("ul", "menu");
   const st = state.stats.stamina;
   const acts = [
-    ["struggle", "Struggle", "weakens her grip · heavy effort", st < ACTION_COST.struggle],
-    ["care", "Take Care", "brace yourself and block damage · some effort", st < ACTION_COST.care],
+    ["struggle", "Struggle", "push toward the exit · heavy effort", st < ACTION_COST.struggle],
+    ["rage", "Rage", "thrash with everything you have · huge effort, harder minigame", st < ACTION_COST.rage],
+    ["care", "Take Care", "brace: block damage, clear vulnerability · some effort", st < ACTION_COST.care],
     ["rest", "Rest", "catch your breath · light effort", false],
     ["wait", "Wait", "no minigame: see her next move, gain focus · light effort", st < ACTION_COST.wait]
   ];
@@ -1053,26 +1062,31 @@ async function playerAction(action) {
   let rating = null;
   if (action !== "wait") {
     const fatigue = staminaState(state.stats.stamina, state.max.stamina);
-    const pops = (Number(f.def.arrows) || 6) + (f.drowsy ? 2 : 0)
+    const pops = (Number(f.def.arrows) || 6) + (f.drowsy ? 2 : 0) + (action === "rage" ? 2 : 0)
       + (fatigue === "Tired" ? 1 : 0) + (fatigue === "Exhausted" || fatigue === "Spent" ? 2 : 0);
     const windowMs = (DIFF[settings.diff] + state.stats.agility * 12) * (fatigue === "Exhausted" || fatigue === "Spent" ? 0.8 : 1);
     rating = await runMinigame(pops, windowMs, action);
     if (fight !== f) return;
     f.drowsy = false;
   }
-  const mult = rating ? rating.mult * (f.focus ? 1.25 : 1) : 0;
+  const mult = rating ? rating.mult * (f.focus ? 1.25 : 1) * (f.opening ? 1.5 : 1) : 0;
   if (action !== "wait") f.focus = false;
+  f.opening = false;
   const name = f.def.name;
   const rt = rating ? [{ text: rating.name, cls: rating.cls }, " "] : [];
 
   let guard = 0;
   changeStat("stamina", -ACTION_COST[action]);
-  if (action === "struggle") {
-    const dmg = Math.round((6 + state.stats.strength * 1.5) * mult * (f.angry ? 1.5 : 1));
+  if (action === "struggle" || action === "rage") {
+    const dmg = Math.round((6 + state.stats.strength * 1.5) * mult * (f.angry ? 1.5 : 1) * (action === "rage" ? 1.8 : 1));
+    const before = stageOf(f);
     f.grip = Math.max(0, f.grip - dmg);
-    addLog(["You struggle. ", ...rt, dmg ? { text: `${name}'s grip −${dmg}.`, cls: "good" } : "It does nothing."]);
+    const moved = f.grip > 0 && stageOf(f) !== before ? ` You're ${stageOf(f).toLowerCase()}!` : "";
+    addLog([action === "rage" ? "You thrash wildly. " : "You struggle. ", ...rt,
+      dmg ? { text: `Escape +${dmg}.${moved}`, cls: "good" } : "It does nothing."]);
   } else if (action === "care") {
     guard = Math.min(1, mult * 0.66);
+    if (mult > 0) f.vuln = 0;
     const heal = rating.mult >= 1.5;
     if (heal) changeStat("hearts", 0.5);
     addLog(["You curl up and brace yourself. ", ...rt,
@@ -1109,14 +1123,22 @@ function enemyMove(move, guard) {
   const power = Number(def.power) || 1;
   const rage = f.angry ? 1.5 : 1;
   const hit = (base) => {
-    const dmg = halfRound(base * rage * (1 - guard));
-    if (dmg > 0) changeStat("hearts", -dmg);
+    const dmg = halfRound(base * rage * (1 + 0.2 * f.vuln) * (1 - guard));
+    if (dmg > 0) { changeStat("hearts", -dmg); f.vuln = Math.min(5, f.vuln + 1); }
     return dmg;
   };
   const hearts = (d) => `−${d} heart${d === 1 ? "" : "s"}`;
   if (move === "crush") {
     const d = hit(power);
     addLog([line, d ? { text: hearts(d) + ".", cls: "bad" } : { text: "You're unharmed.", cls: "good" }]);
+  } else if (move === "squeeze") {
+    const d = hit(power * 0.5);
+    f.vuln = Math.min(5, f.vuln + 1);
+    changeStat("stamina", -5);
+    addLog([line, { text: `${d ? hearts(d) + ", " : ""}you're more vulnerable.`, cls: "bad" }]);
+  } else if (move === "distracted") {
+    f.opening = true;
+    addLog([line, { text: "Opening! Your next action is 50% stronger.", cls: "good" }]);
   } else if (move === "shake") {
     const d = hit(power * 0.5);
     changeStat("stamina", -15);
@@ -1124,7 +1146,7 @@ function enemyMove(move, guard) {
   } else if (move === "rest") {
     const heal = Number(def.rest_heal) || 10;
     f.grip = Math.min(f.maxGrip, f.grip + heal);
-    addLog([line, { text: `Grip +${heal}.`, cls: "bad" }]);
+    addLog([line, { text: `Escape −${heal}.`, cls: "bad" }]);
   } else if (move === "massage") {
     f.drowsy = true;
     addLog([line, { text: "You're Drowsy: the next minigame is longer.", cls: "bad" }]);
@@ -1163,7 +1185,7 @@ function runMinigame(count, windowMs, action) {
     const box = $("interact");
     box.textContent = "";
     const mg = el("div", "mg");
-    const label = { struggle: "Struggle", care: "Take Care", rest: "Rest" }[action];
+    const label = { struggle: "Struggle", rage: "Rage", care: "Take Care", rest: "Rest" }[action];
     const counter = el("div", "mg-count");
     mg.append(el("div", "mg-title", `${label}: hit each arrow as it lights up`), counter);
     const pad = el("div", "pad");

@@ -156,7 +156,7 @@ Uma cena com `struggle` não tem opções: ela mostra o texto e começa o combat
     "power": 1,
     "rest_heal": 12,
     "arrows": 4,
-    "moves": { "crush": 3, "shake": 3, "rest": 1, "massage": 2, "blame": 1 },
+    "moves": { "crush": 3, "squeeze": 3, "shake": 2, "rest": 2, "massage": 2, "blame": 1, "distracted": 2 },
     "lines": { "crush": "Mara squeezes down hard around you." }
   }
 }
@@ -164,12 +164,17 @@ Uma cena com `struggle` não tem opções: ela mostra o texto e começa o combat
 
 | Campo | O que é |
 |---|---|
-| `grip` | A "vida" do inimigo. O jogador escapa quando chega a 0. |
+| `grip` | Quanto falta para escapar. A barra "Escape" mostra o progresso em 3 estágios: Deep inside, Pushing up, Almost out. |
 | `power` | Dano do Crush, em corações. |
-| `rest_heal` | Quanto de grip ela recupera com Rest. |
+| `rest_heal` | Quanto de progresso o jogador perde quando ela engole de novo (Gulp). |
 | `arrows` | Quantas setas acendem no minigame contra ela (dificuldade). |
 | `moves` | Peso de cada golpe: quanto maior, mais ela usa. 0 = nunca. |
 | `lines` | Frase de cada golpe (opcional). Sem ela, usa uma frase padrão. |
+
+### Vulnerabilidade
+
+Cada golpe que acerta deixa o jogador mais vulnerável (+20% de dano recebido por nível, até 5).
+Take Care bem-sucedido zera a vulnerabilidade.
 
 ### Como um turno funciona
 
@@ -184,8 +189,9 @@ Exhausted dá +2 setas e deixa a janela 20% mais curta.
 
 | Ação | Efeito |
 |---|---|
-| **Struggle** | Tira grip: (6 + força × 1.5) × resultado. |
-| **Take Care** | Bloqueia parte do próximo golpe. Perfect bloqueia tudo e cura meio coração. |
+| **Struggle** | Avança a fuga: (6 + força × 1.5) × resultado. |
+| **Rage** | Custa 35. Avança 80% a mais, mas o minigame tem +2 setas. |
+| **Take Care** | Bloqueia parte do próximo golpe e zera a vulnerabilidade. Perfect bloqueia tudo e cura meio coração. |
 | **Rest** | Recupera 8 + 32 × resultado de estamina. |
 | **Wait** | Sem minigame. Mostra o próximo golpe dela e dá Focus (+25% na próxima ação). |
 
@@ -193,7 +199,9 @@ Exhausted dá +2 setas e deixa a janela 20% mais curta.
 |---|---|
 | **Crush** | Tira `power` corações. |
 | **Shake** | Tira metade do `power` e 15 de estamina. |
-| **Rest** | Recupera `rest_heal` de grip. |
+| **Squeeze** | Tira metade do `power` e deixa o jogador mais vulnerável. |
+| **Rest** (Gulp) | Puxa o jogador de volta: perde `rest_heal` de progresso. |
+| **Distracted** | Sem ataque: abre uma brecha (+50% na próxima ação). |
 | **Massage** | Deixa o jogador Drowsy: +2 setas no próximo minigame. |
 | **Blame** | Angry por 2 turnos: o dano dela sobe 50%, e o Struggle do jogador também. |
 
