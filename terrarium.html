@@ -2279,9 +2279,6 @@
     <label class="field"><span>Text size</span>
       <select id="set-font"><option value="16">Small</option><option value="18">Medium</option><option value="21">Large</option></select>
     </label>
-    <label class="field"><span>Text speed</span>
-      <select id="set-speed"><option value="0">Instant</option><option value="15">Fast</option><option value="35">Normal</option></select>
-    </label>
     <label class="field"><span>Arrow minigame difficulty</span>
       <select id="set-diff"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select>
     </label>
@@ -2492,7 +2489,7 @@ const SETTINGS_KEY = "terrarium.settings";
 const settings = Object.assign({ theme: "dark", font: "18", speed: "15", diff: "normal" }, loadSettings());
 function loadSettings() { try { return JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {}; } catch { return {}; } }
 function saveSettings() { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch { /* storage blocked */ } }
-const SETTING_FIELDS = [["set-theme", "theme"], ["set-font", "font"], ["set-speed", "speed"], ["set-diff", "diff"]];
+const SETTING_FIELDS = [["set-theme", "theme"], ["set-font", "font"], ["set-diff", "diff"]];
 function applySettings() {
   document.body.classList.toggle("light", settings.theme === "light");
   document.documentElement.style.setProperty("--font-size", settings.font + "px");
@@ -2737,17 +2734,10 @@ let typingTimer, typingDone = null;
 function finishTyping() { if (typingDone) typingDone(); }
 function scrollStory() { const p = $("textpane"); p.scrollTop = p.scrollHeight; }
 function typeInto(node, text) {
-  finishTyping();
-  const speed = Number(settings.speed);
-  if (!speed) { node.textContent = text; scrollStory(); return; }
-  let i = 0;
-  typingDone = () => { clearInterval(typingTimer); node.textContent = text; typingDone = null; scrollStory(); };
-  typingTimer = setInterval(() => {
-    i += 2;
-    node.textContent = text.slice(0, i);
-    scrollStory();
-    if (i >= text.length) typingDone();
-  }, speed);
+  // Text appears all at once. New text is scrolled into view from its first line.
+  node.textContent = text;
+  const pane = $("textpane");
+  pane.scrollTop = Math.max(0, node.offsetTop - pane.offsetTop - 12);
 }
 function addBlock(text, cls) {
   const b = el("div", "block" + (cls ? " " + cls : ""));
