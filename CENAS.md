@@ -119,6 +119,8 @@ num embate**: quem é ágil escapa mais.
 | `aptitude` | `["agility", "flexibility"]` | A aptidão é uma dessas. |
 | `species` | `["velociraptor"]` | A espécie é uma dessas. |
 | `stats` | `{ "strength": 7 }` | O status é **pelo menos** esse valor. |
+| `relationship` | `{ "lia": 6 }` | O relacionamento com ela é **pelo menos** esse valor. |
+| `relationship_below` | `{ "lia": 6 }` | O relacionamento com ela é **menor** que esse valor. |
 
 ### Efeitos
 
@@ -130,6 +132,17 @@ num embate**: quem é ágil escapa mais.
 | `add_condition` / `remove_condition` | `["tired"]` | Dá ou tira debuffs. |
 | `time` | `30` | Avança o relógio em minutos. |
 | `next_day` | `"06:30"` | Pula para o dia seguinte nesse horário. |
+| `relationship` | `{ "lia": 2, "vera": -1 }` | Aproxima (+) ou afasta (−) personagens. Aparece "Lia liked that." na tela. |
+
+## Relacionamentos e romance
+
+Cada personagem tem um valor de −10 a 10, mostrado em palavras em **Options → Relationships**:
+Hostile, Cold, Neutral (0–1), Friendly (2–4), Close (5–7), Devoted (8+).
+
+Para criar um romance, use uma cena que só aparece com relacionamento alto
+(`"if": { "relationship": { "lia": 6 } }`) e, na escolha de aceitar, marque
+`"set_flag": ["dating_lia"]`. A marca `dating_<id>` mostra "♥ dating" na tela de relações
+e pode ser usada como condição em cenas futuras (`"if": { "flags": ["dating_lia"] }`).
 
 ## Combate (struggle)
 

@@ -108,7 +108,7 @@
     },
     "lia": {
       "name": "Lia",
-      "description": "Maintenance Crew, pteranodon",
+      "description": "Maintenance Crew, pteranodon · romance",
       "color": "#6c8ebf"
     },
     "rex": {
@@ -118,12 +118,12 @@
     },
     "mara": {
       "name": "Mara",
-      "description": "Resident, allosaurus",
+      "description": "Resident, allosaurus · romance",
       "color": "#9b6b9e"
     },
     "vera": {
       "name": "Vera",
-      "description": "Maintenance Crew veteran, velociraptor",
+      "description": "Maintenance Crew veteran, velociraptor · romance",
       "color": "#7a9a5a"
     },
     "nell": {
@@ -135,6 +135,11 @@
       "name": "Pip",
       "description": "Visitor, age 9, human",
       "color": "#c9a227"
+    },
+    "ilsa": {
+      "name": "Dr. Ilsa",
+      "description": "Researcher, oviraptor",
+      "color": "#c07a9a"
     }
   },
   "enemies": {
@@ -275,6 +280,69 @@
           "\"You're not leaving already?\""
         ]
       }
+    },
+    "ilsa": {
+      "name": "Dr. Ilsa",
+      "character": "ilsa",
+      "grip": 80,
+      "power": 10,
+      "rest_heal": 10,
+      "arrows": 5,
+      "acid": 1,
+      "acid_growth": 1,
+      "moves": {
+        "crush": 1,
+        "squeeze": 2,
+        "shake": 3,
+        "rest": 1,
+        "massage": 2,
+        "blame": 2,
+        "distracted": 4
+      },
+      "lines": {
+        "crush": [
+          "\"Testing compression tolerance!\" Ilsa hugs her middle as hard as she can.",
+          "Ilsa flexes. \"Is this too much? Rate it one to ten!\""
+        ],
+        "squeeze": [
+          "Ilsa squeezes, muttering numbers under her breath.",
+          "\"Hold still, I'm measuring!\""
+        ],
+        "shake": [
+          "Ilsa paces the lab, talking excitedly. You bounce off every wall.",
+          "Ilsa does an excited little hop. Then another. Then several."
+        ],
+        "rest": [
+          "Ilsa swallows, fascinated. \"Oh! That's what it feels like!\"",
+          "Ilsa gulps and giggles."
+        ],
+        "massage": [
+          "Ilsa pats her belly. \"There, there, subject. Relax for science.\"",
+          "Ilsa hums the periodic table. It's weirdly calming."
+        ],
+        "blame": [
+          "\"You're ruining the control conditions!\"",
+          "\"This would be so much easier if you were a fern!\""
+        ],
+        "distracted": [
+          "Ilsa stops to scribble notes on her arm.",
+          "Ilsa gets distracted by a beaker bubbling over.",
+          "\"Gerald! Are you getting this?\" Ilsa turns to the fern."
+        ]
+      },
+      "reactions": {
+        "hurt": [
+          "\"Ooh! Fascinating! Ow!\"",
+          "\"Strong kick! Writing that down!\""
+        ],
+        "slip": [
+          "\"Inconclusive!\"",
+          "\"Try again, subject!\""
+        ],
+        "stage": [
+          "\"Wait, wait, I'm not done collecting!\""
+        ]
+      }
     }
   },
   "scenes": {
@@ -370,7 +438,10 @@
             "time": 5,
             "set_flag": [
               "knows_rule_one"
-            ]
+            ],
+            "relationship": {
+              "anna": 1
+            }
           }
         }
       ]
@@ -387,7 +458,10 @@
               "bruised"
             ],
             "time": 5,
-            "health": 10
+            "health": 10,
+            "relationship": {
+              "anna": 1
+            }
           }
         }
       ]
@@ -446,7 +520,10 @@
             "stamina": -10,
             "set_flag": [
               "heard_advice"
-            ]
+            ],
+            "relationship": {
+              "lia": 1
+            }
           }
         }
       ]
@@ -454,7 +531,7 @@
     "garden": {
       "title": "Garden path",
       "character": "mara",
-      "text": "The garden path winds downhill between flower beds the size of swimming pools. Bees as big as your fist drift lazily from bloom to bloom. Through the glass roof, the morning sun turns everything gold and green.\n\nHalfway down, you see her.\n\nAn allosaurus girl is lying in the grass right next to the path, sunbathing, arms folded behind her head. She's big, even for an allosaurus, with a lazy smile and a tail that thumps slowly against the ground.\n\nAs you pass, she opens one eye.\n\n\"Hey. New girl.\" The eye looks you up and down. \"You look... snackable.\"",
+      "text": "The garden path winds downhill between flower beds the size of swimming pools. Bees as big as your fist drift lazily from bloom to bloom. Through the glass roof, the morning sun turns everything gold and green.\n\nHalfway down, you see her.\n\nAn allosaurus girl is lying in the grass right next to the path, sunbathing, arms folded behind her head. She's big, even for an allosaurus, with a lazy smile and a tail that thumps slowly against the ground.\n\nAs you pass, she opens one eye.\n\n\"Hey. New girl.\" The eye looks you up and down. \"You look... snackable.\"\n\nShe stretches, slow and deliberate, like a cat in a sunbeam, and pats the grass beside her. \"Come sit. I don't bite.\" A pause. \"I swallow.\"",
       "options": [
         {
           "text": "\"Lia warned me about you, Mara.\"",
@@ -514,7 +591,7 @@
     "garden_spat": {
       "title": "Garden path",
       "character": "mara",
-      "text": "With one last shove, you feel Mara lurch. She gags, coughs, and the world turns upside down.\n\nYou land on the grass in a heap, soaked, blinking in the sunlight.\n\nMara sits there for a moment, rubbing her throat and glaring at you.\n\n\"Ugh. Fine. You win.\" She flops back down onto the grass. \"You're too much work anyway. Next time I'm eating a visitor. Visitors don't kick.\"\n\nShe closes her eyes. The conversation is clearly over.",
+      "text": "With one last shove, you feel Mara lurch. She gags, coughs, and the world turns upside down.\n\nYou land on the grass in a heap, soaked, blinking in the sunlight.\n\nMara sits there for a moment, rubbing her throat and glaring at you.\n\n\"Ugh. Fine. You win.\" She flops back down onto the grass. \"You're too much work anyway. Next time I'm eating a visitor. Visitors don't kick.\"\n\nShe closes her eyes. The conversation is clearly over.\n\nThen, without opening her eyes: \"...You've got a good kick, new girl. I'll remember that.\"",
       "options": [
         {
           "text": "Wipe yourself off and go to the observatory",
@@ -526,7 +603,10 @@
             "time": 15,
             "set_flag": [
               "beat_mara"
-            ]
+            ],
+            "relationship": {
+              "mara": 1
+            }
           }
         }
       ]
@@ -589,7 +669,12 @@
       "options": [
         {
           "text": "\"...Thanks?\"",
-          "goto": "end_preview"
+          "goto": "end_preview",
+          "effects": {
+            "relationship": {
+              "rex": 1
+            }
+          }
         }
       ]
     },
@@ -668,7 +753,10 @@
             "time": 20,
             "remove_condition": [
               "tired"
-            ]
+            ],
+            "relationship": {
+              "lia": 1
+            }
           }
         }
       ]
@@ -697,7 +785,10 @@
             "time": 20,
             "set_flag": [
               "heard_about_mara"
-            ]
+            ],
+            "relationship": {
+              "lia": 1
+            }
           }
         }
       ]
@@ -736,7 +827,10 @@
           "effects": {
             "set_flag": [
               "tooth_pin"
-            ]
+            ],
+            "relationship": {
+              "rex": 2
+            }
           }
         }
       ]
@@ -766,19 +860,30 @@
           "effects": {
             "set_flag": [
               "stood_up_to_vera"
-            ]
+            ],
+            "relationship": {
+              "vera": 2
+            }
           }
         },
         {
           "text": "\"Any tips, then?\"",
-          "goto": "day2_breakfast_tips"
+          "goto": "day2_breakfast_tips",
+          "effects": {
+            "relationship": {
+              "vera": 1
+            }
+          }
         },
         {
           "text": "Ignore her and eat your pancakes",
           "goto": "day2_tour",
           "effects": {
             "time": 30,
-            "stamina": 20
+            "stamina": 20,
+            "relationship": {
+              "vera": -1
+            }
           }
         }
       ]
@@ -840,7 +945,10 @@
           "effects": {
             "set_flag": [
               "radioed_vera"
-            ]
+            ],
+            "relationship": {
+              "vera": 1
+            }
           }
         }
       ]
@@ -906,7 +1014,10 @@
             "set_flag": [
               "saved_pip"
             ],
-            "time": 15
+            "time": 15,
+            "relationship": {
+              "vera": 1
+            }
           }
         }
       ]
@@ -936,7 +1047,11 @@
             "time": 90,
             "set_flag": [
               "vera_respect"
-            ]
+            ],
+            "relationship": {
+              "vera": 2,
+              "nell": 1
+            }
           }
         }
       ]
@@ -958,7 +1073,10 @@
             "time": 120,
             "set_flag": [
               "vera_respect"
-            ]
+            ],
+            "relationship": {
+              "vera": 1
+            }
           }
         }
       ]
@@ -972,7 +1090,10 @@
           "text": "Finish the tour",
           "goto": "day2_evening",
           "effects": {
-            "time": 90
+            "time": 90,
+            "relationship": {
+              "vera": 1
+            }
           }
         }
       ]
@@ -1002,7 +1123,10 @@
           "effects": {
             "set_flag": [
               "heard_rumor"
-            ]
+            ],
+            "relationship": {
+              "lia": 1
+            }
           }
         }
       ]
@@ -1010,7 +1134,956 @@
     "day2_anna": {
       "title": "The back porch",
       "character": "anna",
-      "text": "Anna sighs when she sees you coming, and for once she doesn't make a joke.\n\nShe unfolds the sticky note and shows it to you. Someone has written on it in neat block letters:\n\nTHE NURSERY. MIDNIGHT. COME ALONE.\n\n\"Found it stuck to the front desk this morning,\" she says. \"No name. The chief says to ignore it.\" She folds it again. \"I don't like ignoring things.\"\n\nOver her shoulder, the lanterns sway. Somewhere out in the dark, past the ferns, something big moves through the trees.\n\nTo be continued...",
+      "text": "Anna sighs when she sees you coming, and for once she doesn't make a joke.\n\nShe unfolds the sticky note and shows it to you. Someone has written on it in neat block letters:\n\nTHE NURSERY. MIDNIGHT. COME ALONE.\n\n\"Found it stuck to the front desk this morning,\" she says. \"No name. The chief says to ignore it.\" She folds it again. \"I don't like ignoring things.\"\n\nOver her shoulder, the lanterns sway. Somewhere out in the dark, past the ferns, something big moves through the trees.",
+      "options": [
+        {
+          "text": "\"I'll go. Alone, like it says.\"",
+          "goto": "nursery",
+          "effects": {
+            "time": 240,
+            "relationship": {
+              "anna": 1
+            }
+          }
+        },
+        {
+          "text": "Ask Lia to come with you",
+          "goto": "nursery_lia",
+          "if": {
+            "relationship": {
+              "lia": 3
+            }
+          },
+          "effects": {
+            "time": 240,
+            "relationship": {
+              "lia": 2
+            },
+            "set_flag": [
+              "lia_came"
+            ]
+          }
+        },
+        {
+          "text": "\"The chief said to ignore it. I'll go to bed.\"",
+          "goto": "day3_wake",
+          "effects": {
+            "next_day": "07:00",
+            "stamina": 100,
+            "relationship": {
+              "anna": -1
+            },
+            "remove_condition": [
+              "tired",
+              "slimy"
+            ]
+          }
+        }
+      ]
+    },
+    "nursery": {
+      "title": "The nursery – midnight",
+      "text": "The plant nursery is a long glasshouse at the edge of the city, full of seedlings in tidy rows. At night it's another world: moonlight through the fogged glass, the drip of sprinklers, the soft rustle of a thousand leaves.\n\nYou walk between the tomato vines, flashlight in hand, heart pounding.\n\n\"You came.\"\n\nThe voice comes from right behind you. Low, amused, very familiar. You turn, and your flashlight finds a pair of golden eyes, a lazy grin, and a lot of teeth.\n\nMara.\n\n\"Relax, new girl.\" She holds up both hands. \"I already ate. Mostly.\"",
+      "character": "mara",
+      "options": [
+        {
+          "text": "\"You wrote the note?\"",
+          "goto": "nursery_mara"
+        },
+        {
+          "text": "\"This is a trap, isn't it.\"",
+          "goto": "nursery_trap",
+          "effects": {
+            "relationship": {
+              "mara": -1
+            }
+          }
+        }
+      ]
+    },
+    "nursery_lia": {
+      "title": "The nursery – midnight",
+      "text": "You and Lia creep into the plant nursery a few minutes before midnight. Lia insists on walking behind you \"for tactical reasons.\"\n\nMoonlight through the fogged glass. The drip of sprinklers. Rows and rows of seedlings.\n\n\"This is so exciting,\" Lia whispers. \"This is like a mystery novel. Oh no. In mystery novels the sidekick always dies first.\"\n\n\"You came. And you brought a snack.\"\n\nGolden eyes in the dark between the tomato vines. Mara steps into the flashlight beam, grinning.\n\nLia makes a noise like a deflating balloon and hides behind you.",
+      "character": "mara",
+      "options": [
+        {
+          "text": "\"Lia's not a snack. Why did you call me here?\"",
+          "goto": "nursery_mara",
+          "effects": {
+            "relationship": {
+              "lia": 1
+            }
+          }
+        },
+        {
+          "text": "\"Be nice, Mara.\"",
+          "goto": "nursery_mara",
+          "effects": {
+            "relationship": {
+              "mara": 1
+            }
+          }
+        }
+      ]
+    },
+    "nursery_trap": {
+      "append": true,
+      "text": "Mara laughs, a deep rumbling laugh that rattles the glass.\n\n\"If I wanted to eat you, I wouldn't leave a note. I'd just eat you. Again.\" She tilts her head. \"No. I need your help. Which, believe me, is a lot more embarrassing.\"",
+      "options": [
+        {
+          "text": "\"...Go on.\"",
+          "goto": "nursery_mara"
+        }
+      ]
+    },
+    "nursery_mara": {
+      "append": true,
+      "text": "Mara sits down on an upturned flowerpot, which creaks dangerously.\n\n\"Yesterday, the sign by the garden path. The one that says stay on the path. Somebody moved it. Pointed it right at my sunbathing spot. So you walked right up to me, and, well.\" She shrugs. \"Instinct.\"\n\n\"And now Ms. Rex thinks I did it on purpose. I'm on probation. No crew, no visitors, nothing bigger than a watermelon for a month.\" She looks genuinely miserable. \"A MONTH.\"\n\nShe leans closer.\n\n\"But I saw someone. Behind the ferns, while I had you. White coat. Clipboard. Taking notes. Watching us like we were a nature documentary.\"",
+      "options": [
+        {
+          "text": "\"Why tell me, and not the chief?\"",
+          "goto": "nursery_why"
+        },
+        {
+          "text": "\"Thanks, Mara. I'll find out who it was.\"",
+          "goto": "nursery_footsteps",
+          "effects": {
+            "relationship": {
+              "mara": 2
+            }
+          }
+        }
+      ]
+    },
+    "nursery_why": {
+      "append": true,
+      "text": "Mara looks away, suddenly very interested in a tomato.\n\n\"Because the chief doesn't listen to residents. And because...\" She clicks her tongue. \"You're the first one in years who kicked her way out of me. That takes guts. I like guts.\" A slow grin. \"Figuratively. Mostly.\"\n\nShe flicks your forehead with one claw. \"Also you smell like pancakes. It's distracting.\"",
+      "options": [
+        {
+          "text": "\"I'll find out who it was. I promise.\"",
+          "goto": "nursery_footsteps",
+          "effects": {
+            "relationship": {
+              "mara": 2
+            }
+          }
+        }
+      ]
+    },
+    "nursery_footsteps": {
+      "append": true,
+      "text": "Before Mara can answer, a flowerpot crashes somewhere at the far end of the glasshouse.\n\nFootsteps. Running.\n\nYour flashlight catches a flash of a white lab coat disappearing between the rows, and something falls from its pocket and slaps onto the wet floor.\n\nA notebook.",
+      "options": [
+        {
+          "text": "Chase the figure",
+          "check": {
+            "stat": "agility",
+            "target": 6,
+            "pass": "nursery_chase_ok",
+            "fail": "nursery_chase_fail"
+          }
+        },
+        {
+          "text": "Grab the notebook",
+          "goto": "nursery_notebook"
+        }
+      ]
+    },
+    "nursery_chase_ok": {
+      "append": true,
+      "text": "You sprint after the figure, vaulting over a wheelbarrow. You almost catch her at the door: you see a puff of pink feathers, a pair of big round glasses flashing in the moonlight, and a voice squeaking \"Data integrity! Data integrity!\"\n\nThen she's gone, out into the dark.\n\nPink feathers. Glasses. You walk back and pick up the notebook.",
+      "options": [
+        {
+          "text": "Read the notebook",
+          "goto": "nursery_notebook",
+          "effects": {
+            "set_flag": [
+              "saw_feathers"
+            ]
+          }
+        }
+      ]
+    },
+    "nursery_chase_fail": {
+      "append": true,
+      "text": "You sprint after the figure, trip over a wheelbarrow and go face-first into a bag of fertilizer.\n\nBy the time you get up, the door is swinging and the figure is gone.\n\nBehind you, Mara is laughing so hard she has to hold onto a shelf.",
+      "options": [
+        {
+          "text": "Pick up the notebook, with dignity",
+          "goto": "nursery_notebook",
+          "effects": {
+            "relationship": {
+              "mara": 1
+            }
+          }
+        }
+      ]
+    },
+    "nursery_notebook": {
+      "append": true,
+      "text": "The notebook is soggy but readable. Neat handwriting, lots of little diagrams.\n\nFIELD STUDY #14: CREW RESPONSE UNDER PREDATION STRESS.\nSubject: {name} (new hire). Predator: Mara (allosaurus). Method: sign relocated to direct subject toward predator.\nResult: SUBJECT ESCAPED (?!). Fascinating. Repeat with Nell (lake). Then Ms. Rex??\n\nThe last page has a stamp: RESEARCH CENTER – PROPERTY OF DR. I.\n\nMara reads over your shoulder. \"Told you.\" She cracks her knuckles. \"So. Can I eat her?\"",
+      "options": [
+        {
+          "text": "\"No eating. We do this properly.\"",
+          "goto": "nursery_goodnight",
+          "effects": {
+            "set_flag": [
+              "has_notebook"
+            ],
+            "relationship": {
+              "mara": -1
+            }
+          }
+        },
+        {
+          "text": "\"...Maybe a little. Later. If she deserves it.\"",
+          "goto": "nursery_goodnight",
+          "effects": {
+            "set_flag": [
+              "has_notebook"
+            ],
+            "relationship": {
+              "mara": 2
+            }
+          }
+        }
+      ]
+    },
+    "nursery_goodnight": {
+      "append": true,
+      "text": "You walk back toward the Lodge together under the glass sky. Mara walks slowly, matching your pace, her tail swishing through the wet grass.\n\nAt the edge of the garden she stops.\n\n\"Hey. New girl.\" She scratches the back of her neck. \"{name}. Thanks for coming.\"\n\nThen she disappears into the ferns without another word.",
+      "options": [
+        {
+          "text": "Go to bed",
+          "goto": "day3_wake",
+          "effects": {
+            "next_day": "07:00",
+            "stamina": 100,
+            "remove_condition": [
+              "tired",
+              "slimy"
+            ]
+          }
+        }
+      ]
+    },
+    "day3_wake": {
+      "title": "Room 3 – morning",
+      "character": "lia",
+      "text": "Day three. You wake up to the smell of coffee. Lia is sitting on her bed with two mugs, holding one out to you.\n\n\"So,\" she says. \"Last night. Tell me EVERYTHING.\"",
+      "options": [
+        {
+          "text": "Tell her about the notebook",
+          "goto": "day3_wake_tell",
+          "if": {
+            "flags": [
+              "has_notebook"
+            ]
+          },
+          "effects": {
+            "relationship": {
+              "lia": 1
+            }
+          }
+        },
+        {
+          "text": "\"Nothing happened. I just slept.\"",
+          "goto": "day3_briefing",
+          "if": {
+            "no_flags": [
+              "has_notebook"
+            ]
+          },
+          "effects": {
+            "time": 30
+          }
+        }
+      ]
+    },
+    "day3_wake_tell": {
+      "append": true,
+      "text": "Lia listens with her mouth open, gasping at all the right moments.\n\n\"Dr. Ilsa! It HAS to be Dr. Ilsa. Pink feathers, giant glasses, talks like a fast-forwarded documentary. She runs half the research center.\" Lia puts her mug down. \"She once asked me to fly into a stegosaurus to measure 'thermal retention.' I said no. She asked again the next day.\"\n\nShe grabs your hands.\n\n\"You're going to solve a mystery. On your third day. This is the best roommate situation ever.\"",
+      "options": [
+        {
+          "text": "Head to the morning briefing",
+          "goto": "day3_briefing",
+          "effects": {
+            "time": 30
+          }
+        }
+      ]
+    },
+    "day3_briefing": {
+      "title": "The observatory – briefing",
+      "character": "rex",
+      "text": "The whole crew crowds into the observatory for the morning briefing. Ms. Rex stands in front of a board covered in assignments.\n\n\"Sprinklers in the nursery are broken again. Vera, {name}, you're on it. Lia, monorail duty. Everyone else, the usual.\"\n\nVera, leaning against the wall, gives you a look. \"Try not to get eaten by a tomato, rookie.\"",
+      "options": [
+        {
+          "text": "Show Ms. Rex the notebook after the briefing",
+          "goto": "day3_rex_notebook",
+          "if": {
+            "flags": [
+              "has_notebook"
+            ]
+          }
+        },
+        {
+          "text": "Go fix the sprinklers",
+          "goto": "day3_sprinklers",
+          "effects": {
+            "time": 30
+          }
+        }
+      ]
+    },
+    "day3_rex_notebook": {
+      "append": true,
+      "text": "When the room empties, you hand Ms. Rex the notebook. She reads it in silence. Page by page. Her jaw tightens with every one.\n\n\"Dr. Ilsa,\" she says finally. \"I warned her. Twice.\"\n\nShe closes the notebook.\n\n\"I can't accuse a senior researcher on a soggy notebook and the word of a resident on probation. I need a confession.\" She looks at you. \"You found this. Do you want to finish it?\"",
+      "options": [
+        {
+          "text": "\"Yes, chief. Let me talk to her.\"",
+          "goto": "day3_sprinklers",
+          "effects": {
+            "set_flag": [
+              "investigate"
+            ],
+            "relationship": {
+              "rex": 2
+            },
+            "time": 20
+          }
+        },
+        {
+          "text": "\"It's your call, chief.\"",
+          "goto": "day3_sprinklers",
+          "effects": {
+            "relationship": {
+              "rex": 1
+            },
+            "time": 20
+          }
+        }
+      ]
+    },
+    "day3_sprinklers": {
+      "title": "The nursery – sprinkler duty",
+      "character": "vera",
+      "text": "In daylight, the nursery is warm and loud with the hiss of broken pipes. Water sprays in every direction except the plants.\n\nVera climbs a ladder with a wrench between her teeth. \"Hold the ladder. Don't let go. If you let go I will eat you, and I'm not even hungry.\"\n\nFor a while you work in silence. Vera is good at this: fast, precise, muttering at the pipes like they've personally insulted her. Up close, you notice the scar through her eyebrow again. It's old, pale and very straight.",
+      "options": [
+        {
+          "text": "\"How did you get that scar?\"",
+          "goto": "day3_scar"
+        },
+        {
+          "text": "\"You're really good at this.\"",
+          "goto": "day3_vera_compliment",
+          "effects": {
+            "relationship": {
+              "vera": 1
+            }
+          }
+        },
+        {
+          "text": "Work quietly",
+          "goto": "day3_vera_quiet",
+          "effects": {
+            "relationship": {
+              "vera": 1
+            }
+          }
+        }
+      ]
+    },
+    "day3_scar": {
+      "append": true,
+      "text": "Vera stops working.\n\nFor a second you think she's going to tell you to mind your own business. Then she sighs.\n\n\"My first week. Ms. Rex, actually. Back before she was chief. I was the rookie who thought she knew everything, and I walked into her office without knocking while she was having lunch.\"\n\nShe taps the scar.\n\n\"Her tooth. On the way in. She got me out herself, and then she hired me full time.\" A tiny smile. \"Don't tell anyone that story.\"",
+      "options": [
+        {
+          "text": "\"Your secret's safe with me.\"",
+          "goto": "day3_vera_done",
+          "effects": {
+            "relationship": {
+              "vera": 2
+            },
+            "set_flag": [
+              "vera_secret"
+            ]
+          }
+        }
+      ]
+    },
+    "day3_vera_compliment": {
+      "append": true,
+      "text": "Vera nearly drops the wrench.\n\n\"I'm— obviously I'm good at this. Five years.\" She tightens a bolt harder than she needs to. Her ears are slightly pink. \"...Thanks. Hold the ladder.\"",
+      "options": [
+        {
+          "text": "Hold the ladder",
+          "goto": "day3_vera_done"
+        }
+      ]
+    },
+    "day3_vera_quiet": {
+      "append": true,
+      "text": "You hold the ladder, pass her tools before she asks for them, and keep your mouth shut.\n\nAfter the third pipe, Vera glances down. \"Huh. You're actually useful.\" Coming from her, it sounds like a medal.",
+      "options": [
+        {
+          "text": "Keep working",
+          "goto": "day3_vera_done"
+        }
+      ]
+    },
+    "day3_vera_done": {
+      "append": true,
+      "text": "By noon, the sprinklers are spraying where they should. Vera climbs down, soaked, and wipes her face.\n\n\"Not bad, rookie.\" She hesitates. \"I do training sessions in the old gym after dinner. Escape drills. How to get out of someone fast.\" She shrugs, very casually. \"If you want. Whatever.\"",
+      "options": [
+        {
+          "text": "\"I'd like that.\"",
+          "goto": "day3_lunch",
+          "effects": {
+            "set_flag": [
+              "vera_invite"
+            ],
+            "relationship": {
+              "vera": 1
+            },
+            "time": 30
+          }
+        },
+        {
+          "text": "\"Maybe another time.\"",
+          "goto": "day3_lunch",
+          "effects": {
+            "time": 30
+          }
+        }
+      ]
+    },
+    "day3_lunch": {
+      "title": "The Lodge – cafeteria",
+      "character": "lia",
+      "text": "At lunch, Lia drops into the seat across from you, wind-blown from monorail duty.\n\n\"Okay, two things. One: someone threw up a whole picnic basket on the monorail, don't ask. Two:\" She fidgets with her fork. \"Tonight's meteor night. You can see them from the observatory roof. I always go alone, but, um. Do you want to come?\"\n\nShe's not looking at you. She's looking very hard at her soup.",
+      "options": [
+        {
+          "text": "\"I'd love to.\"",
+          "goto": "day3_lunch_yes",
+          "effects": {
+            "set_flag": [
+              "lia_invite"
+            ],
+            "relationship": {
+              "lia": 2
+            }
+          }
+        },
+        {
+          "text": "\"Maybe. I'll see how the day goes.\"",
+          "goto": "day3_afternoon",
+          "effects": {
+            "time": 30
+          }
+        }
+      ]
+    },
+    "day3_lunch_yes": {
+      "append": true,
+      "text": "Lia's head snaps up. \"Really? Okay! Cool! Cool cool cool.\" She shovels soup into her mouth to stop talking. It doesn't work. \"Bring a blanket. It gets cold up there. Not that I'm planning anything. It's just cold.\"",
+      "options": [
+        {
+          "text": "Finish lunch",
+          "goto": "day3_afternoon",
+          "effects": {
+            "time": 30
+          }
+        }
+      ]
+    },
+    "day3_afternoon": {
+      "title": "The Lodge – afternoon",
+      "text": "After lunch you have a free hour.",
+      "options": [
+        {
+          "text": "Visit the research center",
+          "goto": "lab"
+        },
+        {
+          "text": "Visit Mara in the garden",
+          "goto": "day3_mara_visit",
+          "if": {
+            "visited": [
+              "nursery"
+            ]
+          }
+        },
+        {
+          "text": "Take a nap",
+          "goto": "day3_evening",
+          "effects": {
+            "time": 180,
+            "stamina": 40
+          }
+        }
+      ]
+    },
+    "day3_mara_visit": {
+      "title": "Garden path",
+      "character": "mara",
+      "text": "Mara is in her usual spot, sunbathing, looking deeply bored. She cracks one eye when she hears you.\n\n\"Oh. It's you.\" She sounds pleased about it, which she tries to hide by yawning. \"Did you find our little lab rat yet?\"",
+      "options": [
+        {
+          "text": "\"Working on it. I came to check on you.\"",
+          "goto": "day3_mara_visit2",
+          "effects": {
+            "relationship": {
+              "mara": 2
+            }
+          }
+        },
+        {
+          "text": "\"Not yet. I'm going to the research center now.\"",
+          "goto": "lab",
+          "effects": {
+            "relationship": {
+              "mara": 1
+            }
+          }
+        }
+      ]
+    },
+    "day3_mara_visit2": {
+      "append": true,
+      "text": "Mara blinks. Then she sits up, slowly.\n\n\"To check on me.\" She says it like she's tasting the words. \"Nobody checks on me. They check AROUND me. Usually from a safe distance.\"\n\nShe pats the grass next to her. This time, she doesn't make a joke about swallowing.\n\nYou sit. For a while you just watch the bees, and it's nice.",
+      "options": [
+        {
+          "text": "Head to the research center",
+          "goto": "lab",
+          "effects": {
+            "time": 40
+          }
+        }
+      ]
+    },
+    "lab": {
+      "title": "Research center",
+      "character": "ilsa",
+      "text": "The research center smells of disinfectant and burnt toast. Every surface is covered in beakers, charts, and jars of things you don't want to look at too closely.\n\nIn the middle of it all, an oviraptor girl with pink feathers and enormous round glasses is talking to a potted fern.\n\n\"—and if the fern REFUSES to photosynthesize under observation, that's a result too, Gerald.\" She spins around. \"Oh! A visitor! No, a crew member. No: the crew member!\" Her eyes go huge behind the glasses. \"{name}! Subject fourteen! I mean, hello! I'm Dr. Ilsa! Can I take your blood pressure?\"",
+      "options": [
+        {
+          "text": "Put the notebook on her desk",
+          "goto": "lab_confront",
+          "if": {
+            "flags": [
+              "has_notebook"
+            ]
+          }
+        },
+        {
+          "text": "Play along and let her show you around",
+          "goto": "lab_tour",
+          "effects": {
+            "relationship": {
+              "ilsa": 1
+            }
+          }
+        }
+      ]
+    },
+    "lab_tour": {
+      "append": true,
+      "text": "Dr. Ilsa gives you the fastest tour in history: the acid analysis lab (\"don't touch the green ones\"), the observation room (\"one-way glass, very ethical\"), and a wall covered in photos of crew members being swallowed, each one labeled with a date and a little star rating.\n\nIn the corner of the newest photo, half out of frame, is the garden sign. And a hand in a white lab coat, turning it.\n\nDr. Ilsa follows your gaze. Her smile freezes.\n\n\"Ah,\" she says. \"That's... a different hand.\"",
+      "options": [
+        {
+          "text": "\"It was you. You moved the sign.\"",
+          "goto": "lab_confront",
+          "effects": {
+            "set_flag": [
+              "has_notebook"
+            ]
+          }
+        }
+      ]
+    },
+    "lab_confront": {
+      "append": true,
+      "text": "Dr. Ilsa looks at the evidence. Then at you. Then at the door, which is behind you.\n\n\"Okay! Okay. Yes. I moved the sign.\" She throws her hands up. \"But for SCIENCE. Nobody has ever measured crew escape performance in a real, unplanned predation event! The data was beautiful! You were beautiful! Statistically!\"\n\nShe takes a step toward you. Her pupils are very big behind the glasses.\n\n\"And you know what would make the data perfect? Just ONE more data point. From the inside. Oviraptors are egg thieves, you know, I've always wanted to know what it's like to be the predator for once—\"\n\n\"Dr. Ilsa, no.\"\n\n\"Dr. Ilsa, YES.\"",
+      "options": [
+        {
+          "text": "Brace yourself",
+          "goto": "lab_gulp"
+        },
+        {
+          "text": "Try to run for the door",
+          "check": {
+            "stat": "agility",
+            "target": 8,
+            "pass": "lab_escape_door",
+            "fail": "lab_gulp"
+          }
+        }
+      ]
+    },
+    "lab_escape_door": {
+      "append": true,
+      "text": "You dive for the door and make it into the corridor, Dr. Ilsa skidding behind you on the polished floor.\n\nStraight into Ms. Rex, who has been standing outside with her arms crossed for who knows how long.\n\n\"Doctor,\" Ms. Rex says pleasantly. \"My office. Now.\"",
+      "options": [
+        {
+          "text": "Watch Dr. Ilsa's walk of shame",
+          "goto": "lab_resolved",
+          "effects": {
+            "relationship": {
+              "ilsa": -1,
+              "rex": 1
+            }
+          }
+        }
+      ]
+    },
+    "lab_gulp": {
+      "append": true,
+      "text": "Dr. Ilsa is a lot stronger than she looks. She's on you in a flurry of pink feathers, still talking, \"—just a short trial, for science, you'll be FINE—\", and then the lab goes dark and warm and tight, and her voice is coming from all around you.\n\n\"Oh this is SO interesting! Okay, subject, struggle whenever you're ready! Gerald, take notes!\"",
+      "struggle": {
+        "enemy": "ilsa",
+        "win": "lab_won",
+        "lose": "lab_lost"
+      }
+    },
+    "lab_won": {
+      "title": "Research center",
+      "character": "ilsa",
+      "text": "You burst out in a spray of feathers and land on a lab bench, sending beakers flying.\n\nDr. Ilsa is on the floor, glasses crooked, panting and absolutely delighted.\n\n\"INCREDIBLE. Escape time: under ten minutes! Against an untrained predator, granted, but still!\" She scrambles for a pen. \"Can I— can I write that down? Please?\"\n\nThe door opens. Ms. Rex fills the entire doorway.\n\n\"Doctor. My office. Now.\"",
+      "options": [
+        {
+          "text": "Wipe off and follow them",
+          "goto": "lab_resolved",
+          "effects": {
+            "add_condition": [
+              "slimy"
+            ],
+            "relationship": {
+              "rex": 1,
+              "ilsa": 1
+            }
+          }
+        }
+      ]
+    },
+    "lab_lost": {
+      "title": "Research center – observation room",
+      "character": "ilsa",
+      "text": "You wake up on a padded table, covered in little sticky sensors. Dr. Ilsa is sitting next to you, wringing her hands. She looks guilty, which is a first.\n\n\"I'm sorry. I'm so sorry. I got carried away. I always get carried away.\" She peels a sensor off your arm. \"The data is wonderful, though. If that helps. It doesn't help. I'll stop talking.\"\n\nThe door opens. Ms. Rex fills the entire doorway.\n\n\"Doctor. My office. Now.\"",
+      "options": [
+        {
+          "text": "Peel off the rest of the sensors and follow",
+          "goto": "lab_resolved",
+          "effects": {
+            "health": 30,
+            "add_condition": [
+              "tired"
+            ],
+            "relationship": {
+              "rex": 1
+            }
+          }
+        }
+      ]
+    },
+    "lab_resolved": {
+      "title": "Ms. Rex's office",
+      "character": "rex",
+      "text": "Half an hour later, Dr. Ilsa leaves Ms. Rex's office with her clipboard confiscated and a very long list of apologies to write. Her field studies are suspended. Indefinitely.\n\nMs. Rex closes the door and looks at you for a long moment.\n\n\"Mara's probation is lifted. Somebody should tell her.\" She sits down behind her desk. \"Good work, {name}. Really good work.\"\n\nThen, almost to herself: \"Three days. Took Vera three months to impress me.\"",
+      "options": [
+        {
+          "text": "Go tell Mara the good news",
+          "goto": "day3_tell_mara",
+          "effects": {
+            "relationship": {
+              "rex": 2,
+              "mara": 2
+            },
+            "time": 30
+          }
+        },
+        {
+          "text": "Head back to the Lodge",
+          "goto": "day3_evening",
+          "effects": {
+            "relationship": {
+              "rex": 2
+            },
+            "time": 60
+          }
+        }
+      ]
+    },
+    "day3_tell_mara": {
+      "title": "Garden path – sunset",
+      "character": "mara",
+      "text": "When you tell her, Mara doesn't say anything for a while. Then she stands up, all of her, and you have to tilt your head back to see her face.\n\n\"You did that. For me.\"\n\nShe picks you up in a crushing hug that lifts your feet off the ground. For one terrifying second you think it's a different kind of hug. It isn't.\n\n\"I owe you one, {name}.\" She sets you down. \"A big one. Like, I-won't-eat-you-for-a-whole-year big.\"",
+      "options": [
+        {
+          "text": "\"Just a year?\"",
+          "goto": "day3_evening",
+          "effects": {
+            "relationship": {
+              "mara": 1
+            },
+            "time": 30
+          }
+        }
+      ]
+    },
+    "day3_evening": {
+      "title": "The Lodge – evening",
+      "text": "The sun sets behind the glass roof, painting the whole city orange. The Lodge lights up window by window.\n\nIt's been a long day. You have one evening left before tomorrow's shift.",
+      "options": [
+        {
+          "text": "Meet Lia on the observatory roof for meteor night",
+          "goto": "lia_stars",
+          "if": {
+            "flags": [
+              "lia_invite"
+            ]
+          }
+        },
+        {
+          "text": "Go to Vera's training session in the old gym",
+          "goto": "vera_gym",
+          "if": {
+            "flags": [
+              "vera_invite"
+            ]
+          }
+        },
+        {
+          "text": "Take a walk in the garden",
+          "goto": "mara_dusk",
+          "if": {
+            "relationship": {
+              "mara": 3
+            }
+          }
+        },
+        {
+          "text": "Go to bed early",
+          "goto": "day3_end",
+          "effects": {
+            "time": 120
+          }
+        }
+      ]
+    },
+    "lia_stars": {
+      "title": "The observatory roof",
+      "character": "lia",
+      "text": "The observatory roof is a flat platform above the glass dome, reached by a ladder that Lia climbs in two flaps.\n\nShe's brought a blanket, a thermos of hot chocolate and, after some visible hesitation, only one extra cushion.\n\nThe city glows below. Above, through the glass, the sky is full of stars, and then the first meteor streaks across it, and Lia grabs your arm and squeals.\n\n\"Did you see that? Did you SEE it?\"\n\nFor an hour you lie on the blanket, counting meteors. Lia talks about home, about flying, about the first time she got eaten (\"a brachiosaurus, it took her twenty minutes to notice\"). Then she goes quiet.",
+      "options": [
+        {
+          "text": "\"Lia? You okay?\"",
+          "goto": "lia_confess",
+          "if": {
+            "relationship": {
+              "lia": 6
+            }
+          }
+        },
+        {
+          "text": "\"Lia? You okay?\"",
+          "goto": "lia_friends",
+          "if": {
+            "relationship_below": {
+              "lia": 6
+            }
+          }
+        }
+      ]
+    },
+    "lia_confess": {
+      "append": true,
+      "text": "\"Yeah. Totally. Super okay.\" She's twisting the edge of the blanket. \"It's just. I've had a lot of roommates. They all quit, or got eaten too many times, or both. And I always thought, whatever, next one.\"\n\nShe finally looks at you.\n\n\"But I don't want a next one. I want you to stay. And I don't mean as a roommate. I mean—\" She covers her face with her wings. \"Oh no, I'm doing it. I'm saying it. I like you, {name}. Like, LIKE like.\"\n\nA meteor streaks across the sky. Neither of you looks at it.",
+      "options": [
+        {
+          "text": "Take her wing and say \"I like you too.\"",
+          "goto": "day3_end",
+          "effects": {
+            "set_flag": [
+              "dating_lia"
+            ],
+            "relationship": {
+              "lia": 3
+            },
+            "time": 60
+          }
+        },
+        {
+          "text": "\"Lia... I think we're better as friends.\"",
+          "goto": "day3_end",
+          "effects": {
+            "relationship": {
+              "lia": -2
+            },
+            "time": 30
+          }
+        }
+      ]
+    },
+    "lia_friends": {
+      "append": true,
+      "text": "\"Yeah. I'm just glad you came.\" She bumps your shoulder with hers. \"Best roommate I've had in ages. Don't tell the others.\"\n\nYou count meteors until the thermos is empty.",
+      "options": [
+        {
+          "text": "Head back down",
+          "goto": "day3_end",
+          "effects": {
+            "relationship": {
+              "lia": 1
+            },
+            "time": 60
+          }
+        }
+      ]
+    },
+    "vera_gym": {
+      "title": "The old gym",
+      "character": "vera",
+      "text": "The old gym is a big empty hall with padded mats and a punching bag shaped suspiciously like a stomach. Vera is already there, wrapping her hands.\n\n\"You came.\" She sounds surprised. \"Okay. Escape drills. Lesson one: when you're inside, don't waste energy panicking. Lesson two: wait for her to get lazy. Lesson three: when she does, hit hard.\"\n\nFor an hour she drills you. She's a harsh teacher, but a good one, and by the end you're both sweaty and laughing at how badly you fell off the practice bag.\n\nYou sit on the mats, sharing a water bottle.",
+      "options": [
+        {
+          "text": "\"Why are you helping me, Vera?\"",
+          "goto": "vera_confess",
+          "if": {
+            "relationship": {
+              "vera": 6
+            }
+          }
+        },
+        {
+          "text": "\"Thanks for this. Really.\"",
+          "goto": "vera_friends",
+          "if": {
+            "relationship_below": {
+              "vera": 6
+            }
+          }
+        }
+      ]
+    },
+    "vera_confess": {
+      "append": true,
+      "text": "Vera is quiet for a long time.\n\n\"Because you stood between a kid and Nell. Because you didn't back down at breakfast. Because you're stupid in exactly the way I used to be.\" She stares at the water bottle. \"And because I've been thinking about you way too much for someone I've known three days, and I don't know what to do about it, so I made up a training session.\"\n\nShe finally looks at you, jaw set, like she's bracing for a hit.\n\n\"So. That's it. That's why.\"",
+      "options": [
+        {
+          "text": "Lean in and kiss her cheek",
+          "goto": "day3_end",
+          "effects": {
+            "set_flag": [
+              "dating_vera"
+            ],
+            "relationship": {
+              "vera": 3
+            },
+            "time": 60
+          }
+        },
+        {
+          "text": "\"Vera, I... I see you as a friend.\"",
+          "goto": "day3_end",
+          "effects": {
+            "relationship": {
+              "vera": -1
+            },
+            "time": 30
+          }
+        }
+      ]
+    },
+    "vera_friends": {
+      "append": true,
+      "text": "Vera shrugs. \"Don't make it weird.\" But she's smiling. \"Same time next week, rookie. You still fall like a sack of potatoes.\"",
+      "options": [
+        {
+          "text": "Head back to your room",
+          "goto": "day3_end",
+          "effects": {
+            "relationship": {
+              "vera": 1
+            },
+            "time": 60
+          }
+        }
+      ]
+    },
+    "mara_dusk": {
+      "title": "Garden path – dusk",
+      "character": "mara",
+      "text": "The garden at dusk is full of fireflies. You find Mara where you always find her, lying in the grass, but she's not sunbathing now. She's watching the fireflies drift over the flowers, and she looks almost peaceful.\n\n\"Couldn't stay away, huh?\" she says without turning. \"I have that effect on people. Usually they're screaming, though.\"\n\nYou sit next to her.",
+      "options": [
+        {
+          "text": "\"I like spending time with you, Mara.\"",
+          "goto": "mara_confess",
+          "if": {
+            "relationship": {
+              "mara": 5
+            }
+          }
+        },
+        {
+          "text": "Watch the fireflies together",
+          "goto": "mara_friends",
+          "if": {
+            "relationship_below": {
+              "mara": 5
+            }
+          }
+        }
+      ]
+    },
+    "mara_confess": {
+      "append": true,
+      "text": "Mara turns her head and looks at you for a long time. For once, there's no grin.\n\n\"You know what I am, right? Big. Hungry. Bad reputation.\" She reaches out and, very carefully, tucks a strand of hair behind your ear with one claw. \"Everyone's scared of me. You were too. Two days ago.\"\n\n\"And now?\"\n\n\"And now you're sitting next to me in the dark like it's nothing.\" Her voice drops. \"I'd never eat you again, {name}. ...Probably. Unless you asked.\" The grin comes back, softer. \"So what is this?\"",
+      "options": [
+        {
+          "text": "\"I think it's a date.\"",
+          "goto": "day3_end",
+          "effects": {
+            "set_flag": [
+              "dating_mara"
+            ],
+            "relationship": {
+              "mara": 3
+            },
+            "time": 60
+          }
+        },
+        {
+          "text": "\"It's a friendship. A weird one.\"",
+          "goto": "day3_end",
+          "effects": {
+            "relationship": {
+              "mara": 1
+            },
+            "time": 30
+          }
+        }
+      ]
+    },
+    "mara_friends": {
+      "append": true,
+      "text": "Mara doesn't say anything. Neither do you. The fireflies blink on and off over the flowers.\n\nAfter a while, her tail curls loosely around you. Maybe it's an accident. You don't move it.",
+      "options": [
+        {
+          "text": "Head back to the Lodge",
+          "goto": "day3_end",
+          "effects": {
+            "relationship": {
+              "mara": 1
+            },
+            "time": 60
+          }
+        }
+      ]
+    },
+    "day3_end": {
+      "title": "Room 3 – night",
+      "text": "You fall into bed, exhausted, smiling at the ceiling. Three days in Terrarium. Swallowed twice, maybe three times. A mystery solved.\n\nYou're almost asleep when the radio on your nightstand crackles.\n\nBeep. Beep. Beep.\n\nThree short beeps.\n\nSomewhere outside, very far away, something roars, so loud the glass roof of the whole city hums.\n\nTo be continued...",
       "options": []
     }
   }
@@ -1218,6 +2291,13 @@
     </ul>
   </section>
 
+  <!-- ============ RELATIONSHIPS ============ -->
+  <section class="screen" id="screen-rel">
+    <h2>Relationships</h2>
+    <div id="rel-list"></div>
+    <ul class="menu"><li><button data-action="close-rel">Back</button></li></ul>
+  </section>
+
   <!-- ============ SCENE MAP ============ -->
   <section class="screen" id="screen-map">
     <h2>Scene map</h2>
@@ -1301,6 +2381,7 @@
     <h2>Options</h2>
     <ul class="menu">
       <li><button data-action="close-options">Resume</button></li>
+      <li><button data-action="open-rel">Relationships</button></li>
       <li><button data-action="open-settings">Settings</button></li>
       <li><button data-action="export-save">Save</button></li>
       <li><button data-action="back-title">Quit to title</button></li>
@@ -1316,8 +2397,8 @@
  * SCRIPT LOADING AND VALIDATION
  * ========================================================= */
 const STAT_KEYS = ["health", "stamina", "strength", "agility"];
-const IF_KEYS = ["visited", "not_visited", "flags", "no_flags", "aptitude", "species", "stats", "condition", "no_condition"];
-const EFFECT_KEYS = [...STAT_KEYS, "set_flag", "clear_flag", "add_condition", "remove_condition", "time", "next_day"];
+const IF_KEYS = ["visited", "not_visited", "flags", "no_flags", "aptitude", "species", "stats", "condition", "no_condition", "relationship", "relationship_below"];
+const EFFECT_KEYS = [...STAT_KEYS, "set_flag", "clear_flag", "add_condition", "remove_condition", "time", "next_day", "relationship"];
 const MOVES = ["crush", "squeeze", "shake", "rest", "massage", "blame", "distracted"];
 const HOUR_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
 
@@ -1385,6 +2466,8 @@ function validate() {
       for (const k of Object.keys(ef)) if (!EFFECT_KEYS.includes(k)) errors.push(`${where}: unknown effect "${k}".`);
       for (const s of [...(c.condition || []), ...(c.no_condition || []), ...(ef.add_condition || []), ...(ef.remove_condition || [])])
         if (!cIds.includes(s)) errors.push(`${where}: condition "${s}" is not in the "conditions" list.`);
+      for (const k of [...Object.keys(c.relationship || {}), ...Object.keys(c.relationship_below || {}), ...Object.keys(ef.relationship || {})])
+        if (!R.characters[k]) errors.push(`${where}: relationship names "${k}", who is not in "characters".`);
       if (ef.next_day && !HOUR_RE.test(ef.next_day)) errors.push(`${where}: "next_day" must be a time like "06:30".`);
     });
   }
@@ -1394,12 +2477,12 @@ validate();
 /* =========================================================
  * STATE AND SETTINGS
  * ========================================================= */
-const SAVE_VERSION = 5;
+const SAVE_VERSION = 6;
 let state = newState();
 function newState() {
   return {
     character: { name: "", species: null, aptitude: null }, stats: {}, max: {},
-    scene: R.start_scene, visited: [], flags: [], conditions: [],
+    scene: R.start_scene, visited: [], flags: [], conditions: [], rel: {},
     day: R.start_day, minutes: toMinutes(R.start_time)
   };
 }
@@ -1501,6 +2584,22 @@ function applyEffects(ef) {
     state.minutes = ((total % 1440) + 1440) % 1440;
   }
   if (ef.next_day) { state.day += 1; state.minutes = toMinutes(ef.next_day); }
+  for (const [who, d] of Object.entries(ef.relationship || {})) {
+    state.rel[who] = clamp((state.rel[who] || 0) + Number(d), -10, 10);
+    pendingRel.push([who, Number(d)]);
+  }
+}
+let pendingRel = [];
+/* Relationship: -10..10, shown as words. */
+const REL_LEVELS = [[-6, "Hostile"], [-2, "Cold"], [2, "Neutral"], [5, "Friendly"], [8, "Close"], [Infinity, "Devoted"]];
+const relName = (v) => REL_LEVELS.find(([max]) => v < max)[1];
+function flushRel() {
+  for (const [who, d] of pendingRel) {
+    const name = R.characters[who]?.name || who;
+    const msg = d >= 2 ? `${name} really liked that.` : d > 0 ? `${name} liked that.` : d <= -2 ? `${name} really didn't like that.` : `${name} didn't like that.`;
+    addLog([{ text: msg, cls: d > 0 ? "good" : "bad" }]);
+  }
+  pendingRel = [];
 }
 
 function heartSvg(kind) {
@@ -1583,6 +2682,8 @@ function meets(c) {
   if (c.aptitude && !c.aptitude.includes(st.character.aptitude)) return false;
   if (c.species && !c.species.includes(st.character.species)) return false;
   for (const [k, min] of Object.entries(c.stats || {})) if ((st.stats[k] ?? 0) < Number(min)) return false;
+  for (const [k, min] of Object.entries(c.relationship || {})) if ((st.rel[k] || 0) < Number(min)) return false;
+  for (const [k, max] of Object.entries(c.relationship_below || {})) if ((st.rel[k] || 0) >= Number(max)) return false;
   return true;
 }
 
@@ -1699,6 +2800,7 @@ function goTo(sceneId, choiceLabel) {
     renderPortrait(scene.character);
   }
   addBlock(fillText(scene.text));
+  flushRel();
   if (scene.struggle) startStruggle(scene.struggle);
   else renderChoices(scene);
 }
@@ -2162,6 +3264,28 @@ function runMinigame(count, windowMs, action) {
   });
 }
 
+function renderRel() {
+  const box = $("rel-list");
+  box.textContent = "";
+  const met = Object.keys(R.characters).filter((id) => state.rel[id] !== undefined ||
+    state.visited.some((sid) => R.scenes[sid]?.character === id));
+  if (!met.length) box.append(el("p", "muted", "You haven't met anyone yet."));
+  for (const id of met) {
+    const c = R.characters[id], v = state.rel[id] || 0;
+    const row = el("div", "rel-row");
+    const name = el("div", "", c.name + (state.flags.includes("dating_" + id) ? "  ♥ dating" : ""));
+    const info = el("div", "muted", `${relName(v)}${c.description ? " · " + c.description : ""}`);
+    info.style.fontSize = ".8em";
+    const bar = el("div", "bar"); const fill = el("div");
+    fill.style.width = ((v + 10) * 5) + "%"; fill.style.background = v >= 0 ? "var(--accent)" : "var(--danger)";
+    bar.append(fill);
+    row.append(name, info, bar);
+    row.style.marginBottom = "16px";
+    box.append(row);
+  }
+  show("screen-rel");
+}
+
 /* =========================================================
  * SCENE MAP
  * ========================================================= */
@@ -2232,6 +3356,7 @@ function validSave(data) {
     && s.stats && STAT_KEYS.every((k) => Number.isFinite(s.stats[k]))
     && s.max && Number.isFinite(s.max.health) && Number.isFinite(s.max.stamina)
     && isStrList(s.visited) && isStrList(s.flags) && isStrList(s.conditions)
+    && s.rel && typeof s.rel === "object" && Object.values(s.rel).every(Number.isFinite)
     && Number.isInteger(s.day) && Number.isInteger(s.minutes) && s.minutes >= 0 && s.minutes < 1440;
 }
 function importSave(file) {
@@ -2247,6 +3372,7 @@ function importSave(file) {
       max: { health: s.max.health, stamina: s.max.stamina },
       scene: s.scene, visited: s.visited.slice(), flags: s.flags.slice(),
       conditions: s.conditions.filter((id) => byId(R.conditions, id)),
+      rel: Object.fromEntries(Object.entries(s.rel).filter(([k]) => R.characters[k])),
       day: s.day, minutes: s.minutes
     };
     toast(`Welcome back, ${state.character.name}.`);
@@ -2269,6 +3395,8 @@ const ACTIONS = {
   "open-settings-keep": () => show("screen-settings"),
   "close-settings": () => show(settingsReturn),
   "open-map": renderMap,
+  "open-rel": () => { closeOptions(); renderRel(); },
+  "close-rel": () => show("screen-scene"),
   "open-options": () => $("options").classList.remove("hidden"),
   "close-options": closeOptions,
   "back-title": () => { finishTyping(); stopStruggle(); closeOptions(); show("screen-title"); },
