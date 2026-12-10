@@ -7,112 +7,89 @@
 <title>Terrarium</title>
 <style>
   :root {
-    --bg: #1d2a1f;
-    --panel: #26382a;
-    --panel-2: #2f4633;
-    --text: #e9f0e2;
-    --muted: #a9bba4;
-    --accent: #e0b04a;
-    --accent-2: #8fcf7a;
-    --danger: #d9674e;
-    --radius: 12px;
+    --bg: #111;
+    --text: #e8e8e8;
+    --muted: #9a9a9a;
+    --line: #333;
+    --accent: #8fcf7a;
+    --danger: #e0715a;
     --font-size: 18px;
   }
   body.light {
-    --bg: #eef3e6;
-    --panel: #ffffff;
-    --panel-2: #e3ecd9;
-    --text: #1f2a1d;
-    --muted: #5d6e58;
-    --accent: #b9801b;
-    --accent-2: #3f8a32;
+    --bg: #fafafa;
+    --text: #1a1a1a;
+    --muted: #666;
+    --line: #ccc;
+    --accent: #2f7a24;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; }
+  html, body { margin: 0; }
   body {
     background: var(--bg);
     color: var(--text);
     font-family: Georgia, "Times New Roman", serif;
     font-size: var(--font-size);
-    line-height: 1.5;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 24px 16px;
+    line-height: 1.6;
+    padding: 32px 20px;
   }
-  #app { width: 100%; max-width: 760px; }
+  #app { max-width: 640px; margin: 0 auto; }
   .screen { display: none; }
-  .screen.active { display: block; animation: fade .25s ease-out; }
-  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .screen.active { display: block; }
+  h1, h2 { font-weight: normal; margin: 0 0 16px; }
+  h1 { font-size: 2em; letter-spacing: .08em; }
+  h2 { font-size: 1.3em; }
+  p { margin: 0 0 14px; }
+  .muted { color: var(--muted); }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
 
-  .panel {
-    background: var(--panel);
-    border-radius: var(--radius);
-    padding: 24px;
-    box-shadow: 0 6px 24px rgba(0,0,0,.25);
+  /* Menus em texto: "> opção" */
+  .menu { list-style: none; padding: 0; margin: 24px 0 0; }
+  .menu button, .link {
+    font: inherit; color: var(--text); background: none; border: 0;
+    padding: 6px 0; cursor: pointer; text-align: left; display: block; width: 100%;
   }
-  h1, h2, h3 { font-weight: normal; margin: 0 0 12px; }
-  h1 { font-size: 2.6em; letter-spacing: .04em; color: var(--accent); }
-  h2 { font-size: 1.5em; color: var(--accent); }
-  p { margin: 0 0 12px; }
-  .muted { color: var(--muted); font-size: .9em; }
+  .menu button::before, .link::before { content: "  "; white-space: pre; }
+  .menu button:hover::before, .menu button:focus-visible::before,
+  .link:hover::before, .link:focus-visible::before { content: "> "; color: var(--accent); }
+  .menu button:focus-visible, .link:focus-visible { outline: none; color: var(--accent); }
+  .link:disabled { color: var(--muted); cursor: not-allowed; }
+  .link:disabled::before { content: "  " !important; }
 
-  .title-wrap { text-align: center; padding: 48px 24px; }
-  .title-art { font-size: 3em; margin-bottom: 8px; }
-  .menu { display: flex; flex-direction: column; gap: 12px; max-width: 320px; margin: 32px auto 0; }
+  /* Listas de marcação */
+  fieldset { border: 0; padding: 0; margin: 0 0 22px; }
+  legend { color: var(--muted); margin-bottom: 6px; padding: 0; }
+  .opt { display: flex; gap: 10px; align-items: baseline; padding: 3px 0; cursor: pointer; }
+  .opt input { position: absolute; opacity: 0; pointer-events: none; }
+  .box { font-family: "Courier New", monospace; flex: none; }
+  .box::before { content: "[ ]"; }
+  .opt input:checked + .box::before { content: "[x]"; color: var(--accent); }
+  .opt input:focus-visible + .box { outline: 1px dotted var(--accent); }
+  .opt .hint { color: var(--muted); font-size: .85em; }
 
-  button, .btn {
-    font: inherit;
-    color: var(--text);
-    background: var(--panel-2);
-    border: 2px solid transparent;
-    border-radius: var(--radius);
-    padding: 12px 18px;
-    cursor: pointer;
-    text-align: center;
-    transition: border-color .15s, transform .05s;
-  }
-  button:hover, button:focus-visible { border-color: var(--accent); outline: none; }
-  button:active { transform: translateY(1px); }
-  button.primary { background: var(--accent); color: #1d1a10; }
-  button:disabled { opacity: .45; cursor: not-allowed; border-color: transparent; }
-  .row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: space-between; margin-top: 20px; }
-
-  label.field { display: block; margin-bottom: 20px; }
-  label.field > span { display: block; margin-bottom: 6px; color: var(--muted); }
   input[type=text], select {
-    font: inherit; width: 100%;
-    background: var(--panel-2); color: var(--text);
-    border: 2px solid transparent; border-radius: var(--radius);
-    padding: 10px 14px;
+    font: inherit; color: var(--text); background: transparent;
+    border: 0; border-bottom: 1px solid var(--line); padding: 4px 0; width: 100%;
   }
-  input[type=text]:focus, select:focus { border-color: var(--accent); outline: none; }
+  input[type=text]:focus, select:focus { outline: none; border-color: var(--accent); }
+  select option { background: var(--bg); }
+  label.field { display: block; margin-bottom: 22px; }
+  label.field > span { display: block; color: var(--muted); }
 
-  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
-  .card {
-    text-align: left; padding: 14px;
-    display: flex; flex-direction: column; gap: 4px;
-  }
-  .card .icon { font-size: 1.6em; }
-  .card .name { font-weight: bold; }
-  .card .desc { font-size: .85em; color: var(--muted); }
-  .card.selected { border-color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 18%, var(--panel-2)); }
+  /* Carta de admissão */
+  .mail-head { font-family: "Courier New", monospace; font-size: .8em; color: var(--muted); line-height: 1.5; }
+  .mail-head b { color: var(--text); font-weight: normal; }
+  .letter p { text-align: left; }
+  .sign { margin-top: 20px; }
 
-  .summary { background: var(--panel-2); border-radius: var(--radius); padding: 14px 16px; margin-top: 8px; }
+  .scene-text { white-space: pre-wrap; min-height: 5em; }
+  .statusbar { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: .85em; }
+  .statusbar button { font: inherit; color: var(--muted); background: none; border: 0; cursor: pointer; padding: 0 0 0 12px; }
+  .statusbar button:hover { color: var(--accent); }
 
-  .scene-text { white-space: pre-wrap; min-height: 6em; }
-  .choices { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
-  .choices button { text-align: left; }
-  .statusbar { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; color: var(--muted); font-size: .85em; }
-
-  .toast {
-    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
-    background: var(--panel-2); color: var(--text); padding: 10px 18px;
-    border-radius: var(--radius); border-left: 4px solid var(--accent);
-    box-shadow: 0 6px 24px rgba(0,0,0,.3); display: none;
-  }
-  .toast.error { border-left-color: var(--danger); }
-  .toast.show { display: block; animation: fade .2s ease-out; }
+  .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--bg);
+    border: 1px solid var(--line); padding: 8px 16px; display: none; }
+  .toast.error { color: var(--danger); }
+  .toast.show { display: block; }
   .hidden { display: none !important; }
 </style>
 </head>
@@ -121,96 +98,82 @@
 
   <!-- ============ TELA INICIAL ============ -->
   <section class="screen active" id="screen-title">
-    <div class="panel title-wrap">
-      <div class="title-art" aria-hidden="true">🌿🦕🌿</div>
-      <h1>Terrarium</h1>
-      <p class="muted">Uma vida tranquila entre dinossauros</p>
-      <nav class="menu">
-        <button class="primary" data-action="new-game">Novo jogo</button>
-        <button data-action="import-save">Importar save</button>
-        <button data-action="open-settings">Configurações</button>
-      </nav>
-      <input type="file" id="import-file" accept=".json,application/json" class="hidden">
-    </div>
+    <h1>TERRARIUM</h1>
+    <ul class="menu">
+      <li><button data-action="new-game">Novo jogo</button></li>
+      <li><button data-action="import-save">Importar save</button></li>
+      <li><button data-action="open-settings">Configurações</button></li>
+    </ul>
+    <input type="file" id="import-file" accept=".json,application/json" class="hidden">
   </section>
 
   <!-- ============ CONFIGURAÇÕES ============ -->
   <section class="screen" id="screen-settings">
-    <div class="panel">
-      <h2>Configurações</h2>
-      <label class="field">
-        <span>Tema</span>
-        <select id="set-theme">
-          <option value="dark">Escuro</option>
-          <option value="light">Claro</option>
-        </select>
-      </label>
-      <label class="field">
-        <span>Tamanho do texto</span>
-        <select id="set-font">
-          <option value="16">Pequeno</option>
-          <option value="18">Médio</option>
-          <option value="21">Grande</option>
-        </select>
-      </label>
-      <label class="field">
-        <span>Velocidade do texto</span>
-        <select id="set-speed">
-          <option value="0">Instantâneo</option>
-          <option value="25">Rápido</option>
-          <option value="50">Normal</option>
-        </select>
-      </label>
-      <div class="row">
-        <button data-action="back-title">Voltar</button>
-      </div>
-    </div>
+    <h2>Configurações</h2>
+    <label class="field"><span>Tema</span>
+      <select id="set-theme"><option value="dark">Escuro</option><option value="light">Claro</option></select>
+    </label>
+    <label class="field"><span>Tamanho do texto</span>
+      <select id="set-font"><option value="16">Pequeno</option><option value="18">Médio</option><option value="21">Grande</option></select>
+    </label>
+    <label class="field"><span>Velocidade do texto</span>
+      <select id="set-speed"><option value="0">Instantâneo</option><option value="25">Rápido</option><option value="50">Normal</option></select>
+    </label>
+    <ul class="menu"><li><button data-action="back-title">Voltar</button></li></ul>
   </section>
 
-  <!-- ============ CRIAÇÃO DE PERSONAGEM ============ -->
-  <section class="screen" id="screen-create">
-    <div class="panel">
-      <h2>Quem é você?</h2>
-      <p class="muted">Monte seu dinossauro antes de começar a história.</p>
-
-      <label class="field">
-        <span>Nome</span>
-        <input type="text" id="char-name" maxlength="24" placeholder="Ex.: Pipoca" autocomplete="off">
-      </label>
-
-      <div class="field">
-        <span class="muted">Espécie</span>
-        <div class="cards" id="species-list" role="radiogroup" aria-label="Espécie"></div>
-      </div>
-
-      <div class="field" style="margin-top:20px">
-        <span class="muted">Aptidão</span>
-        <div class="cards" id="aptitude-list" role="radiogroup" aria-label="Aptidão"></div>
-      </div>
-
-      <div class="summary" id="char-summary">Escolha nome, espécie e aptidão.</div>
-
-      <div class="row">
-        <button data-action="back-title">Voltar</button>
-        <button class="primary" id="btn-start" data-action="start-game" disabled>Começar</button>
+  <!-- ============ CARTA DE ADMISSÃO ============ -->
+  <section class="screen" id="screen-letter">
+    <div class="mail-head">
+      De: <b>Recursos Humanos &lt;rh@terrarium.co&gt;</b><br>
+      Para: <b>candidato(a)</b><br>
+      Assunto: <b>Carta de admissão – Instalações Terrarium</b>
+    </div>
+    <hr>
+    <div class="letter">
+      <p>Prezado(a) candidato(a),</p>
+      <p>É com satisfação que a <strong>Terrarium</strong> comunica sua aprovação no processo seletivo para integrar a equipe de nossas instalações.</p>
+      <p>Sua contratação tem início imediato. Ao chegar, você receberá alojamento nas dependências da empresa, refeições no refeitório coletivo e acompanhamento de um colega veterano durante o período de adaptação.</p>
+      <p>Para concluir o processo, solicitamos que preencha a ficha de admissão a seguir com seu nome, sua espécie e sua aptidão principal. Essas informações serão usadas para definir sua função e seu alojamento.</p>
+      <p>Seja bem-vindo(a). Esperamos que encontre aqui um bom lugar para viver e trabalhar.</p>
+      <div class="sign">
+        Atenciosamente,<br>
+        Departamento de Recursos Humanos<br>
+        <span class="muted">Terrarium</span>
       </div>
     </div>
+    <hr>
+    <ul class="menu">
+      <li><button data-action="open-form">Preencher ficha de admissão</button></li>
+      <li><button data-action="back-title">Voltar ao menu</button></li>
+    </ul>
+  </section>
+
+  <!-- ============ FICHA DE ADMISSÃO ============ -->
+  <section class="screen" id="screen-create">
+    <h2>Ficha de admissão</h2>
+    <label class="field"><span>Nome</span>
+      <input type="text" id="char-name" maxlength="24" autocomplete="off">
+    </label>
+    <fieldset id="species-list"><legend>Espécie</legend></fieldset>
+    <fieldset id="aptitude-list"><legend>Aptidão</legend></fieldset>
+    <p class="muted" id="char-summary"></p>
+    <ul class="menu">
+      <li><button class="link" id="btn-start" data-action="start-game" disabled>Assinar e enviar</button></li>
+      <li><button data-action="open-letter">Voltar à carta</button></li>
+    </ul>
   </section>
 
   <!-- ============ CENA ============ -->
   <section class="screen" id="screen-scene">
-    <div class="panel">
-      <div class="statusbar">
-        <span id="status-char"></span>
-        <span>
-          <button data-action="export-save" style="padding:6px 12px">Salvar</button>
-          <button data-action="back-title" style="padding:6px 12px">Menu</button>
-        </span>
-      </div>
-      <h2 id="scene-title"></h2>
-      <div class="scene-text" id="scene-text"></div>
-      <div class="choices" id="scene-choices"></div>
+    <div class="statusbar">
+      <span id="status-char"></span>
+      <span><button data-action="export-save">Salvar</button><button data-action="back-title">Menu</button></span>
     </div>
+    <hr>
+    <h2 id="scene-title"></h2>
+    <div class="scene-text" id="scene-text"></div>
+    <ul class="menu" id="scene-choices"></ul>
   </section>
 
 </div>
@@ -221,88 +184,73 @@
 
 /* =========================================================
  * DADOS DO JOGO
- * Espécies e aptidões são PROVISÓRIAS: serão trocadas
- * quando chegarem as referências.
+ * Espécies ainda PROVISÓRIAS.
  * ========================================================= */
 const SPECIES = [
-  { id: "triceratops", icon: "🦕", name: "Triceratops", desc: "Calmo e teimoso. Ninguém tira ele do caminho." },
-  { id: "velociraptor", icon: "🦖", name: "Velociraptor", desc: "Rápido, curioso e um pouco ansioso." },
-  { id: "brachiosaurus", icon: "🦕", name: "Braquiossauro", desc: "Gentil, alto, enxerga longe." },
-  { id: "ankylosaurus", icon: "🐢", name: "Anquilossauro", desc: "Caseiro, resistente, adora uma rotina." },
-  { id: "pteranodon", icon: "🪽", name: "Pteranodonte", desc: "Livre, viajante, conhece todo mundo." },
-  { id: "stegosaurus", icon: "🌵", name: "Estegossauro", desc: "Artístico e sonhador." }
+  { id: "triceratops", name: "Triceratops" },
+  { id: "velociraptor", name: "Velociraptor" },
+  { id: "brachiosaurus", name: "Braquiossauro" },
+  { id: "ankylosaurus", name: "Anquilossauro" },
+  { id: "pteranodon", name: "Pteranodonte" },
+  { id: "stegosaurus", name: "Estegossauro" }
 ];
 
 const APTITUDES = [
-  { id: "cooking", icon: "🍲", name: "Culinária", desc: "Transforma folhas e frutas em pratos memoráveis." },
-  { id: "gardening", icon: "🌱", name: "Jardinagem", desc: "As plantas crescem melhor perto de você." },
-  { id: "crafting", icon: "🪵", name: "Artesanato", desc: "Constrói e conserta quase tudo." },
-  { id: "music", icon: "🎶", name: "Música", desc: "Seu canto acalma até os mais rabugentos." },
-  { id: "foraging", icon: "🧺", name: "Coleta", desc: "Sabe onde encontrar o que ninguém acha." },
-  { id: "social", icon: "💬", name: "Conversa", desc: "Faz amizade com qualquer um." }
+  { id: "strength", name: "Força física", hint: "potência e resistência" },
+  { id: "agility", name: "Agilidade", hint: "velocidade e reflexos" },
+  { id: "flexibility", name: "Flexibilidade", hint: "meio-termo entre força e agilidade" },
+  { id: "none", name: "Nenhuma aptidão", hint: "sem vantagem inicial" }
 ];
 
 /* Cenas: cada uma tem título, texto e escolhas.
  * O texto aceita {name}, {species} e {aptitude}.
- * "next" aponta para outra cena. "when" opcional filtra por aptidão/espécie. */
+ * "next" aponta para outra cena. "when" opcional filtra a escolha. */
 const SCENES = {
   intro: {
-    title: "Um novo começo",
-    text: "O sol nasce sobre o vale de samambaias. {name}, um(a) jovem {species}, acaba de chegar à pequena vila de Terrarium com nada além de uma bolsa e um talento para {aptitude}.\n\nA vila está acordando. O que você faz primeiro?",
+    title: "Primeiro dia",
+    text: "O ônibus da empresa deixa {name} no portão das instalações Terrarium. Um crachá novo, ainda cheirando a plástico, traz escrito: {name} – {species}.\n\nNa recepção, ninguém parece esperar por você.",
     choices: [
-      { label: "Procurar onde morar", next: "wip" },
-      { label: "Ir até a praça conhecer os moradores", next: "wip" },
-      { label: "Usar seu talento logo de cara", next: "wip" }
+      { label: "Tocar a campainha do balcão", next: "wip" },
+      { label: "Procurar alguém pelos corredores", next: "wip" },
+      { label: "Sentar e esperar", next: "wip" }
     ]
   },
   wip: {
     title: "Continua...",
     text: "Esta parte da história ainda está sendo escrita.",
-    choices: [
-      { label: "Voltar ao início da cena", next: "intro" }
-    ]
+    choices: [{ label: "Voltar ao início da cena", next: "intro" }]
   }
 };
 
 const SAVE_VERSION = 1;
 
 /* =========================================================
- * ESTADO
+ * ESTADO E CONFIGURAÇÕES
  * ========================================================= */
-const state = {
-  character: { name: "", species: null, aptitude: null },
-  scene: "intro",
-  flags: {}
-};
+const state = { character: { name: "", species: null, aptitude: null }, scene: "intro", flags: {} };
 
 const SETTINGS_KEY = "terrarium.settings";
 const settings = Object.assign({ theme: "dark", font: "18", speed: "25" }, loadSettings());
-
-function loadSettings() {
-  try { return JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {}; }
-  catch { return {}; }
-}
-function saveSettings() {
-  try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch { /* arquivo local pode bloquear storage */ }
-}
+function loadSettings() { try { return JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {}; } catch { return {}; } }
+function saveSettings() { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch { /* storage bloqueado */ } }
 function applySettings() {
   document.body.classList.toggle("light", settings.theme === "light");
   document.documentElement.style.setProperty("--font-size", settings.font + "px");
-  document.getElementById("set-theme").value = settings.theme;
-  document.getElementById("set-font").value = settings.font;
-  document.getElementById("set-speed").value = settings.speed;
+  $("set-theme").value = settings.theme;
+  $("set-font").value = settings.font;
+  $("set-speed").value = settings.speed;
 }
 
 /* =========================================================
  * UTILITÁRIOS
  * ========================================================= */
-const $ = (id) => document.getElementById(id);
-
+function $(id) { return document.getElementById(id); }
 function show(screenId) {
   document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("active", s.id === screenId));
   window.scrollTo(0, 0);
+  const first = document.querySelector(`#${screenId} button:not(:disabled), #${screenId} input`);
+  if (first) first.focus({ preventScroll: true });
 }
-
 let toastTimer;
 function toast(msg, isError) {
   const t = $("toast");
@@ -312,9 +260,7 @@ function toast(msg, isError) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.classList.remove("show"), 2800);
 }
-
 const byId = (list, id) => list.find((x) => x.id === id);
-
 function fillText(str) {
   const c = state.character;
   return str
@@ -324,55 +270,43 @@ function fillText(str) {
 }
 
 /* =========================================================
- * CRIAÇÃO DE PERSONAGEM
+ * FICHA DE ADMISSÃO
  * ========================================================= */
-function renderCards(containerId, list, key) {
-  const box = $(containerId);
-  box.textContent = "";
+function renderOptions(fieldsetId, list, key) {
+  const fs = $(fieldsetId);
   for (const item of list) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "card";
-    b.setAttribute("role", "radio");
-    b.dataset.id = item.id;
-    const icon = document.createElement("span"); icon.className = "icon"; icon.textContent = item.icon;
-    const name = document.createElement("span"); name.className = "name"; name.textContent = item.name;
-    const desc = document.createElement("span"); desc.className = "desc"; desc.textContent = item.desc;
-    b.append(icon, name, desc);
-    b.addEventListener("click", () => {
-      state.character[key] = item.id;
-      updateCreate();
-    });
-    box.appendChild(b);
+    const label = document.createElement("label");
+    label.className = "opt";
+    const input = document.createElement("input");
+    input.type = "radio"; input.name = key; input.value = item.id;
+    input.addEventListener("change", () => { state.character[key] = item.id; updateCreate(); });
+    const box = document.createElement("span"); box.className = "box";
+    const text = document.createElement("span"); text.textContent = item.name;
+    label.append(input, box, text);
+    if (item.hint) {
+      const hint = document.createElement("span"); hint.className = "hint"; hint.textContent = "– " + item.hint;
+      label.append(hint);
+    }
+    fs.appendChild(label);
   }
 }
 
 function updateCreate() {
   const c = state.character;
   c.name = $("char-name").value.trim();
-  for (const [boxId, key] of [["species-list", "species"], ["aptitude-list", "aptitude"]]) {
-    $(boxId).querySelectorAll(".card").forEach((el) => {
-      const sel = el.dataset.id === c[key];
-      el.classList.toggle("selected", sel);
-      el.setAttribute("aria-checked", sel);
-    });
-  }
   const ready = c.name && c.species && c.aptitude;
   $("btn-start").disabled = !ready;
-  const sp = byId(SPECIES, c.species), ap = byId(APTITUDES, c.aptitude);
-  $("char-summary").textContent = ready
-    ? `${c.name}, ${sp.name} com talento para ${ap.name.toLowerCase()}.`
-    : "Escolha nome, espécie e aptidão.";
+  $("char-summary").textContent = ready ? "" : "Preencha nome, espécie e aptidão para assinar.";
 }
 
-function openCreate() {
+function openLetter() {
   state.character = { name: "", species: null, aptitude: null };
   state.scene = "intro";
   state.flags = {};
   $("char-name").value = "";
+  document.querySelectorAll("#screen-create input[type=radio]").forEach((r) => (r.checked = false));
   updateCreate();
-  show("screen-create");
-  $("char-name").focus();
+  show("screen-letter");
 }
 
 /* =========================================================
@@ -382,6 +316,7 @@ let typingTimer;
 function typeText(el, text) {
   clearInterval(typingTimer);
   const speed = Number(settings.speed);
+  el.onclick = () => { clearInterval(typingTimer); el.textContent = text; };
   if (!speed) { el.textContent = text; return; }
   el.textContent = "";
   let i = 0;
@@ -389,7 +324,6 @@ function typeText(el, text) {
     el.textContent = text.slice(0, ++i);
     if (i >= text.length) clearInterval(typingTimer);
   }, speed);
-  el.onclick = () => { clearInterval(typingTimer); el.textContent = text; };
 }
 
 function goTo(sceneId) {
@@ -404,10 +338,12 @@ function goTo(sceneId) {
   box.textContent = "";
   for (const ch of scene.choices) {
     if (ch.when && !ch.when(state)) continue;
+    const li = document.createElement("li");
     const b = document.createElement("button");
     b.textContent = fillText(ch.label);
     b.addEventListener("click", () => goTo(ch.next));
-    box.appendChild(b);
+    li.appendChild(b);
+    box.appendChild(li);
   }
   show("screen-scene");
 }
@@ -440,9 +376,10 @@ function importSave(file) {
     let data;
     try { data = JSON.parse(reader.result); } catch { data = null; }
     if (!validSave(data)) { toast("Arquivo de save inválido.", true); return; }
-    state.character = { name: data.state.character.name, species: data.state.character.species, aptitude: data.state.character.aptitude };
+    const c = data.state.character;
+    state.character = { name: c.name, species: c.species, aptitude: c.aptitude };
     state.flags = (data.state.flags && typeof data.state.flags === "object") ? data.state.flags : {};
-    toast(`Bem-vindo de volta, ${state.character.name}!`);
+    toast(`Bem-vindo de volta, ${state.character.name}.`);
     goTo(data.state.scene);
   };
   reader.readAsText(file);
@@ -452,7 +389,9 @@ function importSave(file) {
  * EVENTOS
  * ========================================================= */
 const actions = {
-  "new-game": openCreate,
+  "new-game": openLetter,
+  "open-letter": () => show("screen-letter"),
+  "open-form": () => show("screen-create"),
   "import-save": () => $("import-file").click(),
   "open-settings": () => show("screen-settings"),
   "back-title": () => { clearInterval(typingTimer); show("screen-title"); },
@@ -464,21 +403,18 @@ document.addEventListener("click", (e) => {
   const el = e.target.closest("[data-action]");
   if (el && !el.disabled && actions[el.dataset.action]) actions[el.dataset.action]();
 });
-
 $("import-file").addEventListener("change", (e) => {
   const f = e.target.files[0];
   if (f) importSave(f);
   e.target.value = "";
 });
-
 $("char-name").addEventListener("input", updateCreate);
-
 for (const [id, key] of [["set-theme", "theme"], ["set-font", "font"], ["set-speed", "speed"]]) {
   $(id).addEventListener("change", (e) => { settings[key] = e.target.value; saveSettings(); applySettings(); });
 }
 
-renderCards("species-list", SPECIES, "species");
-renderCards("aptitude-list", APTITUDES, "aptitude");
+renderOptions("species-list", SPECIES, "species");
+renderOptions("aptitude-list", APTITUDES, "aptitude");
 applySettings();
 </script>
 </body>

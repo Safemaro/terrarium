@@ -7,7 +7,7 @@ arquivo não acessa a internet (bloqueado por Content-Security-Policy).
 ## O que já existe
 - Tela inicial: Novo jogo, Importar save, Configurações.
 - Configurações básicas: tema, tamanho e velocidade do texto (guardadas no navegador).
-- Criação de personagem: nome, espécie e aptidão (listas provisórias).
+- Novo jogo abre com a carta de admissão da Terrarium e depois a ficha: nome, espécie (lista provisória) e aptidão (força física, agilidade, flexibilidade ou nenhuma).
 - Motor de cenas com escolhas, e save exportado/importado como arquivo `.json`.
 
 ## Onde editar
