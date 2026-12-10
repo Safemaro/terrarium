@@ -242,6 +242,47 @@ Exhausted dá +2 setas e deixa a janela 20% mais curta.
 **Para criar uma nova briga:** adicione um inimigo em `enemies` e uma cena com
 `"struggle": { "enemy": "...", "win": "...", "lose": "..." }`. Só isso.
 
+## Espécies (bônus e modificadores)
+
+Cada espécie em `species` pode ter `bonus` (somado aos status iniciais), `mods` (multiplicadores, 1 = normal) e `hint` (texto curto na ficha):
+
+```json
+{ "id": "triceratops", "name": "Triceratops", "hint": "tough frill",
+  "bonus": { "strength": 2 }, "mods": { "damage_taken": 0.85 } }
+```
+
+Mods: `damage_taken` (dano dos ataques), `acid` (dano do ácido), `escape` (progresso ao lutar), `reflex` (tempo do minigame), `hold` (força quando VOCÊ é a predadora). No `if`, use `"species": ["triceratops"]` para cenas exclusivas.
+
+## Encontro aleatório: `random`
+
+Em vez de `goto`, a opção sorteia o destino. `weight` é o peso (3 contra 1 = 75%). Pode ter `if` em cada item.
+
+```json
+{ "text": "Search the stalls", "random": [
+  { "goto": "d4_market_gwen", "weight": 1 },
+  { "goto": "d4_market_kiki", "weight": 3 } ] }
+```
+
+## Você come alguém: `devour` e `prey`
+
+Uma cena com `devour` faz a protagonista engolir uma presa. A presa tenta sair; você vence quando a resistência dela acaba.
+
+```json
+"devour": { "prey": "kiki", "win": "d4_kiki_eaten", "lose": "d4_kiki_escaped" }
+```
+
+As presas ficam na seção `prey`:
+
+```json
+"kiki": { "name": "Kiki", "character": "kiki", "resistance": 45, "strength": 5, "arrows": 5,
+  "moves": { "struggle": 2, "thrash": 1, "rest": 1, "plead": 3, "tickle": 3 },
+  "lines": { "plead": ["\"I'll give it all back!\""] } }
+```
+
+Suas ações: Hold tight (minigame, segura ela), Squeeze (minigame, cansa ela), Soothe (acalma), Rest (recupera estamina). Ações dela: struggle e thrash (sobe para fora), rest, plead (implora), tickle (te deixa com cócegas: mais setas no próximo minigame). `lines` é opcional; sem ela usa frases padrão.
+
+Dica para surpresas: na cena `win`, revele algo inesperado (alguém que ela já tinha comido, um objeto roubado, uma pista) e use `set_flag` para lembrar depois.
+
 ## Cuidados com o JSON
 
 - Itens separados por vírgula, mas **sem** vírgula depois do último.

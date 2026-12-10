@@ -30,27 +30,71 @@
   "species": [
     {
       "id": "triceratops",
-      "name": "Triceratops"
+      "name": "Triceratops",
+      "bonus": {
+        "strength": 2
+      },
+      "mods": {
+        "damage_taken": 0.85
+      },
+      "hint": "tough frill: takes less damage"
     },
     {
       "id": "velociraptor",
-      "name": "Velociraptor"
+      "name": "Velociraptor",
+      "bonus": {
+        "agility": 2
+      },
+      "mods": {
+        "reflex": 1.2
+      },
+      "hint": "quick reflexes: easier minigame"
     },
     {
       "id": "brachiosaurus",
-      "name": "Brachiosaurus"
+      "name": "Brachiosaurus",
+      "bonus": {
+        "health": 20,
+        "agility": -1
+      },
+      "mods": {
+        "hold": 1.3
+      },
+      "hint": "huge appetite: holds prey better"
     },
     {
       "id": "ankylosaurus",
-      "name": "Ankylosaurus"
+      "name": "Ankylosaurus",
+      "bonus": {
+        "agility": -2
+      },
+      "mods": {
+        "damage_taken": 0.7
+      },
+      "hint": "armored: shrugs off squeezing"
     },
     {
       "id": "pteranodon",
-      "name": "Pteranodon"
+      "name": "Pteranodon",
+      "bonus": {
+        "agility": 2,
+        "strength": -1
+      },
+      "mods": {
+        "escape": 1.15
+      },
+      "hint": "slippery: escapes faster"
     },
     {
       "id": "stegosaurus",
-      "name": "Stegosaurus"
+      "name": "Stegosaurus",
+      "bonus": {
+        "strength": 1
+      },
+      "mods": {
+        "acid": 0.85
+      },
+      "hint": "thick hide: resists acid"
     }
   ],
   "aptitudes": [
@@ -140,6 +184,36 @@
       "name": "Dr. Ilsa",
       "description": "Researcher, oviraptor",
       "color": "#c07a9a"
+    },
+    "tess": {
+      "name": "Tess",
+      "description": "Intern, velociraptor · edible",
+      "color": "#b5654a"
+    },
+    "kiki": {
+      "name": "Kiki",
+      "description": "Market thief, compsognathus · edible",
+      "color": "#7a9a3c"
+    },
+    "rook": {
+      "name": "Rook",
+      "description": "Lake hunter, baryonyx",
+      "color": "#3f5f7a"
+    },
+    "gwen": {
+      "name": "Gwen",
+      "description": "Shopkeeper, triceratops (herbivore, technically)",
+      "color": "#a07b4f"
+    },
+    "theresa": {
+      "name": "Theresa",
+      "description": "Research specimen, therizinosaurus",
+      "color": "#8a7fa8"
+    },
+    "bertha": {
+      "name": "Big Bertha",
+      "description": "Oldest resident, argentinosaurus",
+      "color": "#6b6b5a"
     }
   },
   "enemies": {
@@ -341,6 +415,292 @@
         ],
         "stage": [
           "\"Wait, wait, I'm not done collecting!\""
+        ]
+      }
+    },
+    "rook": {
+      "name": "Rook",
+      "character": "rook",
+      "grip": 105,
+      "power": 15,
+      "rest_heal": 12,
+      "arrows": 6,
+      "acid": 2,
+      "acid_growth": 1,
+      "moves": {
+        "crush": 3,
+        "squeeze": 3,
+        "shake": 2,
+        "rest": 2,
+        "massage": 1,
+        "blame": 1,
+        "distracted": 1
+      },
+      "lines": {
+        "crush": [
+          "Rook snaps her jaws shut and swallows like she means it.",
+          "Rook flexes. The walls close in hard."
+        ],
+        "squeeze": [
+          "Rook coils low in the reeds. Everything gets tight.",
+          "Rook hugs her belly with both claws."
+        ],
+        "shake": [
+          "Rook lunges after a fish. You bounce around inside her.",
+          "Rook shakes the water off like a dog. Including you."
+        ],
+        "rest": [
+          "Rook lies still in the shallows and gulps, patient.",
+          "\"Hunting is waiting,\" Rook mutters, and swallows."
+        ],
+        "massage": [
+          "Rook pats her belly, almost fond."
+        ],
+        "blame": [
+          "\"You walked into MY reeds,\" Rook growls.",
+          "\"Crew. You always taste like paperwork.\""
+        ],
+        "distracted": [
+          "A heron lands nearby. Rook goes very, very still, watching it."
+        ]
+      },
+      "reactions": {
+        "hurt": [
+          "\"Hrk. Stop that.\"",
+          "\"Feisty.\""
+        ],
+        "slip": [
+          "\"Pointless.\"",
+          "\"Mm-hm.\""
+        ],
+        "stage": [
+          "\"Get back down there.\""
+        ]
+      }
+    },
+    "gwen": {
+      "name": "Gwen",
+      "character": "gwen",
+      "grip": 95,
+      "power": 11,
+      "rest_heal": 12,
+      "arrows": 6,
+      "acid": 2,
+      "acid_growth": 1,
+      "moves": {
+        "crush": 1,
+        "squeeze": 2,
+        "shake": 2,
+        "rest": 3,
+        "massage": 3,
+        "blame": 2,
+        "distracted": 3
+      },
+      "lines": {
+        "crush": [
+          "Gwen leans on her counter and swallows, slow and heavy.",
+          "\"Into the stockroom with you,\" Gwen hums, and gulps."
+        ],
+        "squeeze": [
+          "Gwen tightens her apron strings. Oh no.",
+          "Gwen sits down on a sack of potatoes. Everything squishes."
+        ],
+        "shake": [
+          "Gwen hauls a crate of melons. You slosh around.",
+          "Gwen chases a customer out with a broom. You bounce with every step."
+        ],
+        "rest": [
+          "Gwen sips her tea. Gulp.",
+          "Gwen counts coins, humming, and swallows absent-mindedly."
+        ],
+        "massage": [
+          "Gwen pats her belly like she's checking ripe fruit.",
+          "\"There, there. Shop's closed anyway.\""
+        ],
+        "blame": [
+          "\"Thirty years selling lettuce. LETTUCE. I deserve a treat.\"",
+          "\"Don't look at me like that, you walked into my stall.\""
+        ],
+        "distracted": [
+          "A customer asks about turnip prices. Gwen can't resist answering.",
+          "Gwen spots someone pinching apples and yells at them."
+        ]
+      },
+      "reactions": {
+        "hurt": [
+          "\"Oof! Watch the merchandise!\"",
+          "\"My, you're strong.\""
+        ],
+        "slip": [
+          "\"Mm-hm. Settle down, dear.\""
+        ],
+        "stage": [
+          "\"No refunds!\""
+        ]
+      }
+    },
+    "theresa": {
+      "name": "Theresa",
+      "character": "theresa",
+      "grip": 115,
+      "power": 10,
+      "rest_heal": 12,
+      "arrows": 7,
+      "acid": 2,
+      "acid_growth": 1,
+      "moves": {
+        "crush": 1,
+        "squeeze": 2,
+        "shake": 1,
+        "rest": 5,
+        "massage": 3,
+        "blame": 0,
+        "distracted": 3
+      },
+      "lines": {
+        "crush": [
+          "Theresa rolls over in her sleep, right on top of her own belly."
+        ],
+        "squeeze": [
+          "Theresa hugs her pillow, and you, very tightly.",
+          "A sleepy squeeze. Then another."
+        ],
+        "shake": [
+          "Theresa kicks in her sleep, dreaming of running."
+        ],
+        "rest": [
+          "Theresa snores. Gulp. Snore.",
+          "\"Five more minutes,\" Theresa mumbles, and swallows."
+        ],
+        "massage": [
+          "Theresa's long claws pat her belly, very gently."
+        ],
+        "blame": [
+          "\"Mmh... noisy...\""
+        ],
+        "distracted": [
+          "Theresa starts sleep-talking about leaves. Long, detailed, about leaves."
+        ]
+      },
+      "reactions": {
+        "hurt": [
+          "\"Mrrf.\"",
+          "Theresa grumbles in her sleep."
+        ],
+        "slip": [
+          "Snore."
+        ],
+        "stage": [
+          "\"Mm... no... stay warm...\""
+        ]
+      }
+    },
+    "bertha": {
+      "name": "Big Bertha",
+      "character": "bertha",
+      "grip": 140,
+      "power": 13,
+      "rest_heal": 12,
+      "arrows": 7,
+      "acid": 1,
+      "acid_growth": 1,
+      "moves": {
+        "crush": 2,
+        "squeeze": 2,
+        "shake": 3,
+        "rest": 3,
+        "massage": 2,
+        "blame": 0,
+        "distracted": 2
+      },
+      "lines": {
+        "crush": [
+          "Bertha swallows. It takes about ten seconds and it is very thorough."
+        ],
+        "squeeze": [
+          "Somewhere far above, Bertha yawns. Down here, everything shifts and tightens."
+        ],
+        "shake": [
+          "Bertha takes a step. The whole world drops a meter, then comes back up.",
+          "Bertha bumps into the greenhouse wall. Everything wobbles."
+        ],
+        "rest": [
+          "Bertha stops walking and sways in place, fast asleep.",
+          "A long, slow gulp, like a building settling."
+        ],
+        "massage": [
+          "Bertha's belly rumbles, a deep, warm, rolling sound."
+        ],
+        "blame": [
+          "\"Mmmrrrrr.\""
+        ],
+        "distracted": [
+          "Bertha finds a tree and starts eating it. Leaves rain down around you."
+        ]
+      },
+      "reactions": {
+        "hurt": [
+          "A huge, sleepy grumble."
+        ],
+        "slip": [
+          "Bertha doesn't even notice."
+        ],
+        "stage": [
+          "The rumbling gets louder."
+        ]
+      }
+    },
+    "tess": {
+      "name": "Tess",
+      "character": "tess",
+      "grip": 75,
+      "power": 10,
+      "rest_heal": 10,
+      "arrows": 6,
+      "acid": 2,
+      "acid_growth": 1,
+      "moves": {
+        "crush": 2,
+        "squeeze": 3,
+        "shake": 3,
+        "rest": 1,
+        "massage": 0,
+        "blame": 3,
+        "distracted": 2
+      },
+      "lines": {
+        "crush": [
+          "Tess gulps, triumphant.",
+          "\"Promotion!\" Tess cheers, and swallows."
+        ],
+        "squeeze": [
+          "Tess hugs her middle, smug.",
+          "Tess flexes. She's been doing crunches for this."
+        ],
+        "shake": [
+          "Tess does a victory dance on the pier.",
+          "Tess hops around, way too excited."
+        ],
+        "rest": [
+          "Tess sits on the pier, catching her breath."
+        ],
+        "blame": [
+          "\"You were SLOW. That's on you.\"",
+          "\"Everyone said you were edible. I'm just doing my job.\""
+        ],
+        "distracted": [
+          "Tess checks her clipboard to see if this counts as overtime."
+        ]
+      },
+      "reactions": {
+        "hurt": [
+          "\"Ow! Rude!\""
+        ],
+        "slip": [
+          "\"Ha! Weak.\""
+        ],
+        "stage": [
+          "\"No no no, stay down!\""
         ]
       }
     }
@@ -2084,7 +2444,917 @@
     "day3_end": {
       "title": "Room 3 – night",
       "text": "You fall into bed, exhausted, smiling at the ceiling. Three days in Terrarium. Swallowed twice, maybe three times. A mystery solved.\n\nYou're almost asleep when the radio on your nightstand crackles.\n\nBeep. Beep. Beep.\n\nThree short beeps.\n\nSomewhere outside, very far away, something roars, so loud the glass roof of the whole city hums.\n\nTo be continued...",
+      "options": [
+        {
+          "text": "Grab the radio",
+          "goto": "d4_alarm"
+        }
+      ]
+    },
+    "d4_alarm": {
+      "title": "The Lodge – before dawn",
+      "text": "You stumble downstairs in your pajamas. The whole crew is already in the briefing room, half of them still in slippers. Ms. Rex stands at the map table, wide awake and terrifying.\n\n\"Big Bertha is sleepwalking,\" she says.\n\nNobody laughs. Anna goes pale.\n\n\"For the new hire: Bertha is the oldest resident in Terrarium. She is roughly the size of this building. Once a year she takes a sedative and sleeps for a month. Tonight she got up, walked through the east wall of the greenhouse, and started eating.\" A pause. \"Trees, mostly. Mostly.\"\n\nShe slams three folders onto the table.\n\n\"Three teams. Lake: Vera, take the intern. Market: Lia, keep people calm. Research Center: someone goes with Dr. Ilsa and finds out what was in that sedative.\" Her eyes land on you. \"{name}. Pick one. Quickly.\"",
+      "character": "rex",
+      "options": [
+        {
+          "text": "Lake team, with Vera",
+          "goto": "d4_lake_start",
+          "effects": {
+            "relationship": {
+              "vera": 1
+            }
+          }
+        },
+        {
+          "text": "Market team, with Lia",
+          "goto": "d4_market_start",
+          "effects": {
+            "relationship": {
+              "lia": 1
+            }
+          }
+        },
+        {
+          "text": "Research Center, with Dr. Ilsa",
+          "goto": "d4_lab_start"
+        }
+      ]
+    },
+    "d4_lake_start": {
+      "title": "The lake – dawn",
+      "text": "Fog sits on the lake like a lid. Vera walks ahead, flashlight up, not talking to you on principle.\n\nBehind you trails Tess, the summer intern: a velociraptor with a clipboard, a fresh uniform and the attitude of someone who has never once been told no.\n\n\"So you're the new hire,\" Tess says. \"The one who keeps getting swallowed. Everyone's talking about it. It's kind of sad, honestly.\"\n\n\"Tess,\" Vera says, without turning around.\n\n\"What? I'm being supportive.\"\n\nGiant footprints run along the shore and vanish into the reeds. The reeds are moving. There is no wind.",
+      "character": "vera",
+      "options": [
+        {
+          "text": "Check the reeds",
+          "random": [
+            {
+              "goto": "d4_lake_ambush",
+              "weight": 3
+            },
+            {
+              "goto": "d4_lake_quiet",
+              "weight": 2
+            }
+          ]
+        },
+        {
+          "text": "Stay on the path",
+          "goto": "d4_lake_tess"
+        }
+      ]
+    },
+    "d4_lake_ambush": {
+      "title": "The reeds",
+      "text": "You push the reeds apart.\n\nTwo yellow eyes look back at you from the water, very close.\n\n\"Crew,\" says a low voice. \"Out here alone. Before breakfast.\"\n\nRook rises out of the lake: a baryonyx, long-snouted and dripping, with the patience of something that catches fish for a living. You've heard the others mention her. Always quietly. Always looking at the water.\n\nShe doesn't lunge. She simply opens her jaws, and the current does the rest.\n\nIt's cold, then it's warm, then it's very dark.",
+      "character": "rook",
+      "struggle": {
+        "enemy": "rook",
+        "win": "d4_rook_spat",
+        "lose": "d4_rook_lose"
+      }
+    },
+    "d4_rook_spat": {
+      "title": "The shore",
+      "text": "Rook coughs. Then coughs again. Then, with tremendous dignity, she spits you out onto the mud.\n\n\"Too much work,\" she mutters, and sinks back under the water until only her eyes show.\n\nVera is standing on the shore with her flashlight. She saw the whole thing.\n\n\"...Huh,\" she says. It might be the nicest thing she's ever said to you.\n\nTess is staring with her mouth open. She closes it quickly.",
+      "character": "vera",
+      "options": [
+        {
+          "text": "Keep going",
+          "goto": "d4_lake_tess"
+        }
+      ],
+      "effects": {
+        "relationship": {
+          "vera": 1
+        },
+        "set_flag": "beat_rook"
+      }
+    },
+    "d4_rook_lose": {
+      "title": "The shore",
+      "text": "Your strength runs out. Everything goes soft and far away.\n\nThen a flashlight beam. A voice: \"Rook. Spit. Now.\"\n\n\"Mine.\"\n\n\"I will tell Ms. Rex you ate crew during an emergency. She will put you on recycling duty. For a year.\"\n\nA long silence. A very, very offended cough.\n\nYou land in the mud. Vera hauls you up by the collar, shakes her head, and says nothing at all, which is somehow worse.",
+      "character": "vera",
+      "options": [
+        {
+          "text": "Get up",
+          "goto": "d4_lake_tess"
+        }
+      ],
+      "effects": {
+        "health": -10
+      }
+    },
+    "d4_lake_quiet": {
+      "title": "The reeds",
+      "text": "You push the reeds apart. Nothing. Just a heron, looking insulted.\n\nBut in the mud there's something else: a crumpled paper cup with the Research Center logo on it, and a smell like medicine and mint. Someone was here. Someone who isn't Bertha.",
+      "options": [
+        {
+          "text": "Pocket it and go back",
+          "goto": "d4_lake_tess",
+          "effects": {
+            "set_flag": "found_cup"
+          }
+        }
+      ]
+    },
+    "d4_lake_tess": {
+      "title": "The pier",
+      "text": "At the end of the pier, Tess finally stops talking. Not because she's run out of things to say. Because she's looking at you the way Mara looked at you on your first day.\n\n\"You know,\" she says, \"interns never get the good assignments. But if the new hire went missing... someone would need to cover her shifts.\"\n\nShe licks her teeth.\n\n\"Tess,\" Vera says, sharp. \"Don't.\"\n\nTess steps closer. You notice two things. One: she's fast. Two: she's smaller than you.",
+      "character": "tess",
+      "options": [
+        {
+          "text": "Eat her first",
+          "goto": "d4_tess_devour"
+        },
+        {
+          "text": "Dodge and let Vera handle her",
+          "check": {
+            "stat": "agility",
+            "target": 5,
+            "pass": "d4_tess_vera",
+            "fail": "d4_tess_bites"
+          }
+        },
+        {
+          "text": "Talk her out of it",
+          "goto": "d4_tess_talk",
+          "effects": {
+            "relationship": {
+              "vera": -1
+            }
+          }
+        }
+      ]
+    },
+    "d4_tess_devour": {
+      "title": "The pier",
+      "text": "Before she can move, you move.\n\nIt's not something you planned. Your jaws just open, wide, wider than you knew they could, and Tess has exactly enough time to say \"wait, WHAT—\" before she's gone.\n\nYou swallow. Then again. A very surprised velociraptor slides down into your belly, clipboard and all.\n\nVera's flashlight is pointed at you. She's not saying anything. You can't tell if that's good.\n\nInside you, Tess starts to fight.",
+      "devour": {
+        "prey": "tess",
+        "win": "d4_tess_eaten",
+        "lose": "d4_tess_escaped"
+      }
+    },
+    "d4_tess_eaten": {
+      "title": "The pier",
+      "text": "Tess gives up with a long, muffled groan. Your belly is round and heavy and grumbling, and you feel, honestly, pretty great.\n\nThen you hear a second voice.\n\n\"Excuse me? EXCUSE me? It's crowded enough in here!\"\n\nTess, from inside you: \"Oh. Right. Forgot about her.\"\n\n\"Forgot about WHO?\" you say.\n\nIt turns out Tess ate somebody on her way to the briefing. Somebody small, loud and covered in stolen jewelry: a compy named Kiki, who has now been swallowed twice before sunrise and is VERY upset about it.\n\nVera laughs. Out loud. You didn't know she could.\n\n\"Two for one,\" she says. \"Not bad, new hire.\"",
+      "character": "kiki",
+      "options": [
+        {
+          "text": "Let them both out on the pier",
+          "goto": "d4_tess_release",
+          "effects": {
+            "relationship": {
+              "vera": 2
+            }
+          }
+        },
+        {
+          "text": "Keep them until the job's done",
+          "goto": "d4_lake_end",
+          "effects": {
+            "set_flag": "ate_tess",
+            "relationship": {
+              "vera": 1
+            },
+            "stamina": -20
+          }
+        }
+      ],
+      "effects": {
+        "set_flag": "met_kiki"
+      }
+    },
+    "d4_tess_release": {
+      "title": "The pier",
+      "text": "You let them out onto the planks. Tess lies there like a wet towel. Kiki shakes herself off, counts her stolen rings, and pauses.\n\n\"Since you were nice about it,\" she says. \"I saw someone at the Research Center last night. Lab coat. Feathers. Swapping bottles around. Big bottle. Bertha-sized.\"\n\nThen she's gone, scampering into the fog.",
+      "character": "kiki",
+      "options": [
+        {
+          "text": "Head into the city",
+          "goto": "d4_lake_end",
+          "effects": {
+            "set_flag": "kiki_tip"
+          }
+        }
+      ]
+    },
+    "d4_tess_escaped": {
+      "title": "The pier",
+      "text": "Tess braces her feet, shoves, and pops out of your jaws like a cork. She lands on the pier, soaked and furious.\n\n\"YOU'RE INSANE,\" she shrieks, and runs off into the fog.\n\nVera watches her go. \"Well. She won't bother you again.\"",
+      "character": "vera",
+      "options": [
+        {
+          "text": "Head into the city",
+          "goto": "d4_lake_end"
+        }
+      ]
+    },
+    "d4_tess_vera": {
+      "title": "The pier",
+      "text": "Tess lunges. You're not there anymore.\n\nShe stumbles straight into Vera, who sighs, opens her mouth, and swallows the intern in one bored gulp.\n\n\"Paperwork later,\" Vera says, patting her belly. Tess's muffled yelling sounds a lot like \"UNFAIR\".\n\nVera looks at you. \"Good dodge.\"",
+      "character": "vera",
+      "options": [
+        {
+          "text": "Head into the city",
+          "goto": "d4_lake_end"
+        }
+      ],
+      "effects": {
+        "relationship": {
+          "vera": 1
+        }
+      }
+    },
+    "d4_tess_bites": {
+      "title": "The pier",
+      "text": "You try to dodge. Tess was ready for that. She's a velociraptor. She was born ready for that.\n\nHer jaws close. Down you go, into a hot, cramped, very smug belly.",
+      "character": "tess",
+      "struggle": {
+        "enemy": "tess",
+        "win": "d4_tess_spat",
+        "lose": "d4_tess_spat"
+      }
+    },
+    "d4_tess_spat": {
+      "title": "The pier",
+      "text": "Eventually Vera pries Tess's jaws open with a flashlight and drags you out by the ankle. Tess gets a written warning. You get a towel.\n\n\"You okay?\" Vera asks. Then, quickly: \"For the report.\"",
+      "character": "vera",
+      "options": [
+        {
+          "text": "Head into the city",
+          "goto": "d4_lake_end"
+        }
+      ],
+      "effects": {
+        "relationship": {
+          "vera": 1
+        }
+      }
+    },
+    "d4_tess_talk": {
+      "title": "The pier",
+      "text": "\"Tess,\" you say, \"if you eat me, you'll have to write the incident report. In triplicate.\"\n\nTess freezes. You can see her doing the math.\n\n\"...Fine,\" she mutters. \"You're probably stringy anyway.\"\n\nVera rolls her eyes. \"Soft,\" she says. But she doesn't say it like an insult.",
+      "character": "tess",
+      "options": [
+        {
+          "text": "Head into the city",
+          "goto": "d4_lake_end"
+        }
+      ]
+    },
+    "d4_lake_end": {
+      "title": "The lake path",
+      "text": "The footprints lead away from the lake, straight toward the center of the city. The ground shakes a little every few seconds.\n\nThe radio crackles: \"All teams, all teams. Bertha's in the central plaza. Converge. Now.\"",
+      "options": [
+        {
+          "text": "Run to the plaza",
+          "goto": "d4_bertha"
+        }
+      ]
+    },
+    "d4_market_start": {
+      "title": "The market – dawn",
+      "text": "The market is chaos. Stalls knocked over, fruit everywhere, residents in bathrobes shouting at each other about whose fault it is. A whole row of fig trees is simply gone, chewed down to stumps.\n\nLia grabs your hand. \"Okay. Okay okay okay. We can do this. You check the stalls for anyone hurt. I'll—\" she climbs on a crate \"—EVERYBODY! HI! IT'S LIA! PLEASE STOP YELLING!\"\n\nNobody stops yelling. But some of them look at her, which is a start.",
+      "character": "lia",
+      "options": [
+        {
+          "text": "Search the stalls",
+          "random": [
+            {
+              "goto": "d4_market_gwen",
+              "weight": 1
+            },
+            {
+              "goto": "d4_market_kiki",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "text": "Help Lia calm the crowd first",
+          "goto": "d4_market_crowd",
+          "effects": {
+            "relationship": {
+              "lia": 1
+            }
+          }
+        }
+      ]
+    },
+    "d4_market_crowd": {
+      "title": "The market",
+      "text": "You climb up next to Lia. Together you get the crowd into something like a line, hand out water, and convince a hysterical hadrosaur that Bertha is not, in fact, coming back for her specifically.\n\nLia bumps your shoulder with hers. \"Good team,\" she whispers.\n\nThen someone screams from the back of the market: \"THIEF!\"",
+      "character": "lia",
+      "options": [
+        {
+          "text": "Go look",
+          "random": [
+            {
+              "goto": "d4_market_kiki",
+              "weight": 3
+            },
+            {
+              "goto": "d4_market_gwen",
+              "weight": 1
+            }
+          ]
+        }
+      ]
+    },
+    "d4_market_gwen": {
+      "title": "Gwen's Greens",
+      "text": "The vegetable stall at the end of the row is still standing. Behind the counter sits Gwen, a big, cheerful triceratops in a flowery apron, who has sold lettuce in this market for thirty years.\n\n\"Oh, you poor thing,\" she says. \"Out here all alone in this mess? Come here, sweetie, sit down.\"\n\nYou sit down. She gives you a cup of tea. It's very good tea.\n\n\"You know,\" Gwen says, \"everyone thinks we herbivores don't eat people. Thirty years of salad, dear. Thirty. Years.\"\n\nYou put down the tea.\n\n\"Cheat day,\" Gwen says apologetically, and her jaws come down.",
+      "character": "gwen",
+      "struggle": {
+        "enemy": "gwen",
+        "win": "d4_gwen_spat",
+        "lose": "d4_gwen_lose"
+      }
+    },
+    "d4_gwen_spat": {
+      "title": "Gwen's Greens",
+      "text": "Gwen hiccups. Then she burps you up onto the counter, right on top of the cabbages.\n\n\"Oh, you're a wriggly one,\" she sighs. \"Fine, fine. Have a carrot for your trouble.\"\n\nYou get a carrot. You also get a tip: \"Saw that little compy thief running around earlier. With a big medicine bottle, of all things.\"",
+      "character": "gwen",
+      "options": [
+        {
+          "text": "Find Lia",
+          "goto": "d4_market_end",
+          "effects": {
+            "set_flag": "kiki_tip"
+          }
+        }
+      ]
+    },
+    "d4_gwen_lose": {
+      "title": "Gwen's Greens",
+      "text": "You run out of fight. Gwen pats her belly, sips her tea, and goes back to work as if nothing happened.\n\nIt's Lia who finds you, twenty minutes later. She stands in front of the stall with her hands on her hips.\n\n\"Gwen. Is that my coworker?\"\n\n\"...No?\"\n\n\"GWEN.\"",
+      "character": "lia",
+      "options": [
+        {
+          "text": "Get spat out, again",
+          "goto": "d4_market_end",
+          "effects": {
+            "health": -10,
+            "relationship": {
+              "lia": 1
+            }
+          }
+        }
+      ]
+    },
+    "d4_market_kiki": {
+      "title": "The market",
+      "text": "A small blur zips between the stalls: a compy, half your height, wearing at least nine stolen necklaces and carrying a bag that clinks.\n\nShe skids to a stop right in front of you. Grins.\n\n\"Hi! I'm Kiki! I wasn't here!\" She tries to go around you. You step in the way. \"Okay, rude.\"\n\nShe's tiny. She's fast. And something about the way she's clutching that bag makes you think she knows more than she's saying.",
+      "character": "kiki",
+      "options": [
+        {
+          "text": "Swallow her, bag and all",
+          "goto": "d4_kiki_devour"
+        },
+        {
+          "text": "Grab the bag",
+          "check": {
+            "stat": "agility",
+            "target": 6,
+            "pass": "d4_kiki_caught",
+            "fail": "d4_kiki_gone"
+          }
+        },
+        {
+          "text": "Let her go",
+          "goto": "d4_market_end"
+        }
+      ]
+    },
+    "d4_kiki_devour": {
+      "title": "The market",
+      "text": "Kiki is small enough that it barely takes any effort. One gulp and she's gone, necklaces jingling all the way down.\n\nLia stares at you. \"Did you just... okay. Okay! Sure! Crime prevention!\"\n\nInside you, Kiki immediately starts negotiating with her fists.",
+      "character": "lia",
+      "devour": {
+        "prey": "kiki",
+        "win": "d4_kiki_eaten",
+        "lose": "d4_kiki_escaped"
+      }
+    },
+    "d4_kiki_eaten": {
+      "title": "The market",
+      "text": "Kiki gives up. You can hear her sulking.\n\nThen, from inside your belly: Beep. Beep. Beep.\n\nLia's eyes go wide. \"Is that... a crew radio? In your stomach?\"\n\nIt is. Kiki stole Ms. Rex's spare radio. And the bag. You let her out long enough to look inside: one huge bottle labelled BERTHA – SEDATIVE. Except the label is peeling, and under it is another label in neat handwriting: BERTHA – STIMULANT. TRIAL 2.\n\n\"Found it in the Research Center trash,\" Kiki says, sticky and grumpy. \"Finders keepers.\"\n\nSomeone swapped them. Someone with very neat handwriting.",
+      "character": "kiki",
+      "options": [
+        {
+          "text": "Hand the evidence to Lia",
+          "goto": "d4_market_end",
+          "effects": {
+            "set_flag": "has_bottle",
+            "relationship": {
+              "lia": 2
+            }
+          }
+        }
+      ],
+      "effects": {
+        "set_flag": "met_kiki"
+      }
+    },
+    "d4_kiki_escaped": {
+      "title": "The market",
+      "text": "Kiki wriggles back up and out with an indignant squeak, does a backflip off a melon cart and vanishes. She leaves behind one necklace, and a smell like mint and medicine.",
+      "character": "kiki",
+      "options": [
+        {
+          "text": "Find Lia",
+          "goto": "d4_market_end"
+        }
+      ]
+    },
+    "d4_kiki_caught": {
+      "title": "The market",
+      "text": "You snatch the bag right out of her claws. Kiki gasps like you've personally betrayed her.\n\nInside: rings, a radio and one big medicine bottle labelled BERTHA – SEDATIVE. Under the label, another one: BERTHA – STIMULANT. TRIAL 2.\n\n\"Research Center trash,\" Kiki admits, and runs before you can ask more.",
+      "character": "kiki",
+      "options": [
+        {
+          "text": "Show Lia",
+          "goto": "d4_market_end",
+          "effects": {
+            "set_flag": "has_bottle",
+            "relationship": {
+              "lia": 1
+            }
+          }
+        }
+      ]
+    },
+    "d4_kiki_gone": {
+      "title": "The market",
+      "text": "You grab for the bag and catch only air. Kiki blows you a kiss from a rooftop and disappears.",
+      "character": "kiki",
+      "options": [
+        {
+          "text": "Find Lia",
+          "goto": "d4_market_end"
+        }
+      ]
+    },
+    "d4_market_end": {
+      "title": "The market",
+      "text": "Lia's radio crackles: \"All teams. Bertha's in the central plaza. Converge.\"\n\nLia grabs your hand again, and this time she doesn't let go the whole way there.",
+      "character": "lia",
+      "options": [
+        {
+          "text": "Run to the plaza",
+          "goto": "d4_bertha"
+        }
+      ]
+    },
+    "d4_lab_start": {
+      "title": "Research Center – dawn",
+      "text": "The Research Center is silent except for humming fridges and Dr. Ilsa, who is on probation, wearing an ankle tag, and absolutely furious about both.\n\n\"I did NOT touch Bertha's medication,\" she snaps before you can say anything. \"I am a scientist, not an idiot. Whoever did this used my lab, my bottles and my handwriting. Badly. Look at that S. Embarrassing.\"\n\nShe waves you toward the back room. \"The sedative logs are in there. So is Theresa. Don't wake Theresa.\"\n\n\"Who's Theresa?\"\n\n\"Specimen. Therizinosaurus. Sleeps twenty hours a day. Eats anything that wakes her up.\"",
+      "character": "ilsa",
+      "options": [
+        {
+          "text": "Look for the logs",
+          "goto": "d4_lab_desk"
+        },
+        {
+          "text": "Ask about Bertha first",
+          "goto": "d4_lab_ask"
+        }
+      ]
+    },
+    "d4_lab_ask": {
+      "title": "Research Center",
+      "text": "\"Bertha's been here longer than the glass,\" Ilsa says, almost gently. \"She's harmless when she's asleep and harmless when she's awake. In between, she's... hungry. And sleepy-hungry is the worst kind. She doesn't chew. She doesn't notice. She just keeps going.\"\n\nShe pushes up her glasses. \"Which means anyone she's eaten tonight is still inside. Probably fine. Probably bored.\"",
+      "character": "ilsa",
+      "options": [
+        {
+          "text": "Look for the logs",
+          "goto": "d4_lab_desk"
+        }
+      ]
+    },
+    "d4_lab_desk": {
+      "title": "The back room",
+      "text": "The logs are on a desk right next to a huge nest of blankets. In the nest, snoring like a lawnmower, is Theresa: tall, shaggy and armed with claws as long as your arm.\n\nYou tiptoe. You reach. You get the logs.\n\nThen you sneeze.\n\nTheresa's eyes open, half-lidded and unfocused. She sees you. She does not see a crew member. She sees a snack that woke her up.\n\n\"Mmf,\" she says, and scoops you up like a blanket.",
+      "character": "theresa",
+      "options": [
+        {
+          "text": "Brace yourself",
+          "goto": "d4_lab_inside"
+        }
+      ],
+      "effects": {
+        "set_flag": "has_logs"
+      }
+    },
+    "d4_lab_inside": {
+      "title": "Inside Theresa",
+      "text": "Down you go, into the warm, slow, snoring dark.\n\nAnd you land on someone.\n\n\"OW. Hey!\" says a voice. \"Personal space!\"\n\nYou know that voice.",
+      "options": [
+        {
+          "text": "\"Lia?!\"",
+          "goto": "d4_in_lia",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "\"Vera?!\"",
+          "goto": "d4_in_vera",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ]
+          }
+        },
+        {
+          "text": "\"Mara?!\"",
+          "goto": "d4_in_mara",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ]
+          }
+        },
+        {
+          "text": "\"Anna?!\"",
+          "goto": "d4_in_anna",
+          "if": {
+            "no_flags": [
+              "dating_lia",
+              "dating_vera",
+              "dating_mara"
+            ]
+          }
+        }
+      ]
+    },
+    "d4_in_lia": {
+      "title": "Inside Theresa",
+      "text": "\"Hi,\" Lia says sheepishly. \"So. I came to say good morning to Theresa. Two hours ago. Before the alarm. Funny story.\"\n\nShe finds your hand in the dark.\n\n\"Honestly? Best date we've had.\"",
+      "character": "lia",
+      "options": [
+        {
+          "text": "Push together",
+          "goto": "d4_lab_fight"
+        }
+      ],
+      "effects": {
+        "relationship": {
+          "lia": 1
+        }
+      }
+    },
+    "d4_in_vera": {
+      "title": "Inside Theresa",
+      "text": "\"Don't,\" Vera says. \"Don't say anything.\"\n\nYou don't. You just start laughing, and after a while she does too, and it's very cramped and very warm and she doesn't let go of your arm.",
+      "character": "vera",
+      "options": [
+        {
+          "text": "Push together",
+          "goto": "d4_lab_fight"
+        }
+      ],
+      "effects": {
+        "relationship": {
+          "vera": 1
+        }
+      }
+    },
+    "d4_in_mara": {
+      "title": "Inside Theresa",
+      "text": "\"Oh, good, it's you,\" Mara purrs, completely relaxed. \"I snuck in for a nap. In the lab. Then the lab took a nap on me. Very poetic.\"\n\nShe pulls you close. \"No rush, really.\"",
+      "character": "mara",
+      "options": [
+        {
+          "text": "Push together",
+          "goto": "d4_lab_fight"
+        }
+      ],
+      "effects": {
+        "relationship": {
+          "mara": 1
+        }
+      }
+    },
+    "d4_in_anna": {
+      "title": "Inside Theresa",
+      "text": "\"Hi,\" says Anna, small and embarrassed. \"I came to check on Theresa's vitals. She checked on mine.\"\n\nShe holds up a clipboard you can't see. \"Her vitals are great, by the way.\"",
+      "character": "anna",
+      "options": [
+        {
+          "text": "Push together",
+          "goto": "d4_lab_fight"
+        }
+      ],
+      "effects": {
+        "relationship": {
+          "anna": 1
+        }
+      }
+    },
+    "d4_lab_fight": {
+      "title": "Inside Theresa",
+      "text": "Two of you, shoulder to shoulder, in the dark. On three.\n\nOne. Two...",
+      "character": "theresa",
+      "struggle": {
+        "enemy": "theresa",
+        "win": "d4_lab_out",
+        "lose": "d4_lab_out_lose"
+      }
+    },
+    "d4_lab_out": {
+      "title": "Research Center",
+      "text": "Theresa sits up, coughs you both out onto the blankets, says \"rude\" very clearly, and goes back to sleep.\n\nDr. Ilsa is standing in the doorway taking notes. She doesn't even look sorry.\n\n\"Excellent,\" she says. \"Twin-occupant escape. That's a first.\"\n\nYou're sticky. You're tired. And you're looking at the scientist who has already fed you to things on purpose once this week.",
+      "character": "ilsa",
+      "options": [
+        {
+          "text": "Eat Dr. Ilsa. She deserves it.",
+          "goto": "d4_ilsa_devour"
+        },
+        {
+          "text": "Let it go and read the logs",
+          "goto": "d4_lab_logs"
+        }
+      ]
+    },
+    "d4_lab_out_lose": {
+      "title": "Research Center",
+      "text": "Theresa doesn't let go. You both doze off in the warm dark, which is nicer than it should be.\n\nIt's Dr. Ilsa who gets you out, with a feather duster and a lot of patience, tickling Theresa's nose until she sneezes.\n\n\"You're welcome,\" Ilsa says. \"I'll be adding that to my paper.\"",
+      "character": "ilsa",
+      "options": [
+        {
+          "text": "Eat Dr. Ilsa. She deserves it.",
+          "goto": "d4_ilsa_devour"
+        },
+        {
+          "text": "Let it go and read the logs",
+          "goto": "d4_lab_logs"
+        }
+      ],
+      "effects": {
+        "health": -10
+      }
+    },
+    "d4_ilsa_devour": {
+      "title": "Research Center",
+      "text": "Dr. Ilsa has just enough time to say \"now hold on, that's not—\" before you swallow her, lab coat, clipboard and all.\n\nIt feels incredibly fair.",
+      "character": "ilsa",
+      "devour": {
+        "prey": "ilsa",
+        "win": "d4_ilsa_eaten",
+        "lose": "d4_ilsa_escaped"
+      }
+    },
+    "d4_ilsa_eaten": {
+      "title": "Research Center",
+      "text": "Ilsa stops pushing. There's a long pause. Then a click, and a tiny light inside you. She has a pen-light.\n\n\"Fascinating,\" she says, from inside your stomach. \"Do you know your digestive rhythm is completely different from an allosaurus? I've wanted this data for years.\"\n\nYou were going for revenge. She's treating it like a field trip.\n\n\"While I'm here,\" she adds, \"the swapped bottle was labelled TRIAL 2. I never ran a trial 2. Someone's copying my work. Badly.\"",
+      "character": "ilsa",
+      "options": [
+        {
+          "text": "Let her out",
+          "goto": "d4_lab_logs",
+          "effects": {
+            "set_flag": "ate_ilsa"
+          }
+        }
+      ]
+    },
+    "d4_ilsa_escaped": {
+      "title": "Research Center",
+      "text": "Ilsa wedges her clipboard in your jaws and climbs out with professional calm.\n\n\"Noted,\" she says, wiping off her glasses. \"Strong reflexes, weak follow-through.\"",
+      "character": "ilsa",
+      "options": [
+        {
+          "text": "Read the logs",
+          "goto": "d4_lab_logs"
+        }
+      ]
+    },
+    "d4_lab_logs": {
+      "title": "Research Center",
+      "text": "The logs are clear: Bertha's sedative was picked up last night by a crew member. The signature is a scribble. The time stamp says 23:58.\n\nTwo minutes before midnight.\n\n\"Someone on your crew,\" Ilsa says quietly, \"wanted Bertha awake.\"\n\nThe radio crackles. \"All teams. Central plaza. Now.\"",
+      "character": "ilsa",
+      "options": [
+        {
+          "text": "Run to the plaza",
+          "goto": "d4_bertha",
+          "effects": {
+            "set_flag": "read_logs"
+          }
+        }
+      ]
+    },
+    "d4_bertha": {
+      "title": "The central plaza – sunrise",
+      "text": "Big Bertha is standing in the middle of the plaza.\n\n\"Standing\" is the wrong word. She's swaying, fast asleep, eyes closed, her neck rising up and up into the fog like a tower. Every so often she bends down, grabs a tree, and swallows it whole. Her belly is huge, and from somewhere inside it comes a faint, distant chorus of people complaining.\n\nThe whole crew is here. Ms. Rex looks at you. \"Ideas, new hire?\"",
+      "character": "bertha",
+      "options": [
+        {
+          "text": "Climb her neck and wake her up",
+          "check": {
+            "stat": "agility",
+            "target": 6,
+            "pass": "d4_bertha_wake",
+            "fail": "d4_bertha_gulp"
+          }
+        },
+        {
+          "text": "Sing her a lullaby so she lies down",
+          "goto": "d4_bertha_lullaby"
+        },
+        {
+          "text": "Show Ms. Rex the bottle",
+          "goto": "d4_bertha_bottle",
+          "if": {
+            "flags": [
+              "has_bottle"
+            ]
+          }
+        },
+        {
+          "text": "Get her attention. Directly.",
+          "goto": "d4_bertha_gulp"
+        }
+      ]
+    },
+    "d4_bertha_bottle": {
+      "title": "The central plaza",
+      "text": "Ms. Rex reads both labels. Her face does something complicated.\n\n\"Stimulant,\" she says. \"Not sedative. Someone wanted her awake and hungry.\" She hands the bottle to Anna. \"Find me the antidote. Fast.\"\n\nAnna runs. You, meanwhile, still have a building-sized dinosaur to deal with.",
+      "character": "rex",
+      "options": [
+        {
+          "text": "Sing her a lullaby",
+          "goto": "d4_bertha_lullaby"
+        },
+        {
+          "text": "Climb her neck",
+          "check": {
+            "stat": "agility",
+            "target": 5,
+            "pass": "d4_bertha_wake",
+            "fail": "d4_bertha_gulp"
+          }
+        }
+      ],
+      "effects": {
+        "relationship": {
+          "rex": 2
+        }
+      }
+    },
+    "d4_bertha_lullaby": {
+      "title": "The central plaza",
+      "text": "You start humming. It feels ridiculous. Then Lia joins in, and Anna, and even Vera, very quietly, looking at the ground.\n\nBertha stops swaying. Her huge head comes down, slowly, slowly, until one enormous eye opens right in front of you.\n\nShe smiles. And then, sleepily, affectionately, she licks you up like a sweet.",
+      "character": "bertha",
+      "options": [
+        {
+          "text": "Well. That happened.",
+          "goto": "d4_bertha_gulp"
+        }
+      ]
+    },
+    "d4_bertha_gulp": {
+      "title": "Inside Big Bertha",
+      "text": "It's a long way down. Long enough to wonder about things. Long enough to wave at a startled hadrosaur going past in the other direction.\n\nYou land in a warm, enormous, cathedral-sized dark full of tree branches, three residents playing cards, and Tess, who is somehow here too and looks miserable.\n\n\"Don't,\" Tess says.\n\nTime to get everyone out.",
+      "character": "bertha",
+      "struggle": {
+        "enemy": "bertha",
+        "win": "d4_bertha_wake",
+        "lose": "d4_bertha_lose"
+      }
+    },
+    "d4_bertha_lose": {
+      "title": "Inside Big Bertha",
+      "text": "You're too tired. You sit down on a log next to the card players. They deal you in.\n\nAn hour later Anna arrives with a bucket of antidote, Bertha wakes up with a jolt, and everyone comes back up at once in one long, undignified rush.",
+      "options": [
+        {
+          "text": "Breathe fresh air",
+          "goto": "d4_bertha_wake",
+          "effects": {
+            "health": -15
+          }
+        }
+      ]
+    },
+    "d4_bertha_wake": {
+      "title": "The central plaza",
+      "text": "Bertha wakes up.\n\nShe blinks. She looks around at the broken trees, the trampled market, the hole in the greenhouse wall. Then she looks down at her belly, which is still complaining in several voices.\n\n\"Oh no,\" she says, in a voice like a cello. \"Not again. I'm so sorry. Hold on.\"\n\nOne very polite hiccup later, the plaza is full of slightly sticky residents: the hadrosaur, the card players, two gardeners, a confused tourist and Tess, who lies face-down on the cobbles and announces she is quitting.\n\nMs. Rex puts a hand on your shoulder. Just for a second.\n\n\"Good work,\" she says. Then, lower: \"Somebody did this on purpose. Somebody with a crew key.\"\n\nShe looks at the crew, one by one.",
+      "character": "rex",
+      "options": [
+        {
+          "text": "Go home and sleep",
+          "goto": "d4_end"
+        }
+      ],
+      "effects": {
+        "relationship": {
+          "rex": 1
+        }
+      }
+    },
+    "d4_end": {
+      "title": "The Lodge – morning",
+      "text": "You sleep through breakfast, lunch and most of dinner.\n\nWhen you wake up, there's an envelope under your door. No name. One line, in neat, careful handwriting with a very bad S:\n\nSTOP ASKING QUESTIONS, NEW HIRE.\n\nTo be continued...",
       "options": []
+    }
+  },
+  "prey": {
+    "tess": {
+      "name": "Tess",
+      "character": "tess",
+      "resistance": 70,
+      "strength": 8,
+      "arrows": 5,
+      "moves": {
+        "struggle": 3,
+        "thrash": 2,
+        "rest": 1,
+        "plead": 2,
+        "tickle": 1
+      },
+      "lines": {
+        "struggle": [
+          "Tess kicks at your belly. \"This is NOT in my contract!\"",
+          "Tess shoves upward with both feet."
+        ],
+        "thrash": [
+          "Tess throws a full raptor tantrum in there.",
+          "\"I'm a VELOCIRAPTOR! This is so embarrassing!\""
+        ],
+        "rest": [
+          "Tess goes quiet, panting. \"...Okay. Okay. New plan.\""
+        ],
+        "plead": [
+          "\"Look, I take back the thing about your face. Most of it.\"",
+          "\"I'll do your paperwork for a week! Two weeks!\""
+        ],
+        "tickle": [
+          "Tess finds a ticklish spot and grins in the dark. You can FEEL her grinning."
+        ]
+      }
+    },
+    "kiki": {
+      "name": "Kiki",
+      "character": "kiki",
+      "resistance": 45,
+      "strength": 5,
+      "arrows": 5,
+      "moves": {
+        "struggle": 2,
+        "thrash": 1,
+        "rest": 1,
+        "plead": 3,
+        "tickle": 3
+      },
+      "lines": {
+        "struggle": [
+          "Kiki scrabbles around, small and fast.",
+          "Something jingles. Kiki is still holding the stolen goods."
+        ],
+        "thrash": [
+          "Kiki bounces around like a pinball."
+        ],
+        "plead": [
+          "\"I'll give it all back! Probably! Most of it!\"",
+          "\"Have you considered: you let me go, and I tell you a secret?\""
+        ],
+        "tickle": [
+          "Kiki's tiny claws find every ticklish spot you have.",
+          "\"Tickle tickle tickle!\" Kiki yells, gleeful."
+        ]
+      }
+    },
+    "ilsa": {
+      "name": "Dr. Ilsa",
+      "character": "ilsa",
+      "resistance": 60,
+      "strength": 6,
+      "arrows": 6,
+      "moves": {
+        "struggle": 2,
+        "thrash": 1,
+        "rest": 3,
+        "plead": 2,
+        "tickle": 0
+      },
+      "lines": {
+        "struggle": [
+          "Dr. Ilsa pushes, methodically, testing your stomach wall at regular intervals.",
+          "\"Resistance test, attempt four,\" Ilsa mutters, and shoves."
+        ],
+        "rest": [
+          "You hear a pen scratching. She's taking notes in there.",
+          "Ilsa stops to adjust her glasses. In the dark. Why."
+        ],
+        "plead": [
+          "\"This is a gross ethics violation. Fascinating, but gross.\"",
+          "\"I have a seminar at three!\""
+        ]
+      }
     }
   }
 }
@@ -2413,6 +3683,7 @@ R.aptitudes = R.aptitudes || [];
 R.conditions = R.conditions || [];
 R.characters = R.characters || {};
 R.enemies = R.enemies || {};
+R.prey = R.prey || {};
 R.start_day = Number(R.start_day) || 1;
 R.start_time = R.start_time || "08:00";
 R.starting_stats = Object.assign({ health: 100, stamina: 100, strength: 5, agility: 5 }, R.starting_stats);
@@ -2435,6 +3706,14 @@ function validate() {
   for (const [id, sc] of Object.entries(R.scenes)) {
     if (typeof sc.text !== "string") errors.push(`Scene "${id}": missing "text".`);
     if (sc.character && !R.characters[sc.character]) errors.push(`Scene "${id}": character "${sc.character}" does not exist.`);
+    if (sc.devour) {
+      const d = sc.devour;
+      if (!R.prey[d.prey]) errors.push(`Scene "${id}": devour prey "${d.prey}" does not exist in "prey".`);
+      if (!has(d.win)) errors.push(`Scene "${id}": devour "win" points to "${d.win}", which does not exist.`);
+      if (!has(d.lose)) errors.push(`Scene "${id}": devour "lose" points to "${d.lose}", which does not exist.`);
+      sc.options = [];
+      continue;
+    }
     if (sc.struggle) {
       const s = sc.struggle;
       if (!R.enemies[s.enemy]) errors.push(`Scene "${id}": struggle enemy "${s.enemy}" does not exist.`);
@@ -2448,7 +3727,10 @@ function validate() {
     sc.options.forEach((op, i) => {
       const where = `Scene "${id}", option ${i + 1}`;
       if (!op.text) errors.push(`${where}: missing "text".`);
-      if (op.check) {
+      if (op.random) {
+        if (!Array.isArray(op.random) || !op.random.length) errors.push(`${where}: "random" must be a list.`);
+        else for (const r of op.random) if (!has(r.goto)) errors.push(`${where}: random goto "${r.goto}" does not exist.`);
+      } else if (op.check) {
         const c = op.check;
         if (!STAT_KEYS.includes(c.stat)) errors.push(`${where}: check stat "${c.stat}" does not exist.`);
         if (!has(c.pass)) errors.push(`${where}: check "pass" points to "${c.pass}", which does not exist.`);
@@ -2559,8 +3841,17 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 function startingStats(aptitudeId) {
   const s = Object.assign({}, R.starting_stats);
   const bonus = byId(R.aptitudes, aptitudeId)?.bonus || {};
-  for (const k of STAT_KEYS) s[k] = (Number(s[k]) || 0) + (Number(bonus[k]) || 0);
+  const sp = byId(R.species, state.character.species)?.bonus || {};
+  for (const k of STAT_KEYS) s[k] = (Number(s[k]) || 0) + (Number(bonus[k]) || 0) + (Number(sp[k]) || 0);
   return s;
+}
+/* Species modifiers ("mods" in the script). 1 = normal.
+ *   damage_taken – damage from enemy moves     acid       – acid damage
+ *   escape       – progress when struggling    reflex     – minigame time window
+ *   hold         – how well you hold prey when YOU are the predator */
+function mod(k) {
+  const m = byId(R.species, state.character.species)?.mods || {};
+  return m[k] === undefined ? 1 : Number(m[k]);
 }
 function changeStat(k, delta) {
   let v = state.stats[k] + Number(delta);
@@ -2768,6 +4059,12 @@ function choose(op, label) {
   let target = op.goto;
   applyEffects(op.effects);
   if (op.check) target = Math.random() * 100 < checkChance(op.check) ? op.check.pass : op.check.fail;
+  if (op.random) {
+    const pool = op.random.filter((r) => meets(r.if));
+    const total = pool.reduce((a, r) => a + (Number(r.weight) || 1), 0);
+    let roll = Math.random() * total;
+    for (const r of pool) { roll -= Number(r.weight) || 1; if (roll < 0) { target = r.goto; break; } }
+  }
   if (state.stats.health <= 0 && R.knockout_scene) target = R.knockout_scene;
   goTo(target, label);
 }
@@ -2791,7 +4088,8 @@ function goTo(sceneId, choiceLabel) {
   }
   addBlock(fillText(scene.text));
   flushRel();
-  if (scene.struggle) startStruggle(scene.struggle);
+  if (scene.devour) startDevour(scene.devour);
+  else if (scene.struggle) startStruggle(scene.struggle);
   else renderChoices(scene);
 }
 
@@ -2885,6 +4183,7 @@ function startStruggle(cfg) {
 function stopStruggle() {
   if (fight && fight.mg) fight.mg.cancel();
   fight = null;
+  meal = null;
 }
 
 function pickMove() {
@@ -3011,7 +4310,7 @@ async function playerAction(action) {
     const fatigue = staminaState(state.stats.stamina, state.max.stamina);
     const pops = (Number(f.def.arrows) || 6) + (f.drowsy ? 2 : 0) + (action === "rage" ? 2 : 0)
       + (fatigue === "Tired" ? 1 : 0) + (fatigue === "Exhausted" || fatigue === "Spent" ? 2 : 0);
-    const windowMs = (DIFF[settings.diff] + state.stats.agility * 12) * (fatigue === "Exhausted" || fatigue === "Spent" ? 0.8 : 1);
+    const windowMs = (DIFF[settings.diff] + state.stats.agility * 12) * mod("reflex") * (fatigue === "Exhausted" || fatigue === "Spent" ? 0.8 : 1);
     rating = await runMinigame(pops, windowMs, action);
     if (fight !== f) return;
     f.drowsy = false;
@@ -3037,7 +4336,7 @@ async function playerAction(action) {
     const slipped = mult > 0 && Math.random() < slipChance;
     if (slipped) mult = 0;
     if (crit && !slipped) mult *= 1.6;
-    const dmg = Math.round((6 + state.stats.strength * 1.5) * mult * (f.angry ? 1.5 : 1) * (action === "rage" ? 1.8 : 1));
+    const dmg = Math.round((6 + state.stats.strength * 1.5) * mult * mod("escape") * (f.angry ? 1.5 : 1) * (action === "rage" ? 1.8 : 1));
     const before = stageOf(f);
     f.grip = Math.max(0, f.grip - dmg);
     f.resistPull = dmg > 0;
@@ -3098,7 +4397,7 @@ function acidTick() {
   const f = fight, def = f.def;
   const base = def.acid === undefined ? 2 : Number(def.acid);
   const growth = def.acid_growth === undefined ? 1 : Number(def.acid_growth);
-  const dmg = Math.max(0, Math.round(base + growth * (f.turn - 1)));
+  const dmg = Math.max(0, Math.round((base + growth * (f.turn - 1)) * mod("acid")));
   if (!dmg) return;
   changeStat("health", -dmg);
   addLog([{ text: pick(ACID_LINES[acidName(f.turn)]), cls: "bad" }]);
@@ -3112,7 +4411,7 @@ function enemyMove(move, guard) {
   const power = Number(def.power) || 1;
   const rage = f.angry ? 1.5 : 1;
   const hit = (base) => {
-    const dmg = Math.round(base * rage * (1 + 0.2 * f.vuln) * (1 + 0.06 * (f.turn - 1)) * (1 - guard));
+    const dmg = Math.round(base * rage * mod("damage_taken") * (1 + 0.2 * f.vuln) * (1 + 0.06 * (f.turn - 1)) * (1 - guard));
     if (dmg > 0) { changeStat("health", -dmg); f.vuln = Math.min(5, f.vuln + 1); }
     return dmg;
   };
@@ -3168,6 +4467,147 @@ function endStruggle(won) {
   const li = el("li"); li.append(b); ul.append(li); box.append(ul);
 }
 
+/* =========================================================
+ * DEVOUR (you are the predator)
+ *
+ * Scene field: "devour": { "prey": "id", "win": "scene", "lose": "scene" }
+ * She tries to get out. Win: her resistance runs out and she settles down.
+ * Lose: her escape reaches the top and she gets out.
+ *
+ * Your actions
+ *   Hold tight – minigame. Blocks part of her next push.
+ *   Squeeze    – minigame. Wears down her resistance.
+ *   Soothe     – no minigame. Calms her: she is more likely to rest or plead.
+ *   Rest       – no minigame. Recover stamina; she gets a free push.
+ * Her moves (weights in "moves"): struggle, thrash, rest, plead, tickle.
+ * Species mod "hold" makes you better at holding on.
+ * ========================================================= */
+let meal = null;
+const MEAL_COST = { hold: 10, squeeze: 15, soothe: 5, rest: 0 };
+const MEAL_NARRATION = {
+  hold: { great: ["You clamp down and hold perfectly still. She has nowhere to go."], good: ["You tense up and hold on."], weak: ["You try to hold on, but she's slippery."], miss: ["You lose your grip on the situation."] },
+  squeeze: { great: ["You squeeze, slow and firm. You feel the fight going out of her."], good: ["You give your belly a firm squeeze."], weak: ["A half-hearted squeeze."], miss: ["You flex at the wrong moment."] },
+  soothe: ["You pat your belly and hum softly.", "You murmur something reassuring. It's probably not reassuring.", "You rub slow circles over your middle."],
+  rest: ["You sit down and catch your breath.", "You take a moment to rest. Your belly keeps squirming."]
+};
+const PREY_DEFAULT = {
+  struggle: "{prey} pushes and kicks inside you.",
+  thrash: "{prey} thrashes wildly!",
+  rest: "{prey} goes still, catching her breath.",
+  plead: "\"Come on, let me out! Please?\" {prey} begs.",
+  tickle: "{prey} starts tickling you from the inside!"
+};
+function startDevour(cfg) {
+  const def = R.prey[cfg.prey];
+  const resist = Number(def.resistance) || 80;
+  meal = { cfg, def, resist, maxResist: resist, escape: 0, calm: 0, guard: 0, ticklish: false, busy: false, mg: null, turn: 1 };
+  if (def.character) renderPortrait(def.character);
+  addLog([{ text: `${def.name} is inside you, and she wants out. Hold on until she gives up.`, cls: "bad" }]);
+  renderMeal();
+}
+function mealLine(move) {
+  const d = meal.def;
+  return fillText(pick((d.lines && d.lines[move]) || PREY_DEFAULT[move]).replaceAll("{prey}", d.name));
+}
+function renderMeal() {
+  const m = meal, box = $("interact");
+  box.textContent = "";
+  const foe = el("div", "foe");
+  const head = el("div", "foe-head");
+  head.append(el("span", "", `${m.def.name}'s escape`), el("span", "muted", m.escape >= 66 ? "Almost out!" : m.escape >= 33 ? "Climbing" : "Deep inside"));
+  const bar = el("div", "bar"), fill = el("div"); fill.style.width = m.escape + "%"; bar.append(fill);
+  const rbar = el("div", "bar stam"), rfill = el("div"); rfill.style.width = (100 * m.resist / m.maxResist) + "%"; rbar.append(rfill);
+  const tags = [];
+  if (m.calm) tags.push("She's calmer");
+  if (m.ticklish) tags.push("You're ticklish");
+  tags.push(`You: ${staminaState(state.stats.stamina, state.max.stamina)}`);
+  foe.append(head, bar, el("div", "bar-lbl", "Her fight left"), rbar, el("div", "tags", tags.join(" · ")));
+  box.append(foe);
+  const st = state.stats.stamina;
+  const ul = el("ul", "menu");
+  for (const [id, name, sub] of [["hold", "Hold tight", "keep her from climbing"], ["squeeze", "Squeeze", "wear her down"], ["soothe", "Soothe", "no minigame: calm her"], ["rest", "Rest", "no minigame: catch your breath"]]) {
+    const b = el("button", "", name);
+    b.append(el("span", "sub", sub));
+    b.disabled = st < MEAL_COST[id];
+    b.addEventListener("click", () => mealAction(id));
+    const li = el("li"); li.append(b); ul.append(li);
+  }
+  box.append(ul);
+}
+async function mealAction(action) {
+  const m = meal;
+  if (!m || m.busy) return;
+  m.busy = true;
+  let rating = null;
+  if (action === "hold" || action === "squeeze") {
+    const pops = (Number(m.def.arrows) || 5) + (m.ticklish ? 2 : 0);
+    rating = await runMinigame(pops, (DIFF[settings.diff] + state.stats.agility * 12) * mod("reflex"), action);
+    if (meal !== m) return;
+    m.ticklish = false;
+  }
+  const outcome = !rating ? null : rating.mult >= 1.5 ? "great" : rating.mult >= 1 ? "good" : rating.mult > 0 ? "weak" : "miss";
+  const rt = rating ? [{ text: rating.name, cls: rating.cls }, " "] : [];
+  changeStat("stamina", -MEAL_COST[action]);
+  m.guard = 0;
+  if (action === "hold") {
+    m.guard = Math.min(0.9, rating.mult * 0.6 * mod("hold"));
+    addLog([...rt, pick(MEAL_NARRATION.hold[outcome]) + " ", { text: m.guard > 0.5 ? "She won't get far." : m.guard > 0 ? "You're holding on." : "She's got room to move.", cls: m.guard > 0 ? "good" : "bad" }]);
+  } else if (action === "squeeze") {
+    const d = Math.round((8 + state.stats.strength * 1.5) * rating.mult * mod("hold"));
+    m.resist = Math.max(0, m.resist - d);
+    addLog([...rt, pick(MEAL_NARRATION.squeeze[outcome]) + " ", { text: d >= 15 ? "She's weakening fast." : d > 0 ? "She's getting tired." : "She barely notices.", cls: d > 0 ? "good" : "bad" }]);
+  } else if (action === "soothe") {
+    m.calm = 2;
+    m.resist = Math.max(0, m.resist - 4);
+    addLog([pick(MEAL_NARRATION.soothe) + " ", { text: "She seems a little calmer.", cls: "good" }]);
+  } else {
+    changeStat("stamina", 30);
+    addLog([pick(MEAL_NARRATION.rest) + " ", { text: "You feel better.", cls: "good" }]);
+  }
+  renderHud();
+  if (m.resist <= 0) { await sleep(500); return endDevour(true); }
+  await sleep(450);
+  if (meal !== m) return;
+  // her move
+  const weights = Object.assign({ struggle: 3, thrash: 2, rest: 2, plead: 1, tickle: 1 }, m.def.moves || {});
+  if (m.calm) { weights.rest = (weights.rest || 0) + 3; weights.plead = (weights.plead || 0) + 2; weights.thrash = Math.max(0, (weights.thrash || 0) - 2); m.calm--; }
+  const list = Object.entries(weights).filter(([, w]) => w > 0);
+  let roll = Math.random() * list.reduce((a, [, w]) => a + w, 0), move = list[0][0];
+  for (const [k, w] of list) { roll -= w; if (roll < 0) { move = k; break; } }
+  const power = (Number(m.def.strength) || 10) / mod("hold");
+  if (move === "struggle" || move === "thrash") {
+    const push = Math.round(power * (move === "thrash" ? 1.7 : 1) * (1 - m.guard));
+    m.escape = Math.min(100, m.escape + push);
+    if (move === "thrash") changeStat("stamina", -10);
+    m.resist = Math.max(0, m.resist - 3);
+    addLog([mealLine(move) + " ", { text: push >= 15 ? "She climbs a lot!" : push > 0 ? "She climbs a little." : "You hold her in place.", cls: push > 0 ? "bad" : "good" }]);
+  } else if (move === "rest") {
+    m.resist = Math.min(m.maxResist, m.resist + 8);
+    addLog([mealLine(move) + " ", { text: "She's getting her strength back.", cls: "bad" }]);
+  } else if (move === "plead") {
+    addLog([mealLine(move)]);
+  } else if (move === "tickle") {
+    m.ticklish = true;
+    addLog([mealLine(move) + " ", { text: "It's hard to concentrate!", cls: "bad" }]);
+  }
+  m.turn++;
+  renderHud();
+  if (m.escape >= 100) { await sleep(500); return endDevour(false); }
+  m.busy = false;
+  renderMeal();
+}
+function endDevour(won) {
+  const m = meal;
+  if (!m) return;
+  addLog([won ? { text: `${m.def.name} finally gives up and settles down inside you.`, cls: "good" } : { text: `${m.def.name} wriggles free!`, cls: "bad" }]);
+  meal = null;
+  const box = $("interact");
+  box.textContent = "";
+  const ul = el("ul", "menu"), b = el("button", "", "Continue");
+  b.addEventListener("click", () => goTo(won ? m.cfg.win : m.cfg.lose));
+  const li = el("li"); li.append(b); ul.append(li); box.append(ul);
+}
+
 /* ---------- Arrow minigame ----------
  * Four arrows. One "pops" (lights up) at a time; hit it before it fades.
  * Wrong arrow or too slow = miss. Keyboard (arrows / WASD) or tap. */
@@ -3182,7 +4622,7 @@ function runMinigame(count, windowMs, action) {
     const box = $("interact");
     box.textContent = "";
     const mg = el("div", "mg");
-    const label = { struggle: "Struggle", rage: "Rage", care: "Take Care", rest: "Rest" }[action];
+    const label = { struggle: "Struggle", rage: "Rage", care: "Take Care", rest: "Rest", hold: "Hold tight", squeeze: "Squeeze" }[action];
     const counter = el("div", "mg-count");
     mg.append(el("div", "mg-title", `${label}: hit each arrow as it lights up`), counter);
     const pad = el("div", "pad");
@@ -3250,6 +4690,7 @@ function runMinigame(count, windowMs, action) {
     }
     document.addEventListener("keydown", onKey);
     if (fight) fight.mg = { cancel: cleanup };
+    if (meal) meal.mg = { cancel: cleanup };
     setTimeout(pop, 500);
   });
 }
@@ -3298,6 +4739,8 @@ function renderMap() {
   for (const sc of Object.values(R.scenes)) {
     for (const o of sc.options || []) { reached.add(o.goto); if (o.check) { reached.add(o.check.pass); reached.add(o.check.fail); } }
     if (sc.struggle) { reached.add(sc.struggle.win); reached.add(sc.struggle.lose); }
+    if (sc.devour) { reached.add(sc.devour.win); reached.add(sc.devour.lose); }
+    for (const o of sc.options || []) for (const r of o.random || []) reached.add(r.goto);
   }
   const lines = [];
   for (const [id, sc] of Object.entries(R.scenes)) {
@@ -3307,13 +4750,18 @@ function renderMap() {
     if (sc.append) head += "  (continues text)";
     if (!reached.has(id)) head += "  (nothing leads here)";
     lines.push(head);
+    if (sc.devour) {
+      lines.push(`  ├ YOU EAT ${sc.devour.prey}`);
+      lines.push(`  ├ she gives up → ${sc.devour.win}`);
+      lines.push(`  └ she escapes → ${sc.devour.lose}`);
+    }
     if (sc.struggle) {
       lines.push(`  ├ STRUGGLE vs ${sc.struggle.enemy}`);
       lines.push(`  ├ win  → ${sc.struggle.win}`);
       lines.push(`  └ lose → ${sc.struggle.lose || R.knockout_scene}`);
     } else if (!sc.options.length) lines.push("  └ end");
     sc.options.forEach((o, i) => {
-      const dest = o.check ? `${o.check.pass} / ${o.check.fail}  [${o.check.stat} check vs ${o.check.target}]` : o.goto;
+      const dest = o.random ? o.random.map((r) => r.goto).join(" | ") + "  [random]" : o.check ? `${o.check.pass} / ${o.check.fail}  [${o.check.stat} check vs ${o.check.target}]` : o.goto;
       lines.push(`  ${i === sc.options.length - 1 ? "└" : "├"} ${o.text} → ${dest}${ifText(o.if)}`);
     });
     lines.push("");
@@ -3326,7 +4774,7 @@ function renderMap() {
  * SAVE FILES (.json downloaded by the player)
  * ========================================================= */
 function exportSave() {
-  if (fight) { toast("You can't save in the middle of a struggle.", true); return; }
+  if (fight || meal) { toast("You can't save in the middle of a struggle.", true); return; }
   const data = { game: "terrarium", version: SAVE_VERSION, savedAt: new Date().toISOString(), state };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
