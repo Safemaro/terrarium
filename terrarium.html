@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,163 +8,221 @@
 
 <!--
 =====================================================================
-  ROTEIRO DO JOGO
-  Edite apenas o JSON abaixo para criar cenas, personagens, espécies,
-  aptidões e estados. O guia completo está em CENAS.md.
-  Dica: cole o JSON em https://jsonlint.com para achar erros de vírgula.
-  Não escreva "</script>" dentro dos textos.
+  GAME SCRIPT
+  Edit only the JSON below to write scenes, characters, enemies,
+  species, aptitudes and conditions. Full guide: CENAS.md
+  Tip: paste the JSON into https://jsonlint.com to find comma errors.
+  Never write "</script>" inside a text.
 =====================================================================
 -->
-<script type="application/json" id="roteiro">
+<script type="application/json" id="script">
 {
-  "cena_inicial": "chegada",
-  "cena_sem_vida": "desmaio",
-  "dia_inicial": 1,
-  "hora_inicial": "07:30",
+  "start_scene": "arrival",
+  "knockout_scene": "infirmary",
+  "start_day": 1,
+  "start_time": "07:30",
 
-  "status_iniciais": { "vida": 5, "estamina": 100, "forca": 5, "agilidade": 5 },
+  "starting_stats": { "hearts": 5, "stamina": 100, "strength": 5, "agility": 5 },
 
-  "especies": [
-    { "id": "triceratops",   "nome": "Triceratops" },
-    { "id": "velociraptor",  "nome": "Velociraptor" },
-    { "id": "braquiossauro", "nome": "Braquiossauro" },
-    { "id": "anquilossauro", "nome": "Anquilossauro" },
-    { "id": "pteranodonte",  "nome": "Pteranodonte" },
-    { "id": "estegossauro",  "nome": "Estegossauro" }
+  "species": [
+    { "id": "triceratops",   "name": "Triceratops" },
+    { "id": "velociraptor",  "name": "Velociraptor" },
+    { "id": "brachiosaurus", "name": "Brachiosaurus" },
+    { "id": "ankylosaurus",  "name": "Ankylosaurus" },
+    { "id": "pteranodon",    "name": "Pteranodon" },
+    { "id": "stegosaurus",   "name": "Stegosaurus" }
   ],
 
-  "aptidoes": [
-    { "id": "forca",         "nome": "Força física",    "dica": "potência e resistência",             "bonus": { "forca": 3 } },
-    { "id": "agilidade",     "nome": "Agilidade",       "dica": "velocidade e reflexos",              "bonus": { "agilidade": 3 } },
-    { "id": "flexibilidade", "nome": "Flexibilidade",   "dica": "meio-termo entre força e agilidade", "bonus": { "forca": 1, "agilidade": 2 } },
-    { "id": "nenhuma",       "nome": "Nenhuma aptidão", "dica": "sem vantagem inicial",               "bonus": {} }
+  "aptitudes": [
+    { "id": "strength",    "name": "Strength",    "hint": "power and endurance",               "bonus": { "strength": 3 } },
+    { "id": "agility",     "name": "Agility",     "hint": "speed and reflexes",                "bonus": { "agility": 3 } },
+    { "id": "flexibility", "name": "Flexibility", "hint": "a middle ground between the two",   "bonus": { "strength": 1, "agility": 2 } },
+    { "id": "none",        "name": "None",        "hint": "no starting advantage",             "bonus": {} }
   ],
 
-  "estados": [
-    { "id": "cansado",    "nome": "Cansado" },
-    { "id": "empoeirado", "nome": "Empoeirado" },
-    { "id": "machucado",  "nome": "Machucado" }
+  "conditions": [
+    { "id": "bruised", "name": "Bruised" },
+    { "id": "tired",   "name": "Tired" },
+    { "id": "slimy",   "name": "Slimy" }
   ],
 
-  "personagens": {
-    "ana": { "nome": "Dona Ana", "descricao": "Recepcionista, anquilossaura", "cor": "#b08968" },
-    "rex": { "nome": "Sr. Rex",  "descricao": "Supervisor, tiranossauro",     "cor": "#8a5a44" },
-    "lia": { "nome": "Lia",      "descricao": "Colega de alojamento, pteranodonte", "cor": "#6c8ebf" }
+  "characters": {
+    "anna": { "name": "Anna",     "description": "Receptionist, ankylosaurus", "color": "#b08968" },
+    "lia":  { "name": "Lia",      "description": "Maintenance Crew, pteranodon", "color": "#6c8ebf" },
+    "rex":  { "name": "Ms. Rex",  "description": "Crew chief, tyrannosaurus", "color": "#8a5a44" },
+    "mara": { "name": "Mara",     "description": "Resident, allosaurus", "color": "#9b6b9e" }
   },
 
-  "cenas": {
-    "chegada": {
-      "titulo": "Portão das instalações",
-      "texto": "O ônibus da empresa deixa {nome} no portão das instalações Terrarium. Um crachá novo traz escrito: {nome} – {especie}.\n\nO portão está aberto. Ao fundo, um prédio baixo coberto de samambaias.",
-      "opcoes": [
-        { "texto": "Entrar na recepção", "vai_para": "recepcao", "efeitos": { "tempo": 10 } },
-        { "texto": "Correr até a porta para não se atrasar", "vai_para": "tropeco", "efeitos": { "tempo": 2 } }
+  "enemies": {
+    "mara": {
+      "name": "Mara",
+      "character": "mara",
+      "grip": 90,
+      "power": 1,
+      "rest_heal": 12,
+      "arrows": 4,
+      "moves": { "crush": 3, "shake": 3, "rest": 1, "massage": 2, "blame": 1 },
+      "lines": {
+        "crush": "Mara squeezes down hard around you.",
+        "shake": "Mara hops in place, tossing you around inside.",
+        "rest": "Mara pats her belly and settles down for a moment.",
+        "massage": "Mara hums and rubs her belly. It's oddly soothing.",
+        "blame": "\"This is YOUR fault for walking past me!\" Mara snaps."
+      }
+    }
+  },
+
+  "scenes": {
+    "arrival": {
+      "title": "Terrarium gates",
+      "text": "The company bus drops {name} off at the gates of Terrarium, a city built inside a gigantic greenhouse, where dinosaur girls live, work and, occasionally, eat each other.\n\nYour new badge reads: {name} – {species} – Maintenance Crew.",
+      "options": [
+        { "text": "Look around", "goto": "arrival_look" },
+        { "text": "Walk to the Lodge", "goto": "lodge", "effects": { "time": 10 } },
+        { "text": "Run to the Lodge so you're not late", "goto": "trip", "effects": { "time": 3 } }
       ]
     },
 
-    "tropeco": {
-      "titulo": "Pressa",
-      "texto": "Você corre, tropeça numa raiz e rala o joelho. Ótimo começo.",
-      "opcoes": [
-        { "texto": "Levantar e entrar", "vai_para": "recepcao",
-          "efeitos": { "vida": -0.5, "aplicar_estado": ["machucado"], "tempo": 5 } }
+    "arrival_look": {
+      "append": true,
+      "text": "Ferns taller than houses. A monorail humming somewhere above the canopy. A sign by the gate, in big red letters: VISITORS MUST STAY ON THE PATH. THE RESIDENTS ARE HUNGRY.\n\nSomeone has scribbled underneath: \"staff too.\"",
+      "options": [
+        { "text": "Walk to the Lodge", "goto": "lodge", "effects": { "time": 10 } }
       ]
     },
 
-    "recepcao": {
-      "titulo": "Recepção",
-      "personagem": "ana",
-      "texto": "Uma anquilossaura idosa ergue os olhos do balcão.\n\n\"Ah, o novato. {nome}, não é? Você está atrasado... ou eu estou adiantada. Tanto faz.\"",
-      "opcoes": [
-        { "texto": "\"Bom dia! Onde fica o alojamento?\"", "vai_para": "chaves", "efeitos": { "tempo": 5 } },
-        { "texto": "\"Tem algum curativo? Eu caí lá fora.\"", "vai_para": "curativo",
-          "condicao": { "estado": ["machucado"] } },
-        { "texto": "Explorar os corredores sozinho", "vai_para": "corredores", "efeitos": { "estamina": -15, "tempo": 20 } }
+    "trip": {
+      "title": "In a hurry",
+      "text": "You sprint, catch your foot on a root and skin your knee. Great start.",
+      "options": [
+        { "text": "Get up and keep going", "goto": "lodge",
+          "effects": { "hearts": -0.5, "add_condition": ["bruised"], "time": 5 } }
       ]
     },
 
-    "curativo": {
-      "titulo": "Recepção",
-      "personagem": "ana",
-      "texto": "Ela suspira e tira uma caixinha de baixo do balcão.\n\n\"Novatos. Sempre com pressa.\"",
-      "opcoes": [
-        { "texto": "Agradecer", "vai_para": "recepcao",
-          "efeitos": { "vida": 0.5, "remover_estado": ["machucado"], "tempo": 5 } }
+    "lodge": {
+      "title": "The Lodge – reception",
+      "character": "anna",
+      "text": "The Maintenance Crew lives in the Lodge: a huge wooden cabin with an observatory on top, a cafeteria, a research center and a row of cramped offices.\n\nAn elderly ankylosaurus looks up from the front desk.\n\n\"Ah, the new girl. {name}, right? You're late. Or I'm early. Doesn't matter.\"",
+      "options": [
+        { "text": "\"Good morning! What does the crew actually do?\"", "goto": "lodge_job" },
+        { "text": "\"Do you have a band-aid? I fell outside.\"", "goto": "lodge_bandaid",
+          "if": { "condition": ["bruised"] } },
+        { "text": "\"Where's my room?\"", "goto": "lodge_keys", "effects": { "time": 5 } }
       ]
     },
 
-    "chaves": {
-      "titulo": "Recepção",
-      "personagem": "ana",
-      "texto": "\"Alojamento 3. Você vai dividir com a Lia. E o Sr. Rex quer te ver amanhã cedo. Não se atrase.\"\n\nEla entrega um molho de chaves.",
-      "opcoes": [
-        { "texto": "Ir para o alojamento", "vai_para": "alojamento", "efeitos": { "marcar": ["tem_chave"], "tempo": 10 } }
+    "lodge_job": {
+      "append": true,
+      "text": "\"Three things,\" Anna says, counting on her stubby fingers. \"We welcome the visitors who come to look at the dinos. We fix whatever breaks in the city. And we give talks about the residents, so the visitors know what not to do.\"\n\nShe leans in. \"Rule number one: never stop paying attention. Around here, the residents eat visitors. And each other. And, now and then, the crew.\"",
+      "options": [
+        { "text": "\"...Right. Where's my room?\"", "goto": "lodge_keys", "effects": { "time": 5, "set_flag": ["knows_rule_one"] } }
       ]
     },
 
-    "corredores": {
-      "titulo": "Corredores",
-      "texto": "Os corredores são longos e úmidos. Uma porta pesada, escrita \"DEPÓSITO\", está emperrada.",
-      "opcoes": [
-        { "texto": "Forçar a porta", "vai_para": "deposito",
-          "condicao": { "status": { "forca": 7 } }, "efeitos": { "estamina": -20, "tempo": 5 } },
-        { "texto": "Passar pela janelinha de ventilação", "vai_para": "deposito",
-          "condicao": { "status": { "agilidade": 7 } }, "efeitos": { "estamina": -10, "tempo": 5 } },
-        { "texto": "Voltar para a recepção", "vai_para": "recepcao", "efeitos": { "tempo": 10 } }
+    "lodge_bandaid": {
+      "append": true,
+      "text": "Anna sighs and pulls a little box from under the desk. \"New hires. Always in a hurry.\"",
+      "options": [
+        { "text": "Thank her", "goto": "lodge",
+          "effects": { "hearts": 0.5, "remove_condition": ["bruised"], "time": 5 } }
       ]
     },
 
-    "deposito": {
-      "titulo": "Depósito",
-      "texto": "Lá dentro, entre caixas de ração e muita poeira, você encontra um capacete de obra esquecido. Você não para de espirrar.",
-      "opcoes": [
-        { "texto": "Pegar o capacete e voltar", "vai_para": "recepcao",
-          "efeitos": { "marcar": ["tem_capacete"], "aplicar_estado": ["empoeirado"], "tempo": 15 } }
+    "lodge_keys": {
+      "append": true,
+      "text": "\"Room 3. You're sharing with Lia. And the chief wants to see you at the observatory before lunch. Take the garden path. Stay on it.\"\n\nShe hands you a ring of keys.",
+      "options": [
+        { "text": "Go to Room 3", "goto": "room", "effects": { "set_flag": ["has_key"], "time": 5 } }
       ]
     },
 
-    "alojamento": {
-      "titulo": "Alojamento 3",
-      "personagem": "lia",
-      "texto": "Um quarto pequeno, duas camas de palha. Uma pteranodonte está pendurada de cabeça para baixo no varal.\n\n\"Opa! Você deve ser {nome}. Eu sou a Lia. Bem-vindo à Terrarium, o lugar mais estranho em que já trabalhei.\"",
-      "opcoes": [
-        { "texto": "Mostrar o capacete que achou", "vai_para": "capacete",
-          "condicao": { "marcas": ["tem_capacete"] } },
-        { "texto": "\"Vou tomar um banho.\"", "vai_para": "alojamento",
-          "condicao": { "estado": ["empoeirado"] },
-          "efeitos": { "remover_estado": ["empoeirado"], "tempo": 20 } },
-        { "texto": "Dormir", "vai_para": "manha", "efeitos": { "proximo_dia": "06:30", "estamina": 100, "remover_estado": ["cansado"] } }
+    "room": {
+      "title": "Room 3",
+      "character": "lia",
+      "text": "A small room with two straw beds. A pteranodon girl is hanging upside down from the curtain rod, reading a magazine.\n\n\"Oh hey! You must be {name}. I'm Lia. Welcome to Terrarium, the weirdest job I've ever had.\"",
+      "options": [
+        { "text": "\"Any advice for the first day?\"", "goto": "room_advice" },
+        { "text": "Head to the observatory through the garden", "goto": "garden", "effects": { "time": 20, "stamina": -10 } }
       ]
     },
 
-    "capacete": {
-      "titulo": "Alojamento 3",
-      "personagem": "lia",
-      "texto": "\"Isso é do depósito? Ninguém entra lá há anos!\" Lia ri. \"Você vai se dar bem aqui.\"",
-      "opcoes": [
-        { "texto": "Dormir", "vai_para": "manha", "efeitos": { "proximo_dia": "06:30", "estamina": 100, "desmarcar": ["tem_capacete"], "marcar": ["amiga_lia"] } }
+    "room_advice": {
+      "append": true,
+      "text": "\"If someone gulps you down, don't panic.\" She flips a page. \"Struggle when she's distracted, rest when she's resting, and if she starts blaming you for stuff, that's your chance. Angry girls lose focus.\"",
+      "options": [
+        { "text": "Head to the observatory through the garden", "goto": "garden", "effects": { "time": 20, "stamina": -10, "set_flag": ["heard_advice"] } }
       ]
     },
 
-    "manha": {
-      "titulo": "Segundo dia",
-      "personagem": "rex",
-      "texto": "Batidas fortes na porta. Um tiranossauro de gravata ocupa todo o batente.\n\n\"{nome}. Escritório. Agora.\"",
-      "opcoes": [
-        { "texto": "Seguir o Sr. Rex", "vai_para": "fim_teste", "efeitos": { "tempo": 15, "aplicar_estado": ["cansado"] } }
+    "garden": {
+      "title": "Garden path",
+      "character": "mara",
+      "text": "Halfway down the garden path, an allosaurus girl is lying in the grass, sunbathing. She opens one eye as you pass.\n\n\"Hey, new girl. You look... snackable.\"",
+      "options": [
+        { "text": "Back away slowly", "check": { "stat": "agility", "target": 7, "pass": "garden_escape", "fail": "garden_caught" } },
+        { "text": "\"I'm staff! Rule one, staff are off-limits!\"", "goto": "garden_caught",
+          "if": { "flags": ["knows_rule_one"] } },
+        { "text": "Freeze and hope she goes back to sleep", "goto": "garden_caught" }
       ]
     },
 
-    "fim_teste": {
-      "titulo": "Fim da prévia",
-      "texto": "Aqui termina a prévia de teste.\n\nO espaço à direita, abaixo do retrato, é onde as escolhas aparecem e onde futuramente ficarão os minigames.",
-      "opcoes": []
+    "garden_escape": {
+      "append": true,
+      "text": "You keep your eyes on her and step back, one careful step at a time, until the ferns swallow her from view instead of the other way around.",
+      "options": [
+        { "text": "Hurry to the observatory", "goto": "observatory", "effects": { "time": 10 } }
+      ]
     },
 
-    "desmaio": {
-      "titulo": "Tudo escurece",
-      "texto": "Suas pernas falham e você cai no chão frio.",
-      "opcoes": []
+    "garden_caught": {
+      "append": true,
+      "text": "\"Rules are more like suggestions,\" Mara says, and lunges.\n\nOne gulp later, everything is dark, warm and very, very tight. You've been swallowed.",
+      "struggle": { "enemy": "mara", "win": "garden_spat", "lose": "infirmary" }
+    },
+
+    "garden_spat": {
+      "title": "Garden path",
+      "character": "mara",
+      "text": "With one last shove, Mara gags and spits you out onto the grass, soaked and furious.\n\n\"Ugh. Fine. You're too much work anyway.\" She rolls over and goes back to sunbathing.",
+      "options": [
+        { "text": "Wipe yourself off and go to the observatory", "goto": "observatory",
+          "effects": { "add_condition": ["slimy"], "time": 15, "set_flag": ["beat_mara"] } }
+      ]
+    },
+
+    "infirmary": {
+      "title": "Research center – infirmary",
+      "character": "lia",
+      "text": "You wake up on a cot that smells of antiseptic. Lia is sitting next to you, eating an apple.\n\n\"Mara again, huh? Don't worry, she always coughs the new ones up eventually. You were out for a couple of hours.\"",
+      "options": [
+        { "text": "Get up and go to the observatory", "goto": "observatory",
+          "effects": { "hearts": 2, "stamina": 50, "add_condition": ["tired", "slimy"], "time": 120 } }
+      ]
+    },
+
+    "observatory": {
+      "title": "The observatory",
+      "character": "rex",
+      "text": "At the top of the Lodge, under a dome of glass, a tyrannosaurus woman in a tie is studying the city through a telescope. She doesn't turn around.\n\n\"{name}. You made it.\"",
+      "options": [
+        { "text": "\"Mara tried to eat me.\"", "goto": "observatory_mara", "if": { "visited": ["garden_caught"] } },
+        { "text": "\"Reporting for duty, chief.\"", "goto": "end_preview" }
+      ]
+    },
+
+    "observatory_mara": {
+      "append": true,
+      "text": "\"Tried?\" Ms. Rex finally turns, looking you up and down. \"Then you're tougher than the last three. Good. You'll fit right in.\"",
+      "options": [
+        { "text": "\"...Thanks?\"", "goto": "end_preview" }
+      ]
+    },
+
+    "end_preview": {
+      "title": "End of preview",
+      "text": "This is the end of the test preview.\n\nThanks for playing!",
+      "options": []
     }
   }
 }
@@ -173,11 +231,11 @@
 <style>
   :root {
     --bg: #111; --panel: #181818; --text: #e8e8e8; --muted: #9a9a9a; --line: #333;
-    --accent: #8fcf7a; --danger: #e0715a; --heart: #e0525a; --heart-empty: #3a3a3a; --font-size: 18px;
+    --accent: #8fcf7a; --danger: #e0715a; --warn: #e0b04a; --heart: #e0525a; --heart-empty: #3a3a3a; --font-size: 18px;
   }
   body.light {
     --bg: #fafafa; --panel: #fff; --text: #1a1a1a; --muted: #666; --line: #ccc;
-    --accent: #2f7a24; --danger: #b3381d; --heart: #d23a44; --heart-empty: #ddd;
+    --accent: #2f7a24; --danger: #b3381d; --warn: #9a6a00; --heart: #d23a44; --heart-empty: #ddd;
   }
   * { box-sizing: border-box; min-width: 0; }
   html, body { margin: 0; }
@@ -208,6 +266,7 @@
   .menu button:focus-visible { outline: none; color: var(--accent); }
   .menu button:disabled { color: var(--muted); cursor: not-allowed; }
   .menu button:disabled::before { content: "  " !important; }
+  .menu .sub { display: block; padding-left: 1.2em; font-size: .75em; color: var(--muted); }
 
   fieldset { border: 0; padding: 0; margin: 0 0 22px; }
   legend { color: var(--muted); margin-bottom: 6px; padding: 0; }
@@ -233,7 +292,7 @@
   .sign { margin-top: 20px; }
   .stats { font-family: "Courier New", monospace; font-size: .8em; color: var(--muted); }
 
-  /* ---------- TELA DE JOGO ---------- */
+  /* ---------- GAME SCREEN ---------- */
   .game { display: flex; flex-direction: column; gap: 12px; height: calc(100vh - 24px); height: calc(100dvh - 24px); }
   .topbar {
     display: flex; align-items: center; gap: 10px 22px; flex-wrap: wrap;
@@ -257,16 +316,51 @@
 
   .main { flex: 1; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 12px; min-height: 0; }
   .pane { border: 1px solid var(--line); background: var(--panel); padding: 16px 20px; overflow: auto; }
-  .textpane .scene-title { color: var(--muted); font-size: .85em; letter-spacing: .05em; margin-bottom: 12px; }
-  .scene-text { white-space: pre-wrap; }
-  .side { display: grid; grid-template-rows: minmax(160px, 38%) minmax(0, 1fr); gap: 12px; min-height: 0; }
+  .scene-title { color: var(--muted); font-size: .85em; letter-spacing: .05em; margin-bottom: 12px; }
+  .block { white-space: pre-wrap; margin-bottom: 1.1em; }
+  .block.choice { color: var(--muted); font-style: italic; }
+  .block.log { font-size: .9em; margin-bottom: .5em; }
+  .block.log .good { color: var(--accent); }
+  .block.log .bad { color: var(--danger); }
+  .side { display: grid; grid-template-rows: minmax(160px, 34%) minmax(0, 1fr); gap: 12px; min-height: 0; }
   .portrait { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 10px; }
   .portrait .pic { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
   .portrait .pic svg, .portrait .pic img { max-height: 100%; max-width: 100%; height: 100%; }
   .portrait .pname { font-size: .9em; }
   .portrait .pdesc { font-size: .72em; color: var(--muted); }
+  .interact { display: flex; flex-direction: column; }
   .interact .menu { margin: 0; }
   .interact .menu button { padding: 8px 0; }
+
+  /* ---------- STRUGGLE ---------- */
+  .foe { margin-bottom: 14px; }
+  .foe-head { display: flex; justify-content: space-between; gap: 8px; font-size: .85em; }
+  .bar-lbl { font-size: .7em; color: var(--muted); }
+  .bar { height: 10px; border: 1px solid var(--line); margin: 4px 0; }
+  .bar > div { height: 100%; background: var(--danger); transition: width .3s; }
+  .bar.stam > div { background: var(--accent); }
+  .tags { font-size: .75em; color: var(--warn); min-height: 1.3em; }
+  .mg { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+  .mg-title { font-size: .85em; color: var(--muted); }
+  .seq { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .arrow {
+    width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--line); font-family: "Courier New", monospace; font-size: 1.4em; color: var(--muted);
+  }
+  .arrow.cur { border-color: var(--text); color: var(--text); transform: scale(1.12); }
+  .arrow.hit { border-color: var(--accent); color: var(--accent); }
+  .arrow.miss { border-color: var(--danger); color: var(--danger); }
+  .timer { width: 100%; max-width: 320px; height: 6px; background: var(--line); }
+  .timer > div { height: 100%; background: var(--warn); width: 100%; }
+  .pad { display: grid; grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(2, 56px); gap: 6px; }
+  .pad button {
+    font: inherit; font-size: 1.5em; color: var(--text); background: none; cursor: pointer;
+    border: 1px solid var(--line); touch-action: manipulation; user-select: none;
+  }
+  .pad button:active { border-color: var(--accent); color: var(--accent); }
+  .pad .u { grid-column: 2; grid-row: 1; } .pad .l { grid-column: 1; grid-row: 2; }
+  .pad .d { grid-column: 2; grid-row: 2; } .pad .r { grid-column: 3; grid-row: 2; }
+  .rating { font-size: 1.4em; letter-spacing: .05em; min-height: 1.6em; }
 
   @media (max-width: 760px) {
     .game { height: auto; }
@@ -274,11 +368,12 @@
     .vitals { order: 5; flex-basis: 100%; }
     .main { grid-template-columns: 1fr; }
     .side { display: contents; }
-    .portrait { order: -1; height: 180px; }
-    .interact { min-height: 240px; }
+    .portrait { order: -1; height: 170px; }
+    .textpane { max-height: 50vh; }
+    .interact { min-height: 260px; }
   }
 
-  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 5; }
   .modal { background: var(--bg); border: 1px solid var(--line); padding: 20px 26px; width: 100%; max-width: 360px; }
 
   .errors { color: var(--danger); border: 1px solid var(--danger); padding: 10px 14px; margin-top: 24px; font-size: .85em; }
@@ -293,7 +388,7 @@
 </style>
 </head>
 <body>
-<!-- Desenho do coração com cauda de dinossauro (reutilizado em cada coração) -->
+<!-- Heart with a dinosaur tail (reused by every heart in the HUD) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <g id="heart-shape">
@@ -307,82 +402,86 @@
 
 <div id="app">
 
-  <!-- ============ TELA INICIAL ============ -->
+  <!-- ============ TITLE ============ -->
   <section class="screen active" id="screen-title">
     <h1>TERRARIUM</h1>
     <ul class="menu">
-      <li><button data-action="new-game">Novo jogo</button></li>
-      <li><button data-action="import-save">Importar save</button></li>
-      <li><button data-action="open-settings">Configurações</button></li>
+      <li><button data-action="new-game">New game</button></li>
+      <li><button data-action="import-save">Load save</button></li>
+      <li><button data-action="open-settings">Settings</button></li>
     </ul>
     <div class="errors hidden" id="script-errors"></div>
     <input type="file" id="import-file" accept=".json,application/json" class="hidden">
   </section>
 
-  <!-- ============ CONFIGURAÇÕES ============ -->
+  <!-- ============ SETTINGS ============ -->
   <section class="screen" id="screen-settings">
-    <h2>Configurações</h2>
-    <label class="field"><span>Tema</span>
-      <select id="set-theme"><option value="dark">Escuro</option><option value="light">Claro</option></select>
+    <h2>Settings</h2>
+    <label class="field"><span>Theme</span>
+      <select id="set-theme"><option value="dark">Dark</option><option value="light">Light</option></select>
     </label>
-    <label class="field"><span>Tamanho do texto</span>
-      <select id="set-font"><option value="16">Pequeno</option><option value="18">Médio</option><option value="21">Grande</option></select>
+    <label class="field"><span>Text size</span>
+      <select id="set-font"><option value="16">Small</option><option value="18">Medium</option><option value="21">Large</option></select>
     </label>
-    <label class="field"><span>Velocidade do texto</span>
-      <select id="set-speed"><option value="0">Instantâneo</option><option value="25">Rápido</option><option value="50">Normal</option></select>
+    <label class="field"><span>Text speed</span>
+      <select id="set-speed"><option value="0">Instant</option><option value="15">Fast</option><option value="35">Normal</option></select>
+    </label>
+    <label class="field"><span>Arrow minigame difficulty</span>
+      <select id="set-diff"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select>
     </label>
     <ul class="menu">
-      <li><button data-action="open-map">Mapa de cenas (para quem escreve o roteiro)</button></li>
-      <li><button data-action="close-settings">Voltar</button></li>
+      <li><button data-action="open-map">Scene map (for writers)</button></li>
+      <li><button data-action="close-settings">Back</button></li>
     </ul>
   </section>
 
-  <!-- ============ MAPA DE CENAS ============ -->
+  <!-- ============ SCENE MAP ============ -->
   <section class="screen" id="screen-map">
-    <h2>Mapa de cenas</h2>
-    <p class="muted">Cada cena e para onde suas opções levam. Opções com condição aparecem com [se ...].</p>
+    <h2>Scene map</h2>
+    <p class="muted">Every scene and where its options lead. Options with a requirement show [if ...].</p>
     <div class="map" id="map-text"></div>
-    <ul class="menu"><li><button data-action="open-settings-keep">Voltar</button></li></ul>
+    <ul class="menu"><li><button data-action="open-settings-keep">Back</button></li></ul>
   </section>
 
-  <!-- ============ CARTA DE ADMISSÃO ============ -->
+  <!-- ============ OFFER LETTER ============ -->
   <section class="screen" id="screen-letter">
     <div class="mail-head">
-      De: <b>Recursos Humanos &lt;rh@terrarium.co&gt;</b><br>
-      Para: <b>candidato(a)</b><br>
-      Assunto: <b>Carta de admissão – Instalações Terrarium</b>
+      From: <b>Human Resources &lt;hr@terrarium.city&gt;</b><br>
+      To: <b>applicant</b><br>
+      Subject: <b>Offer of employment – Terrarium Maintenance Crew</b>
     </div>
     <hr>
-    <p>Prezado(a) candidato(a),</p>
-    <p>É com satisfação que a <strong>Terrarium</strong> comunica sua aprovação no processo seletivo para integrar a equipe de nossas instalações.</p>
-    <p>Sua contratação tem início imediato. Ao chegar, você receberá alojamento nas dependências da empresa, refeições no refeitório coletivo e acompanhamento de um colega veterano durante o período de adaptação.</p>
-    <p>Para concluir o processo, solicitamos que preencha a ficha de admissão a seguir com seu nome, sua espécie e sua aptidão principal. Essas informações serão usadas para definir sua função e seu alojamento.</p>
-    <p>Seja bem-vindo(a). Esperamos que encontre aqui um bom lugar para viver e trabalhar.</p>
-    <div class="sign">Atenciosamente,<br>Departamento de Recursos Humanos<br><span class="muted">Terrarium</span></div>
+    <p>Dear applicant,</p>
+    <p>We are pleased to inform you that you have been selected to join the <strong>Terrarium Maintenance Crew</strong>.</p>
+    <p>As a member of the Crew, you will welcome visitors who come to see our residents, solve general problems around the city, and give talks about the dinosaurs who live here. You will be housed at the Lodge, which includes an observatory, a cafeteria, a research center and staff offices.</p>
+    <p>Please be advised that Terrarium residents are known to eat one another, as well as visitors and, on occasion, staff. Attentiveness is a core requirement of the position.</p>
+    <p>To complete your onboarding, kindly fill out the attached employee form with your name, species and main aptitude.</p>
+    <p>We look forward to welcoming you.</p>
+    <div class="sign">Sincerely,<br>Human Resources<br><span class="muted">City of Terrarium</span></div>
     <hr>
     <ul class="menu">
-      <li><button data-action="open-form">Preencher ficha de admissão</button></li>
-      <li><button data-action="back-title">Voltar ao menu</button></li>
+      <li><button data-action="open-form">Fill out the employee form</button></li>
+      <li><button data-action="back-title">Back to title</button></li>
     </ul>
   </section>
 
-  <!-- ============ FICHA DE ADMISSÃO ============ -->
+  <!-- ============ EMPLOYEE FORM ============ -->
   <section class="screen" id="screen-create">
-    <h2>Ficha de admissão</h2>
-    <label class="field"><span>Nome</span>
+    <h2>Employee form</h2>
+    <label class="field"><span>Name</span>
       <input type="text" id="char-name" maxlength="24" autocomplete="off">
     </label>
-    <fieldset id="species-list"><legend>Espécie</legend></fieldset>
-    <fieldset id="aptitude-list"><legend>Aptidão</legend></fieldset>
+    <fieldset id="species-list"><legend>Species</legend></fieldset>
+    <fieldset id="aptitude-list"><legend>Aptitude</legend></fieldset>
     <div class="stats" id="create-stats"></div>
     <p class="muted" id="char-summary" style="margin-top:14px"></p>
     <ul class="menu">
-      <li><button id="btn-start" data-action="start-game" disabled>Assinar e enviar</button></li>
-      <li><button data-action="open-letter">Voltar à carta</button></li>
+      <li><button id="btn-start" data-action="start-game" disabled>Sign and send</button></li>
+      <li><button data-action="open-letter">Back to the letter</button></li>
     </ul>
   </section>
 
-  <!-- ============ TELA DE JOGO ============ -->
+  <!-- ============ GAME ============ -->
   <section class="screen" id="screen-scene">
     <div class="game">
       <header class="topbar">
@@ -391,23 +490,21 @@
           <div class="hearts" id="hearts" role="img"></div>
           <div class="mini" id="mini-stats"></div>
         </div>
-        <div class="cond"><span class="lbl">Condição</span><span id="cond-val"></span></div>
+        <div class="cond"><span class="lbl">Condition</span><span id="cond-val"></span></div>
         <div class="clock"><span class="lbl" id="day-val"></span><span class="val" id="time-val"></span></div>
         <div class="tbtns">
-          <button class="tbtn" data-action="open-options">Opções</button>
-          <button class="tbtn" data-action="export-save">Salvar</button>
+          <button class="tbtn" data-action="open-options">Options</button>
+          <button class="tbtn" data-action="export-save">Save</button>
         </div>
       </header>
       <div class="main">
-        <article class="pane textpane">
+        <article class="pane textpane" id="textpane">
           <div class="scene-title" id="scene-title"></div>
-          <div class="scene-text" id="scene-text"></div>
+          <div id="story"></div>
         </article>
         <div class="side">
           <div class="pane portrait" id="portrait"></div>
-          <div class="pane interact" id="interact">
-            <ul class="menu" id="scene-choices"></ul>
-          </div>
+          <div class="pane interact" id="interact"></div>
         </div>
       </div>
     </div>
@@ -415,15 +512,15 @@
 
 </div>
 
-<!-- ============ MENU DE OPÇÕES (durante o jogo) ============ -->
+<!-- ============ IN-GAME OPTIONS ============ -->
 <div class="overlay hidden" id="options">
-  <div class="modal" role="dialog" aria-label="Opções">
-    <h2>Opções</h2>
+  <div class="modal" role="dialog" aria-label="Options">
+    <h2>Options</h2>
     <ul class="menu">
-      <li><button data-action="close-options">Continuar</button></li>
-      <li><button data-action="open-settings">Configurações</button></li>
-      <li><button data-action="export-save">Salvar</button></li>
-      <li><button data-action="back-title">Sair para o menu principal</button></li>
+      <li><button data-action="close-options">Resume</button></li>
+      <li><button data-action="open-settings">Settings</button></li>
+      <li><button data-action="export-save">Save</button></li>
+      <li><button data-action="back-title">Quit to title</button></li>
     </ul>
   </div>
 </div>
@@ -433,94 +530,123 @@
 "use strict";
 {
 /* =========================================================
- * LEITURA E VALIDAÇÃO DO ROTEIRO
+ * SCRIPT LOADING AND VALIDATION
  * ========================================================= */
-const STAT_KEYS = ["vida", "estamina", "forca", "agilidade"];
-const COND_KEYS = ["visitou", "nao_visitou", "marcas", "sem_marcas", "aptidao", "especie", "status", "estado", "sem_estado"];
-const EFFECT_KEYS = [...STAT_KEYS, "marcar", "desmarcar", "aplicar_estado", "remover_estado", "tempo", "proximo_dia"];
+const STAT_KEYS = ["hearts", "stamina", "strength", "agility"];
+const IF_KEYS = ["visited", "not_visited", "flags", "no_flags", "aptitude", "species", "stats", "condition", "no_condition"];
+const EFFECT_KEYS = [...STAT_KEYS, "set_flag", "clear_flag", "add_condition", "remove_condition", "time", "next_day"];
+const MOVES = ["crush", "shake", "rest", "massage", "blame"];
 const HOUR_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
 
 const errors = [];
 let R;
 try {
-  R = JSON.parse(document.getElementById("roteiro").textContent);
+  R = JSON.parse(document.getElementById("script").textContent);
 } catch (e) {
-  errors.push("O JSON do roteiro tem um erro de sintaxe: " + e.message);
+  errors.push("The script JSON has a syntax error: " + e.message);
   R = {};
 }
-R.cenas = R.cenas || {};
-R.especies = R.especies || [];
-R.aptidoes = R.aptidoes || [];
-R.estados = R.estados || [];
-R.personagens = R.personagens || {};
-R.dia_inicial = Number(R.dia_inicial) || 1;
-R.hora_inicial = R.hora_inicial || "08:00";
-R.status_iniciais = Object.assign({ vida: 5, estamina: 100, forca: 5, agilidade: 5 }, R.status_iniciais);
+R.scenes = R.scenes || {};
+R.species = R.species || [];
+R.aptitudes = R.aptitudes || [];
+R.conditions = R.conditions || [];
+R.characters = R.characters || {};
+R.enemies = R.enemies || {};
+R.start_day = Number(R.start_day) || 1;
+R.start_time = R.start_time || "08:00";
+R.starting_stats = Object.assign({ hearts: 5, stamina: 100, strength: 5, agility: 5 }, R.starting_stats);
 
 function validate() {
-  const has = (id) => Object.prototype.hasOwnProperty.call(R.cenas, id);
-  if (!has(R.cena_inicial)) errors.push(`"cena_inicial" aponta para "${R.cena_inicial}", que não existe.`);
-  if (R.cena_sem_vida && !has(R.cena_sem_vida)) errors.push(`"cena_sem_vida" aponta para "${R.cena_sem_vida}", que não existe.`);
-  if (!HOUR_RE.test(R.hora_inicial)) errors.push(`"hora_inicial" precisa ser no formato "HH:MM".`);
-  if (!R.especies.length) errors.push("Nenhuma espécie definida.");
-  if (!R.aptidoes.length) errors.push("Nenhuma aptidão definida.");
-  const aptIds = R.aptidoes.map((a) => a.id), spIds = R.especies.map((s) => s.id), stIds = R.estados.map((s) => s.id);
-  for (const [id, p] of Object.entries(R.personagens)) {
-    if (p.imagem && !/^data:image\//.test(p.imagem)) errors.push(`Personagem "${id}": "imagem" precisa começar com "data:image/".`);
+  const has = (id) => Object.prototype.hasOwnProperty.call(R.scenes, id);
+  if (!has(R.start_scene)) errors.push(`"start_scene" points to "${R.start_scene}", which does not exist.`);
+  if (R.knockout_scene && !has(R.knockout_scene)) errors.push(`"knockout_scene" points to "${R.knockout_scene}", which does not exist.`);
+  if (!HOUR_RE.test(R.start_time)) errors.push(`"start_time" must look like "HH:MM".`);
+  if (!R.species.length) errors.push("No species defined.");
+  if (!R.aptitudes.length) errors.push("No aptitudes defined.");
+  const aptIds = R.aptitudes.map((a) => a.id), spIds = R.species.map((s) => s.id), cIds = R.conditions.map((s) => s.id);
+  for (const [id, p] of Object.entries(R.characters)) {
+    if (p.image && !/^data:image\//.test(p.image)) errors.push(`Character "${id}": "image" must start with "data:image/".`);
   }
-  for (const [id, cena] of Object.entries(R.cenas)) {
-    if (typeof cena.texto !== "string") errors.push(`Cena "${id}": falta o "texto".`);
-    if (cena.personagem && !R.personagens[cena.personagem]) errors.push(`Cena "${id}": personagem "${cena.personagem}" não existe.`);
-    if (!Array.isArray(cena.opcoes)) { errors.push(`Cena "${id}": "opcoes" precisa ser uma lista [ ].`); cena.opcoes = []; continue; }
-    cena.opcoes.forEach((op, i) => {
-      const where = `Cena "${id}", opção ${i + 1}`;
-      if (!op.texto) errors.push(`${where}: falta o "texto".`);
-      if (!has(op.vai_para)) errors.push(`${where}: "vai_para" aponta para "${op.vai_para}", que não existe.`);
-      const c = op.condicao || {}, ef = op.efeitos || {};
-      for (const k of Object.keys(c)) if (!COND_KEYS.includes(k)) errors.push(`${where}: condição desconhecida "${k}".`);
-      for (const k of ["visitou", "nao_visitou"]) for (const s of c[k] || []) if (!has(s)) errors.push(`${where}: "${k}" cita a cena "${s}", que não existe.`);
-      for (const a of c.aptidao || []) if (!aptIds.includes(a)) errors.push(`${where}: aptidão "${a}" não existe.`);
-      for (const s of c.especie || []) if (!spIds.includes(s)) errors.push(`${where}: espécie "${s}" não existe.`);
-      for (const k of Object.keys(c.status || {})) if (!STAT_KEYS.includes(k)) errors.push(`${where}: status "${k}" não existe.`);
-      for (const k of Object.keys(ef)) if (!EFFECT_KEYS.includes(k)) errors.push(`${where}: efeito desconhecido "${k}".`);
-      for (const s of [...(c.estado || []), ...(c.sem_estado || []), ...(ef.aplicar_estado || []), ...(ef.remover_estado || [])])
-        if (!stIds.includes(s)) errors.push(`${where}: estado "${s}" não existe na lista "estados".`);
-      if (ef.proximo_dia && !HOUR_RE.test(ef.proximo_dia)) errors.push(`${where}: "proximo_dia" precisa ser uma hora "HH:MM".`);
+  for (const [id, e] of Object.entries(R.enemies)) {
+    if (e.character && !R.characters[e.character]) errors.push(`Enemy "${id}": character "${e.character}" does not exist.`);
+    for (const m of Object.keys(e.moves || {})) if (!MOVES.includes(m)) errors.push(`Enemy "${id}": unknown move "${m}". Use ${MOVES.join(", ")}.`);
+  }
+  for (const [id, sc] of Object.entries(R.scenes)) {
+    if (typeof sc.text !== "string") errors.push(`Scene "${id}": missing "text".`);
+    if (sc.character && !R.characters[sc.character]) errors.push(`Scene "${id}": character "${sc.character}" does not exist.`);
+    if (sc.struggle) {
+      const s = sc.struggle;
+      if (!R.enemies[s.enemy]) errors.push(`Scene "${id}": struggle enemy "${s.enemy}" does not exist.`);
+      if (!has(s.win)) errors.push(`Scene "${id}": struggle "win" points to "${s.win}", which does not exist.`);
+      if (s.lose && !has(s.lose)) errors.push(`Scene "${id}": struggle "lose" points to "${s.lose}", which does not exist.`);
+      if (!s.lose && !R.knockout_scene) errors.push(`Scene "${id}": struggle needs "lose" (or set "knockout_scene").`);
+      sc.options = [];
+      continue;
+    }
+    if (!Array.isArray(sc.options)) { errors.push(`Scene "${id}": "options" must be a list [ ].`); sc.options = []; continue; }
+    sc.options.forEach((op, i) => {
+      const where = `Scene "${id}", option ${i + 1}`;
+      if (!op.text) errors.push(`${where}: missing "text".`);
+      if (op.check) {
+        const c = op.check;
+        if (!STAT_KEYS.includes(c.stat)) errors.push(`${where}: check stat "${c.stat}" does not exist.`);
+        if (!has(c.pass)) errors.push(`${where}: check "pass" points to "${c.pass}", which does not exist.`);
+        if (!has(c.fail)) errors.push(`${where}: check "fail" points to "${c.fail}", which does not exist.`);
+      } else if (!has(op.goto)) errors.push(`${where}: "goto" points to "${op.goto}", which does not exist.`);
+      const c = op.if || {}, ef = op.effects || {};
+      for (const k of Object.keys(c)) if (!IF_KEYS.includes(k)) errors.push(`${where}: unknown requirement "${k}".`);
+      for (const k of ["visited", "not_visited"]) for (const s of c[k] || []) if (!has(s)) errors.push(`${where}: "${k}" names scene "${s}", which does not exist.`);
+      for (const a of c.aptitude || []) if (!aptIds.includes(a)) errors.push(`${where}: aptitude "${a}" does not exist.`);
+      for (const s of c.species || []) if (!spIds.includes(s)) errors.push(`${where}: species "${s}" does not exist.`);
+      for (const k of Object.keys(c.stats || {})) if (!STAT_KEYS.includes(k)) errors.push(`${where}: stat "${k}" does not exist.`);
+      for (const k of Object.keys(ef)) if (!EFFECT_KEYS.includes(k)) errors.push(`${where}: unknown effect "${k}".`);
+      for (const s of [...(c.condition || []), ...(c.no_condition || []), ...(ef.add_condition || []), ...(ef.remove_condition || [])])
+        if (!cIds.includes(s)) errors.push(`${where}: condition "${s}" is not in the "conditions" list.`);
+      if (ef.next_day && !HOUR_RE.test(ef.next_day)) errors.push(`${where}: "next_day" must be a time like "06:30".`);
     });
   }
 }
 validate();
 
 /* =========================================================
- * ESTADO E CONFIGURAÇÕES
+ * STATE AND SETTINGS
  * ========================================================= */
-const SAVE_VERSION = 3;
+const SAVE_VERSION = 4;
 let state = newState();
 function newState() {
   return {
     character: { name: "", species: null, aptitude: null }, stats: {}, max: {},
-    scene: R.cena_inicial, visited: [], flags: [], conditions: [],
-    day: R.dia_inicial, minutes: toMinutes(R.hora_inicial)
+    scene: R.start_scene, visited: [], flags: [], conditions: [],
+    day: R.start_day, minutes: toMinutes(R.start_time)
   };
 }
 function toMinutes(hhmm) { const [h, m] = String(hhmm).split(":").map(Number); return (h * 60 + m) || 0; }
 
 const SETTINGS_KEY = "terrarium.settings";
-const settings = Object.assign({ theme: "dark", font: "18", speed: "25" }, loadSettings());
+const settings = Object.assign({ theme: "dark", font: "18", speed: "15", diff: "normal" }, loadSettings());
 function loadSettings() { try { return JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {}; } catch { return {}; } }
-function saveSettings() { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch { /* storage bloqueado */ } }
+function saveSettings() { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch { /* storage blocked */ } }
+const SETTING_FIELDS = [["set-theme", "theme"], ["set-font", "font"], ["set-speed", "speed"], ["set-diff", "diff"]];
 function applySettings() {
   document.body.classList.toggle("light", settings.theme === "light");
   document.documentElement.style.setProperty("--font-size", settings.font + "px");
-  $("set-theme").value = settings.theme;
-  $("set-font").value = settings.font;
-  $("set-speed").value = settings.speed;
+  for (const [id, key] of SETTING_FIELDS) {
+    const s = $(id);
+    s.value = settings[key];
+    if (s.selectedIndex < 0) { s.selectedIndex = 1; settings[key] = s.value; }
+  }
 }
 
 /* =========================================================
- * UTILITÁRIOS
+ * HELPERS
  * ========================================================= */
 function $(id) { return document.getElementById(id); }
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
 let currentScreen = "screen-title", settingsReturn = "screen-title";
 function show(screenId) {
   currentScreen = screenId;
@@ -541,45 +667,48 @@ const byId = (list, id) => list.find((x) => x.id === id);
 function fillText(str) {
   const c = state.character;
   return String(str ?? "")
-    .replaceAll("{nome}", c.name)
-    .replaceAll("{especie}", byId(R.especies, c.species)?.nome ?? "")
-    .replaceAll("{aptidao}", (byId(R.aptidoes, c.aptitude)?.nome ?? "").toLowerCase());
+    .replaceAll("{name}", c.name)
+    .replaceAll("{species}", byId(R.species, c.species)?.name ?? "")
+    .replaceAll("{aptitude}", (byId(R.aptitudes, c.aptitude)?.name ?? "").toLowerCase());
 }
 const SVG_NS = "http://www.w3.org/2000/svg";
 function svgEl(tag, attrs) {
-  const el = document.createElementNS(SVG_NS, tag);
-  for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, v);
-  return el;
+  const e = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v);
+  return e;
 }
+const halfRound = (v) => Math.round(v * 2) / 2;
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /* =========================================================
- * STATUS, ESTADOS E TEMPO
+ * STATS, CONDITIONS AND TIME
  * ========================================================= */
 function startingStats(aptitudeId) {
-  const s = Object.assign({}, R.status_iniciais);
-  const bonus = byId(R.aptidoes, aptitudeId)?.bonus || {};
+  const s = Object.assign({}, R.starting_stats);
+  const bonus = byId(R.aptitudes, aptitudeId)?.bonus || {};
   for (const k of STAT_KEYS) s[k] = (Number(s[k]) || 0) + (Number(bonus[k]) || 0);
   return s;
 }
+function changeStat(k, delta) {
+  let v = state.stats[k] + Number(delta);
+  if (k === "hearts") v = halfRound(v);
+  if (k === "hearts" || k === "stamina") v = Math.min(v, state.max[k]);
+  state.stats[k] = Math.max(0, v);
+}
 function applyEffects(ef) {
   if (!ef) return;
-  for (const k of STAT_KEYS) {
-    if (ef[k] === undefined) continue;
-    let v = state.stats[k] + Number(ef[k]);
-    if (k === "vida") v = Math.round(v * 2) / 2;
-    if (k === "vida" || k === "estamina") v = Math.min(v, state.max[k]);
-    state.stats[k] = Math.max(0, v);
-  }
-  for (const f of ef.marcar || []) if (!state.flags.includes(f)) state.flags.push(f);
-  state.flags = state.flags.filter((f) => !(ef.desmarcar || []).includes(f));
-  for (const s of ef.aplicar_estado || []) if (!state.conditions.includes(s)) state.conditions.push(s);
-  state.conditions = state.conditions.filter((s) => !(ef.remover_estado || []).includes(s));
-  if (ef.tempo) {
-    const total = state.minutes + Number(ef.tempo);
+  for (const k of STAT_KEYS) if (ef[k] !== undefined) changeStat(k, ef[k]);
+  for (const f of ef.set_flag || []) if (!state.flags.includes(f)) state.flags.push(f);
+  state.flags = state.flags.filter((f) => !(ef.clear_flag || []).includes(f));
+  for (const s of ef.add_condition || []) if (!state.conditions.includes(s)) state.conditions.push(s);
+  state.conditions = state.conditions.filter((s) => !(ef.remove_condition || []).includes(s));
+  if (ef.time) {
+    const total = state.minutes + Number(ef.time);
     state.day += Math.floor(total / 1440);
     state.minutes = ((total % 1440) + 1440) % 1440;
   }
-  if (ef.proximo_dia) { state.day += 1; state.minutes = toMinutes(ef.proximo_dia); }
+  if (ef.next_day) { state.day += 1; state.minutes = toMinutes(ef.next_day); }
 }
 
 function heartSvg(kind) {
@@ -599,47 +728,39 @@ function renderHud() {
   const s = state.stats, max = state.max;
   const box = $("hearts");
   box.textContent = "";
-  for (let i = 0; i < Math.ceil(max.vida); i++) {
-    box.append(heartSvg(s.vida >= i + 1 ? "full" : s.vida >= i + 0.5 ? "half" : "empty"));
+  for (let i = 0; i < Math.ceil(max.hearts); i++) {
+    box.append(heartSvg(s.hearts >= i + 1 ? "full" : s.hearts >= i + 0.5 ? "half" : "empty"));
   }
-  box.setAttribute("aria-label", `Vida ${s.vida} de ${max.vida}`);
-  $("mini-stats").textContent = `Estamina ${s.estamina}/${max.estamina} · Força ${s.forca} · Agilidade ${s.agilidade}`;
+  box.setAttribute("aria-label", `Hearts ${s.hearts} of ${max.hearts}`);
+  $("mini-stats").textContent = `Stamina ${s.stamina}/${max.stamina} · Strength ${s.strength} · Agility ${s.agility}`;
   const cond = $("cond-val");
   cond.textContent = "";
   if (!state.conditions.length) cond.textContent = "Normal";
-  else {
-    const span = document.createElement("span");
-    span.className = "bad";
-    span.textContent = state.conditions.map((id) => byId(R.estados, id)?.nome ?? id).join(", ");
-    cond.append(span);
-  }
-  $("day-val").textContent = `Dia ${state.day}`;
+  else cond.append(el("span", "bad", state.conditions.map((id) => byId(R.conditions, id)?.name ?? id).join(", ")));
+  $("day-val").textContent = `Day ${state.day}`;
   const h = Math.floor(state.minutes / 60), m = state.minutes % 60;
   $("time-val").textContent = `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
 }
 
-/* Retrato provisório: silhueta de dinossauro na cor do personagem.
- * Se o personagem tiver "imagem" (data:image/...), ela é usada no lugar. */
+/* Placeholder portrait: a dinosaur silhouette in the character's color.
+ * If the character has an "image" (data:image/...), it is used instead. */
 function renderPortrait(personId) {
   const box = $("portrait");
   box.textContent = "";
-  const p = personId && R.personagens[personId];
+  const p = personId && R.characters[personId];
   if (!p) {
-    const em = document.createElement("span");
-    em.className = "muted";
+    const em = el("span", "muted", "Nobody around.");
     em.style.fontSize = ".8em";
-    em.textContent = "Ninguém por perto.";
     box.append(em);
     return;
   }
-  const pic = document.createElement("div");
-  pic.className = "pic";
-  if (p.imagem) {
+  const pic = el("div", "pic");
+  if (p.image) {
     const img = document.createElement("img");
-    img.src = p.imagem; img.alt = p.nome || personId;
+    img.src = p.image; img.alt = p.name || personId;
     pic.append(img);
   } else {
-    const svg = svgEl("svg", { viewBox: "0 0 120 100", fill: p.cor || "#888" });
+    const svg = svgEl("svg", { viewBox: "0 0 120 100", fill: p.color || "#888" });
     svg.append(
       svgEl("path", { d: "M18 78 C14 58 30 44 52 44 C66 44 74 36 76 24 C78 14 86 10 96 12 C106 14 110 22 106 28 C102 33 94 32 90 34 C88 46 84 60 72 70 C60 80 36 84 18 78 Z" }),
       svgEl("path", { d: "M18 78 C8 76 2 70 2 66 C10 70 16 70 22 68 Z" }),
@@ -649,47 +770,40 @@ function renderPortrait(personId) {
     );
     pic.append(svg);
   }
-  const name = document.createElement("div"); name.className = "pname"; name.textContent = p.nome || personId;
-  box.append(pic, name);
-  if (p.descricao) { const d = document.createElement("div"); d.className = "pdesc"; d.textContent = p.descricao; box.append(d); }
+  box.append(pic, el("div", "pname", p.name || personId));
+  if (p.description) box.append(el("div", "pdesc", p.description));
 }
 
 /* =========================================================
- * CONDIÇÕES
+ * REQUIREMENTS ("if")
  * ========================================================= */
 function meets(c) {
   if (!c) return true;
   const st = state;
-  if ((c.visitou || []).some((s) => !st.visited.includes(s))) return false;
-  if ((c.nao_visitou || []).some((s) => st.visited.includes(s))) return false;
-  if ((c.marcas || []).some((f) => !st.flags.includes(f))) return false;
-  if ((c.sem_marcas || []).some((f) => st.flags.includes(f))) return false;
-  if ((c.estado || []).some((s) => !st.conditions.includes(s))) return false;
-  if ((c.sem_estado || []).some((s) => st.conditions.includes(s))) return false;
-  if (c.aptidao && !c.aptidao.includes(st.character.aptitude)) return false;
-  if (c.especie && !c.especie.includes(st.character.species)) return false;
-  for (const [k, min] of Object.entries(c.status || {})) if ((st.stats[k] ?? 0) < Number(min)) return false;
+  if ((c.visited || []).some((s) => !st.visited.includes(s))) return false;
+  if ((c.not_visited || []).some((s) => st.visited.includes(s))) return false;
+  if ((c.flags || []).some((f) => !st.flags.includes(f))) return false;
+  if ((c.no_flags || []).some((f) => st.flags.includes(f))) return false;
+  if ((c.condition || []).some((s) => !st.conditions.includes(s))) return false;
+  if ((c.no_condition || []).some((s) => st.conditions.includes(s))) return false;
+  if (c.aptitude && !c.aptitude.includes(st.character.aptitude)) return false;
+  if (c.species && !c.species.includes(st.character.species)) return false;
+  for (const [k, min] of Object.entries(c.stats || {})) if ((st.stats[k] ?? 0) < Number(min)) return false;
   return true;
 }
 
 /* =========================================================
- * FICHA DE ADMISSÃO
+ * EMPLOYEE FORM
  * ========================================================= */
 function renderOptions(fieldsetId, list, key) {
   const fs = $(fieldsetId);
   for (const item of list) {
-    const label = document.createElement("label");
-    label.className = "opt";
+    const label = el("label", "opt");
     const input = document.createElement("input");
     input.type = "radio"; input.name = key; input.value = item.id;
     input.addEventListener("change", () => { state.character[key] = item.id; updateCreate(); });
-    const box = document.createElement("span"); box.className = "box";
-    const text = document.createElement("span"); text.textContent = item.nome;
-    label.append(input, box, text);
-    if (item.dica) {
-      const hint = document.createElement("span"); hint.className = "hint"; hint.textContent = "– " + item.dica;
-      label.append(hint);
-    }
+    label.append(input, el("span", "box"), el("span", "", item.name));
+    if (item.hint) label.append(el("span", "hint", "– " + item.hint));
     fs.appendChild(label);
   }
 }
@@ -697,11 +811,11 @@ function updateCreate() {
   const c = state.character;
   c.name = $("char-name").value.trim();
   const s = startingStats(c.aptitude);
-  $("create-stats").textContent = `Vida ${s.vida} corações · Estamina ${s.estamina} · Força ${s.forca} · Agilidade ${s.agilidade}`;
+  $("create-stats").textContent = `Hearts ${s.hearts} · Stamina ${s.stamina} · Strength ${s.strength} · Agility ${s.agility}`;
   const ready = c.name && c.species && c.aptitude && !errors.length;
   $("btn-start").disabled = !ready;
-  $("char-summary").textContent = errors.length ? "O roteiro tem erros. Veja a tela inicial."
-    : ready ? "" : "Preencha nome, espécie e aptidão para assinar.";
+  $("char-summary").textContent = errors.length ? "The game script has errors. See the title screen."
+    : ready ? "" : "Fill in name, species and aptitude to sign.";
 }
 function openLetter() {
   state = newState();
@@ -716,94 +830,431 @@ function startGame() {
   state = newState();
   state.character = c;
   state.stats = s;
-  state.max = { vida: s.vida, estamina: s.estamina };
-  goTo(R.cena_inicial);
+  state.max = { hearts: s.hearts, stamina: s.stamina };
+  $("story").textContent = "";
+  goTo(R.start_scene);
 }
 
 /* =========================================================
- * MOTOR DE CENAS
+ * STORY TEXT
  * ========================================================= */
-let typingTimer;
-function typeText(el, text) {
-  clearInterval(typingTimer);
+let typingTimer, typingDone = null;
+function finishTyping() { if (typingDone) typingDone(); }
+function scrollStory() { const p = $("textpane"); p.scrollTop = p.scrollHeight; }
+function typeInto(node, text) {
+  finishTyping();
   const speed = Number(settings.speed);
-  el.onclick = () => { clearInterval(typingTimer); el.textContent = text; };
-  if (!speed) { el.textContent = text; return; }
-  el.textContent = "";
+  if (!speed) { node.textContent = text; scrollStory(); return; }
   let i = 0;
+  typingDone = () => { clearInterval(typingTimer); node.textContent = text; typingDone = null; scrollStory(); };
   typingTimer = setInterval(() => {
-    el.textContent = text.slice(0, ++i);
-    if (i >= text.length) clearInterval(typingTimer);
+    i += 2;
+    node.textContent = text.slice(0, i);
+    scrollStory();
+    if (i >= text.length) typingDone();
   }, speed);
 }
-
-function choose(op) {
-  applyEffects(op.efeitos);
-  goTo(state.stats.vida <= 0 && R.cena_sem_vida ? R.cena_sem_vida : op.vai_para);
+function addBlock(text, cls) {
+  const b = el("div", "block" + (cls ? " " + cls : ""));
+  $("story").append(b);
+  typeInto(b, text);
 }
-
-function goTo(sceneId) {
-  const scene = R.cenas[sceneId];
-  if (!scene) { toast("Cena não encontrada: " + sceneId, true); return; }
-  state.scene = sceneId;
-  if (!state.visited.includes(sceneId)) state.visited.push(sceneId);
-  renderHud();
-  renderPortrait(scene.personagem);
-  $("scene-title").textContent = fillText(scene.titulo);
-  typeText($("scene-text"), fillText(scene.texto));
-  const box = $("scene-choices");
-  box.textContent = "";
-  const available = scene.opcoes.filter((op) => meets(op.condicao));
-  for (const op of available) {
-    const li = document.createElement("li");
-    const b = document.createElement("button");
-    b.textContent = fillText(op.texto);
-    b.addEventListener("click", () => choose(op));
-    li.appendChild(b);
-    box.appendChild(li);
-  }
-  if (!available.length) {
-    const li = document.createElement("li");
-    const b = document.createElement("button");
-    b.textContent = "Voltar ao menu principal";
-    b.dataset.action = "back-title";
-    li.appendChild(b);
-    box.appendChild(li);
-  }
-  show("screen-scene");
-  $("scene-text").parentElement.scrollTop = 0;
+function addLog(parts) {
+  finishTyping();
+  const b = el("div", "block log");
+  for (const p of parts) b.append(typeof p === "string" ? p : el("span", p.cls, p.text));
+  $("story").append(b);
+  scrollStory();
+}
+function clearStory(title) {
+  finishTyping();
+  $("story").textContent = "";
+  $("scene-title").textContent = title || "";
+  $("textpane").scrollTop = 0;
 }
 
 /* =========================================================
- * MAPA DE CENAS
+ * SCENE ENGINE
  * ========================================================= */
-function condText(c) {
+function checkChance(c) {
+  return clamp(50 + ((state.stats[c.stat] ?? 0) - Number(c.target || 0)) * 10, 5, 95);
+}
+function choose(op, label) {
+  let target = op.goto;
+  applyEffects(op.effects);
+  if (op.check) target = Math.random() * 100 < checkChance(op.check) ? op.check.pass : op.check.fail;
+  if (state.stats.hearts <= 0 && R.knockout_scene) target = R.knockout_scene;
+  goTo(target, label);
+}
+
+function goTo(sceneId, choiceLabel) {
+  const scene = R.scenes[sceneId];
+  if (!scene) { toast("Scene not found: " + sceneId, true); return; }
+  stopStruggle();
+  state.scene = sceneId;
+  if (!state.visited.includes(sceneId)) state.visited.push(sceneId);
+  show("screen-scene");
+  renderHud();
+  const continuing = scene.append && $("story").childElementCount > 0;
+  if (continuing) {
+    if (choiceLabel) addBlock("> " + choiceLabel, "choice");
+    if (scene.title) $("scene-title").textContent = fillText(scene.title);
+    if (scene.character !== undefined) renderPortrait(scene.character);
+  } else {
+    clearStory(fillText(scene.title));
+    renderPortrait(scene.character);
+  }
+  addBlock(fillText(scene.text));
+  if (scene.struggle) startStruggle(scene.struggle);
+  else renderChoices(scene);
+}
+
+function renderChoices(scene) {
+  const box = $("interact");
+  box.textContent = "";
+  const ul = el("ul", "menu");
+  const available = scene.options.filter((op) => meets(op.if));
+  for (const op of available) {
+    const label = fillText(op.text);
+    const b = el("button", "", label);
+    b.addEventListener("click", () => choose(op, label));
+    const li = el("li"); li.append(b); ul.append(li);
+  }
+  if (!available.length) {
+    const b = el("button", "", "Back to title");
+    b.dataset.action = "back-title";
+    const li = el("li"); li.append(b); ul.append(li);
+  }
+  box.append(ul);
+}
+
+/* =========================================================
+ * STRUGGLE (combat)
+ *
+ * The player has been swallowed and must escape.
+ * Win: the enemy's GRIP drops to 0.  Lose: the player's hearts drop to 0.
+ *
+ * Each turn:
+ *   1. The player picks an action. Every action except Wait plays the
+ *      arrow minigame; the result (Perfect / Good / Weak / Miss)
+ *      scales how well the action works.
+ *   2. The enemy performs the move she planned for this turn.
+ *   3. Repeat until someone wins.
+ *
+ * Player actions
+ *   Struggle  – costs 15 stamina, damages her grip (scales with Strength).
+ *   Take Care – brace yourself: blocks part of this turn's damage.
+ *               A Perfect also recovers half a heart.
+ *   Rest      – recover stamina.
+ *   Wait      – no minigame. +10 stamina, reveals her next move,
+ *               and gives Focus (+25% on your next action).
+ * Enemy moves
+ *   Crush   – heavy damage (her "power", in hearts).
+ *   Shake   – half damage and drains 15 stamina.
+ *   Rest    – recovers grip ("rest_heal").
+ *   Massage – no damage, but makes you Drowsy (+2 arrows next minigame).
+ *   Blame   – she gets Angry for 2 turns: her damage +50%,
+ *             and your Struggle damage +50% too.
+ * Minigame: the enemy's "arrows" count (+2 if Drowsy, +1 under 30 stamina).
+ * Time per arrow depends on the difficulty setting and on Agility.
+ * ========================================================= */
+const STRUGGLE_COST = 15;
+const DIFF = { easy: 1100, normal: 800, hard: 560 };
+const RATINGS = [
+  { name: "Perfect!", mult: 1.5, cls: "good" },
+  { name: "Good", mult: 1, cls: "good" },
+  { name: "Weak", mult: 0.5, cls: "bad" },
+  { name: "Miss", mult: 0, cls: "bad" }
+];
+const MOVE_NAMES = { crush: "Crush", shake: "Shake", rest: "Rest", massage: "Massage", blame: "Blame" };
+const DEFAULT_LINES = {
+  crush: "{enemy} squeezes down hard around you.",
+  shake: "{enemy} shakes you around.",
+  rest: "{enemy} relaxes for a moment.",
+  massage: "{enemy} rubs her belly. You start to feel sleepy.",
+  blame: "{enemy} blames you for everything."
+};
+
+let fight = null;
+
+function startStruggle(cfg) {
+  const def = R.enemies[cfg.enemy];
+  const grip = Number(def.grip) || 50;
+  fight = { cfg, def, grip, maxGrip: grip, angry: 0, drowsy: false, focus: false, revealed: false, plan: null, busy: false, mg: null };
+  if (def.character) renderPortrait(def.character);
+  fight.plan = pickMove();
+  addLog([{ text: `Struggle against ${def.name}! Bring her grip down to zero to escape.`, cls: "bad" }]);
+  renderFight();
+}
+function stopStruggle() {
+  if (fight && fight.mg) fight.mg.cancel();
+  fight = null;
+}
+
+function pickMove() {
+  const f = fight;
+  const moves = f.def.moves || { crush: 1, shake: 1, rest: 1, massage: 1, blame: 1 };
+  const pool = Object.entries(moves).filter(([m, w]) =>
+    Number(w) > 0 && !(m === "rest" && f.grip >= f.maxGrip) && !(m === "blame" && f.angry));
+  const list = pool.length ? pool : [["crush", 1]];
+  const total = list.reduce((a, [, w]) => a + Number(w), 0);
+  let r = Math.random() * total;
+  for (const [m, w] of list) { r -= Number(w); if (r < 0) return m; }
+  return list[0][0];
+}
+
+function renderFight() {
+  const f = fight, box = $("interact");
+  box.textContent = "";
+  const foe = el("div", "foe");
+  const head = el("div", "foe-head");
+  head.append(el("span", "", f.def.name), el("span", "muted", `Grip ${f.grip}/${f.maxGrip}`));
+  const bar = el("div", "bar"), fill = el("div");
+  fill.style.width = (100 * f.grip / f.maxGrip) + "%"; bar.append(fill);
+  const sbar = el("div", "bar stam"), sfill = el("div");
+  sfill.style.width = (100 * state.stats.stamina / state.max.stamina) + "%"; sbar.append(sfill);
+  const tags = [];
+  if (f.angry) tags.push(`She's Angry (${f.angry})`);
+  if (f.drowsy) tags.push("You're Drowsy");
+  if (f.focus) tags.push("You're Focused");
+  if (f.revealed) tags.push(`Her next move: ${MOVE_NAMES[f.plan]}`);
+  foe.append(head, bar, el("div", "bar-lbl", `Your stamina ${state.stats.stamina}/${state.max.stamina}`), sbar, el("div", "tags", tags.join(" · ")));
+  box.append(foe);
+
+  const ul = el("ul", "menu");
+  const acts = [
+    ["struggle", "Struggle", `−${STRUGGLE_COST} stamina, weakens her grip`, state.stats.stamina < STRUGGLE_COST],
+    ["care", "Take Care", "brace yourself and block damage", false],
+    ["rest", "Rest", "recover stamina", false],
+    ["wait", "Wait", "no minigame: see her next move, gain focus", false]
+  ];
+  for (const [id, name, sub, disabled] of acts) {
+    const b = el("button", "", name);
+    b.append(el("span", "sub", sub));
+    b.disabled = disabled;
+    b.addEventListener("click", () => playerAction(id));
+    const li = el("li"); li.append(b); ul.append(li);
+  }
+  box.append(ul);
+}
+
+async function playerAction(action) {
+  const f = fight;
+  if (!f || f.busy) return;
+  f.busy = true;
+  let rating = null;
+  if (action !== "wait") {
+    const arrows = (Number(f.def.arrows) || 4) + (f.drowsy ? 2 : 0) + (state.stats.stamina < 30 ? 1 : 0);
+    const perArrow = DIFF[settings.diff] + state.stats.agility * 20;
+    rating = await runMinigame(arrows, arrows * perArrow, action);
+    if (fight !== f) return;
+    f.drowsy = false;
+  }
+  const mult = rating ? rating.mult * (f.focus ? 1.25 : 1) : 0;
+  if (action !== "wait") f.focus = false;
+  const name = f.def.name;
+  const rt = rating ? [{ text: rating.name, cls: rating.cls }, " "] : [];
+
+  let guard = 0;
+  if (action === "struggle") {
+    changeStat("stamina", -STRUGGLE_COST);
+    const dmg = Math.round((8 + state.stats.strength * 2) * mult * (f.angry ? 1.5 : 1));
+    f.grip = Math.max(0, f.grip - dmg);
+    addLog(["You struggle. ", ...rt, dmg ? { text: `${name}'s grip −${dmg}.`, cls: "good" } : "It does nothing."]);
+  } else if (action === "care") {
+    guard = Math.min(1, mult * 0.66);
+    const heal = rating.mult >= 1.5;
+    if (heal) changeStat("hearts", 0.5);
+    addLog(["You curl up and brace yourself. ", ...rt,
+      guard >= 1 ? "You're fully protected" : guard > 0 ? `You'll block ${Math.round(guard * 100)}% of her next hit` : "You can't get comfortable",
+      heal ? " and recover half a heart." : "."]);
+  } else if (action === "rest") {
+    const gain = Math.round(5 + 30 * mult);
+    changeStat("stamina", gain);
+    addLog(["You try to catch your breath. ", ...rt, { text: `+${gain} stamina.`, cls: "good" }]);
+  } else {
+    changeStat("stamina", 10);
+    f.focus = true;
+    addLog(["You keep still and watch for an opening. ", { text: "+10 stamina, Focused.", cls: "good" }]);
+  }
+  renderHud();
+
+  if (f.grip <= 0) { await sleep(500); return endStruggle(true); }
+
+  await sleep(450);
+  if (fight !== f) return;
+  enemyMove(f.plan, guard);
+  renderHud();
+  if (state.stats.hearts <= 0) { await sleep(500); return endStruggle(false); }
+
+  if (f.angry && f.plan !== "blame") f.angry--;
+  f.plan = pickMove();
+  f.revealed = action === "wait";
+  f.busy = false;
+  renderFight();
+}
+
+function enemyMove(move, guard) {
+  const f = fight, def = f.def;
+  const line = fillText((def.lines && def.lines[move]) || DEFAULT_LINES[move].replaceAll("{enemy}", def.name)) + " ";
+  const power = Number(def.power) || 1;
+  const rage = f.angry ? 1.5 : 1;
+  const hit = (base) => {
+    const dmg = halfRound(base * rage * (1 - guard));
+    if (dmg > 0) changeStat("hearts", -dmg);
+    return dmg;
+  };
+  const hearts = (d) => `−${d} heart${d === 1 ? "" : "s"}`;
+  if (move === "crush") {
+    const d = hit(power);
+    addLog([line, d ? { text: hearts(d) + ".", cls: "bad" } : { text: "You're unharmed.", cls: "good" }]);
+  } else if (move === "shake") {
+    const d = hit(power * 0.5);
+    changeStat("stamina", -15);
+    addLog([line, { text: `${d ? hearts(d) + ", " : ""}−15 stamina.`, cls: "bad" }]);
+  } else if (move === "rest") {
+    const heal = Number(def.rest_heal) || 10;
+    f.grip = Math.min(f.maxGrip, f.grip + heal);
+    addLog([line, { text: `Grip +${heal}.`, cls: "bad" }]);
+  } else if (move === "massage") {
+    f.drowsy = true;
+    addLog([line, { text: "You're Drowsy: the next minigame is longer.", cls: "bad" }]);
+  } else if (move === "blame") {
+    f.angry = 2;
+    addLog([line, { text: "She's Angry: she hits harder, but so do you.", cls: "bad" }]);
+  }
+}
+
+function endStruggle(won) {
+  const f = fight;
+  if (!f) return;
+  const target = won ? f.cfg.win : (f.cfg.lose || R.knockout_scene);
+  addLog([won ? { text: `You broke free from ${f.def.name}!`, cls: "good" } : { text: "Everything goes dark...", cls: "bad" }]);
+  fight = null;
+  if (!won) state.stats.hearts = Math.max(state.stats.hearts, 0.5);
+  renderHud();
+  const box = $("interact");
+  box.textContent = "";
+  const ul = el("ul", "menu"), b = el("button", "", "Continue");
+  b.addEventListener("click", () => goTo(target));
+  const li = el("li"); li.append(b); ul.append(li); box.append(ul);
+}
+
+/* ---------- Arrow minigame ---------- */
+const ARROWS = [
+  { key: "up", cls: "u", glyph: "↑", keys: ["ArrowUp", "w", "W"] },
+  { key: "left", cls: "l", glyph: "←", keys: ["ArrowLeft", "a", "A"] },
+  { key: "down", cls: "d", glyph: "↓", keys: ["ArrowDown", "s", "S"] },
+  { key: "right", cls: "r", glyph: "→", keys: ["ArrowRight", "d", "D"] }
+];
+function runMinigame(count, timeMs, action) {
+  return new Promise((resolve) => {
+    const seq = Array.from({ length: count }, () => ARROWS[Math.floor(Math.random() * 4)]);
+    const box = $("interact");
+    box.textContent = "";
+    const mg = el("div", "mg");
+    const label = { struggle: "Struggle", care: "Take Care", rest: "Rest" }[action];
+    mg.append(el("div", "mg-title", `${label}: press the arrows in order (keyboard or buttons)`));
+    const row = el("div", "seq");
+    const cells = seq.map((a) => { const c = el("div", "arrow", a.glyph); row.append(c); return c; });
+    const timer = el("div", "timer"), tfill = el("div"); timer.append(tfill);
+    const rating = el("div", "rating");
+    const pad = el("div", "pad");
+    for (const a of ARROWS) {
+      const b = el("button", a.cls, a.glyph);
+      b.setAttribute("aria-label", a.key);
+      b.addEventListener("pointerdown", (e) => { e.preventDefault(); press(a.key); });
+      pad.append(b);
+    }
+    mg.append(row, timer, rating, pad);
+    box.append(mg);
+
+    let i = 0, hits = 0, done = false, raf;
+    const start = performance.now();
+    cells[0].classList.add("cur");
+
+    function press(k) {
+      if (done) return;
+      const ok = seq[i].key === k;
+      cells[i].classList.remove("cur");
+      cells[i].classList.add(ok ? "hit" : "miss");
+      if (ok) hits++;
+      i++;
+      if (i >= seq.length) finish();
+      else cells[i].classList.add("cur");
+    }
+    function onKey(e) {
+      const a = ARROWS.find((x) => x.keys.includes(e.key));
+      if (!a || e.repeat) return;
+      e.preventDefault();
+      press(a.key);
+    }
+    function tick(now) {
+      const left = 1 - (now - start) / timeMs;
+      tfill.style.width = Math.max(0, left * 100) + "%";
+      if (left <= 0) {
+        for (; i < seq.length; i++) { cells[i].classList.remove("cur"); cells[i].classList.add("miss"); }
+        finish();
+        return;
+      }
+      raf = requestAnimationFrame(tick);
+    }
+    function cleanup() { done = true; cancelAnimationFrame(raf); document.removeEventListener("keydown", onKey); }
+    function finish() {
+      if (done) return;
+      cleanup();
+      const ratio = hits / seq.length;
+      const fast = (performance.now() - start) < timeMs * 0.55;
+      const r = ratio === 1 && fast ? RATINGS[0] : ratio >= 0.75 ? RATINGS[1] : ratio >= 0.5 ? RATINGS[2] : RATINGS[3];
+      rating.textContent = r.name;
+      rating.style.color = r.cls === "good" ? "var(--accent)" : "var(--danger)";
+      setTimeout(() => resolve(r), 650);
+    }
+    document.addEventListener("keydown", onKey);
+    raf = requestAnimationFrame(tick);
+    if (fight) fight.mg = { cancel: cleanup };
+  });
+}
+
+/* =========================================================
+ * SCENE MAP
+ * ========================================================= */
+function ifText(c) {
   if (!c) return "";
   const parts = [];
-  if (c.visitou) parts.push("visitou " + c.visitou.join(", "));
-  if (c.nao_visitou) parts.push("não visitou " + c.nao_visitou.join(", "));
-  if (c.marcas) parts.push("tem " + c.marcas.join(", "));
-  if (c.sem_marcas) parts.push("sem " + c.sem_marcas.join(", "));
-  if (c.estado) parts.push("está " + c.estado.join(", "));
-  if (c.sem_estado) parts.push("não está " + c.sem_estado.join(", "));
-  if (c.aptidao) parts.push("aptidão " + c.aptidao.join("/"));
-  if (c.especie) parts.push("espécie " + c.especie.join("/"));
-  for (const [k, v] of Object.entries(c.status || {})) parts.push(`${k} ≥ ${v}`);
-  return parts.length ? `  [se ${parts.join("; ")}]` : "";
+  if (c.visited) parts.push("visited " + c.visited.join(", "));
+  if (c.not_visited) parts.push("not visited " + c.not_visited.join(", "));
+  if (c.flags) parts.push("has " + c.flags.join(", "));
+  if (c.no_flags) parts.push("lacks " + c.no_flags.join(", "));
+  if (c.condition) parts.push("is " + c.condition.join(", "));
+  if (c.no_condition) parts.push("is not " + c.no_condition.join(", "));
+  if (c.aptitude) parts.push("aptitude " + c.aptitude.join("/"));
+  if (c.species) parts.push("species " + c.species.join("/"));
+  for (const [k, v] of Object.entries(c.stats || {})) parts.push(`${k} ≥ ${v}`);
+  return parts.length ? `  [if ${parts.join("; ")}]` : "";
 }
 function renderMap() {
-  const reached = new Set([R.cena_inicial, R.cena_sem_vida]);
-  Object.values(R.cenas).forEach((c) => (c.opcoes || []).forEach((o) => reached.add(o.vai_para)));
+  const reached = new Set([R.start_scene, R.knockout_scene]);
+  for (const sc of Object.values(R.scenes)) {
+    for (const o of sc.options || []) { reached.add(o.goto); if (o.check) { reached.add(o.check.pass); reached.add(o.check.fail); } }
+    if (sc.struggle) { reached.add(sc.struggle.win); reached.add(sc.struggle.lose); }
+  }
   const lines = [];
-  for (const [id, cena] of Object.entries(R.cenas)) {
+  for (const [id, sc] of Object.entries(R.scenes)) {
     let head = id;
-    if (id === R.cena_inicial) head += "  (inicial)";
-    if (id === R.cena_sem_vida) head += "  (sem vida)";
-    if (!reached.has(id)) head += "  (nenhuma opção leva até aqui)";
+    if (id === R.start_scene) head += "  (start)";
+    if (id === R.knockout_scene) head += "  (knockout)";
+    if (sc.append) head += "  (continues text)";
+    if (!reached.has(id)) head += "  (nothing leads here)";
     lines.push(head);
-    if (!cena.opcoes.length) lines.push("  └ fim");
-    cena.opcoes.forEach((o, i) => {
-      lines.push(`  ${i === cena.opcoes.length - 1 ? "└" : "├"} ${o.texto} → ${o.vai_para}${condText(o.condicao)}`);
+    if (sc.struggle) {
+      lines.push(`  ├ STRUGGLE vs ${sc.struggle.enemy}`);
+      lines.push(`  ├ win  → ${sc.struggle.win}`);
+      lines.push(`  └ lose → ${sc.struggle.lose || R.knockout_scene}`);
+    } else if (!sc.options.length) lines.push("  └ end");
+    sc.options.forEach((o, i) => {
+      const dest = o.check ? `${o.check.pass} / ${o.check.fail}  [${o.check.stat} check vs ${o.check.target}]` : o.goto;
+      lines.push(`  ${i === sc.options.length - 1 ? "└" : "├"} ${o.text} → ${dest}${ifText(o.if)}`);
     });
     lines.push("");
   }
@@ -812,9 +1263,10 @@ function renderMap() {
 }
 
 /* =========================================================
- * SAVE (arquivo .json baixado pelo jogador)
+ * SAVE FILES (.json downloaded by the player)
  * ========================================================= */
 function exportSave() {
+  if (fight) { toast("You can't save in the middle of a struggle.", true); return; }
   const data = { game: "terrarium", version: SAVE_VERSION, savedAt: new Date().toISOString(), state };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
@@ -822,17 +1274,17 @@ function exportSave() {
   a.download = `terrarium-${state.character.name || "save"}.json`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  toast("Save baixado.");
+  toast("Save downloaded.");
 }
 const isStrList = (x) => Array.isArray(x) && x.every((s) => typeof s === "string");
 function validSave(data) {
   if (!data || data.game !== "terrarium" || data.version !== SAVE_VERSION) return false;
   const s = data.state, c = s && s.character;
   return c && typeof c.name === "string" && c.name.length <= 24
-    && byId(R.especies, c.species) && byId(R.aptidoes, c.aptitude)
-    && typeof s.scene === "string" && Object.prototype.hasOwnProperty.call(R.cenas, s.scene)
+    && byId(R.species, c.species) && byId(R.aptitudes, c.aptitude)
+    && typeof s.scene === "string" && Object.prototype.hasOwnProperty.call(R.scenes, s.scene)
     && s.stats && STAT_KEYS.every((k) => Number.isFinite(s.stats[k]))
-    && s.max && Number.isFinite(s.max.vida) && Number.isFinite(s.max.estamina)
+    && s.max && Number.isFinite(s.max.hearts) && Number.isFinite(s.max.stamina)
     && isStrList(s.visited) && isStrList(s.flags) && isStrList(s.conditions)
     && Number.isInteger(s.day) && Number.isInteger(s.minutes) && s.minutes >= 0 && s.minutes < 1440;
 }
@@ -841,27 +1293,28 @@ function importSave(file) {
   reader.onload = () => {
     let data;
     try { data = JSON.parse(reader.result); } catch { data = null; }
-    if (!validSave(data)) { toast("Arquivo de save inválido.", true); return; }
+    if (!validSave(data)) { toast("Invalid save file.", true); return; }
     const s = data.state;
     state = {
       character: { name: s.character.name, species: s.character.species, aptitude: s.character.aptitude },
       stats: Object.fromEntries(STAT_KEYS.map((k) => [k, s.stats[k]])),
-      max: { vida: s.max.vida, estamina: s.max.estamina },
+      max: { hearts: s.max.hearts, stamina: s.max.stamina },
       scene: s.scene, visited: s.visited.slice(), flags: s.flags.slice(),
-      conditions: s.conditions.filter((id) => byId(R.estados, id)),
+      conditions: s.conditions.filter((id) => byId(R.conditions, id)),
       day: s.day, minutes: s.minutes
     };
-    toast(`Bem-vindo de volta, ${state.character.name}.`);
+    toast(`Welcome back, ${state.character.name}.`);
+    $("story").textContent = "";
     goTo(s.scene);
   };
   reader.readAsText(file);
 }
 
 /* =========================================================
- * EVENTOS
+ * EVENTS
  * ========================================================= */
 const closeOptions = () => $("options").classList.add("hidden");
-const actions = {
+const ACTIONS = {
   "new-game": openLetter,
   "open-letter": () => show("screen-letter"),
   "open-form": () => show("screen-create"),
@@ -872,14 +1325,15 @@ const actions = {
   "open-map": renderMap,
   "open-options": () => $("options").classList.remove("hidden"),
   "close-options": closeOptions,
-  "back-title": () => { clearInterval(typingTimer); closeOptions(); show("screen-title"); },
+  "back-title": () => { finishTyping(); stopStruggle(); closeOptions(); show("screen-title"); },
   "start-game": startGame,
   "export-save": () => { closeOptions(); exportSave(); }
 };
 document.addEventListener("click", (e) => {
-  const el = e.target.closest("[data-action]");
-  if (el && !el.disabled && actions[el.dataset.action]) actions[el.dataset.action]();
+  const t = e.target.closest("[data-action]");
+  if (t && !t.disabled && ACTIONS[t.dataset.action]) ACTIONS[t.dataset.action]();
   else if (e.target.id === "options") closeOptions();
+  else if (e.target.closest("#textpane")) finishTyping();
 });
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && currentScreen === "screen-scene") $("options").classList.toggle("hidden");
@@ -890,20 +1344,20 @@ $("import-file").addEventListener("change", (e) => {
   e.target.value = "";
 });
 $("char-name").addEventListener("input", updateCreate);
-for (const [id, key] of [["set-theme", "theme"], ["set-font", "font"], ["set-speed", "speed"]]) {
+for (const [id, key] of SETTING_FIELDS) {
   $(id).addEventListener("change", (e) => { settings[key] = e.target.value; saveSettings(); applySettings(); });
 }
 
 if (errors.length) {
   const box = $("script-errors");
-  box.textContent = "Erros no roteiro:";
-  const ul = document.createElement("ul");
-  for (const e of errors) { const li = document.createElement("li"); li.textContent = e; ul.appendChild(li); }
-  box.appendChild(ul);
+  box.textContent = "Errors in the game script:";
+  const ul = el("ul");
+  for (const e of errors) ul.append(el("li", "", e));
+  box.append(ul);
   box.classList.remove("hidden");
 }
-renderOptions("species-list", R.especies, "species");
-renderOptions("aptitude-list", R.aptidoes, "aptitude");
+renderOptions("species-list", R.species, "species");
+renderOptions("aptitude-list", R.aptitudes, "aptitude");
 applySettings();
 updateCreate();
 }

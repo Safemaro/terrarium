@@ -1,122 +1,206 @@
-# Como criar cenas no Terrarium
+# Como escrever o roteiro do Terrarium
 
-Todo o roteiro do jogo fica num bloco JSON no topo do `terrarium.html`, entre
-`<script type="application/json" id="roteiro">` e `</script>`. Você só precisa mexer ali.
-O resto do arquivo é o motor do jogo.
+O roteiro inteiro fica num bloco JSON no topo do `terrarium.html`, entre
+`<script type="application/json" id="script">` e `</script>`. Você só precisa mexer ali.
+O jogo é em inglês, então os textos e as chaves do JSON são em inglês. Este guia está em português.
 
 Depois de editar, abra o `terrarium.html` no navegador. Se algo estiver errado, a tela
 inicial mostra uma caixa vermelha com a lista de erros, por exemplo:
-`Cena "recepcao", opção 1: "vai_para" aponta para "campainhaX", que não existe.`
+`Scene "lodge", option 1: "goto" points to "lodgeX", which does not exist.`
 
-Para ver o fluxograma do jogo, vá em **Configurações → Mapa de cenas**.
+Para ver o fluxograma, vá em **Settings → Scene map**.
 
 ## Estrutura geral
 
 ```json
 {
-  "cena_inicial": "chegada",
-  "cena_sem_vida": "desmaio",
-  "dia_inicial": 1,
-  "hora_inicial": "07:30",
-  "status_iniciais": { "vida": 5, "estamina": 100, "forca": 5, "agilidade": 5 },
-  "especies": [ ... ],
-  "aptidoes": [ ... ],
-  "estados": [ ... ],
-  "personagens": { ... },
-  "cenas": { ... }
+  "start_scene": "arrival",
+  "knockout_scene": "infirmary",
+  "start_day": 1,
+  "start_time": "07:30",
+  "starting_stats": { "hearts": 5, "stamina": 100, "strength": 5, "agility": 5 },
+  "species": [ ... ],
+  "aptitudes": [ ... ],
+  "conditions": [ ... ],
+  "characters": { ... },
+  "enemies": { ... },
+  "scenes": { ... }
 }
 ```
 
 | Campo | O que é |
 |---|---|
-| `cena_inicial` | Cena que abre depois da ficha de admissão. |
-| `cena_sem_vida` | Cena para onde o jogador vai se a vida chegar a 0. Opcional. |
-| `dia_inicial`, `hora_inicial` | Dia e hora em que o jogo começa (hora no formato `"HH:MM"`). |
-| `status_iniciais` | Status de todo personagem novo. **Vida é em corações** (5 = cinco corações). Vida e estamina iniciais também são o máximo. |
-| `especies` | Lista de `{ "id", "nome" }`. |
-| `aptidoes` | Lista de `{ "id", "nome", "dica", "bonus" }`. O `bonus` soma aos status iniciais, ex.: `{ "forca": 3 }`. |
-| `estados` | Lista de `{ "id", "nome" }`: condições como Cansado ou Machucado, mostradas no campo "Condição" da barra. Sem estados, aparece "Normal". |
-| `personagens` | Quem aparece no quadro de retrato. Veja abaixo. |
+| `start_scene` | Cena que abre depois da ficha. |
+| `knockout_scene` | Para onde o jogador vai se os corações chegarem a 0 (opcional). |
+| `start_day`, `start_time` | Dia e hora iniciais (`"HH:MM"`). |
+| `starting_stats` | Status iniciais. `hearts` = corações. Corações e estamina iniciais também são o máximo. |
+| `species` | Lista de `{ "id", "name" }`. |
+| `aptitudes` | Lista de `{ "id", "name", "hint", "bonus" }`. O `bonus` soma aos status, ex.: `{ "strength": 3 }`. |
+| `conditions` | Lista de `{ "id", "name" }`: debuffs mostrados no campo "Condition". |
+| `characters` | Quem aparece no quadro de retrato. |
+| `enemies` | Quem pode engolir o jogador (combate). |
 
 ## Personagens
 
 ```json
-"personagens": {
-  "ana": { "nome": "Dona Ana", "descricao": "Recepcionista, anquilossaura", "cor": "#b08968" }
+"characters": {
+  "anna": { "name": "Anna", "description": "Receptionist, ankylosaurus", "color": "#b08968" }
 }
 ```
 
-Enquanto não houver desenho, aparece uma silhueta de dinossauro na `cor` escolhida.
-Para usar um desenho, adicione `"imagem": "data:image/png;base64,..."`. Sites como
-"image to base64" convertem um PNG nesse texto, e assim o jogo continua sendo um arquivo só.
+Sem desenho, aparece uma silhueta na `color`. Para usar um desenho, adicione
+`"image": "data:image/png;base64,..."` (um site "image to base64" converte o PNG), e o jogo
+continua sendo um arquivo só.
 
 ## Uma cena
 
 ```json
-"corredores": {
-  "titulo": "Corredores",
-  "texto": "Os corredores são longos e úmidos, {nome}.",
-  "opcoes": [
-    { "texto": "Forçar a porta", "vai_para": "deposito",
-      "condicao": { "status": { "forca": 7 } },
-      "efeitos": { "estamina": -20 } },
-    { "texto": "Voltar para a recepção", "vai_para": "recepcao" }
+"lodge": {
+  "title": "The Lodge – reception",
+  "character": "anna",
+  "text": "An elderly ankylosaurus looks up, {name}.",
+  "options": [
+    { "text": "\"Where's my room?\"", "goto": "lodge_keys", "effects": { "time": 5 } }
   ]
 }
 ```
 
-- O nome antes dos dois-pontos (`"corredores"`) é o **id** da cena. Use letras minúsculas,
-  sem espaço e sem acento, e use esse id no `vai_para` de outras cenas.
-- `personagem` (opcional) é o id de quem aparece no quadro de retrato nessa cena.
-- `texto` aceita `{nome}`, `{especie}` e `{aptidao}`, e `\n` para quebrar linha.
-  Aspas dentro do texto são escritas como `\"`.
-- `opcoes` é a lista de escolhas. Uma cena com `"opcoes": []` é um **fim**: aparece só
-  "Voltar ao menu".
+- O nome antes dos dois-pontos (`"lodge"`) é o **id** da cena: minúsculas, sem espaço, sem acento.
+- `title`: o nome do ambiente, mostrado acima do texto.
+- `character` (opcional): id do personagem no quadro de retrato.
+- `text`: aceita `{name}`, `{species}`, `{aptitude}` e `\n` para quebrar linha. Aspas: `\"`.
+- `options`: as escolhas. Com `"options": []` a cena é um **fim** ("Back to title").
+
+### Continuar o texto no mesmo ambiente: `append`
+
+```json
+"lodge_job": {
+  "append": true,
+  "text": "\"Three things,\" Anna says...",
+  "options": [ ... ]
+}
+```
+
+Com `"append": true`, o texto **não é apagado**: a escolha do jogador aparece em itálico e o
+novo texto entra no final. O título e o retrato continuam os mesmos, a não ser que a cena
+defina outro `title` ou `character`. Sem `append`, a tela é limpa (mudou de ambiente).
 
 ## Opções
 
 | Campo | Obrigatório | O que faz |
 |---|---|---|
-| `texto` | sim | O que o jogador lê no botão. |
-| `vai_para` | sim | Id da próxima cena. |
-| `condicao` | não | A opção só aparece se **todas** as regras forem verdadeiras. Sem condição, sempre aparece. |
-| `efeitos` | não | O que muda quando o jogador escolhe a opção. |
+| `text` | sim | O texto do botão. |
+| `goto` | sim* | Id da próxima cena. |
+| `check` | não* | Teste de sorte com um status, no lugar do `goto`. |
+| `if` | não | A opção só aparece se **todas** as regras forem verdadeiras. |
+| `effects` | não | O que muda quando o jogador escolhe. |
 
-### Condições
+### Teste de status: `check`
+
+```json
+{ "text": "Back away slowly",
+  "check": { "stat": "agility", "target": 7, "pass": "garden_escape", "fail": "garden_caught" } }
+```
+
+A chance de passar é 50%, mais 10% para cada ponto do status acima do `target` (ou menos 10% para
+cada ponto abaixo), entre 5% e 95%. É assim que você controla a **facilidade de o personagem cair
+num embate**: quem é ágil escapa mais.
+
+### Regras do `if`
 
 | Regra | Exemplo | Significa |
 |---|---|---|
-| `visitou` | `["corredores"]` | Já passou por todas essas cenas. |
-| `nao_visitou` | `["corredores"]` | Ainda não passou por nenhuma dessas cenas. |
-| `marcas` | `["tem_chave"]` | Tem todas essas marcas. |
-| `sem_marcas` | `["tem_chave"]` | Não tem nenhuma dessas marcas. |
-| `estado` | `["machucado"]` | Está com todos esses estados. |
-| `sem_estado` | `["cansado"]` | Não está com nenhum desses estados. |
-| `aptidao` | `["agilidade", "flexibilidade"]` | A aptidão é uma dessas. |
-| `especie` | `["velociraptor"]` | A espécie é uma dessas. |
-| `status` | `{ "forca": 7 }` | O status é **pelo menos** esse valor. |
-
-Pode combinar várias: `"condicao": { "visitou": ["deposito"], "status": { "estamina": 20 } }`.
+| `visited` | `["garden_caught"]` | Já passou por todas essas cenas. |
+| `not_visited` | `["garden"]` | Não passou por nenhuma. |
+| `flags` | `["has_key"]` | Tem todas essas marcas. |
+| `no_flags` | `["has_key"]` | Não tem nenhuma. |
+| `condition` | `["bruised"]` | Está com todos esses debuffs. |
+| `no_condition` | `["tired"]` | Não está com nenhum. |
+| `aptitude` | `["agility", "flexibility"]` | A aptidão é uma dessas. |
+| `species` | `["velociraptor"]` | A espécie é uma dessas. |
+| `stats` | `{ "strength": 7 }` | O status é **pelo menos** esse valor. |
 
 ### Efeitos
 
 | Efeito | Exemplo | Significa |
 |---|---|---|
-| `vida` | `{ "vida": -0.5 }` | Tira ou dá corações. Use `0.5` para meio coração. |
-| `estamina`, `forca`, `agilidade` | `{ "estamina": -10, "forca": 1 }` | Soma (ou subtrai) do status. Vida e estamina não passam do máximo nem ficam abaixo de 0. |
-| `aplicar_estado` | `["cansado"]` | Coloca estados (aparecem em "Condição"). |
-| `remover_estado` | `["cansado"]` | Tira estados. |
-| `tempo` | `{ "tempo": 30 }` | Avança o relógio em minutos. Passando da meia-noite, muda o dia. |
-| `proximo_dia` | `{ "proximo_dia": "06:30" }` | Pula para o dia seguinte, nesse horário (ex.: dormir). |
-| `marcar` | `["tem_chave"]` | Dá marcas ao jogador. Marcas são livres: invente o nome que quiser. |
-| `desmarcar` | `["tem_chave"]` | Remove marcas. |
+| `hearts` | `-0.5` | Tira ou dá corações (0.5 = meio coração). |
+| `stamina`, `strength`, `agility` | `-10` | Soma ou subtrai. |
+| `set_flag` / `clear_flag` | `["has_key"]` | Dá ou tira marcas (nomes livres). |
+| `add_condition` / `remove_condition` | `["tired"]` | Dá ou tira debuffs. |
+| `time` | `30` | Avança o relógio em minutos. |
+| `next_day` | `"06:30"` | Pula para o dia seguinte nesse horário. |
 
-**Marcas** servem para lembrar coisas que não são cenas: itens, decisões, amizades.
-**Visitou** serve para lembrar por onde o jogador passou.
+## Combate (struggle)
+
+Uma cena com `struggle` não tem opções: ela mostra o texto e começa o combate.
+
+```json
+"garden_caught": {
+  "append": true,
+  "text": "One gulp later... You've been swallowed.",
+  "struggle": { "enemy": "mara", "win": "garden_spat", "lose": "infirmary" }
+}
+```
+
+`win` é para onde vai quem escapa. `lose` é para onde vai quem perde (se faltar, usa `knockout_scene`).
+
+### Inimigos
+
+```json
+"enemies": {
+  "mara": {
+    "name": "Mara",
+    "character": "mara",
+    "grip": 90,
+    "power": 1,
+    "rest_heal": 12,
+    "arrows": 4,
+    "moves": { "crush": 3, "shake": 3, "rest": 1, "massage": 2, "blame": 1 },
+    "lines": { "crush": "Mara squeezes down hard around you." }
+  }
+}
+```
+
+| Campo | O que é |
+|---|---|
+| `grip` | A "vida" do inimigo. O jogador escapa quando chega a 0. |
+| `power` | Dano do Crush, em corações. |
+| `rest_heal` | Quanto de grip ela recupera com Rest. |
+| `arrows` | Quantas setas tem o minigame contra ela (dificuldade). |
+| `moves` | Peso de cada golpe: quanto maior, mais ela usa. 0 = nunca. |
+| `lines` | Frase de cada golpe (opcional). Sem ela, usa uma frase padrão. |
+
+### Como um turno funciona
+
+1. O jogador escolhe uma ação. Toda ação menos Wait abre o **minigame de setas**: aparece uma
+   sequência (↑ ↓ ← →) e uma barra de tempo, e o jogador aperta as setas na ordem (teclado,
+   WASD ou os botões na tela). O resultado é **Perfect** (tudo certo e rápido, ×1.5), **Good**
+   (75% ou mais, ×1), **Weak** (50% ou mais, ×0.5) ou **Miss** (×0).
+2. A inimiga faz o golpe dela.
+3. Repete até alguém vencer.
+
+| Ação do jogador | Efeito |
+|---|---|
+| **Struggle** | Gasta 15 de estamina e tira grip: (8 + força × 2) × resultado. |
+| **Take Care** | Se protege: bloqueia parte do próximo golpe. Perfect bloqueia tudo e cura meio coração. |
+| **Rest** | Recupera 5 + 30 × resultado de estamina. |
+| **Wait** | Sem minigame. +10 estamina, mostra o próximo golpe dela e dá Focus (+25% na próxima ação). |
+
+| Golpe da inimiga | Efeito |
+|---|---|
+| **Crush** | Tira `power` corações. |
+| **Shake** | Tira metade do `power` e 15 de estamina. |
+| **Rest** | Recupera `rest_heal` de grip. |
+| **Massage** | Sem dano, mas deixa o jogador Drowsy: +2 setas no próximo minigame. |
+| **Blame** | Ela fica Angry por 2 turnos: o dano dela sobe 50%, mas o Struggle do jogador também. |
+
+**Dificuldade:** o número de setas vem do `arrows` do inimigo (+2 se Drowsy, +1 com menos de 30
+de estamina). O tempo por seta depende de Settings → Arrow minigame difficulty e da agilidade.
 
 ## Cuidados com o JSON
 
-- Toda lista e todo objeto separa itens com vírgula, mas **não** pode ter vírgula depois do último.
+- Itens separados por vírgula, mas **sem** vírgula depois do último.
 - Textos sempre entre aspas duplas `"..."`.
 - Não escreva `</script>` dentro de um texto.
-- Se a tela inicial mostrar "erro de sintaxe", cole o bloco em https://jsonlint.com para achar a linha.
+- Se aparecer "syntax error", cole o bloco em https://jsonlint.com para achar a linha.
