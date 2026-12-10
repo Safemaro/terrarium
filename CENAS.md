@@ -114,6 +114,8 @@ num embate**: quem é ágil escapa mais.
 | `not_visited` | `["garden"]` | Não passou por nenhuma. |
 | `flags` | `["has_key"]` | Tem todas essas marcas. |
 | `no_flags` | `["has_key"]` | Não tem nenhuma. |
+| `any_flags` | `["clue_letter", "clue_key"]` | Tem **pelo menos uma** dessas marcas. |
+| `any_visited` | `["d6_plaza", "d6_find_lia"]` | Passou por **pelo menos uma** dessas cenas. |
 | `condition` | `["bruised"]` | Está com todos esses debuffs. |
 | `no_condition` | `["tired"]` | Não está com nenhum. |
 | `aptitude` | `["agility", "flexibility"]` | A aptidão é uma dessas. |
@@ -310,7 +312,7 @@ Parágrafos que só aparecem se a condição for verdadeira, colados no fim do t
 No inimigo (ou na `struggle` da cena, que tem prioridade):
 
 - `"intent": "digest"` (padrão): ela quer te digerir. O ácido cresce a cada turno.
-- `"intent": "play"`: ela só está brincando, mostrando quem manda. Sem ácido, dano pela metade, e o texto fala do humor dela (brincando, se exibindo, convencida, entediada).
+- `"intent": "play"`: ela só está brincando, mostrando quem manda. Sem ácido, dano pela metade, e o texto fala do humor dela (brincando, se exibindo, convencida, entediada). Depois de `bored_after` turnos (padrão 12) ela se entedia e te solta: conta como derrota.
 
 ## Consequências: `on_win` e `on_lose`
 
@@ -336,6 +338,25 @@ Enquanto você está no estômago, a cada 3 turnos (mude com `interlude_every`) 
 ```
 
 Cada item pode ter `if` e `effects`. `{enemy}` e `{name}` funcionam no texto. Também dá para colocar `interludes` direto na `struggle` de uma cena, para uma luta específica.
+
+## Conversar dentro do estômago: `talk`
+
+Nas brigas existe a ação **Talk** (sem minigame): você tenta convencer ela a te soltar. A chance sobe se ela gosta de você (relacionamento), se ela só está brincando (`intent: play`), se ela está calma e quanto mais a luta dura. Repetir em seguida funciona menos. Se der certo, a luta acaba como vitória e ganha a flag `talked_out_<inimigo>`.
+
+Falas próprias por inimigo (opcional):
+
+```json
+"talk": { "success": ["\"Oh, fine. You're too cute when you beg.\""],
+          "fail":    ["\"Mm, keep talking,\" Mara purrs."] }
+```
+
+## Mapa da semana (Dias 5 a 7)
+
+- **Dia 5, a auditora:** Ms. Quill (troodon da Terrarium Holdings) chega para avaliar a equipe. Manhã em 3 ramos (palestra, monotrilho com a Lia, ronda no jardim com encontros sorteados). Almoço com entrevista. Tarde livre (Dr. Ilsa, armário da Tess, treino com a Vera, Gwen, cochilo). Noite com encontros românticos ou com a equipe.
+- **Dia 6, Open Day:** 300 visitantes. Escolha um posto (show da Nell, concurso de tortas, portões, ou vigiar a torre se tiver pistas). Ao meio-dia, o sino da alimentação toca ou não, dependendo do que você fez. À noite, a Ms. Quill tenta te pegar no corredor.
+- **Dia 7, o relatório:** reunião com a diretoria. As provas que você juntou (`quill_caught`, `tess_confessed`, `quill_folder`, `clue_letter`) ou as testemunhas (quem gosta de você) decidem como ela cai. Depois, festa e final romântico ou com a equipe.
+
+Flags importantes: `clue_*` (pistas), `suspect_tess`, `bell_stopped`, `tess_confessed`, `tess_ally`, `tess_fled`, `tess_held`, `quill_folder`, `quill_caught`, `saved_visitors`, `contest_champ`, `show_hit`, `rook_rival`, `mara_promise`, `witness`.
 
 ## Cuidados com o JSON
 
