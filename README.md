@@ -8,7 +8,9 @@ arquivo não acessa a internet (bloqueado por Content-Security-Policy).
 - Tela inicial: Novo jogo, Importar save, Configurações.
 - Configurações básicas: tema, tamanho e velocidade do texto (guardadas no navegador).
 - Novo jogo abre com a carta de admissão da Terrarium e depois a ficha: nome, espécie (lista provisória) e aptidão (força física, agilidade, flexibilidade ou nenhuma).
-- Motor de cenas com escolhas, e save exportado/importado como arquivo `.json`.
+- Status do personagem: vida, estamina, força e agilidade (a aptidão dá bônus).
+- Motor de cenas com escolhas, condições e efeitos, e save exportado/importado como arquivo `.json`.
+- Mapa de cenas em Configurações, e erros do roteiro mostrados na tela inicial.
 
-## Onde editar
-Os dados ficam no topo do `<script>` em `terrarium.html`: `SPECIES`, `APTITUDES` e `SCENES`.
+## Como criar cenas
+O roteiro fica num bloco JSON no topo de `terrarium.html`. Veja o guia em [CENAS.md](CENAS.md).

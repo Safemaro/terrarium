@@ -5,32 +5,124 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
 <title>Terrarium</title>
+
+<!--
+=====================================================================
+  ROTEIRO DO JOGO
+  Edite apenas o JSON abaixo para criar cenas, espécies e aptidões.
+  O guia completo está em CENAS.md.
+  Dica: cole o JSON em https://jsonlint.com para achar erros de vírgula.
+  Não escreva "</script>" dentro dos textos.
+=====================================================================
+-->
+<script type="application/json" id="roteiro">
+{
+  "cena_inicial": "recepcao",
+  "cena_sem_vida": "desmaio",
+
+  "status_iniciais": { "vida": 100, "estamina": 100, "forca": 5, "agilidade": 5 },
+
+  "especies": [
+    { "id": "triceratops",   "nome": "Triceratops" },
+    { "id": "velociraptor",  "nome": "Velociraptor" },
+    { "id": "braquiossauro", "nome": "Braquiossauro" },
+    { "id": "anquilossauro", "nome": "Anquilossauro" },
+    { "id": "pteranodonte",  "nome": "Pteranodonte" },
+    { "id": "estegossauro",  "nome": "Estegossauro" }
+  ],
+
+  "aptidoes": [
+    { "id": "forca",         "nome": "Força física",    "dica": "potência e resistência",            "bonus": { "forca": 3 } },
+    { "id": "agilidade",     "nome": "Agilidade",       "dica": "velocidade e reflexos",             "bonus": { "agilidade": 3 } },
+    { "id": "flexibilidade", "nome": "Flexibilidade",   "dica": "meio-termo entre força e agilidade", "bonus": { "forca": 1, "agilidade": 2 } },
+    { "id": "nenhuma",       "nome": "Nenhuma aptidão", "dica": "sem vantagem inicial",              "bonus": {} }
+  ],
+
+  "cenas": {
+    "recepcao": {
+      "titulo": "Primeiro dia",
+      "texto": "O ônibus da empresa deixa {nome} no portão das instalações Terrarium. Um crachá novo traz escrito: {nome} – {especie}.\n\nNa recepção, ninguém parece esperar por você.",
+      "opcoes": [
+        { "texto": "Tocar a campainha do balcão", "vai_para": "campainha" },
+        { "texto": "Procurar alguém pelos corredores", "vai_para": "corredores", "efeitos": { "estamina": -10 } },
+        { "texto": "Pular o balcão e pegar a chave do alojamento", "vai_para": "chave",
+          "condicao": { "aptidao": ["agilidade", "flexibilidade"] } }
+      ]
+    },
+
+    "campainha": {
+      "titulo": "Recepção",
+      "texto": "Uma anquilossaura idosa aparece arrastando os pés. \"Ah, o novato. Você está atrasado... ou eu estou adiantada. Tanto faz.\"\n\nEla entrega um molho de chaves.",
+      "opcoes": [
+        { "texto": "Agradecer e seguir para o alojamento", "vai_para": "alojamento", "efeitos": { "marcar": ["tem_chave"] } }
+      ]
+    },
+
+    "corredores": {
+      "titulo": "Corredores",
+      "texto": "Os corredores são longos e úmidos. Uma porta pesada, escrita \"DEPÓSITO\", está emperrada.",
+      "opcoes": [
+        { "texto": "Forçar a porta", "vai_para": "deposito",
+          "condicao": { "status": { "forca": 7 } }, "efeitos": { "estamina": -20 } },
+        { "texto": "Voltar para a recepção", "vai_para": "recepcao" }
+      ]
+    },
+
+    "deposito": {
+      "titulo": "Depósito",
+      "texto": "A porta cede. Lá dentro, entre caixas de ração, você encontra um capacete de obra esquecido.",
+      "opcoes": [
+        { "texto": "Pegar o capacete e voltar", "vai_para": "recepcao", "efeitos": { "marcar": ["tem_capacete"], "vida": 10 } }
+      ]
+    },
+
+    "chave": {
+      "titulo": "Atalho",
+      "texto": "Você salta o balcão com facilidade e pega a chave marcada \"ALOJAMENTO 3\". Ninguém viu.",
+      "opcoes": [
+        { "texto": "Ir para o alojamento", "vai_para": "alojamento", "efeitos": { "marcar": ["tem_chave"] } }
+      ]
+    },
+
+    "alojamento": {
+      "titulo": "Alojamento 3",
+      "texto": "Um quarto pequeno, com uma cama de palha e uma janela para as samambaias.",
+      "opcoes": [
+        { "texto": "Pendurar o capacete na parede", "vai_para": "fim_dia",
+          "condicao": { "marcas": ["tem_capacete"] } },
+        { "texto": "Dormir", "vai_para": "fim_dia", "efeitos": { "estamina": 100 } },
+        { "texto": "Voltar aos corredores, você ainda não os explorou", "vai_para": "corredores",
+          "condicao": { "nao_visitou": ["corredores"] } }
+      ]
+    },
+
+    "fim_dia": {
+      "titulo": "Fim do primeiro dia",
+      "texto": "Amanhã começa o trabalho de verdade.\n\n(Esta parte da história ainda está sendo escrita.)",
+      "opcoes": []
+    },
+
+    "desmaio": {
+      "titulo": "Tudo escurece",
+      "texto": "Suas pernas falham e você cai no chão frio.",
+      "opcoes": []
+    }
+  }
+}
+</script>
+
 <style>
   :root {
-    --bg: #111;
-    --text: #e8e8e8;
-    --muted: #9a9a9a;
-    --line: #333;
-    --accent: #8fcf7a;
-    --danger: #e0715a;
-    --font-size: 18px;
+    --bg: #111; --text: #e8e8e8; --muted: #9a9a9a; --line: #333;
+    --accent: #8fcf7a; --danger: #e0715a; --font-size: 18px;
   }
-  body.light {
-    --bg: #fafafa;
-    --text: #1a1a1a;
-    --muted: #666;
-    --line: #ccc;
-    --accent: #2f7a24;
-  }
+  body.light { --bg: #fafafa; --text: #1a1a1a; --muted: #666; --line: #ccc; --accent: #2f7a24; --danger: #b3381d; }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
   body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: var(--font-size);
-    line-height: 1.6;
-    padding: 32px 20px;
+    background: var(--bg); color: var(--text);
+    font-family: Georgia, "Times New Roman", serif; font-size: var(--font-size);
+    line-height: 1.6; padding: 32px 20px;
   }
   #app { max-width: 640px; margin: 0 auto; }
   .screen { display: none; }
@@ -42,20 +134,17 @@
   .muted { color: var(--muted); }
   hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
 
-  /* Menus em texto: "> opção" */
   .menu { list-style: none; padding: 0; margin: 24px 0 0; }
-  .menu button, .link {
+  .menu button {
     font: inherit; color: var(--text); background: none; border: 0;
     padding: 6px 0; cursor: pointer; text-align: left; display: block; width: 100%;
   }
-  .menu button::before, .link::before { content: "  "; white-space: pre; }
-  .menu button:hover::before, .menu button:focus-visible::before,
-  .link:hover::before, .link:focus-visible::before { content: "> "; color: var(--accent); }
-  .menu button:focus-visible, .link:focus-visible { outline: none; color: var(--accent); }
-  .link:disabled { color: var(--muted); cursor: not-allowed; }
-  .link:disabled::before { content: "  " !important; }
+  .menu button::before { content: "  "; white-space: pre; }
+  .menu button:hover::before, .menu button:focus-visible::before { content: "> "; color: var(--accent); }
+  .menu button:focus-visible { outline: none; color: var(--accent); }
+  .menu button:disabled { color: var(--muted); cursor: not-allowed; }
+  .menu button:disabled::before { content: "  " !important; }
 
-  /* Listas de marcação */
   fieldset { border: 0; padding: 0; margin: 0 0 22px; }
   legend { color: var(--muted); margin-bottom: 6px; padding: 0; }
   .opt { display: flex; gap: 10px; align-items: baseline; padding: 3px 0; cursor: pointer; }
@@ -64,7 +153,7 @@
   .box::before { content: "[ ]"; }
   .opt input:checked + .box::before { content: "[x]"; color: var(--accent); }
   .opt input:focus-visible + .box { outline: 1px dotted var(--accent); }
-  .opt .hint { color: var(--muted); font-size: .85em; }
+  .hint { color: var(--muted); font-size: .85em; }
 
   input[type=text], select {
     font: inherit; color: var(--text); background: transparent;
@@ -75,16 +164,20 @@
   label.field { display: block; margin-bottom: 22px; }
   label.field > span { display: block; color: var(--muted); }
 
-  /* Carta de admissão */
   .mail-head { font-family: "Courier New", monospace; font-size: .8em; color: var(--muted); line-height: 1.5; }
   .mail-head b { color: var(--text); font-weight: normal; }
-  .letter p { text-align: left; }
   .sign { margin-top: 20px; }
 
   .scene-text { white-space: pre-wrap; min-height: 5em; }
-  .statusbar { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: .85em; }
+  .statusbar { display: flex; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; color: var(--muted); font-size: .85em; }
   .statusbar button { font: inherit; color: var(--muted); background: none; border: 0; cursor: pointer; padding: 0 0 0 12px; }
   .statusbar button:hover { color: var(--accent); }
+  .stats { font-family: "Courier New", monospace; font-size: .8em; color: var(--muted); margin-top: 6px; }
+  .stats .low { color: var(--danger); }
+
+  .errors { color: var(--danger); border: 1px solid var(--danger); padding: 10px 14px; margin-top: 24px; font-size: .85em; }
+  .errors ul { margin: 6px 0 0; padding-left: 18px; }
+  .map { white-space: pre-wrap; font-family: "Courier New", monospace; font-size: .8em; line-height: 1.5; }
 
   .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--bg);
     border: 1px solid var(--line); padding: 8px 16px; display: none; }
@@ -104,6 +197,7 @@
       <li><button data-action="import-save">Importar save</button></li>
       <li><button data-action="open-settings">Configurações</button></li>
     </ul>
+    <div class="errors hidden" id="script-errors"></div>
     <input type="file" id="import-file" accept=".json,application/json" class="hidden">
   </section>
 
@@ -119,7 +213,18 @@
     <label class="field"><span>Velocidade do texto</span>
       <select id="set-speed"><option value="0">Instantâneo</option><option value="25">Rápido</option><option value="50">Normal</option></select>
     </label>
-    <ul class="menu"><li><button data-action="back-title">Voltar</button></li></ul>
+    <ul class="menu">
+      <li><button data-action="open-map">Mapa de cenas (para quem escreve o roteiro)</button></li>
+      <li><button data-action="back-title">Voltar</button></li>
+    </ul>
+  </section>
+
+  <!-- ============ MAPA DE CENAS ============ -->
+  <section class="screen" id="screen-map">
+    <h2>Mapa de cenas</h2>
+    <p class="muted">Cada cena e para onde suas opções levam. Opções com condição aparecem com [se ...].</p>
+    <div class="map" id="map-text"></div>
+    <ul class="menu"><li><button data-action="open-settings">Voltar</button></li></ul>
   </section>
 
   <!-- ============ CARTA DE ADMISSÃO ============ -->
@@ -130,18 +235,12 @@
       Assunto: <b>Carta de admissão – Instalações Terrarium</b>
     </div>
     <hr>
-    <div class="letter">
-      <p>Prezado(a) candidato(a),</p>
-      <p>É com satisfação que a <strong>Terrarium</strong> comunica sua aprovação no processo seletivo para integrar a equipe de nossas instalações.</p>
-      <p>Sua contratação tem início imediato. Ao chegar, você receberá alojamento nas dependências da empresa, refeições no refeitório coletivo e acompanhamento de um colega veterano durante o período de adaptação.</p>
-      <p>Para concluir o processo, solicitamos que preencha a ficha de admissão a seguir com seu nome, sua espécie e sua aptidão principal. Essas informações serão usadas para definir sua função e seu alojamento.</p>
-      <p>Seja bem-vindo(a). Esperamos que encontre aqui um bom lugar para viver e trabalhar.</p>
-      <div class="sign">
-        Atenciosamente,<br>
-        Departamento de Recursos Humanos<br>
-        <span class="muted">Terrarium</span>
-      </div>
-    </div>
+    <p>Prezado(a) candidato(a),</p>
+    <p>É com satisfação que a <strong>Terrarium</strong> comunica sua aprovação no processo seletivo para integrar a equipe de nossas instalações.</p>
+    <p>Sua contratação tem início imediato. Ao chegar, você receberá alojamento nas dependências da empresa, refeições no refeitório coletivo e acompanhamento de um colega veterano durante o período de adaptação.</p>
+    <p>Para concluir o processo, solicitamos que preencha a ficha de admissão a seguir com seu nome, sua espécie e sua aptidão principal. Essas informações serão usadas para definir sua função e seu alojamento.</p>
+    <p>Seja bem-vindo(a). Esperamos que encontre aqui um bom lugar para viver e trabalhar.</p>
+    <div class="sign">Atenciosamente,<br>Departamento de Recursos Humanos<br><span class="muted">Terrarium</span></div>
     <hr>
     <ul class="menu">
       <li><button data-action="open-form">Preencher ficha de admissão</button></li>
@@ -157,9 +256,10 @@
     </label>
     <fieldset id="species-list"><legend>Espécie</legend></fieldset>
     <fieldset id="aptitude-list"><legend>Aptidão</legend></fieldset>
-    <p class="muted" id="char-summary"></p>
+    <div class="stats" id="create-stats"></div>
+    <p class="muted" id="char-summary" style="margin-top:14px"></p>
     <ul class="menu">
-      <li><button class="link" id="btn-start" data-action="start-game" disabled>Assinar e enviar</button></li>
+      <li><button id="btn-start" data-action="start-game" disabled>Assinar e enviar</button></li>
       <li><button data-action="open-letter">Voltar à carta</button></li>
     </ul>
   </section>
@@ -170,6 +270,7 @@
       <span id="status-char"></span>
       <span><button data-action="export-save">Salvar</button><button data-action="back-title">Menu</button></span>
     </div>
+    <div class="stats" id="scene-stats"></div>
     <hr>
     <h2 id="scene-title"></h2>
     <div class="scene-text" id="scene-text"></div>
@@ -181,53 +282,62 @@
 
 <script>
 "use strict";
-
+{
 /* =========================================================
- * DADOS DO JOGO
- * Espécies ainda PROVISÓRIAS.
+ * LEITURA E VALIDAÇÃO DO ROTEIRO
  * ========================================================= */
-const SPECIES = [
-  { id: "triceratops", name: "Triceratops" },
-  { id: "velociraptor", name: "Velociraptor" },
-  { id: "brachiosaurus", name: "Braquiossauro" },
-  { id: "ankylosaurus", name: "Anquilossauro" },
-  { id: "pteranodon", name: "Pteranodonte" },
-  { id: "stegosaurus", name: "Estegossauro" }
-];
+const STAT_KEYS = ["vida", "estamina", "forca", "agilidade"];
+const STAT_NAMES = { vida: "Vida", estamina: "Estamina", forca: "Força", agilidade: "Agilidade" };
+const COND_KEYS = ["visitou", "nao_visitou", "marcas", "sem_marcas", "aptidao", "especie", "status"];
+const EFFECT_KEYS = [...STAT_KEYS, "marcar", "desmarcar"];
 
-const APTITUDES = [
-  { id: "strength", name: "Força física", hint: "potência e resistência" },
-  { id: "agility", name: "Agilidade", hint: "velocidade e reflexos" },
-  { id: "flexibility", name: "Flexibilidade", hint: "meio-termo entre força e agilidade" },
-  { id: "none", name: "Nenhuma aptidão", hint: "sem vantagem inicial" }
-];
+const errors = [];
+let R;
+try {
+  R = JSON.parse(document.getElementById("roteiro").textContent);
+} catch (e) {
+  errors.push("O JSON do roteiro tem um erro de sintaxe: " + e.message);
+  R = { cena_inicial: "", status_iniciais: {}, especies: [], aptidoes: [], cenas: {} };
+}
+R.cenas = R.cenas || {};
+R.especies = R.especies || [];
+R.aptidoes = R.aptidoes || [];
+R.status_iniciais = Object.assign({ vida: 100, estamina: 100, forca: 5, agilidade: 5 }, R.status_iniciais);
 
-/* Cenas: cada uma tem título, texto e escolhas.
- * O texto aceita {name}, {species} e {aptitude}.
- * "next" aponta para outra cena. "when" opcional filtra a escolha. */
-const SCENES = {
-  intro: {
-    title: "Primeiro dia",
-    text: "O ônibus da empresa deixa {name} no portão das instalações Terrarium. Um crachá novo, ainda cheirando a plástico, traz escrito: {name} – {species}.\n\nNa recepção, ninguém parece esperar por você.",
-    choices: [
-      { label: "Tocar a campainha do balcão", next: "wip" },
-      { label: "Procurar alguém pelos corredores", next: "wip" },
-      { label: "Sentar e esperar", next: "wip" }
-    ]
-  },
-  wip: {
-    title: "Continua...",
-    text: "Esta parte da história ainda está sendo escrita.",
-    choices: [{ label: "Voltar ao início da cena", next: "intro" }]
+function validate() {
+  const has = (id) => Object.prototype.hasOwnProperty.call(R.cenas, id);
+  if (!has(R.cena_inicial)) errors.push(`"cena_inicial" aponta para "${R.cena_inicial}", que não existe.`);
+  if (R.cena_sem_vida && !has(R.cena_sem_vida)) errors.push(`"cena_sem_vida" aponta para "${R.cena_sem_vida}", que não existe.`);
+  if (!R.especies.length) errors.push("Nenhuma espécie definida.");
+  if (!R.aptidoes.length) errors.push("Nenhuma aptidão definida.");
+  const aptIds = R.aptidoes.map((a) => a.id), spIds = R.especies.map((s) => s.id);
+  for (const [id, cena] of Object.entries(R.cenas)) {
+    if (typeof cena.texto !== "string") errors.push(`Cena "${id}": falta o "texto".`);
+    if (!Array.isArray(cena.opcoes)) { errors.push(`Cena "${id}": "opcoes" precisa ser uma lista [ ].`); cena.opcoes = []; continue; }
+    cena.opcoes.forEach((op, i) => {
+      const where = `Cena "${id}", opção ${i + 1}`;
+      if (!op.texto) errors.push(`${where}: falta o "texto".`);
+      if (!has(op.vai_para)) errors.push(`${where}: "vai_para" aponta para "${op.vai_para}", que não existe.`);
+      const c = op.condicao || {};
+      for (const k of Object.keys(c)) if (!COND_KEYS.includes(k)) errors.push(`${where}: condição desconhecida "${k}".`);
+      for (const k of ["visitou", "nao_visitou"]) for (const s of c[k] || []) if (!has(s)) errors.push(`${where}: "${k}" cita a cena "${s}", que não existe.`);
+      for (const a of c.aptidao || []) if (!aptIds.includes(a)) errors.push(`${where}: aptidão "${a}" não existe.`);
+      for (const s of c.especie || []) if (!spIds.includes(s)) errors.push(`${where}: espécie "${s}" não existe.`);
+      for (const k of Object.keys(c.status || {})) if (!STAT_KEYS.includes(k)) errors.push(`${where}: status "${k}" não existe.`);
+      for (const k of Object.keys(op.efeitos || {})) if (!EFFECT_KEYS.includes(k)) errors.push(`${where}: efeito desconhecido "${k}".`);
+    });
   }
-};
-
-const SAVE_VERSION = 1;
+}
+validate();
 
 /* =========================================================
  * ESTADO E CONFIGURAÇÕES
  * ========================================================= */
-const state = { character: { name: "", species: null, aptitude: null }, scene: "intro", flags: {} };
+const SAVE_VERSION = 2;
+let state = newState();
+function newState() {
+  return { character: { name: "", species: null, aptitude: null }, stats: {}, max: {}, scene: R.cena_inicial, visited: [], flags: [] };
+}
 
 const SETTINGS_KEY = "terrarium.settings";
 const settings = Object.assign({ theme: "dark", font: "18", speed: "25" }, loadSettings());
@@ -248,8 +358,6 @@ function $(id) { return document.getElementById(id); }
 function show(screenId) {
   document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("active", s.id === screenId));
   window.scrollTo(0, 0);
-  const first = document.querySelector(`#${screenId} button:not(:disabled), #${screenId} input`);
-  if (first) first.focus({ preventScroll: true });
 }
 let toastTimer;
 function toast(msg, isError) {
@@ -263,10 +371,59 @@ function toast(msg, isError) {
 const byId = (list, id) => list.find((x) => x.id === id);
 function fillText(str) {
   const c = state.character;
-  return str
-    .replaceAll("{name}", c.name)
-    .replaceAll("{species}", byId(SPECIES, c.species)?.name ?? "")
-    .replaceAll("{aptitude}", (byId(APTITUDES, c.aptitude)?.name ?? "").toLowerCase());
+  return String(str ?? "")
+    .replaceAll("{nome}", c.name)
+    .replaceAll("{especie}", byId(R.especies, c.species)?.nome ?? "")
+    .replaceAll("{aptidao}", (byId(R.aptidoes, c.aptitude)?.nome ?? "").toLowerCase());
+}
+
+/* =========================================================
+ * STATUS
+ * ========================================================= */
+function startingStats(aptitudeId) {
+  const s = Object.assign({}, R.status_iniciais);
+  const bonus = byId(R.aptidoes, aptitudeId)?.bonus || {};
+  for (const k of STAT_KEYS) s[k] = (Number(s[k]) || 0) + (Number(bonus[k]) || 0);
+  return s;
+}
+function renderStats(el, stats, max) {
+  el.textContent = "";
+  STAT_KEYS.forEach((k, i) => {
+    const v = stats[k];
+    const isBar = k === "vida" || k === "estamina";
+    if (i) el.append(" · ");
+    const span = document.createElement("span");
+    span.textContent = `${STAT_NAMES[k]} ${v}${isBar ? "/" + max[k] : ""}`;
+    if (isBar && v <= max[k] * 0.25) span.className = "low";
+    el.append(span);
+  });
+}
+function applyEffects(ef) {
+  if (!ef) return;
+  for (const k of STAT_KEYS) {
+    if (ef[k] === undefined) continue;
+    let v = state.stats[k] + Number(ef[k]);
+    if (k === "vida" || k === "estamina") v = Math.min(v, state.max[k]);
+    state.stats[k] = Math.max(0, v);
+  }
+  for (const f of ef.marcar || []) if (!state.flags.includes(f)) state.flags.push(f);
+  state.flags = state.flags.filter((f) => !(ef.desmarcar || []).includes(f));
+}
+
+/* =========================================================
+ * CONDIÇÕES
+ * ========================================================= */
+function meets(c) {
+  if (!c) return true;
+  const st = state;
+  if ((c.visitou || []).some((s) => !st.visited.includes(s))) return false;
+  if ((c.nao_visitou || []).some((s) => st.visited.includes(s))) return false;
+  if ((c.marcas || []).some((f) => !st.flags.includes(f))) return false;
+  if ((c.sem_marcas || []).some((f) => st.flags.includes(f))) return false;
+  if (c.aptidao && !c.aptidao.includes(st.character.aptitude)) return false;
+  if (c.especie && !c.especie.includes(st.character.species)) return false;
+  for (const [k, min] of Object.entries(c.status || {})) if ((st.stats[k] ?? 0) < Number(min)) return false;
+  return true;
 }
 
 /* =========================================================
@@ -281,32 +438,39 @@ function renderOptions(fieldsetId, list, key) {
     input.type = "radio"; input.name = key; input.value = item.id;
     input.addEventListener("change", () => { state.character[key] = item.id; updateCreate(); });
     const box = document.createElement("span"); box.className = "box";
-    const text = document.createElement("span"); text.textContent = item.name;
+    const text = document.createElement("span"); text.textContent = item.nome;
     label.append(input, box, text);
-    if (item.hint) {
-      const hint = document.createElement("span"); hint.className = "hint"; hint.textContent = "– " + item.hint;
+    if (item.dica) {
+      const hint = document.createElement("span"); hint.className = "hint"; hint.textContent = "– " + item.dica;
       label.append(hint);
     }
     fs.appendChild(label);
   }
 }
-
 function updateCreate() {
   const c = state.character;
   c.name = $("char-name").value.trim();
-  const ready = c.name && c.species && c.aptitude;
+  const s = startingStats(c.aptitude);
+  renderStats($("create-stats"), s, s);
+  const ready = c.name && c.species && c.aptitude && !errors.length;
   $("btn-start").disabled = !ready;
-  $("char-summary").textContent = ready ? "" : "Preencha nome, espécie e aptidão para assinar.";
+  $("char-summary").textContent = errors.length ? "O roteiro tem erros. Veja a tela inicial."
+    : ready ? "" : "Preencha nome, espécie e aptidão para assinar.";
 }
-
 function openLetter() {
-  state.character = { name: "", species: null, aptitude: null };
-  state.scene = "intro";
-  state.flags = {};
+  state = newState();
   $("char-name").value = "";
   document.querySelectorAll("#screen-create input[type=radio]").forEach((r) => (r.checked = false));
   updateCreate();
   show("screen-letter");
+}
+function startGame() {
+  const s = startingStats(state.character.aptitude);
+  state.stats = s;
+  state.max = { vida: s.vida, estamina: s.estamina };
+  state.visited = [];
+  state.flags = [];
+  goTo(R.cena_inicial);
 }
 
 /* =========================================================
@@ -326,26 +490,76 @@ function typeText(el, text) {
   }, speed);
 }
 
+function choose(op) {
+  applyEffects(op.efeitos);
+  goTo(state.stats.vida <= 0 && R.cena_sem_vida ? R.cena_sem_vida : op.vai_para);
+}
+
 function goTo(sceneId) {
-  const scene = SCENES[sceneId];
+  const scene = R.cenas[sceneId];
   if (!scene) { toast("Cena não encontrada: " + sceneId, true); return; }
   state.scene = sceneId;
+  if (!state.visited.includes(sceneId)) state.visited.push(sceneId);
   const c = state.character;
-  $("status-char").textContent = `${c.name} · ${byId(SPECIES, c.species)?.name} · ${byId(APTITUDES, c.aptitude)?.name}`;
-  $("scene-title").textContent = fillText(scene.title);
-  typeText($("scene-text"), fillText(scene.text));
+  $("status-char").textContent = `${c.name} · ${byId(R.especies, c.species)?.nome} · ${byId(R.aptidoes, c.aptitude)?.nome}`;
+  renderStats($("scene-stats"), state.stats, state.max);
+  $("scene-title").textContent = fillText(scene.titulo);
+  typeText($("scene-text"), fillText(scene.texto));
   const box = $("scene-choices");
   box.textContent = "";
-  for (const ch of scene.choices) {
-    if (ch.when && !ch.when(state)) continue;
+  const available = scene.opcoes.filter((op) => meets(op.condicao));
+  for (const op of available) {
     const li = document.createElement("li");
     const b = document.createElement("button");
-    b.textContent = fillText(ch.label);
-    b.addEventListener("click", () => goTo(ch.next));
+    b.textContent = fillText(op.texto);
+    b.addEventListener("click", () => choose(op));
+    li.appendChild(b);
+    box.appendChild(li);
+  }
+  if (!available.length) {
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    b.textContent = "Voltar ao menu";
+    b.dataset.action = "back-title";
     li.appendChild(b);
     box.appendChild(li);
   }
   show("screen-scene");
+}
+
+/* =========================================================
+ * MAPA DE CENAS
+ * ========================================================= */
+function condText(c) {
+  if (!c) return "";
+  const parts = [];
+  if (c.visitou) parts.push("visitou " + c.visitou.join(", "));
+  if (c.nao_visitou) parts.push("não visitou " + c.nao_visitou.join(", "));
+  if (c.marcas) parts.push("tem " + c.marcas.join(", "));
+  if (c.sem_marcas) parts.push("sem " + c.sem_marcas.join(", "));
+  if (c.aptidao) parts.push("aptidão " + c.aptidao.join("/"));
+  if (c.especie) parts.push("espécie " + c.especie.join("/"));
+  for (const [k, v] of Object.entries(c.status || {})) parts.push(`${k} ≥ ${v}`);
+  return parts.length ? `  [se ${parts.join("; ")}]` : "";
+}
+function renderMap() {
+  const reached = new Set([R.cena_inicial, R.cena_sem_vida]);
+  Object.values(R.cenas).forEach((c) => (c.opcoes || []).forEach((o) => reached.add(o.vai_para)));
+  const lines = [];
+  for (const [id, cena] of Object.entries(R.cenas)) {
+    let head = id;
+    if (id === R.cena_inicial) head += "  (inicial)";
+    if (id === R.cena_sem_vida) head += "  (sem vida)";
+    if (!reached.has(id)) head += "  (nenhuma opção leva até aqui)";
+    lines.push(head);
+    if (!cena.opcoes.length) lines.push("  └ fim");
+    cena.opcoes.forEach((o, i) => {
+      lines.push(`  ${i === cena.opcoes.length - 1 ? "└" : "├"} ${o.texto} → ${o.vai_para}${condText(o.condicao)}`);
+    });
+    lines.push("");
+  }
+  $("map-text").textContent = lines.join("\n");
+  show("screen-map");
 }
 
 /* =========================================================
@@ -361,26 +575,32 @@ function exportSave() {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   toast("Save baixado.");
 }
-
+const isStrList = (x) => Array.isArray(x) && x.every((s) => typeof s === "string");
 function validSave(data) {
-  if (!data || data.game !== "terrarium" || typeof data.version !== "number") return false;
+  if (!data || data.game !== "terrarium" || data.version !== SAVE_VERSION) return false;
   const s = data.state, c = s && s.character;
   return c && typeof c.name === "string" && c.name.length <= 24
-    && byId(SPECIES, c.species) && byId(APTITUDES, c.aptitude)
-    && typeof s.scene === "string" && Object.prototype.hasOwnProperty.call(SCENES, s.scene);
+    && byId(R.especies, c.species) && byId(R.aptidoes, c.aptitude)
+    && typeof s.scene === "string" && Object.prototype.hasOwnProperty.call(R.cenas, s.scene)
+    && s.stats && STAT_KEYS.every((k) => Number.isFinite(s.stats[k]))
+    && s.max && Number.isFinite(s.max.vida) && Number.isFinite(s.max.estamina)
+    && isStrList(s.visited) && isStrList(s.flags);
 }
-
 function importSave(file) {
   const reader = new FileReader();
   reader.onload = () => {
     let data;
     try { data = JSON.parse(reader.result); } catch { data = null; }
     if (!validSave(data)) { toast("Arquivo de save inválido.", true); return; }
-    const c = data.state.character;
-    state.character = { name: c.name, species: c.species, aptitude: c.aptitude };
-    state.flags = (data.state.flags && typeof data.state.flags === "object") ? data.state.flags : {};
+    const s = data.state;
+    state = {
+      character: { name: s.character.name, species: s.character.species, aptitude: s.character.aptitude },
+      stats: Object.fromEntries(STAT_KEYS.map((k) => [k, s.stats[k]])),
+      max: { vida: s.max.vida, estamina: s.max.estamina },
+      scene: s.scene, visited: s.visited.slice(), flags: s.flags.slice()
+    };
     toast(`Bem-vindo de volta, ${state.character.name}.`);
-    goTo(data.state.scene);
+    goTo(s.scene);
   };
   reader.readAsText(file);
 }
@@ -394,11 +614,11 @@ const actions = {
   "open-form": () => show("screen-create"),
   "import-save": () => $("import-file").click(),
   "open-settings": () => show("screen-settings"),
+  "open-map": renderMap,
   "back-title": () => { clearInterval(typingTimer); show("screen-title"); },
-  "start-game": () => goTo("intro"),
+  "start-game": startGame,
   "export-save": exportSave
 };
-
 document.addEventListener("click", (e) => {
   const el = e.target.closest("[data-action]");
   if (el && !el.disabled && actions[el.dataset.action]) actions[el.dataset.action]();
@@ -413,9 +633,19 @@ for (const [id, key] of [["set-theme", "theme"], ["set-font", "font"], ["set-spe
   $(id).addEventListener("change", (e) => { settings[key] = e.target.value; saveSettings(); applySettings(); });
 }
 
-renderOptions("species-list", SPECIES, "species");
-renderOptions("aptitude-list", APTITUDES, "aptitude");
+if (errors.length) {
+  const box = $("script-errors");
+  box.textContent = "Erros no roteiro:";
+  const ul = document.createElement("ul");
+  for (const e of errors) { const li = document.createElement("li"); li.textContent = e; ul.appendChild(li); }
+  box.appendChild(ul);
+  box.classList.remove("hidden");
+}
+renderOptions("species-list", R.especies, "species");
+renderOptions("aptitude-list", R.aptidoes, "aptitude");
 applySettings();
+updateCreate();
+}
 </script>
 </body>
 </html>
