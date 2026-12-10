@@ -120,6 +120,21 @@
       "name": "Mara",
       "description": "Resident, allosaurus",
       "color": "#9b6b9e"
+    },
+    "vera": {
+      "name": "Vera",
+      "description": "Maintenance Crew veteran, velociraptor",
+      "color": "#7a9a5a"
+    },
+    "nell": {
+      "name": "Nell",
+      "description": "Resident of the lake, spinosaurus",
+      "color": "#4f8a8b"
+    },
+    "pip": {
+      "name": "Pip",
+      "description": "Visitor, age 9, human",
+      "color": "#c9a227"
     }
   },
   "enemies": {
@@ -197,6 +212,69 @@
       },
       "acid": 2,
       "acid_growth": 1
+    },
+    "nell": {
+      "name": "Nell",
+      "character": "nell",
+      "grip": 110,
+      "power": 12,
+      "rest_heal": 14,
+      "arrows": 6,
+      "acid": 2,
+      "acid_growth": 1,
+      "moves": {
+        "crush": 2,
+        "squeeze": 2,
+        "shake": 3,
+        "rest": 2,
+        "massage": 3,
+        "blame": 1,
+        "distracted": 2
+      },
+      "lines": {
+        "crush": [
+          "Nell dives under the water. The pressure crushes in from every side.",
+          "Nell clamps her jaws shut and swallows hard."
+        ],
+        "squeeze": [
+          "Nell curls up on the lakebed, and everything gets tight.",
+          "Nell wraps her arms around her middle and hums, pleased."
+        ],
+        "shake": [
+          "Nell does a lazy barrel roll in the water. You tumble head over heels.",
+          "Nell paddles in circles. You get very, very dizzy."
+        ],
+        "rest": [
+          "Nell floats on her back and gulps, lazy and content.",
+          "\"Mm. Stay,\" Nell murmurs, and swallows."
+        ],
+        "massage": [
+          "Nell rubs her belly in slow circles, humming an old fishing song.",
+          "Warm water sloshes gently all around you, like a waterbed."
+        ],
+        "blame": [
+          "\"You splashed me first,\" Nell sulks. You did not.",
+          "\"Do you know how long I've waited for a visitor to fall in? And I get crew. Crew!\""
+        ],
+        "distracted": [
+          "Nell spots a fish and forgets about you for a second.",
+          "Someone on the shore throws bread into the lake. Nell turns to look."
+        ]
+      },
+      "reactions": {
+        "hurt": [
+          "\"Hey! No kicking in the lake!\"",
+          "\"Ooh, you're wriggly.\""
+        ],
+        "slip": [
+          "\"Shhh. Just float.\"",
+          "\"Mm, that tickles.\""
+        ],
+        "stage": [
+          "\"Wait, no, come back!\"",
+          "\"You're not leaving already?\""
+        ]
+      }
     }
   },
   "scenes": {
@@ -516,9 +594,26 @@
       ]
     },
     "end_preview": {
-      "title": "End of preview",
-      "text": "Ms. Rex hands you a clipboard, a radio and a map with far too many red X's on it.\n\n\"Your first shift starts tomorrow at seven. Visitors at nine. Talk at eleven. Try not to get eaten before lunch.\"\n\nThis is the end of the test preview. Thanks for playing!",
-      "options": []
+      "title": "The observatory",
+      "character": "rex",
+      "append": true,
+      "text": "Ms. Rex hands you a clipboard, a radio and a map with far too many red X's on it.\n\n\"Your first real shift starts tomorrow at seven. Visitors at nine. Get some sleep, {name}. And keep the radio on. If you ever hear three short beeps, drop whatever you're doing and run to the Lodge.\"\n\n\"What do three beeps mean?\"\n\nShe turns back to the telescope. \"Let's hope you never find out.\"",
+      "options": [
+        {
+          "text": "Go back to Room 3 and sleep",
+          "goto": "day2_wake",
+          "effects": {
+            "next_day": "06:30",
+            "stamina": 100,
+            "remove_condition": [
+              "tired",
+              "slimy",
+              "bruised"
+            ],
+            "health": 30
+          }
+        }
+      ]
     },
     "cafeteria": {
       "title": "The Lodge – cafeteria",
@@ -645,6 +740,278 @@
           }
         }
       ]
+    },
+    "day2_wake": {
+      "title": "Room 3 – morning",
+      "character": "lia",
+      "text": "You wake up to Lia hanging upside down over your bed, her face about ten centimeters from yours.\n\n\"Morning, rookie! Big day. First tour!\" She drops onto her own bed. \"Also, Vera's looking for you. She wasn't happy about the tooth pin thing.\"\n\n\"Who's Vera?\"\n\n\"Velociraptor. Five years on the crew. Thinks new hires are a waste of uniforms.\" Lia shrugs. \"She's not wrong about most of them.\"",
+      "options": [
+        {
+          "text": "Go down to breakfast",
+          "goto": "day2_breakfast",
+          "effects": {
+            "time": 20
+          }
+        }
+      ]
+    },
+    "day2_breakfast": {
+      "title": "The Lodge – cafeteria",
+      "character": "vera",
+      "text": "The cafeteria smells of pancakes and burnt coffee. You've barely sat down with your tray when a shadow falls over the table.\n\nA velociraptor in a sleeveless crew vest, arms crossed, scar across one eyebrow. She looks at you the way you'd look at a leaky pipe.\n\n\"So you're the one who crawled out of Mara.\" Vera snorts. \"Beginner's luck. She was probably half asleep.\"\n\nShe leans down. \"Listen, rookie. This job isn't about being brave. It's about not being stupid. Stay out of my way on the tour, and nobody gets eaten.\"",
+      "options": [
+        {
+          "text": "\"I'll do my job. You do yours.\"",
+          "goto": "day2_breakfast_firm",
+          "effects": {
+            "set_flag": [
+              "stood_up_to_vera"
+            ]
+          }
+        },
+        {
+          "text": "\"Any tips, then?\"",
+          "goto": "day2_breakfast_tips"
+        },
+        {
+          "text": "Ignore her and eat your pancakes",
+          "goto": "day2_tour",
+          "effects": {
+            "time": 30,
+            "stamina": 20
+          }
+        }
+      ]
+    },
+    "day2_breakfast_firm": {
+      "append": true,
+      "text": "Vera stares at you for a long moment. Then, unexpectedly, one corner of her mouth twitches.\n\n\"Huh. Fine.\" She straightens up. \"We'll see how long that attitude lasts by the lake.\"\n\nShe stalks off. Lia, across the table, mouths: whoa.",
+      "options": [
+        {
+          "text": "Finish breakfast and head to the gates",
+          "goto": "day2_tour",
+          "effects": {
+            "time": 25
+          }
+        }
+      ]
+    },
+    "day2_breakfast_tips": {
+      "append": true,
+      "text": "Vera blinks. She clearly expected you to argue.\n\n\"...Count the visitors. Every five minutes. Kids wander. Adults wander more.\" She taps the table. \"And never, ever stand on the dock at the lake. Nell lives under it. She's lazy, but she's fast.\"\n\nShe walks off without another word. Lia whispers, \"That's the nicest she's ever been to anyone.\"",
+      "options": [
+        {
+          "text": "Finish breakfast and head to the gates",
+          "goto": "day2_tour",
+          "effects": {
+            "time": 25,
+            "set_flag": [
+              "knows_about_nell"
+            ]
+          }
+        }
+      ]
+    },
+    "day2_tour": {
+      "title": "Terrarium gates – the tour",
+      "character": "pip",
+      "text": "The tour bus unloads twenty-two visitors: families with cameras, a school group in matching hats, an old man with binoculars who keeps saying \"magnificent\" to nobody.\n\nVera takes the front of the group. You take the back.\n\nThe tour goes well at first. The visitors gasp at the brachiosaurus watering the treetops, laugh at the raptors arguing over the newspaper, and take a hundred photos of the monorail.\n\nThen you count heads. Twenty-one.\n\nA small boy in a yellow raincoat is missing. You spot him at the edge of the path, already halfway down the slope toward the lake, following a duck.",
+      "options": [
+        {
+          "text": "Run after him",
+          "goto": "day2_lake"
+        },
+        {
+          "text": "Radio Vera first",
+          "goto": "day2_radio",
+          "effects": {
+            "time": 2
+          }
+        }
+      ]
+    },
+    "day2_radio": {
+      "append": true,
+      "text": "\"Vera, I've got a runaway. Yellow raincoat, heading for the lake.\"\n\nStatic. Then: \"Then why are you talking to me? GO.\"",
+      "options": [
+        {
+          "text": "Run after him",
+          "goto": "day2_lake",
+          "effects": {
+            "set_flag": [
+              "radioed_vera"
+            ]
+          }
+        }
+      ]
+    },
+    "day2_lake": {
+      "title": "The lake",
+      "character": "nell",
+      "text": "The lake is still and green, ringed with reeds. An old wooden dock juts out over the water, and at the very end of it, the boy in the yellow raincoat is crouching down to look at a duck.\n\nThe water under the dock moves.\n\nA long, sail-backed shape rises just beneath the surface, slow and silent. Two eyes break the water, then a snout full of very neat teeth. A spinosaurus girl, smiling up at the boy like he's a gift.\n\n\"Well, hello,\" she purrs. \"Did you come to feed the ducks? Or the Nell?\"",
+      "options": [
+        {
+          "text": "Dive for the boy and pull him back",
+          "check": {
+            "stat": "agility",
+            "target": 6,
+            "pass": "day2_rescue",
+            "fail": "day2_swallowed"
+          }
+        },
+        {
+          "text": "\"Nell! He's a visitor, he's off-limits!\"",
+          "goto": "day2_talk",
+          "if": {
+            "flags": [
+              "knows_about_nell"
+            ]
+          }
+        },
+        {
+          "text": "Step onto the dock between them",
+          "goto": "day2_swallowed",
+          "effects": {
+            "set_flag": [
+              "took_the_bite"
+            ]
+          }
+        }
+      ]
+    },
+    "day2_talk": {
+      "append": true,
+      "text": "Nell pouts, chin on the dock.\n\n\"Off-limits, off-limits. Everyone's always off-limits.\" Her eyes slide from the boy to you. \"You know what's not off-limits? Crew who stand on my dock.\"\n\nYou look down. You are standing on the dock.",
+      "options": [
+        {
+          "text": "Shove the boy toward the shore",
+          "goto": "day2_swallowed",
+          "effects": {
+            "set_flag": [
+              "saved_pip"
+            ]
+          }
+        }
+      ]
+    },
+    "day2_rescue": {
+      "title": "The lake",
+      "character": "pip",
+      "text": "You sprint down the dock, grab the boy by the hood of his raincoat and haul him backward just as a pair of jaws snaps shut where he was crouching.\n\nYou both land in the reeds, soaked. The boy stares at the lake, then at you.\n\n\"That,\" he says, \"was the coolest thing I've ever seen.\"\n\nOut on the water, Nell sighs and sinks back under the dock. \"Spoilsport.\"",
+      "options": [
+        {
+          "text": "Bring him back to the group",
+          "goto": "day2_back",
+          "effects": {
+            "set_flag": [
+              "saved_pip"
+            ],
+            "time": 15
+          }
+        }
+      ]
+    },
+    "day2_swallowed": {
+      "append": true,
+      "title": "The lake",
+      "text": "You push the boy back toward the shore. He tumbles into the reeds, safe.\n\nYou are not.\n\nNell surges out of the water in a spray of green, and the last thing you see is the boy's open mouth and the sky turning to teeth. Then a gulp, a splash and the cold of the lake becomes something warm, dark and tight.\n\nFrom far away, muffled, you hear the boy yelling, \"SHE ATE THE TOUR GUIDE!\"",
+      "struggle": {
+        "enemy": "nell",
+        "win": "day2_escaped",
+        "lose": "day2_fished"
+      }
+    },
+    "day2_escaped": {
+      "title": "The lake shore",
+      "character": "vera",
+      "text": "You fight your way up and out and land face-first in the shallows, coughing up lake water.\n\nWhen you look up, Vera is standing on the shore with the entire tour group behind her. Twenty-two visitors, all with their cameras out.\n\nThey start clapping.\n\nVera doesn't clap. But she offers you a hand and pulls you to your feet.\n\n\"Stupid,\" she says quietly. \"Brave, but stupid.\" A pause. \"The kid's fine. Good work, rookie.\"",
+      "options": [
+        {
+          "text": "Finish the tour, dripping",
+          "goto": "day2_evening",
+          "effects": {
+            "add_condition": [
+              "slimy"
+            ],
+            "time": 90,
+            "set_flag": [
+              "vera_respect"
+            ]
+          }
+        }
+      ]
+    },
+    "day2_fished": {
+      "title": "Research center – infirmary",
+      "character": "vera",
+      "text": "You wake up on the same infirmary cot as yesterday. That's not a great sign.\n\nVera is sitting in the chair Lia used, arms crossed, still wet up to the knees.\n\n\"Nell coughed you up when I threatened to drain the lake,\" she says. \"Which I can't actually do. Don't tell her.\"\n\nShe looks at you for a while.\n\n\"You put yourself between a visitor and a resident. Without thinking.\" She stands. \"That's either the dumbest or the bravest thing I've seen a rookie do. Haven't decided which.\"",
+      "options": [
+        {
+          "text": "Get up and catch up with the crew",
+          "goto": "day2_evening",
+          "effects": {
+            "health": 40,
+            "add_condition": [
+              "tired",
+              "slimy"
+            ],
+            "time": 120,
+            "set_flag": [
+              "vera_respect"
+            ]
+          }
+        }
+      ]
+    },
+    "day2_back": {
+      "title": "The garden path",
+      "character": "vera",
+      "text": "Vera is waiting at the top of the slope, arms crossed. She looks at the boy, then at you, then at the lake.\n\n\"You went to the dock.\"\n\n\"I got him back.\"\n\n\"You got lucky.\" But she takes the boy's hand and leads him back to his parents, and when she passes you, she mutters, \"...Nice catch.\"",
+      "options": [
+        {
+          "text": "Finish the tour",
+          "goto": "day2_evening",
+          "effects": {
+            "time": 90
+          }
+        }
+      ]
+    },
+    "day2_evening": {
+      "title": "The Lodge – cookout",
+      "character": "lia",
+      "text": "In the evening, the whole crew gathers on the back porch of the Lodge for a cookout. Lanterns hang from the ancient tree, the grill hisses, and the stegosaurus cook hands out skewers of roasted vegetables and something you decide not to ask about.\n\nLia drops down next to you with two plates. \"Okay, so, everyone's talking about you. In a good way. Mostly.\"\n\nAcross the porch, Ms. Rex is talking quietly with Anna. Both of them look worried. Anna keeps glancing at a crumpled sticky note in her hand.\n\nWhen she notices you watching, she quickly puts it in her pocket.",
+      "options": [
+        {
+          "text": "Ask Lia what's going on",
+          "goto": "day2_rumor"
+        },
+        {
+          "text": "Go talk to Anna",
+          "goto": "day2_anna"
+        }
+      ]
+    },
+    "day2_rumor": {
+      "append": true,
+      "text": "Lia lowers her voice.\n\n\"You didn't hear this from me. Somebody's been messing with the city. Sprinklers turned off in the nursery. A gate left open at the market. And yesterday, someone moved the 'stay on the path' sign by the garden.\"\n\nShe looks at you meaningfully.\n\n\"Right before Mara ambushed you.\"",
+      "options": [
+        {
+          "text": "Go talk to Anna",
+          "goto": "day2_anna",
+          "effects": {
+            "set_flag": [
+              "heard_rumor"
+            ]
+          }
+        }
+      ]
+    },
+    "day2_anna": {
+      "title": "The back porch",
+      "character": "anna",
+      "text": "Anna sighs when she sees you coming, and for once she doesn't make a joke.\n\nShe unfolds the sticky note and shows it to you. Someone has written on it in neat block letters:\n\nTHE NURSERY. MIDNIGHT. COME ALONE.\n\n\"Found it stuck to the front desk this morning,\" she says. \"No name. The chief says to ignore it.\" She folds it again. \"I don't like ignoring things.\"\n\nOver her shoulder, the lanterns sway. Somewhere out in the dark, past the ferns, something big moves through the trees.\n\nTo be continued...",
+      "options": []
     }
   }
 }
@@ -1159,7 +1526,7 @@ function renderHud() {
     box.append(heartSvg(filled >= i + 1 ? "full" : filled >= i + 0.5 ? "half" : "empty"));
   }
   box.setAttribute("aria-label", `Health ${s.health} of ${max.health}`);
-  $("mini-stats").textContent = `Health ${s.health}/${max.health} · ${staminaState(s.stamina, max.stamina)} · Strength ${s.strength} · Agility ${s.agility}`;
+  $("mini-stats").textContent = staminaState(s.stamina, max.stamina);
   const cond = $("cond-val");
   cond.textContent = "";
   if (!state.conditions.length) cond.textContent = "Normal";
@@ -1238,7 +1605,7 @@ function updateCreate() {
   const c = state.character;
   c.name = $("char-name").value.trim();
   const s = startingStats(c.aptitude);
-  $("create-stats").textContent = `Health ${s.health} · Stamina ${s.stamina} · Strength ${s.strength} · Agility ${s.agility}`;
+  $("create-stats").textContent = "";
   const ready = c.name && c.species && c.aptitude && !errors.length;
   $("btn-start").disabled = !ready;
   $("char-summary").textContent = errors.length ? "The game script has errors. See the title screen."
@@ -1455,9 +1822,9 @@ function renderFight() {
   if (f.drowsy) tags.push("You're Drowsy");
   if (f.focus) tags.push("You're Focused");
   if (f.opening) tags.push("She's distracted: opening!");
-  if (f.vuln) tags.push(`Vulnerable ×${f.vuln}`);
+  if (f.vuln) tags.push("You're Vulnerable");
   if (f.repeat) tags.push(`Repeating: ${f.last}`);
-  tags.unshift(`Acid: ${acidName(f.turn)} (turn ${f.turn})`);
+  tags.unshift(`Acid: ${acidName(f.turn)}`);
   if (f.revealed) tags.push(`Her next move: ${MOVE_NAMES[f.plan]}`);
   foe.append(head, bar, el("div", "bar-lbl", `You: ${staminaState(state.stats.stamina, state.max.stamina)}`), sbar, el("div", "tags", tags.join(" · ")));
   box.append(foe);
@@ -1585,7 +1952,7 @@ async function playerAction(action) {
     const moved = f.grip > 0 && stageOf(f) !== before;
     const text = narrate(action, slipped ? "slip" : crit ? "crit" : outcome);
     addLog([...rt, text + repNote + " ",
-      dmg ? { text: `Escape +${dmg}.${moved ? ` You're ${stageOf(f).toLowerCase()}!` : ""}`, cls: "good" } : { text: "No progress.", cls: "bad" },
+      dmg ? { text: moved ? `You're ${stageOf(f).toLowerCase()}!` : dmg >= 25 ? "Big progress!" : dmg >= 12 ? "You gain ground." : "A little progress.", cls: "good" } : { text: "No progress.", cls: "bad" },
       dmg ? (moved ? react("stage") : react("hurt")) : slipped ? react("slip") : ""]);
   } else if (action === "care") {
     guard = Math.min(1, mult * 0.66);
@@ -1594,8 +1961,8 @@ async function playerAction(action) {
     if (heal) changeStat("health", 10);
     f.braced = mult >= 0.9 ? f.plan : null;
     addLog([...rt, narrate("care", outcome) + repNote + " ",
-      { text: guard >= 1 ? "Fully protected" : guard > 0 ? `Blocking ${Math.round(guard * 100)}%` : "No protection", cls: guard > 0 ? "good" : "bad" },
-      heal ? { text: ", +10 health.", cls: "good" } : "."]);
+      { text: guard >= 1 ? "Fully protected" : guard >= 0.5 ? "Well protected" : guard > 0 ? "Partly protected" : "Unprotected", cls: guard > 0 ? "good" : "bad" },
+      heal ? { text: ", and you feel a bit better.", cls: "good" } : "."]);
   } else if (action === "rest") {
     const gain = Math.round(30 * repMult);
     changeStat("stamina", gain);
@@ -1642,7 +2009,7 @@ function acidTick() {
   const dmg = Math.max(0, Math.round(base + growth * (f.turn - 1)));
   if (!dmg) return;
   changeStat("health", -dmg);
-  addLog([{ text: `Acid (${acidName(f.turn)}): `, cls: "bad" }, pick(ACID_LINES[acidName(f.turn)]) + " ", { text: `−${dmg} health.`, cls: "bad" }]);
+  addLog([{ text: pick(ACID_LINES[acidName(f.turn)]), cls: "bad" }]);
 }
 
 function enemyMove(move, guard) {
@@ -1657,7 +2024,7 @@ function enemyMove(move, guard) {
     if (dmg > 0) { changeStat("health", -dmg); f.vuln = Math.min(5, f.vuln + 1); }
     return dmg;
   };
-  const hearts = (d) => `−${d} health`;
+  const hearts = (d) => d >= 20 ? "That really hurts!" : d >= 10 ? "It hurts." : "It stings a little";
   const countered = f.braced && f.braced === move && (move === "crush" || move === "squeeze");
   f.braced = null;
   if (countered) {
@@ -1668,29 +2035,29 @@ function enemyMove(move, guard) {
   if (guard < 0 && (move === "crush" || move === "squeeze" || move === "shake")) addLog([{ text: "She catches you resting!", cls: "bad" }]);
   if (move === "crush") {
     const d = hit(power);
-    addLog([line, d ? { text: hearts(d) + ".", cls: "bad" } : { text: "You're unharmed.", cls: "good" }, ...counterNote]);
+    addLog([line, d ? { text: hearts(d), cls: "bad" } : { text: "You're unharmed.", cls: "good" }, ...counterNote]);
   } else if (move === "squeeze") {
     const d = hit(power * 0.5);
     f.vuln = Math.min(5, f.vuln + 1);
     changeStat("stamina", -5);
-    addLog([line, { text: `${d ? hearts(d) + ", " : ""}you're more vulnerable.`, cls: "bad" }, ...counterNote]);
+    addLog([line, { text: "You feel more vulnerable.", cls: "bad" }, ...counterNote]);
   } else if (move === "distracted") {
     f.opening = true;
-    addLog([line, { text: "Opening! Your next action is 50% stronger.", cls: "good" }]);
+    addLog([line, { text: "Opening! Now's your chance.", cls: "good" }]);
   } else if (move === "shake") {
     const d = hit(power * 0.5);
     changeStat("stamina", -15);
-    addLog([line, { text: `${d ? hearts(d) + ", " : ""}it wears you out.`, cls: "bad" }]);
+    addLog([line, { text: "It wears you out.", cls: "bad" }]);
   } else if (move === "rest") {
     const heal = Math.round((Number(def.rest_heal) || 10) * (f.resistPull ? 0.4 : 1));
     f.grip = Math.min(f.maxGrip, f.grip + heal);
-    addLog([line, { text: `Escape −${heal}.`, cls: "bad" }, f.resistPull ? { text: " You were pushing, so you resist most of the pull.", cls: "good" } : ""]);
+    addLog([line, f.resistPull ? { text: "You were pushing, so you resist most of the pull.", cls: "good" } : { text: "You slide back down.", cls: "bad" }]);
   } else if (move === "massage") {
     f.drowsy = true;
-    addLog([line, { text: "You're Drowsy: the next minigame is longer.", cls: "bad" }]);
+    addLog([line, { text: "You feel drowsy...", cls: "bad" }]);
   } else if (move === "blame") {
     f.angry = 2;
-    addLog([line, { text: "She's Angry: she hits harder, but so do you.", cls: "bad" }]);
+    addLog([line, { text: "She's angry. She'll hit harder, but she's sloppy.", cls: "bad" }]);
   }
 }
 
