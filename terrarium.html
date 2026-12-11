@@ -29095,8 +29095,25 @@
     },
     "w8_final": {
       "title": "The lake – the far shore",
-      "text": "Dawn on the lake. The flotilla has drifted, overnight, all the way to the far shore, and it's beached on the sand in a tangle of boats and blankets and sleeping people. The lanterns have burned out. The water is gold.\n\nEight weeks. A shanty in a soup-scented cave. A talent show with your name on the wall, or someone else's. A dragon egg that tapped twice. A rainy day that lasted forever. A singer who came home.\n\nSomeone is already up, making cocoa on a little stove on the sand. Someone else is laughing. The dome glitters. Terrarium wakes up.\n\nEnd of Week Eight. To be continued...",
-      "options": [],
+      "text": "Dawn on the lake. The flotilla has drifted, overnight, all the way to the far shore, and it's beached on the sand in a tangle of boats and blankets and sleeping people. The lanterns have burned out. The water is gold.\n\nEight weeks. A shanty in a soup-scented cave. A talent show with your name on the wall, or someone else's. A dragon egg that tapped twice. A rainy day that lasted forever. A singer who came home.\n\nSomeone is already up, making cocoa on a little stove on the sand. Someone else is laughing. The dome glitters. Terrarium wakes up.\n\nEnd of Week Eight.",
+      "options": [
+        {
+          "text": "Begin Week Nine",
+          "goto": "w9_wake",
+          "effects": {
+            "next_day": "07:00",
+            "stamina": 100,
+            "health": 40,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "cozy",
+              "tired",
+              "bruised"
+            ]
+          }
+        }
+      ],
       "clock": "09:00",
       "extra": [
         {
@@ -29156,6 +29173,1113 @@
           "bertha_direct"
         ]
       }
+    },
+    "w9_wake": {
+      "title": "The Lodge – cafeteria",
+      "character": "lia",
+      "text": "Week Nine. The city is warm and green and lazy, the way it gets in the middle of summer, and the crew is moving slower than usual. At breakfast, even Zip only eats at normal speed.\n\nThere's an envelope on your tray. Cream paper. Violet ink. Your name in elegant looping letters.\n\nThe Glasshouse requests the pleasure of your company at PAINT AND POUR. Monday evening. Canvases provided. Wine provided. Talent not required. This month's model: yours truly. —C.\n\n\"She's going to make us paint her,\" says Lia, reading over your shoulder, delighted. \"She's going to sit on a velvet couch and make the whole city paint her portrait.\"\n\n\"Of course she is,\" says Vera.\n\nUnder the invitation, in different handwriting, smaller, red marker: P.S. I'm coming too. Save me from her. —J.",
+      "options": [
+        {
+          "text": "Work the day, then head to the Glasshouse",
+          "goto": "w9_paint",
+          "effects": {
+            "time": 660
+          }
+        }
+      ],
+      "clock": "07:30"
+    },
+    "w9_paint": {
+      "title": "The Glasshouse – Paint and Pour",
+      "character": "celeste",
+      "text": "The Glasshouse has been turned into a studio. The velvet chairs are arranged in a half-circle around a little stage, each with an easel and a blank canvas and a glass of something pink. The trio plays something soft. The chandeliers are dimmed to a warm gold.\n\nAnd on the stage, on a long violet couch, reclines Celeste, in a flowing silver gown, her long wings draped artfully over the back of the couch, one hand trailing toward the floor like a painting in a museum.\n\n\"Darlings,\" she says, without moving a muscle. \"Welcome. Paint what you see. Paint what you feel. Paint me accurately, or not at all.\"\n\nThe whole crew is there. Lia, with paint already on her nose. Vera, studying the canvas like a battle map. Wren, who has brought her own brushes in a little roll-up case. Tess and Zip, sharing one easel. Juno, in the seat next to yours, holding a paintbrush like she's never seen one before.\n\n\"I mix drinks,\" she whispers. \"I don't mix colors. What do I do?\"",
+      "options": [
+        {
+          "text": "Paint Celeste, seriously",
+          "goto": "w9_paint_serious"
+        },
+        {
+          "text": "Paint Celeste as a dragon",
+          "goto": "w9_paint_dragon"
+        },
+        {
+          "text": "Secretly paint someone else entirely",
+          "goto": "w9_paint_secret"
+        }
+      ],
+      "clock": "19:00"
+    },
+    "w9_paint_serious": {
+      "append": true,
+      "text": "You take it seriously. You study the line of her wings, the curve of her neck, the way the chandelier catches the silver of her dress. You mix and dab and squint. For two hours, the Glasshouse is quiet except for brushes and soft jazz and Lia occasionally saying \"oh no\" under her breath.\n\nWhen it's done, it's... not bad. Actually, it's pretty good. It looks like Celeste, if Celeste were slightly lopsided and had one wing bigger than the other.\n\nAt the end, Celeste walks slowly along the row of easels, examining each one like a judge at a dog show. She stops at yours. She looks at it for a long time.\n\n\"You made me look kind,\" she says, finally. Something in her voice is strange. \"Nobody ever paints me looking kind.\"",
+      "options": [
+        {
+          "text": "\"That's what I saw.\"",
+          "goto": "w9_paint_end",
+          "effects": {
+            "relationship": {
+              "celeste": 3
+            },
+            "set_flag": [
+              "paint_celeste"
+            ]
+          }
+        }
+      ]
+    },
+    "w9_paint_dragon": {
+      "append": true,
+      "text": "You paint her as a dragon. A huge silver dragon, wings spread, lounging on a mountain of gold coins and cocktail glasses, breathing a delicate plume of pink smoke. You give her a tiny crown. You give her a tiny martini.\n\nAt the end, Celeste walks slowly along the row of easels. She stops at yours. The whole room holds its breath.\n\nShe stares at it. And then she laughs: a real laugh, startled and delighted, the kind she never lets anyone hear. \"Oh, darling,\" she says. \"That's the most accurate portrait anyone has ever made of me.\" She points at it. \"That one goes on the wall. Behind the bar. Forever.\"\n\nJuno, next to you, has her face in her hands, shaking with laughter.",
+      "options": [
+        {
+          "text": "Bask in the glory",
+          "goto": "w9_paint_end",
+          "effects": {
+            "relationship": {
+              "celeste": 3,
+              "juno": 1
+            },
+            "set_flag": [
+              "paint_dragon"
+            ]
+          }
+        }
+      ]
+    },
+    "w9_paint_secret": {
+      "append": true,
+      "text": "You look at Celeste, and then you look at the canvas, and then you paint someone else entirely.",
+      "options": [
+        {
+          "text": "Paint Lia",
+          "goto": "w9_paint_secret2",
+          "effects": {
+            "set_flag": [
+              "paint_lia"
+            ]
+          }
+        },
+        {
+          "text": "Paint Vera",
+          "goto": "w9_paint_secret2",
+          "effects": {
+            "set_flag": [
+              "paint_vera"
+            ]
+          }
+        },
+        {
+          "text": "Paint Juno",
+          "goto": "w9_paint_secret2",
+          "effects": {
+            "set_flag": [
+              "paint_juno"
+            ]
+          }
+        },
+        {
+          "text": "Paint Wren",
+          "goto": "w9_paint_secret2",
+          "if": {
+            "any_flags": [
+              "met_wren"
+            ]
+          },
+          "effects": {
+            "set_flag": [
+              "paint_wren"
+            ]
+          }
+        },
+        {
+          "text": "Paint Mara, from memory",
+          "goto": "w9_paint_secret2",
+          "effects": {
+            "set_flag": [
+              "paint_mara"
+            ]
+          }
+        }
+      ]
+    },
+    "w9_paint_secret2": {
+      "append": true,
+      "text": "At the end, Celeste walks along the row of easels. She reaches yours, and stops, and raises one perfect eyebrow.\n\n\"Darling,\" she says. \"That's not me.\"\n\n\"No,\" you agree.",
+      "options": [
+        {
+          "text": "Finish the evening",
+          "goto": "w9_paint_end"
+        }
+      ],
+      "extra": [
+        {
+          "text": "Lia, three easels down, leans over to look, and goes completely still. It's her. Mid-flight, wings wide, hair everywhere, laughing. You got the freckles. You got the gap in her teeth. She stares at it, and then at you, and her eyes go very bright, and she doesn't say anything at all for the rest of the night, which is a first. Afterwards she asks if she can have it. She hangs it over her bed.",
+          "if": {
+            "flags": [
+              "paint_lia"
+            ]
+          }
+        },
+        {
+          "text": "Vera leans over to look, and her ears go red instantly. It's her. Not fighting, not rolling dice: sitting at the head of the map room table, looking down at her notes, with the small, private smile she gets when the players do something she didn't expect. \"I don't look like that,\" she says. \"I don't smile like that.\" Lia, behind her: \"You do, though. All the time. When you think nobody's looking.\"",
+          "if": {
+            "flags": [
+              "paint_vera"
+            ]
+          }
+        },
+        {
+          "text": "Juno, next to you, looks over, and drops her brush. It's her. Behind the bar, in the amber light, laughing at something, frill half-open, with a glass in one hand and a towel over her shoulder. \"Is that me?\" she asks quietly. \"Do I look like that?\" You nod. She looks at it for a long time. Then she says, \"Can I keep it? For the bar? Behind the counter, where only I can see it?\"",
+          "if": {
+            "flags": [
+              "paint_juno"
+            ]
+          }
+        },
+        {
+          "text": "Wren, two easels down, has been painting very carefully all night, hunched over her canvas. When Celeste moves on, Wren leans over to see yours, and makes the kettle sound. It's her. In the reading chair by the round window, with a book in her lap and her fringe in her eyes, the light from the window on her face. And then you see her canvas. It's you. In the same chair. Same window. Same light. You both stare at each other's paintings for a long time. \"Oh,\" says Wren. \"Oh no. We're the same.\"",
+          "if": {
+            "flags": [
+              "paint_wren"
+            ]
+          }
+        },
+        {
+          "text": "Celeste looks at it for a long time. It's Mara, in her garden, kneeling in the earth with her big hands cupped around a seedling, sunlight on her shoulders, smiling slowly. \"She doesn't come to bars,\" Celeste says, thoughtfully. \"Does she.\" A pause. \"I'd like to meet her. Anyone who makes someone paint like that.\" Later, when you give Mara the painting, she holds it for a long time without saying anything, and then puts it in the window of her potting shed, facing the flowers.",
+          "if": {
+            "flags": [
+              "paint_mara"
+            ]
+          }
+        }
+      ]
+    },
+    "w9_paint_end": {
+      "title": "The Glasshouse – after",
+      "text": "At the end of the night, the canvases are lined up along the bar to dry. There's Lia's painting, which is mostly one huge silver wing and an apology. There's Vera's, which is technically perfect and somehow completely lifeless, and Vera knows it, and is furious about it. There's Tess and Zip's shared canvas, which is half a careful sketch and half orange streaks. There's Juno's, which looks like a potato in a dress, and which Celeste insists on buying for a hundred dollars.\n\n\"Darling,\" Celeste tells Juno, holding up the potato, \"it's the most honest thing anyone has ever made about me.\"\n\nJuno looks at her. Celeste looks back. And then, astonishingly, they both start laughing, and can't stop.",
+      "options": [
+        {
+          "text": "Head home",
+          "goto": "w9_d2_wake",
+          "effects": {
+            "time": 60,
+            "next_day": "07:30"
+          }
+        }
+      ],
+      "clock": "22:00"
+    },
+    "w9_d2_wake": {
+      "title": "The Lodge – the front steps",
+      "character": "marisol",
+      "text": "Tuesday morning, Marisol catches you outside the Lodge, breathless, with her apron still on. She looks around to make sure nobody's listening.\n\n\"It's Juno's birthday,\" she whispers. \"Today. She didn't tell anyone. I found out from her license on the wall.\" She wrings her hands. \"She's never had a party. Not once. She told me. She said she always works on her birthday, because the bar is her party.\" Marisol's tail plates rattle. \"I want to throw her a surprise party. Tonight. At the Tar Pit. But she's always AT the Tar Pit.\"\n\n\"So we need to get her out,\" you say.\n\n\"We need to get her out,\" says Marisol, \"for three hours. While everybody decorates.\" She looks at you hopefully. \"You're the only one she'd leave the bar for.\"",
+      "options": [
+        {
+          "text": "\"Leave it to me. I'll take her on a date.\"",
+          "goto": "w9_bday_plan",
+          "if": {
+            "flags": [
+              "dating_juno"
+            ]
+          }
+        },
+        {
+          "text": "\"Leave it to me. I'll think of something.\"",
+          "goto": "w9_bday_plan"
+        },
+        {
+          "text": "\"I'll decorate. Get Lia to distract her.\"",
+          "goto": "w9_bday_decorate"
+        }
+      ],
+      "clock": "07:30"
+    },
+    "w9_bday_plan": {
+      "title": "The Lodge – conspiracy",
+      "text": "The plan comes together over the day, in whispers, behind the cafeteria, in the laundry room, in notes passed at lunch. Lia handles the decorations. Big Bea is making a cake (\"it's a soup cake,\" she says, \"trust me\"). Celeste, when Marisol nervously asks, offers the Glasshouse trio and a crate of champagne, and then says, \"Don't tell her it was me,\" and then, \"No, do tell her. Actually, no. Let her guess.\" Dot is going to sing. Zip is in charge of invitations, which means everyone in the city knows within forty minutes.\n\nYour job is the hardest one. At six o'clock, you have to get Juno out of the Tar Pit, and keep her out until nine.",
+      "options": [
+        {
+          "text": "Go to the Tar Pit at six",
+          "goto": "w9_bday_lure",
+          "effects": {
+            "time": 600
+          }
+        }
+      ],
+      "clock": "08:00"
+    },
+    "w9_bday_lure": {
+      "title": "The Tar Pit – six o'clock",
+      "character": "juno",
+      "text": "Juno is behind the bar, polishing glasses, humming. She looks up when you come down the stairs and smiles, and it's the same smile as always, and nothing in her face says it's her birthday.\n\n\"Hey,\" she says. \"Usual?\"\n\nYou lean on the bar. Behind you, Marisol is pretending to stack chairs, with the subtlety of a marching band.\n\nHow do you get her out?",
+      "options": [
+        {
+          "text": "\"Come for a walk with me. Right now. Trust me.\"",
+          "goto": "w9_bday_walk"
+        },
+        {
+          "text": "\"There's an emergency at the Glasshouse. Celeste needs you.\"",
+          "goto": "w9_bday_fib"
+        },
+        {
+          "text": "\"I'm going to keep you. Right here. And carry you away.\"",
+          "goto": "w9_bday_carry"
+        }
+      ],
+      "clock": "18:00"
+    },
+    "w9_bday_walk": {
+      "title": "The Lodge – the roof",
+      "character": "juno",
+      "text": "Juno looks at you for a long moment. Then at Marisol, who drops a chair. Then back at you.\n\n\"Marisol,\" she says slowly, \"can you watch the bar?\"\n\n\"YES,\" says Marisol, much too loud.\n\nJuno takes off her apron. \"Okay,\" she says. \"A walk.\"\n\nYou take her the long way. Up through the market, where the stalls are closing and the lanterns are coming on. Along the canal, where Big Bea waves from the Bilge's doorway, holding something behind her back. Up to the Lodge roof, where you sit on the edge and watch the sun go down over the dome. She talks. You listen. About the bar, and her mom, who ran a bar too, in a city far away, and never once took a night off.\n\n\"I don't know how to not work,\" Juno says, watching the sky go pink. \"Isn't that stupid?\"\n\n\"Not stupid.\"\n\nShe leans her head on your shoulder. \"This is nice,\" she says. \"Whatever this is.\"",
+      "options": [
+        {
+          "text": "At nine, walk her back",
+          "goto": "w9_bday_surprise",
+          "effects": {
+            "time": 180,
+            "relationship": {
+              "juno": 3
+            }
+          }
+        }
+      ],
+      "clock": "18:30"
+    },
+    "w9_bday_fib": {
+      "title": "The Glasshouse – the 'emergency'",
+      "character": "celeste",
+      "text": "Juno's frill snaps open in alarm. \"What kind of emergency?\"\n\n\"A... cocktail emergency,\" you say. \"Something about the... the flowers. In the drinks. They're...\" You're terrible at this. \"Wilting.\"\n\nJuno stares at you. Then she looks at Marisol, who is staring very hard at the ceiling. Then back at you. Her eyes narrow.\n\n\"Okay,\" she says slowly. \"Let's go see about the wilting flowers.\"\n\nAt the Glasshouse, Celeste meets you at the door, takes one look at your face, and understands instantly. \"Darling,\" she says to Juno, \"thank goodness you're here. It's a catastrophe. Come, come.\" And for the next two and a half hours, Celeste invents a cascade of increasingly ridiculous cocktail crises, and Juno solves every one of them, and by the end she's laughing so hard she has to sit down. \"There is no emergency,\" she says. \"Is there.\" \"There's never been an emergency,\" Celeste agrees, \"in the history of the Glasshouse. Now. Let me walk you home.\"",
+      "options": [
+        {
+          "text": "At nine, walk her back",
+          "goto": "w9_bday_surprise",
+          "effects": {
+            "time": 180,
+            "relationship": {
+              "juno": 2,
+              "celeste": 2
+            }
+          }
+        }
+      ],
+      "clock": "18:30"
+    },
+    "w9_bday_carry": {
+      "title": "Terrarium – evening",
+      "character": "juno",
+      "text": "Juno raises an eyebrow. \"You're going to what?\"\n\n\"Keep you,\" you say. \"And carry you off. Somewhere. For a few hours. You don't get a say.\"\n\nJuno looks at you for a very long moment. Behind you, Marisol has frozen with a chair over her head. Then Juno laughs, slow and warm, and comes out from behind the bar, untying her apron.\n\n\"I always get a say,\" she says. \"And I say yes.\"\n\nYou take her in, right there by the bar, slow and careful, while Marisol pretends very hard to be looking at something else. Then you walk out of the Tar Pit with the bartender curled up warm inside you, up the stairs and into the evening, and you carry her all over the city. You show her the market lanterns coming on. You let her listen to the canal. You sit in the garden by the moonflower bed and tell her about the colors of the sunset, since she can't see them. She hums along to everything. Once, she falls asleep. When she wakes up, she says, muffled: \"I haven't left the bar on a Tuesday in four years.\" A pause. \"Whatever this is, thank you.\"",
+      "options": [
+        {
+          "text": "At nine, carry her back",
+          "goto": "w9_bday_surprise",
+          "effects": {
+            "time": 180,
+            "relationship": {
+              "juno": 4
+            },
+            "add_condition": [
+              "cozy"
+            ],
+            "set_flag": [
+              "bday_carried"
+            ]
+          }
+        }
+      ],
+      "clock": "18:30"
+    },
+    "w9_bday_decorate": {
+      "title": "The Tar Pit – decorating",
+      "text": "Lia, it turns out, is a fantastic distraction. She bursts into the Tar Pit at six o'clock in floods of fake tears about a broken heart, and drags Juno out \"for a walk, I need a walk, I need a friend,\" and doesn't bring her back until nine.\n\nMeanwhile, you and Marisol and half the city transform the Tar Pit. Paper lanterns from the Glasshouse. Bunting from the Bilge. Wren arrives with a giant hand-lettered banner that says HAPPY BIRTHDAY JUNO in the most beautiful calligraphy you've ever seen, and then hides in a corner. Big Bea's cake arrives: it is, in fact, a soup cake, and it is somehow delicious. Celeste's trio sets up in the corner. Dot warms up behind the jukebox.\n\nAt five to nine, Zip comes skidding down the stairs. \"THEY'RE COMING! HIDE!\"",
+      "options": [
+        {
+          "text": "Hide behind the bar",
+          "goto": "w9_bday_surprise",
+          "effects": {
+            "time": 180
+          }
+        }
+      ],
+      "clock": "18:00"
+    },
+    "w9_bday_surprise": {
+      "title": "The Tar Pit – SURPRISE",
+      "character": "juno",
+      "text": "The Tar Pit is dark when Juno comes down the stairs. Silent. She stops at the bottom, frowning. \"Marisol? Why are the lights...?\"\n\nThe lights come on.\n\n\"SURPRISE!\"\n\nThe whole bar is full. Everyone. The crew, the regulars, Big Bea and the kite man, Celeste and her trio, Dot on the jukebox, Wren in the corner with her banner, Ms. Rex at the end of the bar with a party hat on, looking furious about the party hat. Paper lanterns everywhere. A soup cake with thirty candles.\n\nJuno stands frozen at the bottom of the stairs. Her frill goes all the way open, the widest you've ever seen it, gold and red and trembling. Her mouth opens and closes. Nothing comes out.\n\nAnd then she starts to cry.",
+      "options": [
+        {
+          "text": "Go to her",
+          "goto": "w9_bday_party"
+        }
+      ],
+      "clock": "21:00",
+      "extra": [
+        {
+          "text": "You let her out at the bottom of the stairs, just before the lights come on. She's still blinking and damp when the whole bar yells.",
+          "if": {
+            "flags": [
+              "bday_carried"
+            ]
+          }
+        }
+      ]
+    },
+    "w9_bday_party": {
+      "append": true,
+      "text": "The party is the best night the Tar Pit has ever seen.\n\nDot sings happy birthday, with Nell humming the low part from a bucket of lake water someone carried in. Big Bea's soup cake is cut, and is delicious, and nobody understands why. Celeste gives Juno a gift in a long velvet box: a cocktail shaker made of silver, engraved with To the best bar in the city, from the second best. Juno stares at it. Then she hugs Celeste, which nobody has ever seen anyone do, and Celeste goes stiff as a board and then, very slowly, hugs her back.\n\nMs. Rex, at the end of the bar, raises her glass. \"To Juno,\" she says, gruffly. \"Who keeps the whole city, one stool at a time.\"\n\n\"TO JUNO!\"\n\nAnd at the end of the night, when the cake is gone and the party is winding down, Juno finds you.",
+      "options": [
+        {
+          "text": "\"Happy birthday.\"",
+          "goto": "w9_bday_end"
+        }
+      ]
+    },
+    "w9_bday_end": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Wednesday",
+          "goto": "w9_d3_wake",
+          "effects": {
+            "time": 120,
+            "next_day": "07:30"
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "She takes your face in both hands and kisses you, in front of everyone, for a long time. \"Best birthday,\" she says. \"My first birthday.\" Her frill is still trembling. \"Keep me tonight? I've been keeping everyone else for four years. I want to be kept on my birthday.\" You keep her. In the corner booth, slow and warm, while the party winds down around you, and Marisol closes up, and turns off the lights, and leaves you there in the dark, with Juno humming inside you, happier than you've ever heard her.",
+          "if": {
+            "flags": [
+              "dating_juno"
+            ]
+          }
+        },
+        {
+          "text": "She hugs you hard, and holds on. \"Marisol told me it was your plan too,\" she says. \"Thank you.\" She pulls back and looks at you, eyes wet. \"I've never... nobody's ever...\" She stops. \"Can I ask a birthday favor? Will you let me keep you for the last song? I just want to hold onto something tonight. Somebody.\" You let her. She keeps you behind her own bar, slow and grateful, and sways to the last song with both hands over you, humming, and you can feel her heart going a hundred miles an hour.",
+          "if": {
+            "no_flags": [
+              "dating_juno"
+            ]
+          }
+        }
+      ]
+    },
+    "w9_d3_wake": {
+      "title": "The Lodge – cafeteria",
+      "character": "vera",
+      "text": "Wednesday. At breakfast, Vera stands up, clears her throat, and drops an armful of foam swords on the table. They bounce. One hits Gerald.\n\n\"Tonight,\" she announces, \"Hollows and Hunger goes live.\"\n\nSilence.\n\n\"Live action,\" Vera clarifies, slightly pink. \"In the garden. Costumes. Foam weapons. You play your characters for real. I asked Mara and she said yes.\" She pauses. \"She's playing the Forest Guardian. An ancient spirit of the woods who swallows anyone who trespasses in her grove. Then the party has to rescue them.\" Another pause. \"Or not. She can keep them until dawn if they don't.\"\n\nLia has already grabbed two foam swords and is holding them like a samurai.\n\n\"This is the best day of my life,\" says Zip.\n\n\"Every day is the best day of your life,\" says Tess.\n\n\"Yes,\" says Zip.",
+      "options": [
+        {
+          "text": "Find a costume",
+          "goto": "w9_larp",
+          "effects": {
+            "time": 630
+          }
+        }
+      ],
+      "clock": "07:30"
+    },
+    "w9_larp": {
+      "title": "The garden – the Hollow Woods",
+      "character": "vera",
+      "text": "The garden at dusk has been transformed into the Hollow Woods. Lanterns hang from the trees. Paper signs mark the paths: THE WHISPERING BRIDGE. THE MUSHROOM RING. HERE BE GUARDIANS. Somebody has set up a fog machine, which is mostly just making Gerald sneeze.\n\nThe party gathers at the garden gate in costume. Lia is a forest elf in a cape made of a green bedsheet. Tess is a knight in cardboard armor. Zip is a \"very fast rogue,\" which seems to mean she's just wearing all black. Dot is a bard with a real lute. Ilsa is \"a wizard of science,\" in a lab coat with stars glued on. Even Wren has come, in a borrowed velvet cloak, holding a foam sword like it might bite her.\n\nVera, in a long grey robe, with a staff and a fake beard, is the Narrator. \"Adventurers,\" she intones. \"The Forest Guardian sleeps in the heart of the Hollow Woods. Within her grove lies the Lantern of Ages. Bring it back by midnight.\" She thumps her staff. \"And beware. She is very old. And very hungry. And very, very good at hide-and-seek.\"\n\nSomewhere in the dark garden, a low, slow rumble. It might be a laugh.",
+      "options": [
+        {
+          "text": "Lead the party in",
+          "goto": "w9_larp_woods"
+        }
+      ],
+      "clock": "19:30"
+    },
+    "w9_larp_woods": {
+      "title": "The garden – the edge of the grove",
+      "text": "The Hollow Woods are full of traps. Vera has thought of everything. A \"rope bridge\" over the lily pond, which is a plank. A riddle at the mushroom ring that Ilsa solves with math, to Vera's audible despair. A pit of \"quicksand\" which is the compost heap, which Zip runs straight into.\n\nOne by one, the party gets picked off. You don't see it happen. You just hear it: a rustle in the dark, a surprised yelp, a long, slow gulp, and then a satisfied, rumbling burp from somewhere in the trees. First Ilsa (\"FASCINATING!\" muffled, fading). Then Dot (her lute, abandoned, twanging on the path). Then Tess, who goes with a small \"oh!\" and a polite \"thank you,\" and then comes back out a minute later, damp, because Mara kept Dot first and \"one at a time, little knight.\"\n\n\"She's swapping,\" whispers Lia, wide-eyed. \"She's keeping one and letting one go. She's toying with us.\"\n\n\"She's the Guardian,\" says Vera, appearing out of the fog. \"She does what she likes.\"\n\nYou reach the edge of the grove. The Lantern of Ages, a jam jar with a candle in it, glows on a tree stump in the middle of the moonflower bed. And beside it, in the shadows, something very big is waiting.",
+      "options": [
+        {
+          "text": "Sneak in for the lantern",
+          "check": {
+            "stat": "agility",
+            "target": 7,
+            "pass": "w9_larp_steal",
+            "fail": "w9_larp_caught"
+          }
+        },
+        {
+          "text": "Walk in openly and bow to the Guardian",
+          "goto": "w9_larp_bow"
+        },
+        {
+          "text": "Send Lia in as bait",
+          "goto": "w9_larp_bait"
+        }
+      ],
+      "clock": "21:00"
+    },
+    "w9_larp_steal": {
+      "title": "The garden – the grove",
+      "character": "mara",
+      "text": "You creep across the moss, low and silent, the way Vera taught you on day two. Past the roots. Past the moonflowers. Your fingers close around the jam jar.\n\nAnd then a big, warm hand closes around you.\n\n\"Clever little thief,\" rumbles the Forest Guardian, and it's Mara, of course, in a crown of leaves and a long cloak of ivy, her slow smile glowing in the candlelight. \"You almost had it.\" She lifts you, gently, lantern and all. \"Almost.\"\n\nBut she doesn't swallow you. She looks at you for a long moment, and then she laughs, low and warm, and sets you down. \"The Guardian,\" she says, very formally, \"respects a good thief. Take it. Take it to your Narrator.\" She leans in. \"But next time, I'll be faster.\"\n\nThe party bursts out of the bushes cheering. Vera, in her fake beard, looks briefly outraged, and then delighted.",
+      "options": [
+        {
+          "text": "Return the lantern in triumph",
+          "goto": "w9_larp_end",
+          "effects": {
+            "relationship": {
+              "mara": 2,
+              "vera": 2
+            },
+            "set_flag": [
+              "larp_lantern"
+            ]
+          }
+        }
+      ]
+    },
+    "w9_larp_caught": {
+      "title": "Inside the Forest Guardian",
+      "character": "mara",
+      "text": "You creep across the moss. A twig snaps under your foot. The moonflowers rustle.\n\n\"Ah,\" says a slow, warm voice above you. \"A trespasser.\"\n\nThe Forest Guardian rises out of the shadows: Mara, in a crown of leaves and a long cloak of ivy, her eyes glinting gold in the candlelight. She looks enormous like this, ancient and patient, like one of the trees. She smiles, and it's the slow, fond, hungry smile you know very well.\n\n\"The rules of the grove,\" she rumbles, scooping you up, \"are very old. Trespassers stay with the Guardian. Until their friends come for them.\" She lifts you to her face, and her breath smells of mint and honey. \"Or until dawn.\"\n\n\"Hello, Mara.\"\n\n\"I'm the Guardian,\" she says, very seriously. And then, softer, with a wink: \"Hello.\"\n\nShe takes you in slowly, the way she does everything, and you slide down into warm, familiar dark that smells of earth and rosemary. Above you, she sits back down by the stump with a long, contented sigh and a low burp that rumbles through you like distant thunder. \"Pardon,\" she murmurs, patting you. \"The cook from the Bilge was very filling.\"\n\n\"MARA!\" Lia's voice, outside, outraged. \"You ATE our LEADER!\"\n\n\"Rescue her, then,\" says Mara, comfortably. \"If you can.\" She pats you again. \"Or she can try to climb out. The Guardian likes a game.\"",
+      "struggle": {
+        "enemy": "mara",
+        "intent": "play",
+        "win": "w9_larp_escape",
+        "lose": "w9_larp_dawn",
+        "restart": false
+      }
+    },
+    "w9_larp_bow": {
+      "title": "The garden – the grove",
+      "character": "mara",
+      "text": "You step into the grove, in full view, and bow low to the shadows. \"Great Guardian,\" you say. \"We come in peace. We only want to borrow the lantern.\"\n\nThe shadows shift. The Forest Guardian rises: Mara, in her crown of leaves and her cloak of ivy, tall and slow and glowing gold-eyed in the candlelight. She looks at you for a long time.\n\n\"Nobody's ever asked,\" she says. \"In all my thousand years.\" Her voice is warm, amused. \"They always sneak. Or fight. Or send their elves.\" Behind you, Lia, in the bushes, says \"HEY.\"\n\nThe Guardian kneels down so her face is level with yours. \"A trade,\" she rumbles. \"The lantern, for a guest. One of you stays with me until midnight. Inside. Where it's warm.\" She smiles. \"The Guardian gets lonely.\"",
+      "options": [
+        {
+          "text": "\"I'll stay.\"",
+          "goto": "w9_larp_stay",
+          "effects": {
+            "relationship": {
+              "mara": 3
+            }
+          }
+        },
+        {
+          "text": "\"Lia volunteers!\"",
+          "goto": "w9_larp_bait"
+        }
+      ]
+    },
+    "w9_larp_stay": {
+      "title": "Inside the Forest Guardian",
+      "character": "mara",
+      "text": "\"I'll stay,\" you say.\n\nThe Guardian's smile goes very soft. \"Brave,\" she murmurs. She hands the jam jar to Lia, who runs off with it, shrieking with triumph. Then Mara gathers you up in her big warm arms, and takes you in, slow and careful, while the moonflowers glow silver around you both.\n\nIt's warm inside the Forest Guardian. Her heartbeat is slow and enormous. She lies back on the moss, by the stump, under the lanterns, both hands folded over you, and hums. Every so often she lets out a small, sleepy burp, and pats you apologetically, and murmurs, \"That's the Guardian's privilege.\"\n\n\"Do you know,\" she says after a while, in her own voice, quiet, \"that this is the first game I've ever played? With other people? I used to watch them from the garden. All of you. Playing.\" A pause. \"It's much better from in here.\"\n\nYou tap twice. She laughs, and the laugh rocks you like a boat.",
+      "options": [
+        {
+          "text": "Stay until midnight",
+          "goto": "w9_larp_end",
+          "effects": {
+            "time": 120,
+            "add_condition": [
+              "cozy",
+              "slimy"
+            ],
+            "set_flag": [
+              "larp_lantern"
+            ]
+          }
+        }
+      ]
+    },
+    "w9_larp_bait": {
+      "title": "The garden – the grove",
+      "character": "mara",
+      "text": "\"Lia,\" you whisper. \"Go.\"\n\n\"Why ME?\"\n\n\"You're the elf. Elves are fast.\"\n\nLia considers this, and nods, and charges into the grove with her bedsheet cape flapping, yelling \"FOR THE HOLLOW WOODS!\" She makes it four steps. The Forest Guardian rises out of the shadows, plucks her out of the air like an apple off a branch, and takes her in with one long, smooth swallow, cape and all, while Lia's yell fades into a muffled \"...woods...\"\n\nMara sits back down by the stump, pats her middle, and lets out a deep, satisfied burp. \"Thank you,\" she says to you, gravely. \"Elves are delicious.\"\n\n\"TRAITOR!\" yells Lia, from inside her.\n\nWhile the Guardian is busy with her elf, you slip in and grab the lantern. Mara watches you do it, and doesn't move, and winks.",
+      "options": [
+        {
+          "text": "Return the lantern in triumph (and owe Lia forever)",
+          "goto": "w9_larp_end",
+          "effects": {
+            "relationship": {
+              "lia": -1,
+              "mara": 2
+            },
+            "set_flag": [
+              "larp_lantern",
+              "larp_bait"
+            ]
+          }
+        }
+      ]
+    },
+    "w9_larp_escape": {
+      "title": "The garden – the grove",
+      "character": "mara",
+      "text": "You push and wriggle and climb, while outside the whole party attacks the Guardian with foam swords, and Mara laughs so hard she can barely hold on, and Dot plays a war song on her lute, and Vera narrates it all in a booming voice from behind a tree. And then, with one last heave, you slide out onto the moss, damp and triumphant, and grab the lantern off the stump.\n\n\"The trespasser escapes!\" roars Vera. \"With the Lantern of Ages! The party is VICTORIOUS!\"\n\nMara lies back on the moss, laughing, one hand on her middle, and burps, startled, which makes her laugh harder. \"Good,\" she says. \"Good. The Guardian approves.\"",
+      "options": [
+        {
+          "text": "Return the lantern in triumph",
+          "goto": "w9_larp_end",
+          "effects": {
+            "relationship": {
+              "mara": 2,
+              "vera": 2
+            },
+            "set_flag": [
+              "larp_lantern"
+            ]
+          }
+        }
+      ]
+    },
+    "w9_larp_dawn": {
+      "title": "Inside the Forest Guardian",
+      "character": "mara",
+      "text": "You can't get out. The party tries to rescue you: you hear foam swords whacking, Lia's battle cry, Tess apologizing to every plant she steps on. But the Guardian just laughs her slow laugh and holds on, patient as a tree, until one by one the party gives up and sits down in the grove, exhausted and giggling.\n\n\"The Guardian keeps her trespasser,\" Vera announces solemnly, \"until dawn.\"\n\n\"Really until dawn?\" asks Tess.\n\n\"I'm very comfortable,\" says Mara. And then, softer, patting you: \"Are you?\"\n\nYou are. You tap twice. She burps, very quietly, and says \"sorry,\" and hums. And the party stays too, curled up in the grove around the Guardian, sharing snacks and telling stories until they fall asleep in the moss, one by one, under the lanterns.",
+      "options": [
+        {
+          "text": "Wake at dawn",
+          "goto": "w9_d4_wake",
+          "effects": {
+            "time": 480,
+            "add_condition": [
+              "cozy",
+              "slimy"
+            ],
+            "relationship": {
+              "mara": 3
+            },
+            "set_flag": [
+              "kept_by_mara"
+            ],
+            "next_day": "07:30"
+          }
+        }
+      ]
+    },
+    "w9_larp_end": {
+      "title": "The garden – the gate",
+      "character": "vera",
+      "text": "The party returns the Lantern of Ages to the Narrator at the garden gate at the stroke of midnight. Vera takes off her fake beard, and stands there with the jam jar in her hands, and looks around at all of you: damp, muddy, covered in leaves, laughing.\n\n\"That was,\" she says, \"the best session I've ever run.\" She sounds a little stunned. \"And I barely ran it. You all just... played.\"\n\nMara comes up the path behind you, crown of leaves slightly askew, and puts one big hand on Vera's shoulder. \"Again,\" she rumbles. \"Next month. I want to be the Guardian again.\"\n\nVera looks up at her. \"Yes,\" she says. \"Yes. Okay.\"",
+      "options": [
+        {
+          "text": "Go home, muddy and happy",
+          "goto": "w9_d4_wake",
+          "effects": {
+            "time": 60,
+            "next_day": "07:30"
+          }
+        }
+      ],
+      "clock": "00:00",
+      "extra": [
+        {
+          "text": "Lia, beside you, is still damp from the Guardian and still sulking. Then she bumps her shoulder against yours. \"It was actually really nice in there,\" she admits. \"Don't tell her.\" Mara, behind you: \"I heard that.\"",
+          "if": {
+            "flags": [
+              "larp_bait"
+            ]
+          }
+        }
+      ]
+    },
+    "w9_d4_wake": {
+      "title": "The Lodge – the front desk",
+      "character": "anna",
+      "text": "Thursday. You come down to breakfast and find the whole Lodge in an uproar. Anna is directing traffic with a clipboard. The twins are carrying tables. Somebody is polishing the brass telescope in the observatory so hard it squeaks.\n\n\"Founders' Night,\" Anna explains, when you finally catch her. \"Once a year. The night the dome was finished, forty years ago. Formal dress, dinner in the observatory, dancing under the stars.\" She sighs. \"Ms. Rex hates it. Ms. Rex has to give a speech.\"\n\n\"Does she know what she's going to say?\"\n\nAnna looks at you over her tiny glasses. \"She's been writing it since Monday. She's thrown away eleven drafts. Admiral Pemberton is sleeping in the bin.\" She lowers her voice. \"This year's different. Since the game. Since the photograph. She's been... remembering.\"",
+      "options": [
+        {
+          "text": "Help get the observatory ready",
+          "goto": "w9_founders",
+          "effects": {
+            "time": 660
+          }
+        },
+        {
+          "text": "Find Ms. Rex and offer to help with the speech",
+          "goto": "w9_founders_rex",
+          "effects": {
+            "time": 480
+          }
+        }
+      ],
+      "clock": "07:30"
+    },
+    "w9_founders_rex": {
+      "title": "Ms. Rex's office",
+      "character": "rex",
+      "text": "You find Ms. Rex in her office, sitting at her desk, staring at a blank sheet of paper. Admiral Pemberton is asleep in the wastepaper basket on a bed of crumpled drafts.\n\n\"Go away,\" she says, without looking up.\n\nYou sit down across from her instead.\n\nShe looks at you for a long moment. Then she sighs, and pushes the paper aside. \"Forty years,\" she says. \"Every year I stand up and say the same thing. 'Thank you for coming. The founder built this place so we'd have somewhere to belong. Enjoy the dinner.'\" She rubs her eyes. \"This year, I want to say something true. And I don't know how.\"\n\n\"What's true?\"\n\nMs. Rex is quiet for a long time. Then she says, very low: \"That I was terrified. When I came here. That I was too big and too hungry and nobody wanted me anywhere. That the founder kept me, the first night, and said 'you'll do,' and I've been trying to be worth that for forty years.\" She stops. \"That's not a speech. That's a confession.\"\n\n\"It's a speech,\" you say.\n\nMs. Rex looks at you. Then she picks up the pen.",
+      "options": [
+        {
+          "text": "Leave her to write",
+          "goto": "w9_founders",
+          "effects": {
+            "time": 180,
+            "relationship": {
+              "rex": 3
+            },
+            "set_flag": [
+              "helped_speech"
+            ]
+          }
+        }
+      ],
+      "clock": "09:00"
+    },
+    "w9_founders": {
+      "title": "The Lodge – the observatory",
+      "text": "The observatory at night is the most beautiful room in Terrarium. The great glass dome of the Lodge opens straight onto the sky, and the stars through the city's glass look close enough to touch. Long tables are set in a ring around the brass telescope, with white cloths and candles. A string quartet (Celeste's trio, plus Dot on cello) plays in the corner.\n\nEveryone is here, in their best. Ms. Rex in a dark suit, with a flower in her lapel that Mara pinned there. Vera in her sharp black dress, with the old photograph in a little frame by her plate. Juno and Marisol, both off duty for once. Wren, in her velvet cardigan, which she says is formal. Big Bea in her tuxedo. Celeste in silver. Anna, at the head of the table, in a sequined cardigan that catches the candlelight.\n\nDinner is long and noisy and wonderful. And then, when the plates are cleared, Anna taps her glass, and the room goes quiet, and Ms. Rex stands up.",
+      "options": [
+        {
+          "text": "Listen",
+          "goto": "w9_speech"
+        }
+      ],
+      "clock": "19:00"
+    },
+    "w9_speech": {
+      "title": "The Lodge – the observatory",
+      "character": "rex",
+      "text": "Ms. Rex stands at the head of the table for a long moment without saying anything. She has a piece of paper in her hand. She looks at it. Then she folds it up and puts it in her pocket.\n\n\"Forty years ago,\" she says, \"I got off a bus at the gates of this city. I was nineteen. I was too big and too hungry and I had nowhere else to go.\" The room is very quiet. \"The first night, a woman with a crown of feathers sat down next to me at a campfire and asked if I was all right. I said no. She said 'me neither,' and asked if I wanted to be kept for a while.\" She pauses. \"I said yes. I'd never said yes to anything before.\"\n\nShe looks around the table.\n\n\"She built this dome so that nobody would have to say no again. So that anyone who got off a bus, too big or too small or too hungry or too lonely, would find somebody at a campfire asking if they were all right.\" Her voice goes rough. \"I've spent forty years trying to be that somebody. I haven't always managed.\" She looks at Vera. At the photograph by her plate. \"But I think, this year, she'd say we'll do.\"\n\nShe sits down, abruptly.\n\nThere's a silence. And then Vera stands up. And then Lia. And then everyone, the whole observatory, on their feet, clapping, and Ms. Rex sits there with her arms folded and her jaw set and her eyes very, very bright.",
+      "options": [
+        {
+          "text": "Stay for the dancing",
+          "goto": "w9_founders_dance"
+        }
+      ],
+      "extra": [
+        {
+          "text": "As she sits down, she catches your eye across the table. Just for a second. She nods.",
+          "if": {
+            "flags": [
+              "helped_speech"
+            ]
+          }
+        }
+      ]
+    },
+    "w9_founders_dance": {
+      "title": "The Lodge – the observatory",
+      "text": "The tables are pushed back. The quartet plays a waltz. Under the stars, the whole crew dances: badly, gracefully, clumsily, joyfully.\n\nAnd then, near midnight, Anna taps her glass one more time. \"The old tradition,\" she says. \"From the first Founders' Night. The last dance, everybody keeps somebody. Under the stars. For the founder.\" She smiles. \"Choose well.\"\n\nThe room rustles. People find each other. Tess and Zip, of course. Big Bea scoops up the kite man. Celeste, after a long, visible hesitation, crosses the room to Juno, and holds out her hand, and Juno stares at it, and then laughs, and takes it.\n\nWho do you choose?",
+      "options": [
+        {
+          "text": "Lia",
+          "goto": "w9_founders_last",
+          "effects": {
+            "set_flag": [
+              "fn_lia"
+            ]
+          }
+        },
+        {
+          "text": "Vera",
+          "goto": "w9_founders_last",
+          "effects": {
+            "set_flag": [
+              "fn_vera"
+            ]
+          }
+        },
+        {
+          "text": "Mara",
+          "goto": "w9_founders_last",
+          "effects": {
+            "set_flag": [
+              "fn_mara"
+            ]
+          }
+        },
+        {
+          "text": "Juno",
+          "goto": "w9_founders_last",
+          "if": {
+            "flags": [
+              "dating_juno"
+            ]
+          },
+          "effects": {
+            "set_flag": [
+              "fn_juno"
+            ]
+          }
+        },
+        {
+          "text": "Wren",
+          "goto": "w9_founders_last",
+          "if": {
+            "any_flags": [
+              "met_wren"
+            ]
+          },
+          "effects": {
+            "set_flag": [
+              "fn_wren"
+            ]
+          }
+        },
+        {
+          "text": "Ms. Rex",
+          "goto": "w9_founders_last",
+          "effects": {
+            "set_flag": [
+              "fn_rex"
+            ]
+          }
+        }
+      ],
+      "clock": "23:45"
+    },
+    "w9_founders_last": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Friday",
+          "goto": "w9_d5_wake",
+          "effects": {
+            "time": 90,
+            "add_condition": [
+              "cozy"
+            ],
+            "next_day": "08:30"
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "Lia lands in front of you before you can even move. \"Me,\" she says. \"Obviously. But you keep me this time. Under the stars. I want to hear the founder's stars from inside you.\" You take her in under the great glass dome, slow, while the quartet plays, and she settles with a happy wriggle. \"Mm,\" you murmur, and a small burp escapes you. From inside, Lia bursts out laughing. \"ROMANTIC,\" she says. \"So romantic.\" You dance anyway. She hums the whole time.",
+          "if": {
+            "flags": [
+              "fn_lia"
+            ]
+          }
+        },
+        {
+          "text": "Vera is standing by the telescope with the photograph in her hands. When you hold out yours, she puts the photograph in her pocket, carefully, over her heart. \"Keep me,\" she says, very quietly. \"Like the founder kept Ms. Rex. Like my mom kept...\" She doesn't finish. You take her in, slow and gentle, and she lets out a long breath as she goes, and inside you she's very still. You dance under the stars with the photograph and the girl both held close. Once, near the end, you feel her laugh: she's heard your stomach gurgle. \"Charming,\" she mutters. She's smiling. You can tell.",
+          "if": {
+            "flags": [
+              "fn_vera"
+            ]
+          }
+        },
+        {
+          "text": "Mara is at the edge of the room, by the window, where it's quieter. She's been watching the stars. When you come over, she turns, and smiles slowly. \"I'm much bigger than you,\" she says. \"Every time.\" \"Every time,\" you agree. And you keep her anyway, under the founder's dome, with patience and laughter and one very undignified hiccup, and then the gentle giant of the garden is curled inside you, humming like a cello, and you sway together by the window. Afterwards she whispers: \"The stars are louder from in here.\"",
+          "if": {
+            "flags": [
+              "fn_mara"
+            ]
+          }
+        },
+        {
+          "text": "Juno has just handed Celeste back to her trio, and she's standing by the bar, flushed and laughing. When she sees you, her frill opens. \"I was hoping,\" she says. \"I was really hoping.\" She takes you in, under the stars, slow and sure, the way she pours the last drink of the night, and lets out a soft, contented burp, and covers her mouth. \"Oh no. In front of the founder.\" Then she dances, badly, with both arms around her middle, and you can hear her heart.",
+          "if": {
+            "flags": [
+              "fn_juno"
+            ]
+          }
+        },
+        {
+          "text": "Wren is hiding behind the brass telescope. When you find her, she squeaks. \"Me? In front of... Ms. Rex? And the founder's stars?\" She takes a breath. \"Okay. Okay. Keep me. That's this week's new thing.\" You take her in, and she's so light, and she whispers \"oh\" as she goes, and then, from inside you, very small: \"I can see the stars through you. Not really. But I can feel them.\" You dance. She has no rhythm even from in there. It's perfect.",
+          "if": {
+            "flags": [
+              "fn_wren"
+            ]
+          }
+        },
+        {
+          "text": "The whole room goes silent when you cross the floor to Ms. Rex. She looks up at you from her chair, eyebrows raised. \"Again?\" she says. \"Again,\" you say. She looks at you for a long moment. Then she stands, buttons her jacket, and says, very quietly, \"The founder always chose the person nobody else would. Every year.\" And she lets you keep her, under the dome she watched being built, while the whole crew watches with their mouths open. From inside you, after a while, comes a single low, rumbling sound. It takes you a moment to realize Ms. Rex is laughing. \"Your stomach,\" she says, \"is very loud.\" You dance anyway.",
+          "if": {
+            "flags": [
+              "fn_rex"
+            ]
+          }
+        }
+      ]
+    },
+    "w9_d5_wake": {
+      "title": "The Lodge – your room",
+      "character": "lia",
+      "text": "Friday is the Midsummer Fair, and the whole city turns out for it.\n\nFountain Square and the three streets around it are packed with stalls and rides: a Ferris wheel that creaks alarmingly, a carousel of painted wooden dinosaurs, a ring toss run by the twins, a fortune teller's tent (Ilsa, with Gerald as her \"spirit guide\"), and a dunk tank over the canal with a sign that says DUNK THE CREW CHIEF. Ms. Rex is not in it. Ms. Rex says she will never be in it. There's a long line anyway, just in case.\n\nThe crew has the day off. Lia drags you out of bed at nine. \"FAIR,\" she says. \"FAIR, FAIR, FAIR. I have a list.\"",
+      "options": [
+        {
+          "text": "Hit the fair",
+          "goto": "w9_fair",
+          "effects": {
+            "time": 30
+          }
+        }
+      ],
+      "clock": "09:00"
+    },
+    "w9_fair": {
+      "title": "Fountain Square – the Midsummer Fair",
+      "character": "marisol",
+      "text": "The fair is loud and sticky and wonderful. You eat fried dough the size of your head. You ride the carousel on a painted triceratops while Lia rides the stegosaurus behind you and screams the whole time. You watch Zip win the footrace, obviously, and Big Bea win the strongwoman contest, obviously, by lifting the other contestants.\n\nAnd then you reach the middle of the square, where the biggest crowd is, around a big striped booth with a hand-painted sign: THE KEEPING BOOTH. ALL PROCEEDS TO THE NEW ARRIVALS FUND. ONE TICKET = ONE SONG.\n\nBehind the counter, taking tickets, is Marisol, beaming. \"It was my idea,\" she says shyly. \"For people like me. Who get off the bus with nothing. Every ticket buys someone a week of bus fare and soup.\" She points at the board behind her, where volunteers have written their names. Big Bea. Nell (by the lake, waterproof). Juno (after 6pm). Mara (gentle). \"Want to volunteer? Or buy a ticket?\"",
+      "options": [
+        {
+          "text": "Volunteer to work the booth",
+          "goto": "w9_fair_volunteer"
+        },
+        {
+          "text": "Buy a ticket",
+          "goto": "w9_fair_ticket"
+        },
+        {
+          "text": "Try the dunk tank instead",
+          "goto": "w9_fair_dunk"
+        }
+      ],
+      "clock": "13:00"
+    },
+    "w9_fair_volunteer": {
+      "append": true,
+      "text": "Marisol writes your name on the board with a flourish. Within ten minutes, you have a line.\n\nYou keep a nervous visitor from the morning bus, who's been in Terrarium for four hours and is terrified of everything; she comes out after one song pink-cheeked and grinning and buys three more tickets for her friends. You keep one of the twins, who claims it's for charity and is clearly there to report back to the other twin. You keep an old canal worker with a bad back who says it's the best her spine has felt in years.\n\nBetween customers, you sit on the counter with your belly full and round, swinging your legs. Every so often you let out a burp that makes the whole line laugh, and you start saying \"next!\" afterward like it's part of the act. By the end of the afternoon, you've raised enough for two weeks of bus fare, and Marisol hugs you so hard she lifts you off the ground.",
+      "options": [
+        {
+          "text": "Head for the Ferris wheel at sunset",
+          "goto": "w9_wheel",
+          "effects": {
+            "time": 240,
+            "add_condition": [
+              "slimy"
+            ],
+            "condition_minutes": {
+              "full": 240
+            },
+            "set_flag": [
+              "booth_volunteer"
+            ]
+          }
+        }
+      ]
+    },
+    "w9_fair_ticket": {
+      "append": true,
+      "text": "You buy a ticket. Marisol points at the board. \"Pick anyone,\" she says. \"Well. Anyone who's on shift.\"",
+      "options": [
+        {
+          "text": "Big Bea",
+          "goto": "w9_fair_bea"
+        },
+        {
+          "text": "Nell, at the lake end",
+          "goto": "w9_fair_nell"
+        },
+        {
+          "text": "Mara",
+          "goto": "w9_fair_mara"
+        }
+      ]
+    },
+    "w9_fair_bea": {
+      "title": "The Midsummer Fair",
+      "character": "bea",
+      "text": "Big Bea is delighted. \"TABLE SEVEN!\" she roars, and picks you up, and swallows you in two big cheerful gulps in the middle of the fair, to applause, and then goes on working her shift with you inside her: lifting crates, judging the pie contest, and at one point winning a stuffed toy at the ring toss by throwing the ring so hard it breaks the bottle. She burps after every pie she judges. You feel every one. \"For charity!\" she tells the crowd, each time, patting you. When she lets you out, damp and dizzy, she gives you the stuffed toy. It's a little ankylosaurus. \"It's me,\" she says. \"So you remember.\"",
+      "options": [
+        {
+          "text": "Head for the Ferris wheel at sunset",
+          "goto": "w9_wheel",
+          "effects": {
+            "time": 240,
+            "relationship": {
+              "bea": 2
+            },
+            "add_condition": [
+              "slimy"
+            ]
+          }
+        }
+      ]
+    },
+    "w9_fair_nell": {
+      "title": "The canal – Nell's platform",
+      "character": "nell",
+      "text": "Nell's end of the booth is a wooden platform at the edge of the canal, with Nell lounging half in the water and a sign that says WATERPROOF. When you hand her the ticket, she smiles her long, slow smile. \"A song in the canal,\" she says. \"Hold your breath.\" She takes you in with one smooth swallow and slides into the water, and floats you up and down the canal under the fair's lanterns while the music plays, her humming all around you. Halfway, she lets out a long, bubbling burp that sends bubbles racing to the surface, and the kids on the bridge cheer. When she lets you out at the platform, she says, \"You're the only one who buys a ticket every time.\" It's your first time. She means: every time she's offered.",
+      "options": [
+        {
+          "text": "Head for the Ferris wheel at sunset",
+          "goto": "w9_wheel",
+          "effects": {
+            "time": 240,
+            "relationship": {
+              "nell": 3
+            },
+            "add_condition": [
+              "slimy"
+            ]
+          }
+        }
+      ]
+    },
+    "w9_fair_mara": {
+      "title": "The Midsummer Fair – the shade",
+      "character": "mara",
+      "text": "Mara has come down from the garden for the fair, and is sitting in the shade behind the booth with a sign that says GENTLE. When you hand her the ticket, she smiles slowly. \"I was hoping,\" she says. She takes you in, slow and warm, and then sits there in the shade with her hands folded over you, and the fair goes on all around: music and laughter and the creak of the Ferris wheel. \"I don't like crowds,\" she murmurs. \"But I like this.\" Her stomach rumbles, and she laughs. \"That's not me being hungry,\" she says. \"That's me being happy.\" When the song ends, she asks if you'll stay for another. You buy three more tickets.",
+      "options": [
+        {
+          "text": "Head for the Ferris wheel at sunset",
+          "goto": "w9_wheel",
+          "effects": {
+            "time": 240,
+            "relationship": {
+              "mara": 3
+            },
+            "add_condition": [
+              "cozy"
+            ]
+          }
+        }
+      ]
+    },
+    "w9_fair_dunk": {
+      "append": true,
+      "text": "The dunk tank sits over the canal. The seat is empty: Ms. Rex, as promised, refused. A small crowd is milling around, disappointed.\n\nThen Lia gets an idea. You can see it happen. Her eyes go wide and wicked.\n\n\"New rules!\" she yells, climbing onto the platform. \"Whoever sits in the seat gets dunked... into NELL!\" She points at the canal, where Nell is lazily floating right under the tank, eyes half closed. Nell opens one eye. \"I accept,\" she says.\n\nThe line goes around the block. And somehow, you end up in the seat.",
+      "options": [
+        {
+          "text": "Brace yourself",
+          "goto": "w9_fair_dunked"
+        }
+      ]
+    },
+    "w9_fair_dunked": {
+      "title": "The canal – the dunk tank",
+      "character": "nell",
+      "text": "The first ball misses. The second ball misses. The third ball, thrown by Vera with terrifying precision, hits the target dead center, and the seat drops out from under you, and you fall, shrieking, straight down into the canal.\n\nYou don't hit the water. Nell catches you on the way down, mouth open, and swallows you in one smooth, practiced gulp, and sinks under the surface. The crowd roars. Inside Nell, it's warm and dark and full of the muffled sound of cheering and the slow, enormous rumble of her laugh, and then a long, burbling burp that sends a column of bubbles shooting up to the surface. The crowd roars again.\n\nShe lets you out on the canal steps a few minutes later, damp and laughing. Vera is already buying another set of balls. \"Again,\" she says. \"I want to do that again.\"",
+      "options": [
+        {
+          "text": "Head for the Ferris wheel at sunset",
+          "goto": "w9_wheel",
+          "effects": {
+            "time": 240,
+            "relationship": {
+              "nell": 2,
+              "vera": 1
+            },
+            "add_condition": [
+              "slimy"
+            ]
+          }
+        }
+      ]
+    },
+    "w9_wheel": {
+      "title": "The Midsummer Fair – the Ferris wheel",
+      "text": "At sunset, the whole crew ends up in line for the Ferris wheel. The cars are small, two to a car, and they creak as they swing up into the sky.\n\nWhen it's your turn, someone slides into the car next to you.",
+      "options": [
+        {
+          "text": "Ride to the top",
+          "goto": "w9_wheel_top"
+        }
+      ],
+      "clock": "19:00",
+      "extra": [
+        {
+          "text": "Lia, of course. She swings her legs and points at everything. \"That's the Lodge! That's the garden! That's the bus stop where you got off!\"",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "Vera, who claims she only came to check the wheel's safety rating. She holds onto the bar very tightly. She's scared of heights. She has never told anyone.",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ]
+          }
+        },
+        {
+          "text": "Mara can't fit in the car. So you ride alone, and at the top, you look down, and see her standing in the square, enormous and patient, waving up at you with both hands.",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ]
+          }
+        },
+        {
+          "text": "Juno, who left Marisol in charge of everything and is trying very hard not to think about it.",
+          "if": {
+            "flags": [
+              "dating_juno"
+            ]
+          }
+        },
+        {
+          "text": "Wren, who has never been on a Ferris wheel, and is gripping your hand and the bar and her own tail all at once.",
+          "if": {
+            "flags": [
+              "dating_wren"
+            ]
+          }
+        },
+        {
+          "text": "Marisol, flushed from a whole day at the booth, still in her apron. \"Two weeks of bus fare,\" she keeps saying. \"Two weeks.\"",
+          "if": {
+            "no_flags": [
+              "dating_lia",
+              "dating_vera",
+              "dating_mara",
+              "dating_juno",
+              "dating_wren"
+            ]
+          }
+        }
+      ]
+    },
+    "w9_wheel_top": {
+      "append": true,
+      "text": "The car swings up and up, creaking, until you're at the very top, and it stops, and sways, and the whole city is spread out below you.\n\nThe fair glitters in the square. The canal winds silver through the streets. The lake is gold with the last of the sun. Beyond it, the garden, dark green, and the Lodge with its dome catching the light, and the long line of the city wall where you walked with a lantern three weeks ago. And beyond all of that, the glass of the dome itself, curving up and over, holding everything in, with the real sky beyond it, going purple, with the first real stars.\n\nTwo months. You got off a bus two months ago. You didn't know anyone.\n\nBelow you, somebody at the fair starts singing. Somebody else joins in. It's the lighthouse song.",
+      "options": [
+        {
+          "text": "Ride back down",
+          "goto": "w9_final",
+          "effects": {
+            "time": 120,
+            "next_day": "09:00"
+          }
+        }
+      ]
+    },
+    "w9_final": {
+      "title": "The Lodge – back porch",
+      "text": "Saturday morning. The fair stalls are being packed away in the square below. The Ferris wheel stands still against the sky.\n\nYou sit on the back porch of the Lodge with a cup of coffee. Two months. A portrait of a dragon, or a friend. A surprise party for a woman who'd never had one. A Forest Guardian, a jam jar lantern, and a party asleep in the moss. A speech that wasn't a confession. A fair, a booth, a dunk tank, a wheel.\n\nThe bus is coming up the road to the gates again, full of new faces pressed against the glass. Down at the Tar Pit, Marisol is setting out a sign: NEW ARRIVALS: FIRST DRINK FREE. ASK FOR THE LAST STOOL.\n\nEnd of Month Two. To be continued...",
+      "options": [],
+      "clock": "09:00",
+      "extra": [
+        {
+          "text": "Behind the Glasshouse bar, a new painting has been hung: a silver dragon on a pile of gold and cocktail glasses, with a tiny martini. A brass plaque underneath says THE OWNER.",
+          "if": {
+            "flags": [
+              "paint_dragon"
+            ]
+          }
+        },
+        {
+          "text": "On the Tar Pit's wall, next to the old skull, a new line in chalk: JUNO'S BIRTHDAY. EVERY YEAR. NO EXCEPTIONS. —THE CREW.",
+          "if": {
+            "any_visited": [
+              "w9_bday_surprise"
+            ]
+          }
+        },
+        {
+          "text": "Big Bea's little stuffed ankylosaurus sits on your windowsill, watching over the city.",
+          "if": {
+            "visited": [
+              "w9_fair_bea"
+            ]
+          }
+        },
+        {
+          "text": "Pinned to your door: a note from Marisol. Two weeks of bus fare. Thank you. The booth is every month now. You're on the board.",
+          "if": {
+            "flags": [
+              "booth_volunteer"
+            ]
+          }
+        }
+      ]
     }
   },
   "prey": {
@@ -29687,6 +30811,41 @@
         "celeste": 6,
         "bea": 6,
         "nell": 4
+      }
+    },
+    {
+      "id": "w9_juno",
+      "name": "Week Nine (dating Juno)",
+      "scene": "w9_wake",
+      "day": 56,
+      "time": "07:00",
+      "flags": [
+        "why_money",
+        "tess_ally",
+        "met_juno",
+        "zip_stayed",
+        "dating_juno",
+        "met_wren",
+        "wren_friend",
+        "celeste_truce",
+        "tess_zip",
+        "old_king_beaten",
+        "w7_kept_marisol",
+        "talent_winner"
+      ],
+      "relationship": {
+        "lia": 8,
+        "vera": 7,
+        "mara": 6,
+        "juno": 10,
+        "dot": 8,
+        "tess": 8,
+        "wren": 6,
+        "rex": 7,
+        "celeste": 6,
+        "bea": 7,
+        "nell": 5,
+        "marisol": 5
       }
     }
   ]
