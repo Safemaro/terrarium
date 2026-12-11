@@ -17,7 +17,7 @@
 -->
 <script type="application/json" id="script">
 {
-  "start_scene": "arrival",
+  "start_scene": "bus",
   "knockout_scene": "infirmary",
   "start_day": 1,
   "start_time": "11:00",
@@ -37,7 +37,8 @@
       "mods": {
         "damage_taken": 0.85
       },
-      "hint": "tough frill: takes less damage"
+      "hint": "a little above average height; tough frill: takes less damage",
+      "height": 175
     },
     {
       "id": "velociraptor",
@@ -48,7 +49,8 @@
       "mods": {
         "reflex": 1.2
       },
-      "hint": "quick reflexes: easier minigame"
+      "hint": "a little below average height; quick reflexes: easier minigame",
+      "height": 165
     },
     {
       "id": "brachiosaurus",
@@ -60,7 +62,8 @@
       "mods": {
         "hold": 1.3
       },
-      "hint": "huge appetite: holds prey better"
+      "hint": "tall; huge appetite: holds prey better",
+      "height": 188
     },
     {
       "id": "ankylosaurus",
@@ -71,7 +74,8 @@
       "mods": {
         "damage_taken": 0.7
       },
-      "hint": "armored: shrugs off squeezing"
+      "hint": "short and solid; armored: shrugs off squeezing",
+      "height": 158
     },
     {
       "id": "pteranodon",
@@ -83,7 +87,8 @@
       "mods": {
         "escape": 1.15
       },
-      "hint": "slippery: escapes faster"
+      "hint": "average height, light build; slippery: escapes faster",
+      "height": 168
     },
     {
       "id": "stegosaurus",
@@ -94,7 +99,8 @@
       "mods": {
         "acid": 0.85
       },
-      "hint": "thick hide: resists acid"
+      "hint": "tall-ish and broad; thick hide: resists acid",
+      "height": 178
     }
   ],
   "aptitudes": [
@@ -148,82 +154,98 @@
     "anna": {
       "name": "Anna",
       "description": "Receptionist, ankylosaurus",
-      "color": "#b08968"
+      "color": "#b08968",
+      "height": 152
     },
     "lia": {
       "name": "Lia",
       "description": "Maintenance Crew, pteranodon · romance",
-      "color": "#6c8ebf"
+      "color": "#6c8ebf",
+      "height": 167
     },
     "rex": {
       "name": "Ms. Rex",
       "description": "Crew chief, tyrannosaurus",
-      "color": "#8a5a44"
+      "color": "#8a5a44",
+      "height": 198
     },
     "mara": {
       "name": "Mara",
       "description": "Resident, allosaurus · romance",
-      "color": "#9b6b9e"
+      "color": "#9b6b9e",
+      "height": 190
     },
     "vera": {
       "name": "Vera",
       "description": "Maintenance Crew veteran, velociraptor · romance",
-      "color": "#7a9a5a"
+      "color": "#7a9a5a",
+      "height": 172
     },
     "nell": {
       "name": "Nell",
       "description": "Resident of the lake, spinosaurus",
-      "color": "#4f8a8b"
+      "color": "#4f8a8b",
+      "height": 186
     },
     "pip": {
       "name": "Pip",
       "description": "Visitor, birdwatcher, human",
-      "color": "#c9a227"
+      "color": "#c9a227",
+      "height": 176
     },
     "ilsa": {
       "name": "Dr. Ilsa",
       "description": "Researcher, oviraptor",
-      "color": "#c07a9a"
+      "color": "#c07a9a",
+      "height": 160
     },
     "tess": {
       "name": "Tess",
       "description": "Intern, velociraptor · edible",
-      "color": "#b5654a"
+      "color": "#b5654a",
+      "height": 162
     },
     "kiki": {
       "name": "Kiki",
       "description": "Market thief, compsognathus · edible",
-      "color": "#7a9a3c"
+      "color": "#7a9a3c",
+      "height": 148
     },
     "rook": {
       "name": "Rook",
       "description": "Lake hunter, baryonyx",
-      "color": "#3f5f7a"
+      "color": "#3f5f7a",
+      "height": 184
     },
     "gwen": {
       "name": "Gwen",
       "description": "Shopkeeper, triceratops (herbivore, technically)",
-      "color": "#a07b4f"
+      "color": "#a07b4f",
+      "height": 178
     },
     "theresa": {
       "name": "Theresa",
       "description": "Research specimen, therizinosaurus",
-      "color": "#8a7fa8"
+      "color": "#8a7fa8",
+      "height": 192
     },
     "bertha": {
       "name": "Big Bertha",
       "description": "Oldest resident, argentinosaurus",
-      "color": "#6b6b5a"
+      "color": "#6b6b5a",
+      "height": 212
     },
     "quill": {
       "name": "Ms. Quill",
       "description": "Auditor from Terrarium Holdings, troodon",
-      "color": "#5a6270"
+      "color": "#5a6270",
+      "height": 176
     },
     "dot": {
       "name": "Dot",
       "description": "Festival singer, parasaurolophus",
-      "color": "#c27ba0"
+      "color": "#c27ba0",
+      "height": 182
     }
   },
   "enemies": {
@@ -977,12 +999,12 @@
           "Somewhere far above, Bertha yawns. Down here, everything shifts and tightens."
         ],
         "shake": [
-          "Bertha takes a step. The whole world drops a meter, then comes back up.",
-          "Bertha bumps into the greenhouse wall. Everything wobbles."
+          "Bertha takes a long, swaying step. Everything lurches, then settles.",
+          "Bertha bumps into a lamppost and apologizes to it. Everything wobbles."
         ],
         "rest": [
           "Bertha stops walking and sways in place, fast asleep.",
-          "A long, slow gulp, like a building settling."
+          "A long, slow gulp, like an old house settling."
         ],
         "massage": [
           "Bertha's belly rumbles, a deep, warm, rolling sound."
@@ -991,12 +1013,12 @@
           "\"Mmmrrrrr.\""
         ],
         "distracted": [
-          "Bertha finds a tree and starts eating it. Leaves rain down around you."
+          "Bertha finds a plum tree and starts eating it, one plum at a time. Every swallow goes right past you."
         ]
       },
       "reactions": {
         "hurt": [
-          "A huge, sleepy grumble."
+          "A deep, sleepy grumble."
         ],
         "slip": [
           "Bertha doesn't even notice."
@@ -1008,11 +1030,11 @@
       "intent": "digest",
       "interludes": [
         {
-          "text": "Bertha walks on through the city, fast asleep. You feel every step: the market, the monorail bridge, the long road past the lake. Far below, the crew is shouting at her ankles.",
+          "text": "Bertha walks on through the city, fast asleep. You feel every step: the market, the monorail bridge, the long road past the lake. Outside, the crew is jogging alongside her, shouting her name and getting nowhere.",
           "minutes": 15
         },
         {
-          "text": "Bertha stops to eat a whole palm tree. Fronds rain down around you. One of the card players catches a coconut and says, \"Huh. Lunch.\"",
+          "text": "Bertha stops at a fruit stall and eats her way through a crate of plums, one at a time, humming. Each one goes by you with a polite little plop. You are starting to hate plums.",
           "minutes": 15
         }
       ],
@@ -1026,11 +1048,11 @@
       },
       "taunts": {
         "start": [
-          "\"Mm... somebody small...\""
+          "\"Mm... somebody warm...\""
         ],
         "tease": [
           "\"Mmmm... nice...\"",
-          "A sleepy, gigantic hum fills everything."
+          "A sleepy, rumbling hum fills everything."
         ],
         "winning": [
           "\"Shh... it's alright... sleep...\""
@@ -1368,7 +1390,7 @@
   "scenes": {
     "arrival": {
       "title": "Terrarium gates",
-      "text": "The company bus coughs to a stop and the doors hiss open. Warm, wet air rolls in, thick with the smell of moss and something sweet, like overripe fruit.\n\n{name} steps down onto a gravel road at the gates of Terrarium: a city built inside a greenhouse so huge that its glass roof disappears into a haze of mist. Somewhere far above, sprinklers tick on and a fine rain drifts down through the light.\n\nBeyond the gates, dinosaur girls go about their morning. A triceratops pushes a cart of melons. Two raptors argue over a newspaper. A brachiosaurus waters the treetops without needing a ladder. They live here, work here, and, as your offer letter politely put it, occasionally eat each other.\n\nYour new badge is clipped to your jacket. It reads: {name} – {species} – Maintenance Crew.",
+      "text": "The company bus coughs to a stop and the doors hiss open. Warm, wet air rolls in, thick with the smell of moss and something sweet, like overripe fruit.\n\n{name} steps down onto a gravel road at the gates of Terrarium: a city built inside a greenhouse so huge that its glass roof disappears into a haze of mist. Somewhere far above, sprinklers tick on and a fine rain drifts down through the light.\n\nBeyond the gates, dinosaur girls go about their morning. A triceratops pushes a cart of melons. Two raptors argue over a newspaper. A brachiosaurus hangs flower baskets from the lampposts without bothering to fetch a ladder. They live here, work here, and, as your offer letter politely put it, occasionally eat each other.\n\nYour new badge is clipped to your jacket. It reads: {name} – {species} – Maintenance Crew.",
       "options": [
         {
           "text": "Look around",
@@ -1423,7 +1445,7 @@
     "lodge": {
       "title": "The Lodge – reception",
       "character": "anna",
-      "text": "The Lodge is impossible to miss: a huge wooden cabin built around the trunk of an ancient tree, with a glass dome perched on top like a hat. That's the observatory. A wing to the left smells of coffee and frying eggs (the cafeteria), and a newer wing to the right hums with machinery (the research center). In between, a long corridor of cramped offices, each door covered in sticky notes.\n\nInside, the reception is warm and cluttered. Maps of the city cover the walls, half of them marked with red X's and notes like \"DO NOT FEED\" and \"FED. DO NOT ENTER.\"\n\nBehind the front desk sits an elderly ankylosaurus in a cardigan, peering at you over a pair of tiny glasses.\n\n\"Ah, the new girl. {name}, right? You're late.\" She checks the clock. \"Or I'm early. Doesn't matter. I'm Anna. I run the desk, the keys, the schedule and, most days, everyone's lives.\"",
+      "text": "The Lodge is impossible to miss: a huge wooden cabin built around the trunk of an ancient tree, with a glass dome perched on top like a hat. That's the observatory. A wing to the left smells of coffee and frying eggs (the cafeteria), and a newer wing to the right hums with machinery (the research center). In between, a long corridor of cramped offices, each door covered in sticky notes.\n\nInside, the reception is warm and cluttered. Maps of the city cover the walls, half of them marked with red X's and notes like \"DO NOT FEED\" and \"FED. DO NOT ENTER.\"\n\nBehind the front desk sits an elderly ankylosaurus.\n\nShe's built low and wide, like a good armchair, and when she stands up to look at you she's {size:anna}. A shell of rounded, honey-brown plates runs over her shoulders and down her back, polished so carefully they shine, and two little rows of bony knobs frame her cheeks like a pair of old-fashioned curls. She wears a mustard cardigan with neat holes darned around the shoulder spikes, a skirt the color of strong tea, and tiny gold-rimmed glasses on a beaded chain. Her tail ends in a heavy round club, and someone, probably her, has tied a little brass bell to it. It rings softly every time she moves.\n\nShe smells of lavender and coffee, and she peers at you over the glasses the way a librarian peers at a late book.\n\n\"Ah, the new girl. {name}, right? You're late.\" She checks the clock. \"Or I'm early. Doesn't matter. I'm Anna. I run the desk, the keys, the schedule and, most days, everyone's lives.\"",
       "options": [
         {
           "text": "\"Good morning! What does the crew actually do?\"",
@@ -1444,6 +1466,24 @@
           "effects": {
             "time": 5
           }
+        }
+      ],
+      "extra": [
+        {
+          "if": {
+            "taller_than": [
+              "anna"
+            ]
+          },
+          "text": "She has to tip her head back to look you in the eye, and she does it as if your height is a filing error she intends to correct later."
+        },
+        {
+          "if": {
+            "species": [
+              "ankylosaurus"
+            ]
+          },
+          "text": "Her eyes land on the plates across your shoulders and soften. \"Oh, another plated girl. Finally. Somebody in this building who understands why the chairs are a problem.\""
         }
       ]
     },
@@ -1519,11 +1559,18 @@
     "room": {
       "title": "Room 3",
       "character": "lia",
-      "text": "Room 3 is small and smells of pine. Two straw beds, two desks, one window looking out over a sea of ferns. One side of the room is neat and empty, clearly yours. The other side is covered in posters, magazines, a guitar with two strings and at least four half-finished mugs of tea.\n\nHanging upside down from the curtain rod, wings folded, is a pteranodon girl reading a magazine.\n\nShe lowers it. \"Oh hey! You must be {name}!\" She drops off the rod, flips mid-air and lands on her bed with a bounce. \"I'm Lia. Maintenance Crew, second year. Welcome to Terrarium, the weirdest job I've ever had, and I used to deliver mail by air.\"",
+      "text": "Room 3 is small and smells of pine. Two straw beds, two desks, one window looking out over a sea of ferns. One side of the room is neat and empty, clearly yours. The other side is covered in posters, magazines, a guitar with two strings and at least four half-finished mugs of tea.\n\nHanging upside down from the curtain rod, wings folded, is a pteranodon girl reading a magazine.\n\nHer wings are wrapped around her like a cloak, thin and leathery, a dusky violet that goes almost see-through where the window light hits them, freckled with tiny pale spots like spilled sugar. A long swept-back crest rises from the back of her head, and she's clipped three hair clips onto it, for reasons. She's wearing a green crew hoodie with wing slits cut into the back with what were clearly kitchen scissors, cut-off shorts and mismatched socks, one with cherries, one with ghosts.\n\nShe lowers the magazine. \"Oh hey! You must be {name}!\" She drops off the rod, flips mid-air and lands on her bed with a bounce that barely makes the straw creak. She's light, you realize; hollow-boned and narrow, all elbows and wing. Standing, she's {size:lia}. \"I'm Lia. Maintenance Crew, second year. Welcome to Terrarium, the weirdest job I've ever had, and I used to deliver mail by air.\"",
       "options": [
         {
           "text": "\"Any advice for the first day?\"",
           "goto": "room_advice"
+        },
+        {
+          "text": "Unpack first",
+          "goto": "room_unpack",
+          "effects": {
+            "time": 10
+          }
         },
         {
           "text": "\"Want to grab lunch before I see the chief?\"",
@@ -1539,6 +1586,24 @@
             "time": 20,
             "stamina": -10
           }
+        }
+      ],
+      "extra": [
+        {
+          "if": {
+            "species": [
+              "pteranodon"
+            ]
+          },
+          "text": "She spots your folded wings and gasps. \"You FLY? Oh, thank goodness. Everyone else here thinks the roof is a ceiling. It's not a ceiling, it's a sky with a lid on it.\""
+        },
+        {
+          "if": {
+            "taller_than": [
+              "lia"
+            ]
+          },
+          "text": "She looks you up and down, impressed. \"Okay, you're tall. You can reach the top shelf. That's where I hide the good tea, so, you know. Now it's our shelf.\""
         }
       ]
     },
@@ -1565,7 +1630,7 @@
     "garden": {
       "title": "Garden path",
       "character": "mara",
-      "text": "The garden path winds downhill between flower beds the size of swimming pools. Bees as big as your fist drift lazily from bloom to bloom. Through the glass roof, the sun turns everything gold and green.\n\nHalfway down, you see her.\n\nAn allosaurus girl is lying in the grass right next to the path, sunbathing, arms folded behind her head. She's big, even for an allosaurus, with a lazy smile and a tail that thumps slowly against the ground.\n\nAs you pass, she opens one eye.\n\n\"Hey. New girl.\" The eye looks you up and down. \"You look... snackable.\"\n\nShe stretches, slow and deliberate, like a cat in a sunbeam, and pats the grass beside her. \"Come sit. I don't bite.\" A pause. \"I swallow.\"",
+      "text": "The garden path winds downhill between flower beds the size of swimming pools. Bees as big as your fist drift lazily from bloom to bloom. Through the glass roof, the sun turns everything gold and green.\n\nHalfway down, you see her.\n\nAn allosaurus girl is lying in the grass right next to the path, sunbathing, arms folded behind her head. Even stretched out on the ground you can tell she's tall, long-legged and heavy-shouldered, the kind of build that comes from never once having to run after lunch. Her scales are a deep rust red that fades to cream along her throat and the insides of her arms, and a pair of rough little horn-ridges sit above her eyes like permanently raised eyebrows. She's wearing a faded tank top, cut-off denim shorts with grass stains on both knees, and a single shark tooth on a leather cord. Her tail, thick as a tree branch, thumps slowly against the ground. Thump. Thump.\n\nAs you pass, she opens one eye. It's amber, lazy and very, very awake.\n\n\"Hey. New girl.\" The eye looks you up and down, taking its time. \"You look... snackable.\"\n\nShe sits up, slow and deliberate, like a cat in a sunbeam. Even sitting, her head is nearly level with yours, and when she stretches you see the full length of her: {size:mara}, all lazy muscle. She pats the grass beside her. \"Come sit. I don't bite.\" A pause. \"I swallow.\"",
       "options": [
         {
           "text": "\"Lia warned me about you, Mara.\"",
@@ -1597,6 +1662,24 @@
         {
           "text": "Freeze and hope she goes back to sleep",
           "goto": "garden_caught"
+        }
+      ],
+      "extra": [
+        {
+          "if": {
+            "species": [
+              "brachiosaurus"
+            ]
+          },
+          "text": "You're used to being the tall one. You're not, here. It's a strange feeling, and from the slow way her smile widens, she knows it."
+        },
+        {
+          "if": {
+            "species": [
+              "ankylosaurus"
+            ]
+          },
+          "text": "Her eye slides to your armor plates and she wrinkles her nose. \"Crunchy. Hm. I've had worse.\""
         }
       ]
     },
@@ -1668,7 +1751,7 @@
     "observatory": {
       "title": "The observatory",
       "character": "rex",
-      "text": "The stairs to the observatory spiral up around the trunk of the ancient tree, past offices, storage rooms and a door marked SCIENCE (DO NOT KNOCK). At the top, they open onto a wide round room under a dome of glass.\n\nThe whole city spreads out below: the market, the lake, the monorail, the rooftops of the nursery, all of it shimmering in the greenhouse haze.\n\nIn the middle of the room, a tyrannosaurus woman in a crisp shirt and tie is studying the city through a brass telescope. She is enormous, and she doesn't turn around.\n\n\"{name},\" she says. \"You made it.\"",
+      "text": "The stairs to the observatory spiral up around the trunk of the ancient tree, past offices, storage rooms and a door marked SCIENCE (DO NOT KNOCK). At the top, they open onto a wide round room under a dome of glass.\n\nThe whole city spreads out below: the market, the lake, the monorail, the rooftops of the nursery, all of it shimmering in the greenhouse haze.\n\nIn the middle of the room, a tyrannosaurus woman is studying the city through a brass telescope. She doesn't turn around.\n\nYou get a long look at her back first. She is tall, {size:rex}, and broad in a way that has nothing to do with fat and everything to do with carrying things other people can't. Her shirt is crisp and white, sleeves rolled to the elbow over forearms crossed with old, pale scars. A dark tie, a heavy belt, a crew radio clipped to it. Her scales are a deep forest green, nearly black along the spine, and her short dark hair is shot through with one streak of iron gray she clearly hasn't bothered to hide. A heavy tail rests on the floor behind her, perfectly still.\n\n\"{name},\" she says. Her voice is low and unhurried, the voice of someone who has never had to raise it. \"You made it.\"\n\nThen she turns. Her face is strong-jawed and weathered, with sharp gold eyes that take you in from boots to badge in one pass and file you somewhere. She doesn't smile. But she doesn't not smile, either.",
       "options": [
         {
           "text": "\"Mara tried to eat me.\"",
@@ -1695,6 +1778,16 @@
           "text": "\"Reporting for duty, chief.\"",
           "goto": "end_preview"
         }
+      ],
+      "extra": [
+        {
+          "if": {
+            "species": [
+              "brachiosaurus"
+            ]
+          },
+          "text": "You're used to looking down at people. With Ms. Rex, you find yourself standing up straighter just to stay level, and she notices, and something at the corner of her mouth twitches."
+        }
       ]
     },
     "observatory_mara": {
@@ -1719,18 +1812,8 @@
       "text": "Ms. Rex hands you a clipboard, a radio and a map with far too many red X's on it.\n\n\"Your first real shift starts tomorrow at seven. Visitors at nine. Get some sleep, {name}. And keep the radio on. If you ever hear three short beeps, drop whatever you're doing and run to the Lodge.\"\n\n\"What do three beeps mean?\"\n\nShe turns back to the telescope. \"Let's hope you never find out.\"",
       "options": [
         {
-          "text": "Go back to Room 3 and sleep",
-          "goto": "day2_wake",
-          "effects": {
-            "next_day": "06:30",
-            "stamina": 100,
-            "remove_condition": [
-              "tired",
-              "slimy",
-              "bruised"
-            ],
-            "health": 30
-          }
+          "text": "Go back to Room 3",
+          "goto": "day1_night"
         }
       ]
     },
@@ -1854,7 +1937,7 @@
     },
     "observatory_won": {
       "append": true,
-      "text": "Ms. Rex turns from the telescope so fast her tie swings.\n\n\"You got out? On your own?\" She looks you up and down: the slime, the scratches, the grin you can't quite hide. \"On your first day?\"\n\nFor a moment, something like a smile crosses her enormous face.\n\n\"Mara's going to be sulking for a week.\" She hands you a small enamel pin shaped like a broken tooth. \"Crew tradition. For anyone who escapes on their own. Most people take months to earn it.\"",
+      "text": "Ms. Rex turns from the telescope so fast her tie swings.\n\n\"You got out? On your own?\" She looks you up and down: the slime, the scratches, the grin you can't quite hide. \"On your first day?\"\n\nFor a moment, something like a smile crosses her broad, stern face.\n\n\"Mara's going to be sulking for a week.\" She hands you a small enamel pin shaped like a broken tooth. \"Crew tradition. For anyone who escapes on their own. Most people take months to earn it.\"",
       "options": [
         {
           "text": "Pin it to your jacket",
@@ -1897,7 +1980,7 @@
     "day2_breakfast": {
       "title": "The Lodge – cafeteria",
       "character": "vera",
-      "text": "The cafeteria smells of pancakes and burnt coffee. You've barely sat down with your tray when a shadow falls over the table.\n\nA velociraptor in a sleeveless crew vest, arms crossed, scar across one eyebrow. She looks at you the way you'd look at a leaky pipe.\n\n\"So you're the rookie who ran into Mara on day one.\" Vera snorts.\n\nShe leans down. \"Listen, rookie. This job isn't about being brave. It's about not being stupid. Stay out of my way on the tour, and nobody gets eaten.\"",
+      "text": "The cafeteria smells of pancakes and burnt coffee. You've barely sat down with your tray when a shadow falls over the table.\n\nA velociraptor in a sleeveless crew vest, arms crossed. She's {size:vera}, lean and wiry, built like a coiled spring. Her feathers are slate gray, cropped short along her forearms and swept back from her head into a tight, no-nonsense ponytail. A thin pale scar cuts through her left eyebrow. The vest has too many pockets, every one of them full: tape, a multitool, cable ties, a flashlight, a pack of mint gum. The curved claw on her right foot taps the floor, tick, tick, tick, like a clock counting down your patience for her.\n\nShe looks at you the way you'd look at a leaky pipe.\n\n\"So you're the rookie who ran into Mara on day one.\" Vera snorts.",
       "options": [
         {
           "text": "\"I'll do my job. You do yours.\"",
@@ -1956,6 +2039,44 @@
             ]
           },
           "text": "\"Walked away from her, I heard. She must not have been hungry. Don't count on that twice.\""
+        },
+        {
+          "if": {
+            "shorter_than": [
+              "vera"
+            ]
+          },
+          "text": "She leans down over the table, so close you can smell the mint gum."
+        },
+        {
+          "if": {
+            "taller_than": [
+              "vera"
+            ]
+          },
+          "text": "She has to look up at you, which clearly annoys her. She solves it by putting one boot on the bench and leaning in anyway."
+        },
+        {
+          "if": {
+            "species": [
+              "triceratops",
+              "velociraptor",
+              "pteranodon",
+              "stegosaurus"
+            ]
+          },
+          "text": "She leans in until you're nose to nose, eye level, which seems to annoy her more than anything else about you."
+        },
+        {
+          "if": {
+            "species": [
+              "velociraptor"
+            ]
+          },
+          "text": "Her eyes go to your own feathers, your own claw, and narrow. \"Another raptor. Great. Just what this crew needed: competition.\""
+        },
+        {
+          "text": "\"Listen, rookie. This job isn't about being brave. It's about not being stupid. Stay out of my way on the tour, and nobody gets eaten.\""
         }
       ],
       "clock": "07:00"
@@ -1992,7 +2113,7 @@
     "day2_tour": {
       "title": "Terrarium gates – the tour",
       "character": "pip",
-      "text": "The tour bus unloads twenty-two visitors: families with cameras, a birdwatching club in matching hats, an old man with binoculars who keeps saying \"magnificent\" to nobody.\n\nVera takes the front of the group. You take the back.\n\nThe tour goes well at first. The visitors gasp at the brachiosaurus watering the treetops, laugh at the raptors arguing over the newspaper, and take a hundred photos of the monorail.\n\nThen you count heads. Twenty-one.\n\nPip is missing: a skinny young man from the birdwatching club, yellow raincoat, binoculars bouncing on his chest. You spot him at the edge of the path, already halfway down the slope toward the lake, following a duck.",
+      "text": "The tour bus unloads twenty-two visitors: families with cameras, a birdwatching club in matching hats, an old man with binoculars who keeps saying \"magnificent\" to nobody.\n\nVera takes the front of the group. You take the back.\n\nThe tour goes well at first. The visitors gasp at the brachiosaurus hanging flower baskets without a ladder, laugh at the raptors arguing over the newspaper, and take a hundred photos of the monorail.\n\nThen you count heads. Twenty-one.\n\nPip is missing: a lanky young man from the birdwatching club, {size:pip}, with a mop of sandy hair, a yellow raincoat two sizes too big, binoculars bouncing on his chest and a notebook already half full of ducks. You remember him because he asked, at the gate, whether the residents counted as birds. You spot him at the edge of the path, already halfway down the slope toward the lake, following a duck.",
       "options": [
         {
           "text": "Run after him",
@@ -2029,7 +2150,7 @@
     "day2_lake": {
       "title": "The lake",
       "character": "nell",
-      "text": "The lake is still and green, ringed with reeds. An old wooden dock juts out over the water, and at the very end of it, Pip, in his yellow raincoat, is crouching down to look at a duck.\n\nThe water under the dock moves.\n\nA long, sail-backed shape rises just beneath the surface, slow and silent. Two eyes break the water, then a snout full of very neat teeth. A spinosaurus girl, smiling up at Pip like he's a gift.\n\n\"Well, hello,\" she purrs. \"Did you come to feed the ducks? Or the Nell?\"",
+      "text": "The lake is still and green, ringed with reeds. An old wooden dock juts out over the water, and at the very end of it, Pip, in his yellow raincoat, is crouching down to look at a duck.\n\nThe water under the dock moves.\n\nA long, ridged shape rises just beneath the surface, slow and silent: a sail, first, cutting the water like a fin, striped orange and teal like a sunset seen through glass. Then two eyes. Then a long, narrow snout full of very neat teeth.\n\nA spinosaurus girl stands up in the shallows, water streaming off her shoulders. She's {size:nell}, sleek and long-limbed, with sea-green scales that glitter wet, webbed fingers, and a tangle of dark hair braided with reed stems and one tiny snail shell. She's wearing an old-fashioned striped swimsuit and an expression of absolute delight. When she smiles up at Pip, it goes all the way back.\n\n\"Well, hello,\" she purrs. \"Did you come to feed the ducks? Or the Nell?\"",
       "options": [
         {
           "text": "Dive for Pip and pull him back",
@@ -2806,7 +2927,7 @@
     "lab": {
       "title": "Research center",
       "character": "ilsa",
-      "text": "The research center smells of disinfectant and burnt toast. Every surface is covered in beakers, charts, and jars of things you don't want to look at too closely.\n\nIn the middle of it all, an oviraptor girl with pink feathers and enormous round glasses is talking to a potted fern.\n\n\"—and if the fern REFUSES to photosynthesize under observation, that's a result too, Gerald.\" She spins around. \"Oh! A visitor! No, a crew member. No: the crew member!\" Her eyes go huge behind the glasses. \"{name}! Subject fourteen! I mean, hello! I'm Dr. Ilsa! Can I take your blood pressure?\"",
+      "text": "The research center smells of disinfectant and burnt toast. Every surface is covered in beakers, charts, and jars of things you don't want to look at too closely.\n\nIn the middle of it all, an oviraptor girl is talking to a potted fern.\n\nShe's small and quick, {size:ilsa}, but her crest adds a good hand's width: a tall, bright crest of pink and coral feathers that fans up when she's excited, which seems to be always. Three pencils are stuck in it. Her round glasses are so big they make her eyes look like two dinner plates. Her lab coat is spotless at the collar and a disaster everywhere else, sleeves rolled up, pockets bulging with a stopwatch, a tape measure and what might be a sandwich. Little feathered hands flutter while she talks, never quite still.\n\n\"—and if the fern REFUSES to photosynthesize under observation, that's a result too, Gerald.\" She spins around. \"Oh! A visitor! No, a crew member. No: the crew member!\" Her eyes go huge behind the glasses. \"{name}! Subject fourteen! I mean, hello! I'm Dr. Ilsa! Can I take your blood pressure?\"",
       "options": [
         {
           "text": "Put the notebook on her desk",
@@ -2827,7 +2948,20 @@
           }
         }
       ],
-      "clock": "14:00"
+      "clock": "14:00",
+      "extra": [
+        {
+          "if": {
+            "taller_than": [
+              "ilsa"
+            ]
+          },
+          "text": "She whips out the tape measure, looks up at you, and goes up on her tiptoes. It doesn't help. \"Oh, you're TALL. Wonderful. Tall subjects are so much easier to swallow-test. I mean study. Study.\""
+        },
+        {
+          "text": "\"A {species}!\" She circles you, delighted, scribbling. \"I've never had one of those. Measured one. Met one. Met!\""
+        }
+      ]
     },
     "lab_tour": {
       "append": true,
@@ -2891,7 +3025,7 @@
     "lab_won": {
       "title": "Research center",
       "character": "ilsa",
-      "text": "You burst out in a spray of feathers and land on a lab bench, sending beakers flying.\n\nDr. Ilsa is on the floor, glasses crooked, panting and absolutely delighted.\n\n\"INCREDIBLE. Escape time: under ten minutes! Against an untrained predator, granted, but still!\" She scrambles for a pen. \"Can I— can I write that down? Please?\"\n\nThe door opens. Ms. Rex fills the entire doorway.\n\n\"Doctor. My office. Now.\"",
+      "text": "You burst out in a spray of feathers and land on a lab bench, sending beakers flying.\n\nDr. Ilsa is on the floor, glasses crooked, panting and absolutely delighted.\n\n\"INCREDIBLE. Escape time: under ten minutes! Against an untrained predator, granted, but still!\" She scrambles for a pen. \"Can I— can I write that down? Please?\"\n\nThe door opens. Ms. Rex ducks under the doorframe, out of habit more than need, and straightens up.\n\n\"Doctor. My office. Now.\"",
       "options": [
         {
           "text": "Wipe off and follow them",
@@ -2911,7 +3045,7 @@
     "lab_lost": {
       "title": "Research center – observation room",
       "character": "ilsa",
-      "text": "You wake up on a padded table, covered in little sticky sensors. Dr. Ilsa is sitting next to you, wringing her hands. She looks guilty, which is a first.\n\n\"I'm sorry. I'm so sorry. I got carried away. I always get carried away.\" She peels a sensor off your arm. \"The data is wonderful, though. If that helps. It doesn't help. I'll stop talking.\"\n\nThe door opens. Ms. Rex fills the entire doorway.\n\n\"Doctor. My office. Now.\"",
+      "text": "You wake up on a padded table, covered in little sticky sensors. Dr. Ilsa is sitting next to you, wringing her hands. She looks guilty, which is a first.\n\n\"I'm sorry. I'm so sorry. I got carried away. I always get carried away.\" She peels a sensor off your arm. \"The data is wonderful, though. If that helps. It doesn't help. I'll stop talking.\"\n\nThe door opens. Ms. Rex ducks under the doorframe, out of habit more than need, and straightens up.\n\n\"Doctor. My office. Now.\"",
       "options": [
         {
           "text": "Peel off the rest of the sensors and follow",
@@ -3019,7 +3153,7 @@
     "lia_stars": {
       "title": "The observatory roof",
       "character": "lia",
-      "text": "The observatory roof is a flat platform above the glass dome, reached by a ladder that Lia climbs in two flaps.\n\nShe's brought a blanket, a thermos of hot chocolate and, after some visible hesitation, only one extra cushion.\n\nThe city glows below. Above, through the glass, the sky is full of stars, and then the first meteor streaks across it, and Lia grabs your arm and squeals.\n\n\"Did you see that? Did you SEE it?\"\n\nFor an hour you lie on the blanket, counting meteors. Lia talks about home, about flying, about the first time she got eaten (\"a brachiosaurus, it took her twenty minutes to notice\"). Then she goes quiet.",
+      "text": "The observatory roof is a flat platform above the glass dome, reached by a ladder that Lia climbs in two flaps.\n\nShe's brought a blanket, a thermos of hot chocolate and, after some visible hesitation, only one extra cushion.\n\nThe city glows below. Above, through the glass, the sky is full of stars, and then the first meteor streaks across it, and Lia grabs your arm and squeals.\n\n\"Did you see that? Did you SEE it?\"\n\nFor an hour you lie on the blanket, counting meteors. Lia talks about home, about flying, about the first time she got eaten (\"a hadrosaur who swallowed me mid-sentence and then finished the sentence\"). Then she goes quiet.",
       "options": [
         {
           "text": "\"Lia? You okay?\"",
@@ -3270,13 +3404,45 @@
             ]
           },
           "text": "Somewhere out in the garden, very faintly, someone big is humming."
+        },
+        {
+          "if": {
+            "flags": [
+              "why_money"
+            ]
+          },
+          "text": "You think about why you came. The money still matters. But you notice you haven't checked the sums in two days."
+        },
+        {
+          "if": {
+            "flags": [
+              "why_fresh"
+            ]
+          },
+          "text": "Three days, and already people here know your name, your face, how you take your coffee. The fresh start is filling up. You don't mind as much as you thought you would."
+        },
+        {
+          "if": {
+            "flags": [
+              "why_curious"
+            ]
+          },
+          "text": "Your notebook is full. You started a second one this afternoon."
+        },
+        {
+          "if": {
+            "flags": [
+              "why_protect"
+            ]
+          },
+          "text": "You count the visitors you've kept out of trouble so far. It's not many. It's more than zero."
         }
       ],
       "clock": "23:30"
     },
     "d4_alarm": {
       "title": "The Lodge – before dawn",
-      "text": "You stumble downstairs in your pajamas. The whole crew is already in the briefing room, half of them still in slippers. Ms. Rex stands at the map table, wide awake and terrifying.\n\n\"Big Bertha is sleepwalking,\" she says.\n\nNobody laughs. Anna goes pale.\n\n\"For the new hire: Bertha is the oldest resident in Terrarium. She is roughly the size of this building. Once a year she takes a sedative and sleeps for a month. Tonight she got up, walked through the east wall of the greenhouse, and started eating.\" A pause. \"Trees, mostly. Mostly.\"\n\nShe slams three folders onto the table.\n\n\"Three teams. Lake: Vera, take the intern. Market: Lia, keep people calm. Research Center: someone goes with Dr. Ilsa and finds out what was in that sedative.\" Her eyes land on you. \"{name}. Pick one. Quickly.\"",
+      "text": "You stumble downstairs in your pajamas. The whole crew is already in the briefing room, half of them still in slippers. Ms. Rex stands at the map table, wide awake and terrifying.\n\n\"Big Bertha is sleepwalking,\" she says.\n\nNobody laughs. Anna goes pale.\n\n\"For the new hire: Bertha is the oldest resident in Terrarium. She is also the tallest woman in this city by a good head, and when she's hungry, she's thorough. Once a year she takes a sedative and sleeps for a month. Tonight she got up, walked straight through the east door of the greenhouse, and started eating.\" A pause. \"The orchard, mostly. Mostly.\"\n\nShe slams three folders onto the table.\n\n\"Three teams. Lake: Vera, take the intern. Market: Lia, keep people calm. Research Center: someone goes with Dr. Ilsa and finds out what was in that sedative.\" Her eyes land on you. \"{name}. Pick one. Quickly.\"",
       "character": "rex",
       "options": [
         {
@@ -3305,7 +3471,7 @@
     },
     "d4_lake_start": {
       "title": "The lake – dawn",
-      "text": "Fog sits on the lake like a lid. Vera walks ahead, flashlight up, not talking to you on principle.\n\nBehind you trails Tess, the summer intern: a velociraptor with a clipboard, a fresh uniform and the attitude of someone who has never once been told no.\n\n\"So you're the new hire,\" Tess says. \"The one who keeps getting swallowed. Everyone's talking about it. It's kind of sad, honestly.\"\n\n\"Tess,\" Vera says, without turning around.\n\n\"What? I'm being supportive.\"\n\nGiant footprints run along the shore and vanish into the reeds. The reeds are moving. There is no wind.",
+      "text": "Fog sits on the lake like a lid. Vera walks ahead, flashlight up, not talking to you on principle.\n\nBehind you trails Tess, the summer intern: a velociraptor, {size:tess}, with glossy chestnut feathers brushed until they shine and a high, bouncing ponytail tied with a crew-issue ribbon she has somehow made look expensive. Her uniform still has the folding creases in it. Her clipboard has a cover with stickers. She's chewing mint gum with her mouth slightly open, and she has the bright, untroubled face of someone who has never once been told no.\n\n\"So you're the new hire,\" Tess says. \"The one who keeps getting swallowed. Everyone's talking about it. It's kind of sad, honestly.\"\n\n\"Tess,\" Vera says, without turning around.\n\n\"What? I'm being supportive.\"\n\nBig, deep footprints run along the shore and vanish into the reeds. The reeds are moving. There is no wind.",
       "character": "vera",
       "options": [
         {
@@ -3326,11 +3492,29 @@
           "goto": "d4_lake_tess"
         }
       ],
-      "clock": "05:15"
+      "clock": "05:15",
+      "extra": [
+        {
+          "if": {
+            "species": [
+              "velociraptor"
+            ]
+          },
+          "text": "\"You're kind of short for a crew member, aren't you?\" Tess adds, which is rich, coming from her, since you're eye to eye."
+        },
+        {
+          "if": {
+            "taller_than": [
+              "tess"
+            ]
+          },
+          "text": "She has to look up at you to sneer, and she manages it anyway. Practice, probably."
+        }
+      ]
     },
     "d4_lake_ambush": {
       "title": "The reeds",
-      "text": "You push the reeds apart.\n\nTwo yellow eyes look back at you from the water, very close.\n\n\"Crew,\" says a low voice. \"Out here alone. Before breakfast.\"\n\nRook rises out of the lake: a baryonyx, long-snouted and dripping, with the patience of something that catches fish for a living. You've heard the others mention her. Always quietly. Always looking at the water.\n\nShe doesn't lunge. She simply opens her jaws, and the current does the rest.\n\nIt's cold, then it's warm, then it's very dark.",
+      "text": "You push the reeds apart.\n\nTwo yellow eyes look back at you from the water, very close.\n\n\"Crew,\" says a low voice. \"Out here alone. Before breakfast.\"\n\nRook rises out of the lake slowly, like she has all the time in the world. She's a baryonyx, {size:rook}, long and lean, with a narrow crocodile snout and olive scales banded darker, like river weed. On each thumb she has one great hooked claw, and she rests them both on the dock planks, patient as a fisherwoman. Her hair is cropped short and dripping; there are old net-scars across her shoulders and a silver ring through one earhole. You've heard the others mention her. Always quietly. Always looking at the water.\n\nShe doesn't lunge. She simply opens those long jaws, and the current does the rest.\n\nIt's cold, then it's warm, then it's very dark.",
       "character": "rook",
       "struggle": {
         "enemy": "rook",
@@ -3422,11 +3606,11 @@
     },
     "d4_tess_eaten": {
       "title": "The pier",
-      "text": "Tess gives up with a long, muffled groan. Your belly is round and heavy and grumbling, and you feel, honestly, pretty great.\n\nThen you hear a second voice.\n\n\"Excuse me? EXCUSE me? It's crowded enough in here!\"\n\nTess, from inside you: \"Oh. Right. Forgot about her.\"\n\n\"Forgot about WHO?\" you say.\n\nIt turns out Tess ate somebody on her way to the briefing. Somebody small, loud and covered in stolen jewelry: a compy named Kiki, who has now been swallowed twice before sunrise and is VERY upset about it.\n\nVera laughs. Out loud. You didn't know she could.\n\n\"Two for one,\" she says. \"Not bad, new hire.\"",
-      "character": "kiki",
+      "text": "Tess gives up with a long, muffled groan. Your belly is round and heavy and grumbling, and you feel, honestly, pretty great.\n\nVera laughs. Out loud. You didn't know she could. She's a few steps ahead, shining her flashlight on the reeds, still shaking her head.\n\nThen, from inside you, very faintly: a crackle. Tess's radio.\n\n\"T. Report.\" A woman's voice. Cool, precise, every consonant ironed flat. \"Is the new hire out of the way?\"\n\nTess, very fast, very muffled: \"Wrongnumbersorry,\" and a click, and the radio goes dead.\n\nYou stand very still on the cold pier. Vera didn't hear it. The voice isn't anyone you know. But you're going to remember it.",
+      "character": "tess",
       "options": [
         {
-          "text": "Let them both out on the pier",
+          "text": "Let her out on the pier",
           "goto": "d4_tess_release",
           "effects": {
             "relationship": {
@@ -3435,7 +3619,7 @@
           }
         },
         {
-          "text": "Keep them until the job's done",
+          "text": "Keep her until the job's done",
           "goto": "d4_lake_end",
           "effects": {
             "set_flag": "ate_tess",
@@ -3447,19 +3631,19 @@
         }
       ],
       "effects": {
-        "set_flag": "met_kiki"
+        "set_flag": "heard_voice_t"
       }
     },
     "d4_tess_release": {
       "title": "The pier",
-      "text": "You let them out onto the planks. Tess lies there like a wet towel. Kiki shakes herself off, counts her stolen rings, and pauses.\n\n\"Since you were nice about it,\" she says. \"I saw someone at the Research Center last night. Lab coat. Feathers. Swapping bottles around. Big bottle. Bertha-sized.\"\n\nThen she's gone, scampering into the fog.",
-      "character": "kiki",
+      "text": "You let her out onto the planks. Tess lies there like a wet towel, glaring up at the fog.\n\n\"Who was on the radio?\" you ask.\n\n\"Nobody.\" Too fast. She sits up, wipes her face with her sleeve and checks the radio is switched off, twice. \"My mom. She worries.\" She gets up, straightens her ruined uniform, and stalks off after Vera without looking back.\n\nHer mom does not sound like that.",
+      "character": "tess",
       "options": [
         {
           "text": "Head into the city",
           "goto": "d4_lake_end",
           "effects": {
-            "set_flag": "kiki_tip"
+            "set_flag": "suspect_tess"
           }
         }
       ]
@@ -3581,14 +3765,23 @@
     },
     "d4_market_gwen": {
       "title": "Gwen's Greens",
-      "text": "The vegetable stall at the end of the row is still standing. Behind the counter sits Gwen, a big, cheerful triceratops in a flowery apron, who has sold lettuce in this market for thirty years.\n\n\"Oh, you poor thing,\" she says. \"Out here all alone in this mess? Come here, sweetie, sit down.\"\n\nYou sit down. She gives you a cup of tea. It's very good tea.\n\n\"You know,\" Gwen says, \"everyone thinks we herbivores don't eat people. Thirty years of salad, dear. Thirty. Years.\"\n\nYou put down the tea.\n\n\"Cheat day,\" Gwen says apologetically, and her jaws come down.",
+      "text": "The vegetable stall at the end of the row is still standing. Behind the counter sits Gwen, who has sold lettuce in this market for thirty years.\n\nShe's a triceratops, {size:gwen}, and built like a sturdy old barn: broad shoulders, forearms like hams from hauling crates, and a wide bony frill that someone, possibly a grandchild, has painted all over with little white daisies. Her brow horns are blunt and polished with age. She wears a flowery apron over a hand-knit sweater, reading glasses pushed up onto her frill, and the kind of smile that comes with a free extra carrot.\n\n\"Oh, you poor thing,\" she says. \"Out here all alone in this mess? Come here, sweetie, sit down.\"\n\nYou sit down. She gives you a cup of tea. It's very good tea.\n\n\"You know,\" Gwen says, \"everyone thinks we herbivores don't eat people. Thirty years of salad, dear. Thirty. Years.\"\n\nYou put down the tea.\n\n\"Cheat day,\" Gwen says apologetically, and her jaws come down.",
       "character": "gwen",
       "struggle": {
         "enemy": "gwen",
         "win": "d4_gwen_spat",
         "lose": "d4_gwen_lose"
       },
-      "extra": []
+      "extra": [
+        {
+          "if": {
+            "species": [
+              "triceratops"
+            ]
+          },
+          "text": "Just before they do, she pauses and pats your frill fondly. \"Oh, and a triceratops, too. Nice to keep it in the family.\""
+        }
+      ]
     },
     "d4_gwen_spat": {
       "title": "Gwen's Greens",
@@ -3623,7 +3816,7 @@
     },
     "d4_market_kiki": {
       "title": "The market",
-      "text": "A small blur zips between the stalls: a compy, half your height, wearing at least nine stolen necklaces and carrying a bag that clinks.\n\nShe skids to a stop right in front of you. Grins.\n\n\"Hi! I'm Kiki! I wasn't here!\" She tries to go around you. You step in the way. \"Okay, rude.\"\n\nShe's tiny. She's fast. And something about the way she's clutching that bag makes you think she knows more than she's saying.",
+      "text": "A small blur zips between the stalls: a compy, {size:kiki}, quick and wiry, with big, bright, magpie eyes, green-and-yellow speckled scales and a spiky little crest of feathers that won't lie flat. She's wearing a jacket with far too many pockets, at least nine stolen necklaces and a pair of sunglasses on top of her head with the price tag still on, and carrying a bag that clinks.\n\nShe skids to a stop right in front of you. Grins.\n\n\"Hi! I'm Kiki! I wasn't here!\" She tries to go around you. You step in the way. \"Okay, rude.\"\n\nShe's small. She's fast. And something about the way she's clutching that bag makes you think she knows more than she's saying.",
       "character": "kiki",
       "options": [
         {
@@ -3640,6 +3833,15 @@
           }
         },
         {
+          "text": "Snatch the bag and hold it up out of her reach",
+          "goto": "d4_kiki_high",
+          "if": {
+            "taller_than": [
+              "kiki"
+            ]
+          }
+        },
+        {
           "text": "Let her go",
           "goto": "d4_market_end"
         }
@@ -3647,7 +3849,7 @@
     },
     "d4_kiki_devour": {
       "title": "The market",
-      "text": "Kiki is small enough that it barely takes any effort. One gulp and she's gone, necklaces jingling all the way down.\n\nLia stares at you. \"Did you just... okay. Okay! Sure! Crime prevention!\"\n\nInside you, Kiki immediately starts negotiating with her fists.",
+      "text": "Kiki is small, she's mid-sentence, and you are very hungry. It takes two determined gulps and a moment of real concentration, and then she's gone, necklaces jingling all the way down.\n\nLia stares at you. \"Did you just... okay. Okay! Sure! Crime prevention!\"\n\nInside you, Kiki immediately starts negotiating with her fists.",
       "character": "lia",
       "devour": {
         "prey": "kiki",
@@ -3657,7 +3859,7 @@
     },
     "d4_kiki_eaten": {
       "title": "The market",
-      "text": "Kiki gives up. You can hear her sulking.\n\nThen, from inside your belly: Beep. Beep. Beep.\n\nLia's eyes go wide. \"Is that... a crew radio? In your stomach?\"\n\nIt is. Kiki stole Ms. Rex's spare radio. And the bag. You let her out long enough to look inside: one huge bottle labelled BERTHA – SEDATIVE. Except the label is peeling, and under it is another label in neat handwriting: BERTHA – STIMULANT. TRIAL 2.\n\n\"Found it in the Research Center trash,\" Kiki says, sticky and grumpy. \"Finders keepers.\"\n\nSomeone swapped them. Someone with very neat handwriting.",
+      "text": "Kiki gives up. You can hear her sulking.\n\nThen, from inside your belly: Beep. Beep. Beep.\n\nLia's eyes go wide. \"Is that... a crew radio? In your stomach?\"\n\nIt is. Kiki stole Ms. Rex's spare radio. And the bag. You let her out long enough to look inside: one big bottle labelled BERTHA – SEDATIVE. Except the label is peeling, and under it is another label in neat handwriting: BERTHA – STIMULANT. TRIAL 2.\n\n\"Found it in the Research Center trash,\" Kiki says, sticky and grumpy. \"Finders keepers.\"\n\nSomeone swapped them. Someone with very neat handwriting.",
       "character": "kiki",
       "options": [
         {
@@ -3688,7 +3890,7 @@
     },
     "d4_kiki_caught": {
       "title": "The market",
-      "text": "You snatch the bag right out of her claws. Kiki gasps like you've personally betrayed her.\n\nInside: rings, a radio and one big medicine bottle labelled BERTHA – SEDATIVE. Under the label, another one: BERTHA – STIMULANT. TRIAL 2.\n\n\"Research Center trash,\" Kiki admits, and runs before you can ask more.",
+      "text": "The bag is yours. Kiki gasps like you've personally betrayed her.\n\nInside: rings, a radio and one big medicine bottle labelled BERTHA – SEDATIVE. Under the label, another one: BERTHA – STIMULANT. TRIAL 2.\n\n\"Research Center trash,\" Kiki admits, and runs before you can ask more.",
       "character": "kiki",
       "options": [
         {
@@ -3764,7 +3966,7 @@
     },
     "d4_lab_desk": {
       "title": "The back room",
-      "text": "The logs are on a desk right next to a huge nest of blankets. In the nest, snoring like a lawnmower, is Theresa: tall, shaggy and armed with claws as long as your arm.\n\nYou tiptoe. You reach. You get the logs.\n\nThen you sneeze.\n\nTheresa's eyes open, half-lidded and unfocused. She sees you. She does not see a crew member. She sees a snack that woke her up.\n\n\"Mmf,\" she says, and scoops you up like a blanket.",
+      "text": "The logs are on a desk right next to a deep nest of blankets. In the nest, snoring like a lawnmower, is Theresa. Even curled up, you can tell she's tall, {size:theresa} when she stands, long-necked and rangy. She's a therizinosaurus, covered all over in soft, shaggy, oatmeal-colored down that makes her look like a very large rug that learned to snore. She's wearing striped flannel pajamas with the sleeves pushed up, and from each hand curve three long, gently hooked claws, each the length of a kitchen knife, which she is using to hold her pillow like a teddy bear.\n\nYou tiptoe. You reach. You get the logs.\n\nThen you sneeze.\n\nTheresa's eyes open, half-lidded and unfocused. She sees you. She does not see a crew member. She sees a snack that woke her up.\n\n\"Mmf,\" she says, and scoops you up like a blanket.",
       "character": "theresa",
       "options": [
         {
@@ -3778,7 +3980,7 @@
     },
     "d4_lab_inside": {
       "title": "Inside Theresa",
-      "text": "Down you go, into the warm, slow, snoring dark.\n\nAnd you land on someone.\n\n\"OW. Hey!\" says a voice. \"Personal space!\"\n\nYou know that voice.",
+      "text": "Down you go, into the warm, slow, snoring dark.\n\nAnd it's already taken. For one squashed, elbow-in-the-ribs second you're face to face with someone else in there. Then Theresa grumbles \"too full,\" coughs, and the other someone goes shooting back up and out, landing on the blankets with a yelp. There's only room for one, and Theresa has made her choice.\n\nFrom outside, muffled through Theresa's middle: \"OW. Hey! I was here first!\"\n\nYou know that voice.",
       "options": [
         {
           "text": "\"Lia?!\"",
@@ -3822,11 +4024,11 @@
     },
     "d4_in_lia": {
       "title": "Inside Theresa",
-      "text": "\"Hi,\" Lia says sheepishly. \"So. Ms. Rex sent me to grab the sedative logs before I go to the market. Theresa woke up. Funny story.\"\n\nShe finds your hand in the dark.\n\n\"Honestly? Best date we've had.\"",
+      "text": "\"Hi,\" Lia says sheepishly, from outside. \"So. Ms. Rex sent me to grab the sedative logs before I go to the market. Theresa woke up. Funny story. Then she traded me in for you, which, rude.\"\n\nA hand presses against Theresa's side from outside, right where your hand is. Through the warm wall between you, you can feel her fingers spread.\n\n\"Honestly? Best date we've had.\"",
       "character": "lia",
       "options": [
         {
-          "text": "Push together",
+          "text": "Push from inside while they push from outside",
           "goto": "d4_lab_fight"
         }
       ],
@@ -3838,11 +4040,11 @@
     },
     "d4_in_vera": {
       "title": "Inside Theresa",
-      "text": "\"Don't,\" Vera says. \"Don't say anything. I came for the logs before the lake run. She was faster than she looks.\"\n\nYou don't. You just start laughing, and after a while she does too, and it's very cramped and very warm and she doesn't let go of your arm.",
+      "text": "\"Don't,\" Vera says, from outside. \"Don't say anything. I came for the logs before the lake run. She was faster than she looks. And then she spat me out for you, so apparently I'm not even good enough to be eaten.\"\n\nYou don't. You just start laughing, and after a while she does too, and you can feel her knuckles rap twice on Theresa's side, right next to your head. Like a knock on a door. I'm here.",
       "character": "vera",
       "options": [
         {
-          "text": "Push together",
+          "text": "Push from inside while they push from outside",
           "goto": "d4_lab_fight"
         }
       ],
@@ -3854,11 +4056,11 @@
     },
     "d4_in_mara": {
       "title": "Inside Theresa",
-      "text": "\"Oh, good, it's you,\" Mara purrs, completely relaxed. \"I heard the alarm and figured the lab was the safest place to nap. Then the lab took a nap on me. Very poetic.\"\n\nShe pulls you close. \"No rush, really.\"",
+      "text": "\"Oh, good, it's you,\" Mara purrs, from outside, completely relaxed. \"I heard the alarm and figured the lab was the safest place to nap. Then the lab took a nap on me. Very poetic. Then she evicted me for you. Less poetic.\"\n\nSomething leans against Theresa's side from outside: Mara, by the weight of it, settling in like this is a picnic. \"No rush, really. I'll push when you're ready.\"",
       "character": "mara",
       "options": [
         {
-          "text": "Push together",
+          "text": "Push from inside while they push from outside",
           "goto": "d4_lab_fight"
         }
       ],
@@ -3870,11 +4072,11 @@
     },
     "d4_in_anna": {
       "title": "Inside Theresa",
-      "text": "\"Hi,\" says Anna, small and embarrassed. \"I ran over right after the briefing to check on Theresa's vitals. She checked on mine.\"\n\nShe holds up a clipboard you can't see. \"Her vitals are great, by the way.\"",
+      "text": "\"Hi,\" says Anna, from outside, small and embarrassed, picking blanket fluff out of her cardigan. \"I ran over right after the briefing to check on Theresa's vitals. She checked on mine.\"\n\nYou hear her clipboard tap against Theresa's side. \"Her vitals are great, by the way.\"",
       "character": "anna",
       "options": [
         {
-          "text": "Push together",
+          "text": "Push from inside while they push from outside",
           "goto": "d4_lab_fight"
         }
       ],
@@ -3886,7 +4088,7 @@
     },
     "d4_lab_fight": {
       "title": "Inside Theresa",
-      "text": "Two of you, shoulder to shoulder, in the dark. On three.\n\nOne. Two...",
+      "text": "You in the dark, them on the outside, one warm, snoring wall between you. On three.\n\nOne. Two...",
       "character": "theresa",
       "struggle": {
         "enemy": "theresa",
@@ -3896,7 +4098,7 @@
     },
     "d4_lab_out": {
       "title": "Research Center",
-      "text": "Theresa sits up, coughs you both out onto the blankets, says \"rude\" very clearly, and goes back to sleep.\n\nDr. Ilsa is standing in the doorway taking notes. She doesn't even look sorry.\n\n\"Excellent,\" she says. \"Twin-occupant escape. That's a first.\"\n\nYou're sticky. You're tired. And you're looking at the scientist who has already fed you to things on purpose once this week.",
+      "text": "Theresa sits up, coughs you out onto the blankets, right at your partner's feet,, says \"rude\" very clearly, and goes back to sleep.\n\nDr. Ilsa is standing in the doorway taking notes. She doesn't even look sorry.\n\n\"Excellent,\" she says. \"Inside-outside cooperative extraction. That's a first.\"\n\nYou're sticky. You're tired. And you're looking at the scientist who has already fed you to things on purpose once this week.",
       "character": "ilsa",
       "options": [
         {
@@ -3911,7 +4113,7 @@
     },
     "d4_lab_out_lose": {
       "title": "Research Center",
-      "text": "Theresa doesn't let go. You both doze off in the warm dark, which is nicer than it should be.\n\nIt's Dr. Ilsa who gets you out, with a feather duster and a lot of patience, tickling Theresa's nose until she sneezes.\n\n\"You're welcome,\" Ilsa says. \"I'll be adding that to my paper.\"",
+      "text": "Theresa doesn't let go. Outside, the pushing turns into patting, and the patting turns into someone sitting down against her side to wait. You doze off in the warm dark, which is nicer than it should be.\n\nIt's Dr. Ilsa who gets you out, with a feather duster and a lot of patience, tickling Theresa's nose until she sneezes.\n\n\"You're welcome,\" Ilsa says. \"I'll be adding that to my paper.\"",
       "character": "ilsa",
       "options": [
         {
@@ -3978,11 +4180,11 @@
     },
     "d4_bertha": {
       "title": "The central plaza – sunrise",
-      "text": "Big Bertha is standing in the middle of the plaza.\n\n\"Standing\" is the wrong word. She's swaying, fast asleep, eyes closed, her neck rising up and up into the fog like a tower. Every so often she bends down, grabs a tree, and swallows it whole. Her belly is huge, and from somewhere inside it comes a faint, distant chorus of people complaining.\n\nThe whole crew is here. Ms. Rex looks at you. \"Ideas, new hire?\"",
+      "text": "Big Bertha is standing in the middle of the plaza, fast asleep.\n\nYou've heard about her all week, and somehow you still pictured something else. She's a brachiosaurus, and she is the tallest woman you have ever seen: {size:bertha}, and then some, with a long, graceful neck that lets her look over market stalls the way other people look over fences. She's soft and broad-hipped, wrapped in a faded flannel nightgown that stops at her shins, and she's wearing exactly one fluffy slipper. Her skin is a dusty sage green, freckled darker across the shoulders, and her long gray-streaked hair is tied up in a sleeping cap that has slid over one ear.\n\nHer eyes are closed. She sways like a tree in a breeze, sighs, reaches into the fruit stall beside her and eats a pineapple, leaves and all. Then a melon. Her middle is round and full, and from somewhere inside it comes a faint, muffled voice saying, \"Hello? Excuse me? Hello?\"\n\n\"Tourist,\" Anna whispers. \"Sun hat. She's been in there since the orchard. Bertha keeps one at a time, thank goodness.\"\n\nThe whole crew is here. Ms. Rex looks at you. \"Ideas, new hire?\"",
       "character": "bertha",
       "options": [
         {
-          "text": "Climb her neck and wake her up",
+          "text": "Climb onto the fountain and shake her awake",
           "check": {
             "stat": "agility",
             "target": 6,
@@ -4054,7 +4256,7 @@
     },
     "d4_bertha_bottle": {
       "title": "The central plaza",
-      "text": "Ms. Rex reads both labels. Her face does something complicated.\n\n\"Stimulant,\" she says. \"Not sedative. Someone wanted her awake and hungry.\" She hands the bottle to Anna. \"Find me the antidote. Fast.\"\n\nAnna runs. You, meanwhile, still have a building-sized dinosaur to deal with.",
+      "text": "Ms. Rex reads both labels. Her face does something complicated.\n\n\"Stimulant,\" she says. \"Not sedative. Someone wanted her awake and hungry.\" She hands the bottle to Anna. \"Find me the antidote. Fast.\"\n\nAnna runs. You, meanwhile, still have a sleepwalking, very hungry brachiosaurus to deal with.",
       "character": "rex",
       "options": [
         {
@@ -4062,7 +4264,7 @@
           "goto": "d4_bertha_lullaby"
         },
         {
-          "text": "Climb her neck",
+          "text": "Climb onto the fountain and shake her awake",
           "check": {
             "stat": "agility",
             "target": 5,
@@ -4079,7 +4281,7 @@
     },
     "d4_bertha_lullaby": {
       "title": "The central plaza",
-      "text": "You start humming. It feels ridiculous. Then Lia joins in, and the triceratops twins, and even Vera, very quietly, looking at the ground.\n\nBertha stops swaying. Her huge head comes down, slowly, slowly, until one enormous eye opens right in front of you.\n\nShe smiles. And then, sleepily, affectionately, she licks you up like a sweet.",
+      "text": "You start humming. It feels ridiculous. Then Lia joins in, and the triceratops twins, and even Vera, very quietly, looking at the ground.\n\nBertha stops swaying. That long neck curves down, slowly, slowly, until her sleeping face is level with yours, close enough that you can smell pineapple on her breath. One heavy-lidded eye opens. It's a soft, muddy brown, and it's very, very fond of you.\n\n\"Mm,\" she says. \"Sweet.\"\n\nShe folds you into a hug that smells of flannel and fruit. And then, sleepily, affectionately, she swallows you like one.",
       "character": "bertha",
       "options": [
         {
@@ -4090,7 +4292,7 @@
     },
     "d4_bertha_gulp": {
       "title": "Inside Big Bertha",
-      "text": "It's a long way down. Long enough to wonder about things. Long enough to wave at a startled hadrosaur going past in the other direction.\n\nYou land in a warm, enormous, cathedral-sized dark full of tree branches, three residents playing cards, and a confused tourist in a sun hat, who waves.\n\n\"Is this part of the tour?\" she asks.\n\nTime to get everyone out.",
+      "text": "It's a long way down that neck. Long enough to wonder about things. Long enough to notice that Bertha hums while she swallows.\n\nYou land in warm, close, rocking dark, and for one squashed second you're not alone: there's a sun hat in your face and a very polite tourist underneath it. \"Oh! Hello! Is this part of the tour?\"\n\nThen Bertha hiccups, gently, in her sleep. The tourist goes up and out like a cork, and you hear a faraway splash as she lands in the fountain. Bertha keeps one at a time. Tonight, that one is you.\n\nIt's just you now, and her heartbeat, slow as a grandfather clock. Time to get out.",
       "character": "bertha",
       "struggle": {
         "enemy": "bertha",
@@ -4100,7 +4302,7 @@
     },
     "d4_bertha_lose": {
       "title": "Inside Big Bertha",
-      "text": "You're too tired. You sit down on a log next to the card players. They deal you in.\n\nAn hour later Anna arrives with a bucket of antidote, Bertha wakes up with a jolt, and everyone comes back up at once in one long, undignified rush.",
+      "text": "You're too tired. The warmth and the slow rocking and that grandfather-clock heartbeat win, and you curl up in the dark and let them.\n\nAn hour later Anna arrives with a bucket of antidote. Bertha wakes up with a jolt, says \"oh, goodness,\" and you come back up in one long, undignified rush, straight into the fountain next to the tourist.",
       "options": [
         {
           "text": "Breathe fresh air",
@@ -4113,7 +4315,7 @@
     },
     "d4_bertha_wake": {
       "title": "The central plaza",
-      "text": "Bertha wakes up.\n\nShe blinks. She looks around at the broken trees, the trampled market, the hole in the greenhouse wall. Then she looks down at her belly, which is still complaining in several voices.\n\n\"Oh no,\" she says, in a voice like a cello. \"Not again. I'm so sorry. Hold on.\"\n\nOne very polite hiccup later, the plaza is full of slightly sticky residents: the hadrosaur, the card players, two gardeners and a confused tourist in a sun hat, who asks if this happens often.\n\nMs. Rex puts a hand on your shoulder. Just for a second.\n\n\"Good work,\" she says. Then, lower: \"Somebody did this on purpose. Somebody with a crew key.\"\n\nShe looks at the crew, one by one.",
+      "text": "Bertha wakes up.\n\nShe blinks. She looks around at the trampled orchard, the stripped fruit stalls, the broken east door of the greenhouse letting in the cold dawn air. Then at the plaza, where a little crowd of damp, rumpled residents is sitting on the fountain steps: two gardeners, a hadrosaur in a bathrobe, the dripping tourist in the sun hat. One by one through the night, she'd picked them up, kept them for a while, and set them down again somewhere else, like a sleepwalker rearranging furniture.\n\n\"Oh no,\" she says, in a voice like a cello. She covers her mouth with both hands. \"Not again. I'm so sorry. I'm so sorry, everyone.\"\n\nThe tourist asks if this happens often.\n\nMs. Rex puts a hand on your shoulder. Just for a second.\n\n\"Good work,\" she says. Then, lower: \"Somebody did this on purpose. Somebody with a crew key.\"\n\nShe looks at the crew, one by one.",
       "character": "rex",
       "options": [
         {
@@ -4129,11 +4331,19 @@
       "extra": [
         {
           "if": {
+            "visited": [
+              "d4_bertha_gulp"
+            ]
+          },
+          "text": "You're sitting on the cobbles beside the fountain, sticky from head to toe, still catching your breath from climbing out. Bertha keeps glancing at you, mortified, and patting her middle like she's apologizing to it too."
+        },
+        {
+          "if": {
             "flags": [
               "ate_tess"
             ]
           },
-          "text": "Your own belly gurgles, loudly. Right. You let Tess and Kiki out onto the cobbles too. Tess lies face-down and announces she is quitting. Nobody believes her. Kiki has already stolen the tourist's sun hat."
+          "text": "Your own belly gurgles, loudly. Right. You let Tess out onto the cobbles too. She lies face-down and announces she is quitting. Nobody believes her."
         }
       ],
       "clock": "07:30"
@@ -4166,6 +4376,38 @@
             ]
           },
           "text": "Next to the envelope there's something else: a single long, wet baryonyx scale. Rook doesn't forget."
+        },
+        {
+          "if": {
+            "flags": [
+              "why_protect"
+            ]
+          },
+          "text": "You lie there with the note in your hand for a long time. Someone in this building wants you to stop. You came here to keep people safe. That's not going to happen if you stop."
+        },
+        {
+          "if": {
+            "flags": [
+              "why_money"
+            ]
+          },
+          "text": "You lie there with the note in your hand. A few days ago you'd have thought: it's not worth it, not for any amount of pay. Now you fold it up, put it in your pocket and realize you're not thinking about the pay at all."
+        },
+        {
+          "if": {
+            "flags": [
+              "why_curious"
+            ]
+          },
+          "text": "A mystery. A real one. You know you should be scared, and you are, a little. Mostly, you're already wondering about that bad S."
+        },
+        {
+          "if": {
+            "flags": [
+              "why_fresh"
+            ]
+          },
+          "text": "So much for nobody knowing you. Somebody here knows you well enough to slip a note under your door. Funny: it makes you want to stay more, not less."
         }
       ]
     },
@@ -4278,7 +4520,7 @@
     },
     "d5_breakfast": {
       "title": "The Lodge – cafeteria",
-      "text": "The cafeteria is unusually quiet. Nobody is arm-wrestling. Nobody's crest is honking. The stegosaurus cook is ladling oatmeal in perfect, careful portions.\n\nThe reason is standing by the door.\n\nShe's a troodon: slim, sharp-featured, with huge amber eyes that don't seem to blink. Gray suit. Gray tie. A clipboard held against her chest like a shield. She's watching the room the way a hawk watches a field.\n\n\"Good morning,\" she says, and every spoon in the room stops. \"I'm Ms. Quill, Terrarium Holdings, Department of Efficiency. I'll be evaluating this crew over the next three days. At the end of that period, I'll recommend to the board whether Maintenance continues as it is... or is replaced by automated containment.\"\n\nBehind her, carrying her briefcase, stands Tess.",
+      "text": "The cafeteria is unusually quiet. Nobody is arm-wrestling. Nobody's crest is honking. The stegosaurus cook is ladling oatmeal in perfect, careful portions.\n\nThe reason is standing by the door.\n\nShe's a troodon: {size:quill}, slim and sharp-featured, with smooth dove-gray feathers lying so flat and neat they look ironed. Huge amber eyes that don't seem to blink. Gray suit, gray tie, gray shoes polished to a mirror, and not a single crease anywhere. A clipboard held against her chest like a shield, a silver pen clipped to it at a perfect right angle. She smells faintly of paper and cold mint. She's watching the room the way a hawk watches a field.\n\n\"Good morning,\" she says, and every spoon in the room stops. \"I'm Ms. Quill, Terrarium Holdings, Department of Efficiency. I'll be evaluating this crew over the next three days. At the end of that period, I'll recommend to the board whether Maintenance continues as it is... or is replaced by automated containment.\"\n\nBehind her, carrying her briefcase, stands Tess.",
       "character": "quill",
       "options": [
         {
@@ -4342,6 +4584,14 @@
             ]
           },
           "text": "Tess won't look at you. When Ms. Quill isn't watching, she rubs her stomach like she still remembers the inside of yours."
+        },
+        {
+          "if": {
+            "flags": [
+              "heard_voice_t"
+            ]
+          },
+          "text": "And her voice. Cool, precise, every consonant ironed flat. You've heard it before: on a radio, crackling inside your stomach, asking whether the new hire was out of the way."
         }
       ]
     },
@@ -4786,6 +5036,15 @@
           }
         },
         {
+          "text": "Spread your wings and fly out to the cable box",
+          "goto": "d5_mono_fly",
+          "if": {
+            "species": [
+              "pteranodon"
+            ]
+          }
+        },
+        {
           "text": "Hold the toolbox steady and let Lia fly",
           "goto": "d5_mono_lia",
           "effects": {
@@ -4809,7 +5068,7 @@
     },
     "d5_mono_fall": {
       "title": "The monorail – a long way down",
-      "text": "You make it halfway along the track. Then the wind gusts, your boot slips on an oily bolt, and suddenly there is no track under you at all.\n\nYou fall. Leaves rush past. Lia screams your name.\n\nYou don't hit the ground. You land on something warm, wet and enormous, and it closes around you like a sleeping bag.\n\n\"Mm?\" says a voice like a cello, from all around you.\n\nBig Bertha, wide awake now and grazing on the treetops below the track, has caught you in her mouth. She holds you there very carefully, the way you'd hold a moth, and then, very carefully, sets you back on the catwalk.\n\n\"You dropped,\" she says kindly. \"Again. Hello again.\"",
+      "text": "You make it halfway along the track. Then the wind gusts, your boot slips on an oily bolt, and suddenly there is no track under you at all.\n\nYou fall. Leaves rush past. Lia screams your name. Branches whip at you, slow you, snap, and then the last one tips you out of the canopy and into empty air.\n\nYou don't hit the ground. You land in a pair of long, startled arms.\n\n\"Oh!\" says a voice like a cello.\n\nBig Bertha, wide awake now and picking plums under the track, has caught you the way you'd catch a dropped apple. Up close, with her eyes open, she looks nothing like last night: neat gray bun, reading glasses, a cardigan with plums in every pocket. She holds you against her chest very carefully, checks you over for bruises, and sets you down on the bottom rung of the maintenance ladder.\n\n\"You dropped,\" she says kindly. \"Hello again. I owed you one.\"\n\nIt's a long climb back up the ladder on shaking legs. This time you let Lia do the flying, and you hold on to the rail with both hands while she opens the cable box.",
       "character": "bertha",
       "options": [
         {
@@ -4818,7 +5077,7 @@
           "effects": {
             "health": -5,
             "add_condition": [
-              "slimy"
+              "bruised"
             ],
             "relationship": {
               "bertha": 2
@@ -5956,7 +6215,7 @@
     },
     "d5_date_mara": {
       "title": "The garden – night",
-      "text": "Mara has made a nest. There's no other word for it: a huge, soft hollow in the grass under the old fig tree, lined with blankets she has definitely stolen from the Lodge.\n\n\"Sit,\" she says. \"Relax. You've had a day. I can smell it on you.\"\n\nYou sit. She curls around you, all warm scales and slow breathing, her tail wrapped over your legs.\n\n\"You know,\" she says, half asleep, \"if anyone tries anything tomorrow, I'll eat them. The suit. The intern. Whoever.\" She yawns. \"Just say the word.\"\n\n\"No eating anyone, Mara.\"\n\n\"Mm.\" A pause. \"Can I at least eat them a LITTLE?\"",
+      "text": "Mara has made a nest. There's no other word for it: a wide, soft hollow in the grass under the old fig tree, lined with blankets she has definitely stolen from the Lodge.\n\n\"Sit,\" she says. \"Relax. You've had a day. I can smell it on you.\"\n\nYou sit. She curls around you, all warm scales and slow breathing, her tail wrapped over your legs.\n\n\"You know,\" she says, half asleep, \"if anyone tries anything tomorrow, I'll eat them. The suit. The intern. Whoever.\" She yawns. \"Just say the word.\"\n\n\"No eating anyone, Mara.\"\n\n\"Mm.\" A pause. \"Can I at least eat them a LITTLE?\"",
       "character": "mara",
       "options": [
         {
@@ -6141,6 +6400,9 @@
             ]
           },
           "text": "You don't know what's coming. Something, you're sure. The whole Lodge feels like the air before a storm."
+        },
+        {
+          "text": "You think about the bus, and the fogged window, and the person in the reflection who said yes to this job. She'd barely recognize you now."
         }
       ]
     },
@@ -6263,7 +6525,7 @@
               "nell_fond"
             ]
           },
-          "text": "She spots you and waves a huge, webbed hand. \"My favorite crew girl! You came!\""
+          "text": "She spots you and waves a big, webbed hand. \"My favorite crew girl! You came!\""
         }
       ]
     },
@@ -7060,7 +7322,7 @@
     },
     "d6_plaza": {
       "title": "The plaza – chaos",
-      "text": "The plaza is pandemonium. Residents lumber toward the crowds, eyes glazed with bell-hunger. Visitors scatter. The crew is everywhere at once: Anna herding a tour group into the Lodge, the triceratops twins holding back a hungry ankylosaurus by the tail.\n\nOn the bandstand, Dot the parasaurolophus is having the worst day of her life.\n\n\"I'm SORRY,\" she wails, and swallows a visitor. \"I can't HELP it!\" She swallows another. \"It's the BELL!\" Her crest honks in distress. There are four people inside her already, and she's eyeing a fifth.\n\nYou run up the bandstand steps and plant yourself in front of the last visitor.\n\nDot looks at you with huge, apologetic, hungry eyes. \"Oh no,\" she says. \"Oh, not crew. Not you. Oh no, oh no...\" Gulp.",
+      "text": "The plaza is pandemonium. Residents lumber toward the crowds, eyes glazed with bell-hunger. Visitors scatter. The crew is everywhere at once: Anna herding a tour group into the Lodge, the triceratops twins holding back a hungry ankylosaurus by the tail.\n\nOn the bandstand, Dot the parasaurolophus is having the worst day of her life.\n\nYou've seen her rehearsing all week: lilac scales, a long, hollow crest sweeping back from her head like a brass horn, a sequined stage dress, and the soft, round face of someone who apologizes to furniture. She stands {size:dot}, and right now every inch of her is trembling.\n\n\"I'm SORRY,\" she wails. Her middle is round and wriggling, and from inside it comes a muffled voice and, somehow, a parrot squawking. \"I can't HELP it! It's the BELL!\" Her crest honks in distress. She's eyeing a sunburned tourist at the foot of the steps like he's dessert.\n\nYou run up the bandstand steps and plant yourself between them.\n\nDot looks at you with wide, apologetic, hungry eyes. \"Oh no,\" she says. \"Oh, not crew. Not you. Oh no, oh no...\" She hiccups, and the man with the parrot comes back up and out in a heap on the boards, to make room. Gulp.",
       "character": "dot",
       "struggle": {
         "enemy": "dot",
@@ -7078,7 +7340,7 @@
     },
     "d6_dot_out": {
       "title": "The bandstand",
-      "text": "You fight your way up, and as you go, you drag the others with you: a tourist in a sun hat, two retirees, and a very calm man with a parrot on his shoulder. Dot coughs, hiccups and finally deposits all five of you on the bandstand in a pile.\n\nShe sits down hard, crest drooping. \"I'm so sorry. I'm so, so sorry. I'm a vegetarian. Mostly. I'm a SINGER.\"\n\nThe parrot man shakes your hand. \"Thank you,\" he says gravely. The parrot says something rude.\n\nBy now the bell has stopped. The worst of the hunger is passing. Residents blink and look embarrassed. The crew is pulling visitors out of residents all over the plaza.\n\nAnd in the middle of it all, Ms. Quill stands under her umbrella, writing and writing.",
+      "text": "You fight your way up and out, and Dot finally coughs you onto the bandstand right next to the man with the parrot, who is still sitting where he landed, combing his beard with his fingers.\n\nDot sits down hard, crest drooping. \"I'm so sorry. I'm so, so sorry. I'm a vegetarian. Mostly. I'm a SINGER.\"\n\nThe parrot man shakes your hand. \"Thank you,\" he says gravely. \"She was about to have the tourist too.\" The parrot says something rude.\n\nBy now the bell has stopped. The worst of the hunger is passing. Residents blink and look embarrassed. The crew is pulling visitors out of residents all over the plaza.\n\nAnd in the middle of it all, Ms. Quill stands under her umbrella, writing and writing.",
       "character": "dot",
       "options": [
         {
@@ -7095,7 +7357,7 @@
     },
     "d6_dot_lose": {
       "title": "The bandstand",
-      "text": "You run out of strength in a crowded, warm, very apologetic dark, squashed between a tourist and a parrot.\n\nEventually the bell-hunger fades. Dot sits down on the bandstand, sobbing, and lets all five of you out at once in one long, embarrassing heave.\n\n\"I'm SO sorry,\" she says, over and over. The parrot says something rude.",
+      "text": "You run out of strength in a warm, crowded-feeling, very apologetic dark, with Dot's heartbeat racing all around you and her voice going \"sorry, sorry, sorry\" like a skipping record.\n\nEventually the bell-hunger fades. Dot sits down on the bandstand, sobbing, and lets you out in one long, embarrassing heave, right at the feet of the parrot man.\n\n\"I'm SO sorry,\" she says, over and over. The parrot says something rude.",
       "character": "dot",
       "options": [
         {
@@ -7251,7 +7513,7 @@
     },
     "d6_mara_talk": {
       "title": null,
-      "text": "You sit down right next to her. You put your hand on her shaking arm and you talk: about the pancakes on Fridays, about the bees, about the fireflies at dusk. Anything. Everything.\n\nSlowly, slowly, the shaking stops. Down below, the bell goes quiet. The picnic family never even noticed.\n\nMara lets out a long, shuddering breath and leans her huge head against your shoulder.\n\n\"Thanks,\" she says. \"That was the hardest thing I've ever done.\"",
+      "text": "You sit down right next to her. You put your hand on her shaking arm and you talk: about the pancakes on Fridays, about the bees, about the fireflies at dusk. Anything. Everything.\n\nSlowly, slowly, the shaking stops. Down below, the bell goes quiet. The picnic family never even noticed.\n\nMara lets out a long, shuddering breath and leans her head against your shoulder.\n\n\"Thanks,\" she says. \"That was the hardest thing I've ever done.\"",
       "options": [
         {
           "text": "Stay with her for a while",
@@ -7739,7 +8001,7 @@
     },
     "d6_quill_eaten": {
       "title": "The Lodge – corridor",
-      "text": "Ms. Quill gives up. Inside you, you hear her straighten her jacket, with dignity, in the dark.\n\n\"This,\" she says, \"is highly irregular.\"\n\nYou walk her, belly and all, straight to Ms. Rex's office, and knock. Ms. Rex opens the door in pajamas with little rockets on them, looks at you, looks at your belly, and hears a muffled voice say, \"I demand to speak to your supervisor.\"\n\n\"I AM her supervisor,\" says Ms. Rex. And then she smiles: a slow, enormous tyrannosaurus smile. \"Keep her there until nine, would you?\"",
+      "text": "Ms. Quill gives up. Inside you, you hear her straighten her jacket, with dignity, in the dark.\n\n\"This,\" she says, \"is highly irregular.\"\n\nYou walk her, belly and all, straight to Ms. Rex's office, and knock. Ms. Rex opens the door in pajamas with little rockets on them, looks at you, looks at your belly, and hears a muffled voice say, \"I demand to speak to your supervisor.\"\n\n\"I AM her supervisor,\" says Ms. Rex. And then she smiles: a slow, wide tyrannosaurus smile. \"Keep her there until nine, would you?\"",
       "character": "rex",
       "options": [
         {
@@ -7776,7 +8038,7 @@
     },
     "d6_mara_window": {
       "title": "The Lodge – corridor",
-      "text": "\"MARA!\"\n\nMs. Quill laughs. \"The resident? At midnight? She's half a kilometer away, in a garden, asl—\"\n\nThe window at the end of the corridor explodes inward in a shower of glass and fig leaves.\n\nMara lands in a crouch between you and Ms. Quill, all teeth and fury and a blanket still caught on one horn. She looks at you. \"Is this the word?\"\n\n\"This is the word.\"\n\nMs. Quill has time to say \"Now, let's discuss this like—\" and then she's gone, one enormous, satisfied gulp.\n\nMara pats her belly. \"I'll hold on to her till morning,\" she says. \"Promise I won't digest her. Much.\"",
+      "text": "\"MARA!\"\n\nMs. Quill laughs. \"The resident? At midnight? She's half a kilometer away, in a garden, asl—\"\n\nThe window at the end of the corridor explodes inward in a shower of glass and fig leaves.\n\nMara lands in a crouch between you and Ms. Quill, all teeth and fury and a blanket still caught on one horn. She looks at you. \"Is this the word?\"\n\n\"This is the word.\"\n\nMs. Quill has time to say \"Now, let's discuss this like—\" and then she's gone, one long, satisfied gulp.\n\nMara pats her belly. \"I'll hold on to her till morning,\" she says. \"Promise I won't digest her. Much.\"",
       "character": "mara",
       "options": [
         {
@@ -8228,7 +8490,7 @@
     },
     "d7_w_dot": {
       "title": "The observatory – witness",
-      "text": "Dot clears her throat, crest quivering, and then, without warning, she sings.\n\nIt's a short song. About a bell, and a bandstand, and a crew girl who climbed out of a frightened singer's stomach and pulled four strangers up with her. Her voice fills the whole dome.\n\nWhen she finishes, the board chair is dabbing at his eyes with a handkerchief.",
+      "text": "Dot clears her throat, crest quivering, and then, without warning, she sings.\n\nIt's a short song. About a bell, and a bandstand, and a crew girl who climbed out of a frightened singer's stomach so a stranger with a parrot wouldn't have to. Her voice fills the whole dome.\n\nWhen she finishes, the board chair is dabbing at his eyes with a handkerchief.",
       "character": "dot",
       "options": [
         {
@@ -8315,7 +8577,7 @@
     },
     "d7_quill_exposed_lose": {
       "title": "The observatory",
-      "text": "The dark closes in. Far away, you hear shouting, a crash, and a roar that shakes the glass dome.\n\nMs. Rex. Ms. Rex, who has been eaten thirty-one times in the line of duty and never once lost her temper, has lost her temper.\n\nWhen you tumble out onto the carpet, Ms. Quill is pinned flat under one enormous tyrannosaurus foot, and the board is staring at the screen in absolute horror.\n\n\"Ms. Quill,\" says the chair, very slowly. \"Did you just attempt to digest a member of staff? On a board call?\"",
+      "text": "The dark closes in. Far away, you hear shouting, a crash, and a roar that shakes the glass dome.\n\nMs. Rex. Ms. Rex, who has been eaten thirty-one times in the line of duty and never once lost her temper, has lost her temper.\n\nWhen you tumble out onto the carpet, Ms. Quill is pinned flat to the carpet under one heavy tyrannosaurus boot, and the board is staring at the screen in absolute horror.\n\n\"Ms. Quill,\" says the chair, very slowly. \"Did you just attempt to digest a member of staff? On a board call?\"",
       "character": "rex",
       "options": [
         {
@@ -8414,7 +8676,7 @@
     },
     "d7_bertha_end": {
       "title": "The monorail platform",
-      "text": "Something very large moves on the other side of the platform. Something with a neck like a crane and a voice like a cello.\n\n\"Oh,\" says Big Bertha, peering over the edge of the platform at Ms. Quill. \"Is this the lady who gave me the bad medicine?\"\n\nMs. Quill backs away. \"Now, let's not—\"\n\n\"I had a terrible week,\" Bertha says, and gently, sorrowfully, swallows her.\n\nShe takes her to the gates herself, an hour later, and deposits her on the first bus back to headquarters, very damp and very quiet.",
+      "text": "Someone tall moves on the other side of the platform. Someone with a long, graceful neck and a voice like a cello.\n\n\"Oh,\" says Big Bertha, leaning down over the railing until she's eye to eye with Ms. Quill. \"Is this the lady who gave me the bad medicine?\"\n\nMs. Quill backs away. \"Now, let's not—\"\n\n\"I had a terrible week,\" Bertha says, and gently, sorrowfully, swallows her.\n\nShe takes her to the gates herself, an hour later, and deposits her on the first bus back to headquarters, very damp and very quiet.",
       "character": "bertha",
       "options": [
         {
@@ -8644,7 +8906,41 @@
       "title": "One week in Terrarium",
       "text": "Your first week at Terrarium is over.\n\nYou came with a badge, a map and no idea what you'd signed up for. You leave it with a crew, a city full of residents who know your name, and a stomach-shaped punching bag in the gym with your initials carved into it.\n\nSomewhere out in the dark, something big is roaring. Somewhere, a sign is pointing the wrong way. Somewhere, a resident is lying in the grass, pretending to sunbathe.\n\nTomorrow's another shift.\n\nEnd of Week One. To be continued...",
       "options": [],
-      "clock": "23:30"
+      "clock": "23:30",
+      "extra": [
+        {
+          "if": {
+            "flags": [
+              "why_money"
+            ]
+          },
+          "text": "You came for the money. You check your bank balance, out of habit, and then you close it without looking, and go to find Lia and the others instead."
+        },
+        {
+          "if": {
+            "flags": [
+              "why_fresh"
+            ]
+          },
+          "text": "You came to start over somewhere nobody knew you. Now a whole city knows you: your name, your face, which stomachs you've climbed out of. It turns out that's even better."
+        },
+        {
+          "if": {
+            "flags": [
+              "why_curious"
+            ]
+          },
+          "text": "You came because it was the most interesting place in the world. You were right. You've filled five notebooks. You're going to need more."
+        },
+        {
+          "if": {
+            "flags": [
+              "why_protect"
+            ]
+          },
+          "text": "You came to keep people safe. This week, you did. Not all of them, not every time, not gracefully. But you did."
+        }
+      ]
     },
     "d5_mara_tease": {
       "title": "The Lodge – cafeteria, by the window",
@@ -8687,7 +8983,7 @@
     },
     "d5_nell_visit": {
       "title": "The lake – afternoon",
-      "text": "Nell is floating in the middle of the lake on her back, belly up to the sun, eyes closed. When she hears you on the pier, she rolls over and paddles closer until only her eyes and the top of her snout show above the water.\n\n\"Crew girl!\" she gurgles. \"Did you come to visit? Nobody visits. They come to the lake for the ducks.\"\n\nShe rests her chin on the end of the pier and looks up at you with enormous, hopeful eyes.\n\n\"You know what's lonely? Being the biggest thing in a lake. The fish are scared of you. The ducks just use you as a boat. Everyone on the shore points and says, 'Don't stand on the dock.'\" A long, bubbly sigh. \"Want to come for a float? Just a float. A little one. I'll keep you warm and tell you about fish and let you out before dinner. Promise on the lake.\"",
+      "text": "Nell is floating in the middle of the lake on her back, belly up to the sun, eyes closed. When she hears you on the pier, she rolls over and paddles closer until only her eyes and the top of her snout show above the water.\n\n\"Crew girl!\" she gurgles. \"Did you come to visit? Nobody visits. They come to the lake for the ducks.\"\n\nShe rests her chin on the end of the pier and looks up at you with big, hopeful eyes.\n\n\"You know what's lonely? Being the tallest thing in a lake. The fish are scared of you. The ducks just use you as a boat. Everyone on the shore points and says, 'Don't stand on the dock.'\" A long, bubbly sigh. \"Want to come for a float? Just a float. A little one. I'll keep you warm and tell you about fish and let you out before dinner. Promise on the lake.\"",
       "character": "nell",
       "options": [
         {
@@ -8943,6 +9239,401 @@
         {
           "text": "\"That's all, members of the board.\"",
           "goto": "d7_verdict_mixed"
+        }
+      ]
+    },
+    "bus": {
+      "title": "The company bus",
+      "text": "The company bus rattles along a road lined with ferns, the windows fogged with warm, wet air. You're the only passenger. The driver, a sleepy hadrosaur in a cap, has been humming the same three notes for an hour.\n\nYour acceptance letter sits in your lap, folded and unfolded so many times it's gone soft at the creases. Maintenance Crew. Starting today.\n\nIn the fogged window, your reflection looks back at you.",
+      "options": [
+        {
+          "text": "Think about why you said yes",
+          "goto": "bus_why"
+        }
+      ],
+      "extra": [
+        {
+          "if": {
+            "species": [
+              "triceratops"
+            ]
+          },
+          "text": "A triceratops: three short, blunt horns, one on your nose and one over each eye, and a broad bony frill fanning out behind your head that has never once fit through a car door gracefully. Sturdy shoulders, sturdy legs, the build of someone who gets asked to help move furniture. You're {height}, and you've got the frill pressed flat against the headrest because there's nowhere else for it to go."
+        },
+        {
+          "if": {
+            "species": [
+              "velociraptor"
+            ]
+          },
+          "text": "A velociraptor: lean, quick, all nerves and feathers. A short russet crest you've stopped trying to tame, feathered forearms, and that curved claw on each foot, tapping, tapping against the bus floor, because sitting still has never been your talent. You're {height}, light enough to curl up on the seat with your knees under your chin, which is what you've been doing for the last hour."
+        },
+        {
+          "if": {
+            "species": [
+              "brachiosaurus"
+            ]
+          },
+          "text": "A brachiosaurus: long neck, long legs, long everything. You're {height} and then some, and you've spent the whole trip folded up like a deck chair, knees against the seat in front, ducking every time the bus goes over a bump so you don't crack your head on the luggage rack. Long, gentle face. Soft, patient eyes. People tell you that you look calm. You are mostly just trying not to hit things."
+        },
+        {
+          "if": {
+            "species": [
+              "ankylosaurus"
+            ]
+          },
+          "text": "An ankylosaurus: low, wide and solid. A shell of rounded armor plates runs over your shoulders and down your back, which is why you're sitting sideways on the seat, and the club at the end of your tail is resting in your lap like a cat. You're {height}, and you've stopped apologizing for it. Nothing has ever knocked you over. Lots of things have tried."
+        },
+        {
+          "if": {
+            "species": [
+              "pteranodon"
+            ]
+          },
+          "text": "A pteranodon: narrow, hollow-boned, wings folded around you like a cloak because there's nowhere to put them on a bus. A long swept-back crest that keeps bumping the window every time you turn your head. You're {height}, light as a bundle of sticks, and you've been eyeing the emergency roof hatch for the whole trip with real longing."
+        },
+        {
+          "if": {
+            "species": [
+              "stegosaurus"
+            ]
+          },
+          "text": "A stegosaurus: a double row of tall, diamond-shaped plates down your back, which is why you're sitting a little sideways, and a tail with four polite spikes at the end that you've wrapped in a scarf so you don't puncture the upholstery. Broad and steady, {height}, with a small, thoughtful face that people keep underestimating. You're used to that. It's useful."
+        }
+      ]
+    },
+    "bus_why": {
+      "title": "The company bus",
+      "text": "Why did you say yes?\n\nThe letter didn't explain much. \"Maintenance.\" \"Visitor relations.\" \"Occasional consumption risk, fully covered by the staff insurance plan.\" Everyone you told thought you were joking. Some of them thought you were mad.",
+      "options": [
+        {
+          "text": "For the money. Honestly.",
+          "goto": "bus_reason",
+          "effects": {
+            "set_flag": [
+              "why_money"
+            ]
+          }
+        },
+        {
+          "text": "To start over somewhere nobody knows you",
+          "goto": "bus_reason",
+          "effects": {
+            "set_flag": [
+              "why_fresh"
+            ]
+          }
+        },
+        {
+          "text": "Because a city of dinosaurs under glass is the most interesting place in the world",
+          "goto": "bus_reason",
+          "effects": {
+            "set_flag": [
+              "why_curious"
+            ]
+          }
+        },
+        {
+          "text": "Because somebody should keep people safe there",
+          "goto": "bus_reason",
+          "effects": {
+            "set_flag": [
+              "why_protect"
+            ]
+          }
+        }
+      ],
+      "append": true
+    },
+    "bus_reason": {
+      "title": "The company bus",
+      "text": "You lean your forehead against the cool, fogged glass and think about it.",
+      "options": [
+        {
+          "text": "Get off the bus",
+          "goto": "arrival"
+        }
+      ],
+      "append": true,
+      "extra": [
+        {
+          "if": {
+            "flags": [
+              "why_money"
+            ]
+          },
+          "text": "The money, you tell yourself. The pay is ridiculous. Three months of this and you can pay off everything, and nobody needs to know how close it got. Easy. You just have to not get eaten too often."
+        },
+        {
+          "if": {
+            "flags": [
+              "why_fresh"
+            ]
+          },
+          "text": "Somewhere nobody knows you. No old stories, no old names, no one looking at you like they already know how you'll turn out. Just a badge with your name on it, and whatever you decide to be next."
+        },
+        {
+          "if": {
+            "flags": [
+              "why_curious"
+            ]
+          },
+          "text": "Because it's the most interesting place in the world, that's why. You've read everything about it. You've read the brochure eleven times. A whole city under glass, and you get to live in it."
+        },
+        {
+          "if": {
+            "flags": [
+              "why_protect"
+            ]
+          },
+          "text": "Because people come here on holiday and don't come home for a while, and somebody has to be the one standing between them and a hungry resident. Why not you?"
+        },
+        {
+          "text": "The bus slows. Through the fog on the window, something vast and shining rises out of the trees: a greenhouse, acres of glass, curving up into the mist.\n\nThe driver stops humming. \"Terrarium,\" she says. \"End of the line, sweetheart. Good luck.\""
+        }
+      ]
+    },
+    "room_unpack": {
+      "title": "Room 3",
+      "text": "You drop your bag on the empty bed and start unpacking while Lia chatters at you from the other side of the room.\n\nIt doesn't take long. A few changes of clothes. A toothbrush. The acceptance letter, which you prop up against the lamp. A photo from home, which you look at for a second longer than you mean to, and then put face down in the drawer.",
+      "character": "lia",
+      "options": [
+        {
+          "text": "\"Any advice for the first day?\"",
+          "goto": "room_advice"
+        },
+        {
+          "text": "\"Want to grab lunch before I see the chief?\"",
+          "goto": "cafeteria",
+          "effects": {
+            "time": 15
+          }
+        },
+        {
+          "text": "Head to the observatory through the garden",
+          "goto": "garden",
+          "effects": {
+            "time": 20,
+            "stamina": -10
+          }
+        }
+      ],
+      "append": true,
+      "extra": [
+        {
+          "if": {
+            "species": [
+              "brachiosaurus"
+            ]
+          },
+          "text": "You lie down on the bed to test it. Your feet hang off the end by a good handspan. Lia looks over. \"Oh no. Oh, we'll get you a crate for those.\""
+        },
+        {
+          "if": {
+            "species": [
+              "ankylosaurus"
+            ]
+          },
+          "text": "You try lying down on the bed and your armor plates crunch straight through the straw to the boards. Lia winces. \"I'll find you a thicker mattress. Or six.\""
+        },
+        {
+          "if": {
+            "species": [
+              "stegosaurus"
+            ]
+          },
+          "text": "You test the bed on your side, because your plates won't let you do it any other way. One of them catches the curtain and tugs it half off its rod. Lia, from her bed: \"Honestly, an improvement.\""
+        },
+        {
+          "if": {
+            "species": [
+              "pteranodon"
+            ]
+          },
+          "text": "You check the window latch, then the curtain rod. It'll take your weight. Lia catches you looking and beams. \"RIGHT? Best rod in the Lodge.\""
+        },
+        {
+          "if": {
+            "species": [
+              "triceratops"
+            ]
+          },
+          "text": "Your frill knocks the lamp over the first time you bend down. Lia catches it without looking up from her magazine. \"Happens to every triceratops in this room. You're the third.\""
+        },
+        {
+          "if": {
+            "species": [
+              "velociraptor"
+            ]
+          },
+          "text": "You can't sit still long enough to fold anything, so you just stuff it all in the drawer and kick it shut. Lia nods approvingly. \"Raptor unpacking. Classic.\""
+        },
+        {
+          "if": {
+            "flags": [
+              "why_money"
+            ]
+          },
+          "text": "Lia peeks at the letter. \"Ooh. What made you take it? Honestly, everybody's got a reason. Mine was the flying.\" You tell her about the money. She doesn't judge. \"Ha. Everyone says it's for the money. Then they stay for the pancakes.\""
+        },
+        {
+          "if": {
+            "flags": [
+              "why_fresh"
+            ]
+          },
+          "text": "\"So what brings you here?\" Lia asks. You shrug and say you needed a change. She looks at the face-down photo, then back at you, and decides not to ask. \"Well. Change is what we do best. Every day, something completely different eats you.\""
+        },
+        {
+          "if": {
+            "flags": [
+              "why_curious"
+            ]
+          },
+          "text": "\"So, why Terrarium?\" Lia asks, and you talk for ten straight minutes about the glass, the climate system, the residents, the history. When you finally stop, she's grinning. \"Oh, you're going to LOVE Dr. Ilsa. Or she's going to love you. Hard to say which is worse.\""
+        },
+        {
+          "if": {
+            "flags": [
+              "why_protect"
+            ]
+          },
+          "text": "\"Why'd you sign up?\" Lia asks. You tell her: somebody should keep the visitors safe. She goes quiet, then nods. \"Yeah. That's a good reason. That's Ms. Rex's reason, you know. Don't tell her I told you.\""
+        }
+      ]
+    },
+    "d4_kiki_high": {
+      "title": "Market",
+      "text": "You hook the bag out of her claws and hold it up over your head.\n\nKiki jumps for it. Misses. Jumps again. Glares up at you, which, from {size:kiki}, is quite a long way up.\n\n\"That's CHEATING,\" she says. \"Height is CHEATING.\"",
+      "character": "kiki",
+      "options": [
+        {
+          "text": "Look inside",
+          "goto": "d4_kiki_caught"
+        }
+      ]
+    },
+    "d5_mono_fly": {
+      "title": "Monorail",
+      "text": "You step off the catwalk and let the wind take you.\n\nFor one terrible second you drop. Then your wings snap open, the warm greenhouse air catches under them, and you're up, gliding out over the canopy with the whole city spread beneath you like a quilt. You haven't flown properly since you got here. You'd forgotten how much you missed it.\n\nLia whoops and swoops in alongside you, wingtip to wingtip. \"SHOW-OFF! I love it!\"\n\nDown at the bottom of the ladder, Ms. Quill's pen stops moving, just for a second.",
+      "character": "lia",
+      "options": [
+        {
+          "text": "Land on the cable box",
+          "goto": "d5_mono_cut",
+          "effects": {
+            "relationship": {
+              "lia": 2
+            },
+            "time": 5
+          }
+        }
+      ]
+    },
+    "day1_night": {
+      "title": "Room 3",
+      "text": "Late that night you lie in the dark of Room 3, listening to the sprinklers tick on far above the glass and Lia snoring softly from the curtain rod.\n\nYour first day in Terrarium. You replay it, piece by piece, like a film.",
+      "options": [
+        {
+          "text": "Sleep",
+          "goto": "day2_wake",
+          "effects": {
+            "next_day": "06:30",
+            "stamina": 100,
+            "remove_condition": [
+              "tired",
+              "slimy",
+              "bruised"
+            ],
+            "health": 30
+          }
+        }
+      ],
+      "clock": "22:30",
+      "extra": [
+        {
+          "if": {
+            "visited": [
+              "trip"
+            ]
+          },
+          "text": "You walked into the Lodge with a skinned knee on your very first morning. Not your proudest entrance."
+        },
+        {
+          "if": {
+            "flags": [
+              "beat_mara"
+            ]
+          },
+          "text": "You keep thinking about the garden. About that slow, heavy heartbeat all around you, and how you clawed your way back out of it. Your hands still remember the push."
+        },
+        {
+          "if": {
+            "visited": [
+              "infirmary"
+            ],
+            "no_flags": [
+              "beat_mara"
+            ]
+          },
+          "text": "You keep thinking about the garden. About the dark, and the warmth, and waking up in the infirmary. It should scare you more than it does."
+        },
+        {
+          "if": {
+            "visited": [
+              "garden_escape"
+            ]
+          },
+          "text": "You keep thinking about Mara's lazy amber eye, watching you walk away. She let you go. You're not sure why that bothers you."
+        },
+        {
+          "if": {
+            "flags": [
+              "why_money"
+            ]
+          },
+          "text": "The money. You did the sums again on the back of the map: three months and you're clear. One day down. You can do this."
+        },
+        {
+          "if": {
+            "flags": [
+              "why_fresh"
+            ]
+          },
+          "text": "Nobody here knows you. Nobody here knows anything about you except your name and your badge. You lie there turning that over and over, and it feels like a window opening."
+        },
+        {
+          "if": {
+            "flags": [
+              "why_curious"
+            ]
+          },
+          "text": "A city under glass, full of residents with names and jobs and opinions. You can't stop smiling at the ceiling. You've already filled four pages of your notebook."
+        },
+        {
+          "if": {
+            "flags": [
+              "why_protect"
+            ]
+          },
+          "text": "You think about the visitors at the gate this morning, a whole bus of them, laughing, pointing, with no idea. Somebody has to keep an eye on them. Tomorrow, it's you."
+        },
+        {
+          "if": {
+            "species": [
+              "brachiosaurus"
+            ]
+          },
+          "text": "Your feet hang off the end of the bed. You fall asleep anyway."
+        },
+        {
+          "if": {
+            "species": [
+              "ankylosaurus",
+              "stegosaurus"
+            ]
+          },
+          "text": "It takes you a long time to find a way to lie on your plates that doesn't crunch. When you do, you're asleep in seconds."
         }
       ]
     }
@@ -9426,7 +10117,7 @@
  * SCRIPT LOADING AND VALIDATION
  * ========================================================= */
 const STAT_KEYS = ["health", "stamina", "strength", "agility"];
-const IF_KEYS = ["visited", "not_visited", "any_visited", "flags", "no_flags", "any_flags", "aptitude", "species", "stats", "condition", "no_condition", "relationship", "relationship_below"];
+const IF_KEYS = ["visited", "not_visited", "any_visited", "flags", "no_flags", "any_flags", "taller_than", "shorter_than", "aptitude", "species", "stats", "condition", "no_condition", "relationship", "relationship_below"];
 const EFFECT_KEYS = [...STAT_KEYS, "set_flag", "clear_flag", "add_condition", "remove_condition", "time", "next_day", "relationship"];
 const MOVES = ["crush", "squeeze", "shake", "rest", "massage", "blame", "distracted"];
 const HOUR_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -9598,7 +10289,26 @@ function fillText(str) {
   return String(str ?? "")
     .replaceAll("{name}", c.name)
     .replaceAll("{species}", byId(R.species, c.species)?.name ?? "")
-    .replaceAll("{aptitude}", (byId(R.aptitudes, c.aptitude)?.name ?? "").toLowerCase());
+    .replaceAll("{aptitude}", (byId(R.aptitudes, c.aptitude)?.name ?? "").toLowerCase())
+    .replace(/\{size:([a-z0-9_]+)\}/g, (m, id) => sizePhrase(id))
+    .replace(/\{height\}/g, () => heightPhrase(myHeight()));
+}
+/* Heights (cm): "height" on each species (you) and each character.
+ * {size:mara} -> "a full head taller than you" / "a little shorter than you" / ...
+ * {height}    -> your own height in words. if: "taller_than" / "shorter_than" compare with you. */
+const myHeight = () => Number(byId(R.species, state.character.species)?.height) || 170;
+const heightOf = (id) => Number(R.characters[id]?.height) || 0;
+function heightDiff(id) { const h = heightOf(id); return h ? h - myHeight() : 0; }
+function sizePhrase(id) {
+  const d = heightDiff(id);
+  if (d >= 25) return "a full head taller than you";
+  if (d >= 10) return "a little taller than you";
+  if (d > -10) return "about your height";
+  if (d > -25) return "a little shorter than you";
+  return "a head shorter than you";
+}
+function heightPhrase(h) {
+  return h >= 185 ? `tall for a crew member` : h <= 162 ? `on the short side` : `about average height`;
 }
 const SVG_NS = "http://www.w3.org/2000/svg";
 function svgEl(tag, attrs) {
@@ -9751,6 +10461,8 @@ function meets(c) {
   if ((c.flags || []).some((f) => !st.flags.includes(f))) return false;
   if ((c.no_flags || []).some((f) => st.flags.includes(f))) return false;
   if (c.any_flags && !c.any_flags.some((f) => st.flags.includes(f))) return false;
+  if (c.taller_than && !c.taller_than.every((id) => heightDiff(id) <= -10)) return false;
+  if (c.shorter_than && !c.shorter_than.every((id) => heightDiff(id) >= 10)) return false;
   if (c.any_visited && !c.any_visited.some((v) => st.visited.includes(v))) return false;
   if ((c.condition || []).some((s) => !st.conditions.includes(s))) return false;
   if ((c.no_condition || []).some((s) => st.conditions.includes(s))) return false;
@@ -9979,7 +10691,9 @@ let fight = null;
 
 function startStruggle(cfg) {
   const def = R.enemies[cfg.enemy];
-  const grip = Number(def.grip) || 50;
+  // height matters: a predator taller than you holds you more easily, a shorter one struggles to
+  const hd = def.character ? heightDiff(def.character) : 0;
+  const grip = Math.round((Number(def.grip) || 50) * (hd >= 15 ? 1.1 : hd <= -10 ? 0.85 : 1));
   const intent = cfg.intent || def.intent || "digest";
   fight = { cfg, def, intent, interlude: 0, grip, maxGrip: grip, angry: 0, drowsy: false, focus: false, opening: false, vuln: 0, alert: 30, last: null, repeat: 0, braced: null, resistPull: false, revealed: false, plan: null, busy: false, mg: null, turn: 1 };
   if (def.character) renderPortrait(def.character);
@@ -10513,7 +11227,8 @@ const PREY_DEFAULT = {
 };
 function startDevour(cfg) {
   const def = R.prey[cfg.prey];
-  const resist = Number(def.resistance) || 80;
+  const phd = def.character ? heightDiff(def.character) : 0;
+  const resist = Math.round((Number(def.resistance) || 80) * (phd <= -15 ? 0.85 : phd >= 5 ? 1.2 : 1));
   meal = { cfg, def, resist, maxResist: resist, escape: 0, calm: 0, guard: 0, ticklish: false, busy: false, mg: null, turn: 1 };
   if (def.character) renderPortrait(def.character);
   addLog([{ text: `${def.name} is inside you, and she wants out. Hold on until she gives up.`, cls: "bad" }]);

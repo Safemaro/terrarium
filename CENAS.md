@@ -383,6 +383,18 @@ Se você perde para quem quer te **digerir** (`intent: digest`), aparece o texto
 - **Load game** na tela inicial ou nas Opções carrega qualquer slot.
 - Os slots ficam guardados no navegador. Para levar o jogo para outro aparelho, use **Export to a file** e depois **Import from a file**.
 
+## Alturas: `height`, `{size:id}`, `taller_than` / `shorter_than`
+
+Cada espécie (em `species`) e cada personagem (em `characters`) tem `"height"` em centímetros. Os números nunca aparecem na tela; viram palavras.
+
+- `{size:mara}` no texto vira "a full head taller than you", "a little taller than you", "about your height", "a little shorter than you" ou "a head shorter than you", comparando a personagem com a sua espécie. Ex.: `"She stands {size:rex}."`
+- `{height}` vira a sua altura em palavras ("tall for a crew member", "about average height", "on the short side").
+- Em `if`: `"taller_than": ["kiki"]` = você é pelo menos 10 cm mais alta que a Kiki; `"shorter_than": ["rex"]` = você é pelo menos 10 cm mais baixa. Serve em opções e em `extra`.
+- Nas brigas: predadora bem mais alta segura melhor (grip um pouco maior); predadora mais baixa segura pior. Presa mais baixa resiste menos; presa mais alta resiste mais.
+- Regra da casa: diferenças pequenas (de 145 a 212 cm). Ninguém é gigante, e só cabe UMA pessoa por estômago: se a predadora já tem alguém dentro, ela solta essa pessoa para engolir você.
+
+Motivo do emprego (escolhido no ônibus, cena `bus`): flags `why_money`, `why_fresh`, `why_curious`, `why_protect`. Use em `extra` para a protagonista lembrar por que veio.
+
 ## Cuidados com o JSON
 
 - Itens separados por vírgula, mas **sem** vírgula depois do último.
