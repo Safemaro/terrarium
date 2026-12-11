@@ -133,7 +133,21 @@
   "conditions": [
     {
       "id": "bruised",
-      "name": "Bruised"
+      "name": "Bruised",
+      "duration": 720,
+      "stages": [
+        {
+          "above": 360,
+          "name": "Bruised",
+          "stats": {
+            "strength": -1
+          }
+        },
+        {
+          "above": 0,
+          "name": "Sore"
+        }
+      ]
     },
     {
       "id": "tired",
@@ -141,15 +155,86 @@
     },
     {
       "id": "slimy",
-      "name": "Slimy"
+      "name": "Slimy",
+      "duration": 150,
+      "stages": [
+        {
+          "above": 60,
+          "name": "Slimy"
+        },
+        {
+          "above": 0,
+          "name": "Damp"
+        }
+      ],
+      "fade_text": "You're finally dry again."
     },
     {
       "id": "tipsy",
-      "name": "Tipsy"
+      "name": "Tipsy",
+      "duration": 240,
+      "stages": [
+        {
+          "above": 120,
+          "name": "Tipsy",
+          "stats": {
+            "agility": -1
+          }
+        },
+        {
+          "above": 0,
+          "name": "Buzzed"
+        }
+      ]
     },
     {
       "id": "cozy",
-      "name": "Cozy"
+      "name": "Cozy",
+      "duration": 360
+    },
+    {
+      "id": "full",
+      "name": "Full",
+      "duration": 600,
+      "stages": [
+        {
+          "above": 420,
+          "name": "Stuffed",
+          "stats": {
+            "agility": -2
+          },
+          "mods": {
+            "reflex": 0.9
+          }
+        },
+        {
+          "above": 180,
+          "name": "Full",
+          "stats": {
+            "agility": -1
+          }
+        },
+        {
+          "above": 0,
+          "name": "Satisfied"
+        }
+      ],
+      "fade_text": "Your belly has finally settled. You feel light on your feet again."
+    },
+    {
+      "id": "woozy",
+      "name": "Woozy",
+      "duration": 90,
+      "stages": [
+        {
+          "above": 0,
+          "name": "Woozy",
+          "stats": {
+            "agility": -1
+          }
+        }
+      ],
+      "fade_text": "The world stops gently swaying. You feel like yourself again."
     }
   ],
   "characters": {
@@ -662,7 +747,9 @@
           "\"Your kicks are very regular. Very rhythmic. Do you play drums?\"",
           "\"Could you struggle a little to the left? I want to compare both sides.\"",
           "\"I'm going to put you in a paper. Footnote, probably. Maybe an appendix.\"",
-          "\"You're a lot more fun than the fern.\""
+          "\"You're a lot more fun than the fern.\"",
+          "\"Aww, are you knocking? Sorry, nobody's home. Well. You're home.\"",
+          "\"Every time you kick, I just get comfier. Keep going.\""
         ],
         "winning": [
           "\"Fatigue onset at minute six! Noted! You're doing great, by the way. For a subject.\"",
@@ -1108,7 +1195,10 @@
         ],
         "tease": [
           "\"Mmmm... nice...\"",
-          "A sleepy, rumbling hum fills everything."
+          "A sleepy, rumbling hum fills everything.",
+          "\"Mmh... little snack... so warm...\" Bertha mumbles in her sleep, patting you.",
+          "\"Don't... don't leave... stay for breakfast...\" Bertha sleep-talks, and squeezes, fondly.",
+          "Bertha giggles in her sleep. \"Tickles,\" she murmurs. \"Do it again.\""
         ],
         "winning": [
           "\"Shh... it's alright... sleep...\""
@@ -1116,7 +1206,12 @@
         "losing": [
           "\"Mm? ...Leaving already, dear...?\""
         ]
-      }
+      },
+      "burps": [
+        "Bertha burps in her sleep, a deep, slow rumble like distant thunder. It goes on for a very long time. Somewhere outside, a pigeon takes off in alarm.",
+        "A sleepy little hiccup-burp shakes the whole world. \"'Scuse me,\" Bertha mumbles, without waking up.",
+        "Bertha lets out an enormous, pineapple-scented burp, smacks her lips, and murmurs, \"Lovely.\""
+      ]
     },
     "tess": {
       "name": "Tess",
@@ -1223,7 +1318,9 @@
           "\"You know what you are? You're a SNACK. A clipboard-carrying snack.\"",
           "\"Everybody's going to hear about this. Everybody.\"",
           "\"Wow. Five days of training and this is the best you've got?\"",
-          "\"I'm going to be employee of the month. You're going to be lunch of the month.\""
+          "\"I'm going to be employee of the month. You're going to be lunch of the month.\"",
+          "\"Aww, are you knocking? Sorry, nobody's home. Well. You're home.\"",
+          "\"Every time you kick, I just get comfier. Keep going.\""
         ],
         "winning": [
           "\"Aww. Tired? Should've stayed in bed, new hire.\"",
@@ -1496,7 +1593,9 @@
         "tease": [
           "\"You know you're the first one this month to actually earn it?\"",
           "\"Wriggle all you like. I've had rowdier customers.\"",
-          "\"You're warm. Did you know you're warm? It's nice. Stop kicking.\""
+          "\"You're warm. Did you know you're warm? It's nice. Stop kicking.\"",
+          "\"Aww, are you knocking? Sorry, nobody's home. Well. You're home.\"",
+          "\"Every time you kick, I just get comfier. Keep going.\""
         ],
         "winning": [
           "\"There we go. Nobody leaves the Tar Pit sober or quickly.\""
@@ -1533,7 +1632,11 @@
         "stage": [
           "\"Don't you dare get out before I finish this round.\""
         ]
-      }
+      },
+      "burps": [
+        "Juno burps, quietly, behind her hand. \"Bartender's privilege,\" she tells a customer.",
+        "A soft, fizzy burp. \"That's the cherry juice,\" Juno says. \"And you. Mostly you.\""
+      ]
     },
     "vera_play": {
       "name": "Vera",
@@ -1588,7 +1691,9 @@
         "tease": [
           "\"Your footwork is just as bad in there.\"",
           "\"You're not even trying. I can tell.\"",
-          "\"...You okay? Kick once if you're okay. Good. Back to suffering.\""
+          "\"...You okay? Kick once if you're okay. Good. Back to suffering.\"",
+          "\"Aww, are you knocking? Sorry, nobody's home. Well. You're home.\"",
+          "\"Every time you kick, I just get comfier. Keep going.\""
         ],
         "winning": [
           "\"That's what you get for betting against a veteran.\""
@@ -1621,7 +1726,10 @@
         "stage": [
           "\"Don't you dare.\""
         ]
-      }
+      },
+      "burps": [
+        "Vera burps, quietly, and immediately says \"I didn't do that,\" with a completely straight face."
+      ]
     },
     "lia_play": {
       "name": "Lia",
@@ -1674,7 +1782,9 @@
         ],
         "tease": [
           "\"You're like a heated blanket that complains.\"",
-          "\"If you get out, I'll make you breakfast. If you don't, I'll make me breakfast.\""
+          "\"If you get out, I'll make you breakfast. If you don't, I'll make me breakfast.\"",
+          "\"Aww, are you knocking? Sorry, nobody's home. Well. You're home.\"",
+          "\"Every time you kick, I just get comfier. Keep going.\""
         ],
         "winning": [
           "\"Aww, you're settling in. Roomie bonding!\""
@@ -1707,7 +1817,11 @@
         "stage": [
           "\"No no no, wait!\""
         ]
-      }
+      },
+      "burps": [
+        "Lia lets out a big, proud burp and cackles. \"Sky Whale noises!\"",
+        "Lia burps, then laughs so hard you bounce around inside her."
+      ]
     },
     "rex_play": {
       "name": "Ms. Rex",
@@ -1759,7 +1873,9 @@
         ],
         "tease": [
           "\"You're doing better than Vera did. She cried.\"",
-          "\"Kicking is a valid strategy. It is not a good one.\""
+          "\"Kicking is a valid strategy. It is not a good one.\"",
+          "\"Aww, are you knocking? Sorry, nobody's home. Well. You're home.\"",
+          "\"Every time you kick, I just get comfier. Keep going.\""
         ],
         "winning": [
           "\"That's it. Patience. You'll learn it in here or you'll learn it nowhere.\""
@@ -1792,7 +1908,10 @@
         "stage": [
           "\"Interesting.\""
         ]
-      }
+      },
+      "burps": [
+        "Ms. Rex burps once, low and short, like a door closing. Then she carries on as if nothing happened."
+      ]
     },
     "sable": {
       "name": "Sable",
@@ -1846,7 +1965,9 @@
         ],
         "tease": [
           "\"Kick in time with the music, at least.\"",
-          "\"You're my best audience. Captive audience.\""
+          "\"You're my best audience. Captive audience.\"",
+          "\"Aww, are you knocking? Sorry, nobody's home. Well. You're home.\"",
+          "\"Every time you kick, I just get comfier. Keep going.\""
         ],
         "winning": [
           "\"Shh, shh. Listen. This is the good part.\""
@@ -1933,7 +2054,9 @@
         ],
         "tease": [
           "\"Kicking is so gauche, sweetheart.\"",
-          "\"Mm. You're warmer than the last one. Better manners, too.\""
+          "\"Mm. You're warmer than the last one. Better manners, too.\"",
+          "\"Aww, are you knocking? Sorry, nobody's home. Well. You're home.\"",
+          "\"Every time you kick, I just get comfier. Keep going.\""
         ],
         "winning": [
           "\"There. Relax. Isn't this nicer than that grubby little bar?\""
@@ -1966,7 +2089,10 @@
         "stage": [
           "\"Don't you dare, this is silk.\""
         ]
-      }
+      },
+      "burps": [
+        "Celeste burps, very delicately, into a silk handkerchief. \"Darling. Look what you made me do.\""
+      ]
     },
     "wren": {
       "name": "Wren",
@@ -2021,7 +2147,9 @@
         ],
         "tease": [
           "\"You're fidgeting. I can tell. I'm very observant. It's my job.\"",
-          "\"Statistically, guests who relax enjoy it more. I made that up. But it sounds true.\""
+          "\"Statistically, guests who relax enjoy it more. I made that up. But it sounds true.\"",
+          "\"Aww, are you knocking? Sorry, nobody's home. Well. You're home.\"",
+          "\"Every time you kick, I just get comfier. Keep going.\""
         ],
         "winning": [
           "\"There. Stay. You're like a bookmark.\""
@@ -2054,7 +2182,11 @@
         "stage": [
           "\"You're nearly out, aren't you. Hm.\""
         ]
-      }
+      },
+      "burps": [
+        "Wren hiccups, then burps, a tiny squeak of a burp, and is so mortified she hides her face in her book.",
+        "A small burp escapes Wren. \"Excuse me,\" she whispers to you, very formally. \"That was unprofessional.\""
+      ]
     },
     "bea": {
       "name": "Big Bea",
@@ -2108,7 +2240,9 @@
         ],
         "tease": [
           "\"Kick harder! I can't even feel it!\"",
-          "\"You call that a mutiny? I've had heartburn tougher than you!\""
+          "\"You call that a mutiny? I've had heartburn tougher than you!\"",
+          "\"Aww, are you knocking? Sorry, nobody's home. Well. You're home.\"",
+          "\"Every time you kick, I just get comfier. Keep going.\""
         ],
         "winning": [
           "\"Settle in, sweetheart. Long voyage.\""
@@ -2141,7 +2275,11 @@
         "stage": [
           "\"Don't you dare escape before the chorus!\""
         ]
-      }
+      },
+      "burps": [
+        "Big Bea lets out a burp that rattles every porthole in the Bilge. The whole bar applauds. She bows.",
+        "\"BRAAAP,\" goes Big Bea, proudly. \"Better out than in! Except you. You stay in.\""
+      ]
     }
   },
   "scenes": {
@@ -4961,7 +5099,7 @@
     },
     "d4_bertha": {
       "title": "The central plaza – sunrise",
-      "text": "Big Bertha is standing in the middle of the plaza, fast asleep.\n\nShe's a brachiosaurus, the tallest woman you've ever seen, {size:bertha} and then some, in a flannel nightgown and exactly one fluffy slipper.\n\nHer eyes are closed. She sways like a tree in a breeze, sighs, reaches into the fruit stall beside her and eats a pineapple, leaves and all. Then a melon. Her middle is round and full, and from somewhere inside it comes a faint, muffled voice saying, \"Hello? Excuse me? Hello?\"\n\n\"Tourist,\" Anna whispers. \"Sun hat. She's been in there since the orchard. Bertha keeps one at a time, thank goodness.\"\n\nThe whole crew is here. Ms. Rex looks at you. \"Ideas, new hire?\"",
+      "text": "Big Bertha is standing in the middle of the plaza, fast asleep.\n\nShe's the tallest woman you've ever seen, {size:bertha}, broad-shouldered and soft all over, with a long, heavy tail that sweeps slowly back and forth across the cobbles like a pendulum. Grey-streaked hair hangs down past her waist in a sleep-tangled braid. She's wearing a flannel nightgown and exactly one fluffy slipper.\n\nHer eyes are closed. She sways on her feet, sighs, reaches into the fruit stall beside her without looking and eats a pineapple, leaves and all. Then a melon. Her middle is round and full, and from somewhere inside it comes a faint, muffled voice: \"Hello? Excuse me? Hello?\"\n\n\"Tourist,\" Anna whispers. \"Sun hat. She's been in there since the orchard. Bertha keeps one at a time, thank goodness. When she finds someone new, she swaps.\"\n\nBertha burps, softly, in her sleep. The voice inside her says \"oh, rude.\"\n\nThe whole crew is here, hanging back at the edge of the plaza. Ms. Rex looks at you. \"Ideas, new hire?\"",
       "character": "bertha",
       "options": [
         {
@@ -4970,7 +5108,7 @@
             "stat": "agility",
             "target": 6,
             "pass": "d4_bertha_wake",
-            "fail": "d4_bertha_gulp"
+            "fail": "d4_bertha_fall"
           }
         },
         {
@@ -4988,7 +5126,7 @@
         },
         {
           "text": "Get her attention. Directly.",
-          "goto": "d4_bertha_gulp"
+          "goto": "d4_bertha_direct"
         }
       ],
       "clock": "06:30",
@@ -5037,7 +5175,7 @@
     },
     "d4_bertha_bottle": {
       "title": "The central plaza",
-      "text": "Ms. Rex reads both labels. Her face does something complicated.\n\n\"Stimulant,\" she says. \"Not sedative. Someone wanted her awake and hungry.\" She hands the bottle to Anna. \"Find me the antidote. Fast.\"\n\nAnna runs. You, meanwhile, still have a sleepwalking, very hungry brachiosaurus to deal with.",
+      "text": "You hand Ms. Rex the bottle you found. She reads the label, then the smaller label stuck underneath it, and her face does something complicated.\n\n\"Stimulant,\" she says. \"Not sedative. Someone wanted her awake and hungry.\" She hands the bottle to Anna. \"Find me the antidote. Fast.\"\n\nAnna runs. Which leaves you, and the crew, and a sleepwalking, very hungry, very tall woman who has just started sniffing the air in your direction.",
       "character": "rex",
       "options": [
         {
@@ -5050,7 +5188,7 @@
             "stat": "agility",
             "target": 5,
             "pass": "d4_bertha_wake",
-            "fail": "d4_bertha_gulp"
+            "fail": "d4_bertha_fall"
           }
         }
       ],
@@ -5062,18 +5200,18 @@
     },
     "d4_bertha_lullaby": {
       "title": "The central plaza",
-      "text": "You start humming. It feels ridiculous. Then Lia joins in, and the triceratops twins, and even Vera, very quietly, looking at the ground.\n\nBertha stops swaying. That long neck curves down, slowly, slowly, until her sleeping face is level with yours, close enough that you can smell pineapple on her breath. One heavy-lidded eye opens. It's a soft, muddy brown, and it's very, very fond of you.\n\n\"Mm,\" she says. \"Sweet.\"\n\nShe folds you into a hug that smells of flannel and fruit. And then, sleepily, affectionately, she swallows you like one.",
+      "text": "You start humming. It feels ridiculous. Then Lia joins in, and the triceratops twins, and even Vera, very quietly, looking at the ground.\n\nBertha stops swaying. She turns toward the sound, slowly, and then she bends down, and down, until her sleeping face is level with yours, close enough that you can smell pineapple on her breath. One heavy-lidded eye opens. It's a soft, muddy brown, and it's very, very fond of you.\n\n\"Mm,\" she says. \"Sweet. Sing it again.\"\n\nYou sing it again. She smiles, dreamily, and folds you into a hug that smells of flannel and fruit, and keeps hugging, and keeps leaning down, and you realize a second too late where this hug is going.\n\n\"Little songbird,\" she murmurs. \"Come keep me company.\"",
       "character": "bertha",
       "options": [
         {
-          "text": "Well. That happened.",
+          "text": "Oh no.",
           "goto": "d4_bertha_gulp"
         }
       ]
     },
     "d4_bertha_gulp": {
       "title": "Inside Big Bertha",
-      "text": "It's a long way down that neck. Long enough to wonder about things. Long enough to notice that Bertha hums while she swallows.\n\nYou land in warm, close, rocking dark, and for one squashed second you're not alone: there's a sun hat in your face and a very polite tourist underneath it. \"Oh! Hello! Is this part of the tour?\"\n\nThen Bertha hiccups, gently, in her sleep. The tourist goes up and out like a cork, and you hear a faraway splash as she lands in the fountain. Bertha keeps one at a time. Tonight, that one is you.\n\nIt's just you now, and her heartbeat, slow as a grandfather clock. Time to get out.",
+      "text": "She swallows you slowly, unhurried, like someone savoring the first sip of tea in the morning, humming a sleepy little tune the whole way. It takes a long, long time. Long enough to wonder about things. Long enough to hear, from far outside, Lia yelling your name and Ms. Rex yelling at Lia.\n\nYou land in warm, close, rocking dark, and for one squashed second you're not alone: there's a sun hat in your face and a very polite tourist underneath it. \"Oh! Hello! Is this part of the tour?\"\n\nThen Bertha burps, a long, deep, rumbling burp in her sleep, and the tourist goes up and out with it like a cork from a bottle. You hear a faraway splash as she lands in the fountain, and a faraway voice saying \"well, I never.\" Bertha keeps one at a time. Tonight, that one is you.\n\n\"Mmm,\" Bertha says, above you, patting her middle. \"Better.\"\n\nIt's just you now, and her heartbeat, slow as a grandfather clock. Time to get out.",
       "character": "bertha",
       "struggle": {
         "enemy": "bertha",
@@ -5113,10 +5251,32 @@
         {
           "if": {
             "visited": [
-              "d4_bertha_gulp"
+              "d4_bertha_bottle"
+            ],
+            "not_visited": [
+              "d4_bertha_lose"
             ]
           },
-          "text": "You're sitting on the cobbles beside the fountain, sticky from head to toe, still catching your breath from climbing out. Bertha keeps glancing at you, mortified, and patting her middle like she's apologizing to it too."
+          "text": "Anna comes running across the plaza with a bucket of antidote just as it's all over, skids to a halt, and stares. \"Oh,\" she says. \"Never mind.\" Then, hopefully: \"Should I throw it anyway?\""
+        },
+        {
+          "if": {
+            "visited": [
+              "d4_bertha_gulp"
+            ],
+            "not_visited": [
+              "d4_bertha_lose"
+            ]
+          },
+          "text": "You're sitting on the cobbles beside the fountain, sticky from head to toe, still catching your breath from climbing out. Bertha keeps glancing at you, mortified, and patting her middle like she's apologizing to it too. Then she burps, tiny and guilty, and goes even redder."
+        },
+        {
+          "if": {
+            "visited": [
+              "d4_bertha_lose"
+            ]
+          },
+          "text": "You're sitting on the fountain steps next to the tourist, both of you dripping, both of you wrapped in the same towel. \"Is it always like this?\" she asks. \"Only on Thursdays,\" you tell her."
         },
         {
           "if": {
@@ -28964,6 +29124,38 @@
           }
         }
       ]
+    },
+    "d4_bertha_fall": {
+      "title": "The central plaza",
+      "character": "bertha",
+      "text": "You scramble up onto the rim of the fountain, then onto the stone fish in the middle, so you're nearly at her shoulder. You reach out to shake her.\n\nYour foot slips on the wet stone.\n\nYou don't fall far. Bertha's arms come up in her sleep, the way someone's might catch a falling pillow, and you land against her chest with a soft whump, cradled like a baby.\n\n\"Oh,\" she mumbles, eyes still closed. \"Oh, look. Breakfast in bed.\"\n\n\"No,\" you say, \"no, I'm the crew, I'm here to help, you're asleep...\"\n\n\"Mm-hm,\" says Bertha, and pats you, and lifts you up, and opens her mouth.",
+      "options": [
+        {
+          "text": "Hold your breath",
+          "goto": "d4_bertha_gulp"
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "bertha_fell"
+        ]
+      }
+    },
+    "d4_bertha_direct": {
+      "title": "The central plaza",
+      "character": "bertha",
+      "text": "You walk right up to her, plant your feet on the cobbles, and shout: \"BERTHA! WAKE UP!\"\n\nBehind you, Lia makes a strangled noise. Ms. Rex says \"that is not what I meant by ideas.\"\n\nBertha doesn't wake up. But she does stop chewing. Her head turns toward your voice, slow as a sunflower. She sniffs. And then she smiles in her sleep, a slow, delighted, grandmotherly smile, and bends down and scoops you up under the arms like you weigh nothing at all.\n\n\"There you are,\" she murmurs, eyes closed. \"Been looking for you all night. Little one. Fresh one.\" She holds you up to her face. \"Much nicer than the tourist.\"\n\nFrom inside her, faintly: \"I HEARD that.\"",
+      "options": [
+        {
+          "text": "\"Bertha, please, I'm...\"",
+          "goto": "d4_bertha_gulp"
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "bertha_direct"
+        ]
+      }
     }
   },
   "prey": {
@@ -29829,7 +30021,7 @@
  * ========================================================= */
 const STAT_KEYS = ["health", "stamina", "strength", "agility"];
 const IF_KEYS = ["visited", "not_visited", "any_visited", "flags", "no_flags", "any_flags", "taller_than", "shorter_than", "aptitude", "species", "stats", "condition", "no_condition", "relationship", "relationship_below"];
-const EFFECT_KEYS = [...STAT_KEYS, "set_flag", "clear_flag", "add_condition", "remove_condition", "time", "next_day", "relationship"];
+const EFFECT_KEYS = [...STAT_KEYS, "set_flag", "clear_flag", "add_condition", "remove_condition", "condition_minutes", "time", "next_day", "relationship"];
 const MOVES = ["crush", "squeeze", "shake", "rest", "massage", "blame", "distracted"];
 const HOUR_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
 
@@ -29947,7 +30139,7 @@ let state = newState();
 function newState() {
   return {
     character: { name: "", species: null, aptitude: null }, stats: {}, max: {},
-    scene: R.start_scene, visited: [], flags: [], conditions: [], rel: {},
+    scene: R.start_scene, visited: [], flags: [], conditions: [], timers: {}, rel: {},
     day: R.start_day, minutes: toMinutes(R.start_time)
   };
 }
@@ -30056,7 +30248,55 @@ function startingStats(aptitudeId) {
  *   hold         – how well you hold prey when YOU are the predator */
 function mod(k) {
   const m = byId(R.species, state.character.species)?.mods || {};
-  return m[k] === undefined ? 1 : Number(m[k]);
+  let v = m[k] === undefined ? 1 : Number(m[k]);
+  for (const st of activeStages()) if (st.mods && st.mods[k] !== undefined) v *= Number(st.mods[k]);
+  return v;
+}
+/* Timed conditions. A condition with "duration" (minutes) fades by itself as the clock moves.
+ * "stages" (optional) rename it as it fades and can carry "mods" and "stats" (e.g. -1 agility):
+ *   { "id": "full", "name": "Full", "duration": 600,
+ *     "stages": [ { "above": 420, "name": "Stuffed", "stats": { "agility": -2 } }, { "above": 0, "name": "Satisfied" } ] }
+ * Effects: "add_condition" starts the full duration; "condition_minutes": { "full": 120 } sets it exactly. */
+function condStage(id) {
+  const c = byId(R.conditions, id);
+  if (!c || !c.stages || !state.timers || state.timers[id] === undefined) return null;
+  const left = state.timers[id];
+  return c.stages.find((st) => left > (Number(st.above) || 0)) || c.stages[c.stages.length - 1];
+}
+function activeStages() {
+  if (!state || !state.conditions) return [];
+  return state.conditions.map(condStage).filter(Boolean);
+}
+function statBonus(k) {
+  let b = 0;
+  for (const st of activeStages()) if (st.stats && st.stats[k]) b += Number(st.stats[k]);
+  return b;
+}
+function effStat(k) { return (state.stats[k] ?? 0) + statBonus(k); }
+function startTimer(id, minutes) {
+  const c = byId(R.conditions, id);
+  if (!c) return;
+  const dur = minutes !== undefined ? Number(minutes) : Number(c.duration);
+  if (!dur) return;
+  state.timers = state.timers || {};
+  state.timers[id] = minutes !== undefined ? dur : Math.max(state.timers[id] || 0, dur);
+  if (!state.conditions.includes(id)) state.conditions.push(id);
+}
+function passTime(mins) {
+  if (!mins || mins <= 0 || !state.timers) return;
+  for (const id of Object.keys(state.timers)) {
+    state.timers[id] -= mins;
+    if (state.timers[id] <= 0) {
+      delete state.timers[id];
+      state.conditions = state.conditions.filter((s) => s !== id);
+      const c = byId(R.conditions, id);
+      if (c && c.fade_text && typeof addLog === "function") addLog([{ text: c.fade_text, cls: "muted" }]);
+    }
+  }
+}
+function condName(id) {
+  const st = condStage(id);
+  return st ? st.name : (byId(R.conditions, id)?.name ?? id);
 }
 function changeStat(k, delta) {
   let v = state.stats[k] + Number(delta);
@@ -30070,14 +30310,20 @@ function applyEffects(ef) {
   const list = (v) => v === undefined ? [] : [].concat(v);
   for (const f of list(ef.set_flag)) if (!state.flags.includes(f)) state.flags.push(f);
   state.flags = state.flags.filter((f) => !list(ef.clear_flag).includes(f));
-  for (const s of list(ef.add_condition)) if (!state.conditions.includes(s)) state.conditions.push(s);
+  for (const s of list(ef.add_condition)) {
+    if (!state.conditions.includes(s)) state.conditions.push(s);
+    startTimer(s);
+  }
+  for (const [s, mins] of Object.entries(ef.condition_minutes || {})) startTimer(s, mins);
   state.conditions = state.conditions.filter((s) => !list(ef.remove_condition).includes(s));
+  for (const s of list(ef.remove_condition)) if (state.timers) delete state.timers[s];
   if (ef.time) {
+    passTime(Number(ef.time));
     const total = state.minutes + Number(ef.time);
     state.day += Math.floor(total / 1440);
     state.minutes = ((total % 1440) + 1440) % 1440;
   }
-  if (ef.next_day) { state.day += 1; state.minutes = toMinutes(ef.next_day); }
+  if (ef.next_day) { passTime(1440 - state.minutes + toMinutes(ef.next_day)); state.day += 1; state.minutes = toMinutes(ef.next_day); }
   for (const [who, d] of Object.entries(ef.relationship || {})) {
     state.rel[who] = clamp((state.rel[who] || 0) + Number(d), -10, 10);
     pendingRel.push([who, Number(d)]);
@@ -30123,7 +30369,7 @@ function renderHud() {
   const cond = $("cond-val");
   cond.textContent = "";
   if (!state.conditions.length) cond.textContent = "Normal";
-  else cond.append(el("span", "bad", state.conditions.map((id) => byId(R.conditions, id)?.name ?? id).join(", ")));
+  else cond.append(el("span", "bad", state.conditions.map(condName).join(", ")));
   $("day-val").textContent = `Day ${state.day}`;
   const h = Math.floor(state.minutes / 60), m = state.minutes % 60;
   $("time-val").textContent = `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
@@ -30273,7 +30519,7 @@ function clearStory(title) {
  * SCENE ENGINE
  * ========================================================= */
 function checkChance(c) {
-  return clamp(50 + ((state.stats[c.stat] ?? 0) - Number(c.target || 0)) * 10, 5, 95);
+  return clamp(50 + (effStat(c.stat) - Number(c.target || 0)) * 10, 5, 95);
 }
 function choose(op, label) {
   let target = op.goto;
@@ -30307,7 +30553,7 @@ function goTo(sceneId, choiceLabel, restoring) {
   }
   if (!restoring) {
     // "clock": move the time forward to this hour (never backward)
-    if (scene.clock && toMinutes(scene.clock) > state.minutes) state.minutes = toMinutes(scene.clock);
+    if (scene.clock && toMinutes(scene.clock) > state.minutes) { passTime(toMinutes(scene.clock) - state.minutes); state.minutes = toMinutes(scene.clock); }
     applyEffects(scene.effects);
   }
   if (!state.visited.includes(sceneId)) state.visited.push(sceneId);
@@ -30624,7 +30870,7 @@ async function playerAction(action) {
     const fatigue = staminaState(state.stats.stamina, state.max.stamina);
     const pops = (Number(f.def.arrows) || 6) + (f.drowsy ? 2 : 0) + (action === "rage" ? 2 : 0)
       + (fatigue === "Tired" ? 1 : 0) + (fatigue === "Exhausted" || fatigue === "Spent" ? 2 : 0);
-    const windowMs = (DIFF[settings.diff] + state.stats.agility * 12) * mod("reflex") * (fatigue === "Exhausted" || fatigue === "Spent" ? 0.8 : 1);
+    const windowMs = (DIFF[settings.diff] + effStat("agility") * 12) * mod("reflex") * (fatigue === "Exhausted" || fatigue === "Spent" ? 0.8 : 1);
     rating = await runMinigame(pops, windowMs, action);
     if (fight !== f) return;
     f.drowsy = false;
@@ -30650,7 +30896,7 @@ async function playerAction(action) {
     const slipped = mult > 0 && Math.random() < slipChance;
     if (slipped) mult = 0;
     if (crit && !slipped) mult *= 1.6;
-    const dmg = Math.round((6 + state.stats.strength * 1.5) * mult * mod("escape") * (f.angry ? 1.5 : 1) * (action === "rage" ? 1.8 : 1));
+    const dmg = Math.round((6 + effStat("strength") * 1.5) * mult * mod("escape") * (f.angry ? 1.5 : 1) * (action === "rage" ? 1.8 : 1));
     const before = stageOf(f);
     f.grip = Math.max(0, f.grip - dmg);
     f.resistPull = dmg > 0;
@@ -30737,6 +30983,7 @@ async function playerAction(action) {
   if (state.stats.health <= 0) { await sleep(500); return endStruggle(false); }
   acidTick();
   tauntTick();
+  burpTick(f.plan);
   interludeTick();
   renderHud();
   if (state.stats.health <= 0) { await sleep(500); return endStruggle(false); }
@@ -30813,9 +31060,24 @@ function taunt(kind) {
 }
 function tauntTick() {
   const f = fight;
-  if (!f || Math.random() > 0.55) return;
+  if (!f || Math.random() > 0.7) return;
   const weak = state.stats.health < state.max.health * 0.35 || /Exhausted|Spent/.test(staminaState(state.stats.stamina, state.max.stamina));
   taunt(f.grip < f.maxGrip * 0.34 ? "losing" : weak ? "winning" : "tease");
+}
+/* Burps. Enemy field "burps": a list of lines (optional). Prey field "burps" = what she says when YOU burp. */
+const BURP_LINES = [
+  "{enemy} lets out a long, rumbling burp. The whole world shudders around you, and the air goes thick and warm.",
+  "A deep, rolling belch shakes the walls. \"'Scuse me,\" {enemy} says, not sorry at all, and pats you.",
+  "{enemy} hiccups, then burps, loud enough that someone outside laughs. Everything sloshes.",
+  "Somewhere above you, {enemy} burps, slow and satisfied, and sighs. \"Mm. That's you, that is.\"",
+  "A long, lazy burp rumbles up past you. {enemy} giggles at it. You do not."
+];
+const BURP_AFTER = { rest: 0.45, massage: 0.35, crush: 0.3, squeeze: 0.25, shake: 0.2, blame: 0.15, distracted: 0.1 };
+function burpTick(move) {
+  const f = fight;
+  if (!f || Math.random() > (BURP_AFTER[move] ?? 0.2)) return;
+  const pool = (f.def.burps && f.def.burps.length) ? f.def.burps : BURP_LINES;
+  addLog([{ text: fillText(pick(pool).replaceAll("{enemy}", f.def.name)), cls: "muted" }]);
 }
 function interludeTick() {
   const f = fight, def = f.def;
@@ -30926,9 +31188,13 @@ function endStruggle(won, talked) {
   if (won && !talked) addLog([{ text: fillText(pick((f.def.you && f.def.you.win) || YOU_LINES.win).replaceAll("{enemy}", f.def.name)), cls: "you" }]);
   addLog([won ? { text: talked ? `${f.def.name} lets you go.` : `You broke free from ${f.def.name}!`, cls: "good" }
     : { text: f.intent === "play" ? `You give up. ${f.def.name} has won, and she knows it.` : "Everything goes dark...", cls: "bad" }]);
+  addLog([{ text: fillText(pick(won ? ESCAPE_BURPS : WIN_BURPS).replaceAll("{enemy}", f.def.name)), cls: "muted" }]);
   // consequences: "on_win" / "on_lose" on the enemy and on the scene's struggle (both apply)
   const k = won ? "on_win" : "on_lose";
   applyEffects(f.def[k]); applyEffects(f.cfg[k]);
+  // after-fight conditions that fade with time (only if the script defines them)
+  startTimer("slimy");
+  if (!won) startTimer("woozy");
   fight = null;
   if (!won) state.stats.health = Math.max(state.stats.health, 1);
   renderHud();
@@ -30956,6 +31222,16 @@ function endStruggle(won, talked) {
  * ========================================================= */
 let meal = null;
 const MEAL_COST = { taunt: 5,  hold: 10, squeeze: 15, soothe: 5, rest: 0 };
+const ESCAPE_BURPS = [
+  "As you scramble out, {enemy} lets out a startled, echoing burp that follows you all the way into the fresh air.",
+  "{enemy} belches in surprise as you pop free, and then covers her mouth, red-faced.",
+  "Your escape is accompanied by a long, indignant burp from {enemy}. It sounds a lot like \"rude.\""
+];
+const WIN_BURPS = [
+  "{enemy} settles back with a long, deep, contented burp, and pats her round belly. \"Mine.\"",
+  "A slow, rumbling burp rolls up from {enemy}, the burp of someone who has won and wants the whole room to know it.",
+  "{enemy} burps, softly, smugly, and strokes her middle. \"Good. Stay.\""
+];
 const ENEMY_FOLLOW = {
   crush: ["Your ribs creak. Your ears pop. For a moment you can't tell where you end and the walls begin.", "The pressure squeezes a gasp out of you, and it takes a while to get it back.", "Everything goes tight and hot and very, very small."],
   squeeze: ["It's not violent, just relentless, and it leaves you a little softer and a little easier to hold.", "You feel your guard slipping, your limbs pinned where she wants them.", "It's like being hugged by a mattress that has opinions."],
@@ -30983,8 +31259,8 @@ const MEAL_NARRATION = {
 };
 
 const MEAL_TAUNTS = {
-  you: ["You pat your belly, slow and smug. \"Comfy down there, {prey}? Get used to it. You're mine until I say otherwise.\"", "\"Shh, shh. Nobody's coming for you, {prey}. Nobody even noticed you're gone.\"", "You lean back and stretch, making a show of it. \"Mm. You know, you're much nicer like this. Quiet. Round. Useful.\"", "\"Beg a little louder, {prey}. I can barely hear you over my lunch settling.\""],
-  her: ["{prey} goes quiet for a long, humiliated moment.", "\"You're the WORST,\" {prey} says, muffled and furious, and kicks.", "{prey} sniffles. Then she starts kicking again, angrier and sloppier."]
+  you: ["You drum your fingers on your belly. \"Knock knock, {prey}. Oh wait, you can't answer the door.\"", "\"You know what you are now, {prey}? Dessert. Very wriggly dessert.\"", "You stretch and sigh, loud enough for her to hear. \"Best meal I've had all week. Thanks for asking.\"", "You poke your belly right where her head is. \"Boop.\"", "You pat your belly, slow and smug. \"Comfy down there, {prey}? Get used to it. You're mine until I say otherwise.\"", "\"Shh, shh. Nobody's coming for you, {prey}. Nobody even noticed you're gone.\"", "You lean back and stretch, making a show of it. \"Mm. You know, you're much nicer like this. Quiet. Round. Useful.\"", "\"Beg a little louder, {prey}. I can barely hear you over my lunch settling.\""],
+  her: ["\"I hate you so much,\" {prey} says, muffled. It sounds a lot like she's trying not to laugh.", "{prey} kicks you, right where you booped. Fair.", "{prey} goes quiet for a long, humiliated moment.", "\"You're the WORST,\" {prey} says, muffled and furious, and kicks.", "{prey} sniffles. Then she starts kicking again, angrier and sloppier."]
 };
 const PREY_FOLLOW = {
   struggle: ["Your belly stretches with every push.", "You feel her get a little closer to the top."],
@@ -31000,6 +31276,18 @@ const PREY_DEFAULT = {
   plead: "\"Come on, let me out! Please?\" {prey} begs.",
   tickle: "{prey} starts tickling you from the inside!"
 };
+const MEAL_BURPS = [
+  "A burp sneaks up on you, long and rumbling, and you don't even try to hold it in.",
+  "You hiccup, then let out a deep, satisfied belch. Your belly bounces.",
+  "You burp. Loudly. On purpose. Then you pat your belly. \"Pardon me.\"",
+  "A slow, warm burp rolls out of you, and your middle settles a little lower."
+];
+const MEAL_BURP_REPLY = [
+  "\"EW,\" {prey} yells from inside. \"That was right next to my HEAD.\"",
+  "{prey} goes very still, scandalized. Then she starts kicking twice as hard.",
+  "\"Did you just...\" {prey} begins, and then gives up, and groans.",
+  "From inside, {prey} lets out a long-suffering sigh that you feel more than hear."
+];
 function startDevour(cfg) {
   const def = R.prey[cfg.prey];
   const phd = def.character ? heightDiff(def.character) : 0;
@@ -31044,7 +31332,7 @@ async function mealAction(action) {
   let rating = null;
   if (action === "hold" || action === "squeeze") {
     const pops = (Number(m.def.arrows) || 5) + (m.ticklish ? 2 : 0);
-    rating = await runMinigame(pops, (DIFF[settings.diff] + state.stats.agility * 12) * mod("reflex"), action);
+    rating = await runMinigame(pops, (DIFF[settings.diff] + effStat("agility") * 12) * mod("reflex"), action);
     if (meal !== m) return;
     m.ticklish = false;
   }
@@ -31056,7 +31344,7 @@ async function mealAction(action) {
     m.guard = Math.min(0.9, rating.mult * 0.6 * mod("hold"));
     addLog([...rt, pick(MEAL_NARRATION.hold[outcome]) + " ", { text: m.guard > 0.5 ? "She won't get far." : m.guard > 0 ? "You're holding on." : "She's got room to move.", cls: m.guard > 0 ? "good" : "bad" }]);
   } else if (action === "squeeze") {
-    const d = Math.round((8 + state.stats.strength * 1.5) * rating.mult * mod("hold"));
+    const d = Math.round((8 + effStat("strength") * 1.5) * rating.mult * mod("hold"));
     m.resist = Math.max(0, m.resist - d);
     addLog([...rt, pick(MEAL_NARRATION.squeeze[outcome]) + " ", { text: d >= 15 ? "She's weakening fast." : d > 0 ? "She's getting tired." : "She barely notices.", cls: d > 0 ? "good" : "bad" }]);
   } else if (action === "taunt") {
@@ -31076,7 +31364,11 @@ async function mealAction(action) {
     changeStat("stamina", 30);
     addLog([pick(MEAL_NARRATION.rest) + " ", { text: "You feel better.", cls: "good" }]);
   }
-  if (Math.random() < 0.3) {
+  if (Math.random() < 0.25) {
+    addLog([{ text: fillText(pick(MEAL_BURPS)), cls: "you" }, " ",
+      fillText(pick(m.def.burps || MEAL_BURP_REPLY).replaceAll("{prey}", m.def.name))]);
+  }
+  if (Math.random() < 0.4) {
     m.angry = 1;
     m.resist = Math.max(0, m.resist - 4);
     addLog([{ text: fillText(pick((m.def.you && m.def.you.taunt) || MEAL_TAUNTS.you).replaceAll("{prey}", m.def.name)), cls: "you" }, " ",
@@ -31119,6 +31411,10 @@ function endDevour(won) {
   const m = meal;
   if (!m) return;
   addLog([won ? { text: `${m.def.name} finally gives up and settles down inside you.`, cls: "good" } : { text: `${m.def.name} wriggles free!`, cls: "bad" }]);
+  if (won) {
+    addLog([{ text: pick(["You lean back and let out a long, rolling, deeply satisfied burp. Your belly is round and heavy and warm, and it's going to stay that way for a while.", "A huge burp rumbles out of you, the kind that rattles windows. You pat your full, round belly. That's going to take hours to settle.", "You sigh, and burp, and sigh again. Every step from now on is going to be a waddle."]), cls: "you" }]);
+    startTimer("full");
+  }
   const k = won ? "on_win" : "on_lose";
   applyEffects(m.def[k]); applyEffects(m.cfg[k]);
   meal = null;
@@ -31325,6 +31621,7 @@ function buildState(s) {
     max: { health: s.max.health, stamina: s.max.stamina },
     scene: s.scene, visited: s.visited.slice(), flags: s.flags.slice(),
     conditions: s.conditions.filter((id) => byId(R.conditions, id)),
+    timers: Object.fromEntries(Object.entries(s.timers && typeof s.timers === "object" ? s.timers : {}).filter(([k, v]) => byId(R.conditions, k) && Number.isFinite(v))),
     rel: Object.fromEntries(Object.entries(s.rel).filter(([k]) => R.characters[k])),
     day: s.day, minutes: s.minutes
   };

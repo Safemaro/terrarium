@@ -458,3 +458,24 @@ Cada semana termina numa cena `wN_final` com a opção "Begin Week ..." para a p
 - **Semana 8**: Shanty Night e o Motim no Bilge (inimiga `bea`), Show de Talentos (mágica da assistente que some, comédia ou dueto com a Dot), o Ovo da Old Mother Moss (a mestra interpreta o filhote), maratona de "Landlords of the Dome" no dia da chuva, show da Dot num palco flutuante no lago. Fim `w8_final`.
 
 Flags úteis novas: `met_wren`, `wren_thursday`, `wren_book`, `wren_friend`, `kept_wren`, `celeste_truce`, `kept_rex`, `kept_by_rex`, `w6_poker_won`, `tess_zip`, `w7_kept_marisol`, `old_king_beaten`, `kept_mara`, `mara_moonflowers`, `talent_winner`, `bilge_captain`, `dragon_egg_token`, `dot_song_kept`.
+
+## Condições temporárias (somem sozinhas com o tempo)
+
+Uma condição pode ter `duration` (minutos de jogo). Ela vai diminuindo conforme o relógio anda (`time`, `next_day`, `clock` da cena, turnos de briga) e some sozinha. `stages` muda o nome conforme ela diminui e pode dar penalidades (`stats`, por exemplo -1 de agilidade) ou `mods`. `fade_text` aparece quando ela acaba.
+
+```json
+{ "id": "full", "name": "Full", "duration": 600,
+  "stages": [ { "above": 420, "name": "Stuffed", "stats": { "agility": -2 } },
+              { "above": 180, "name": "Full", "stats": { "agility": -1 } },
+              { "above": 0, "name": "Satisfied" } ],
+  "fade_text": "Your belly has finally settled." }
+```
+
+- `add_condition` começa a duração completa; `"condition_minutes": { "full": 120 }` (em `effects`) define o tempo exato.
+- Automático: comer alguém numa briga (`devour` vencida) dá `full` (Stuffed → Full → Satisfied, ~10 h). Toda briga em que você foi engolida dá `slimy` (Slimy → Damp); perder dá também `woozy` (90 min).
+- Já têm duração: `slimy`, `tipsy` (Tipsy → Buzzed), `cozy`, `bruised` (Bruised → Sore). `tired` continua sem duração.
+
+## Arrotos e provocações nas brigas
+
+- Inimigo: campo opcional `"burps": [ ... ]` (linhas com `{enemy}`); sem ele, usa as frases padrão. Ela arrota às vezes durante a briga (mais quando descansa ou massageia), ao ganhar e quando você escapa. Provocações (`taunts`) aparecem com mais frequência.
+- Quando você come alguém: você arrota e provoca sozinha de vez em quando; presa pode ter `"burps": [ ... ]` com a reação dela (`{prey}`).
