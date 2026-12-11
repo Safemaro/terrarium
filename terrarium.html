@@ -26333,8 +26333,25 @@
     },
     "w6_final": {
       "title": "The Lodge – back porch",
-      "text": "Saturday morning. No shift. No flyers on the door. The misting system hums somewhere far away, and the Lodge is quiet, everybody sleeping off the week.\n\nYou sit on the back porch with a cup of coffee and think about the week. A mixer in a bar full of paper hearts. A poker game with the oldest rule in the city. A pirate ship made of cardboard, and a whale who was very bad at sharing. A basement map of girls walking from everywhere to here. A bonfire, a lake, a lantern on a wall.\n\nSomewhere below, in Fountain Square, the paper lanterns are still hanging over the fountain, tangled with the amber bulbs. Nobody's taken them down. You have a feeling nobody's going to.\n\nEnd of Week Six. To be continued...",
-      "options": [],
+      "text": "Saturday morning. No shift. No flyers on the door. The misting system hums somewhere far away, and the Lodge is quiet, everybody sleeping off the week.\n\nYou sit on the back porch with a cup of coffee and think about the week. A mixer in a bar full of paper hearts. A poker game with the oldest rule in the city. A pirate ship made of cardboard, and a whale who was very bad at sharing. A basement map of girls walking from everywhere to here. A bonfire, a lake, a lantern on a wall.\n\nSomewhere below, in Fountain Square, the paper lanterns are still hanging over the fountain, tangled with the amber bulbs. Nobody's taken them down. You have a feeling nobody's going to.\n\nEnd of Week Six.",
+      "options": [
+        {
+          "text": "Begin Week Seven",
+          "goto": "w7_wake",
+          "effects": {
+            "next_day": "07:00",
+            "stamina": 100,
+            "health": 40,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "cozy",
+              "tired",
+              "bruised"
+            ]
+          }
+        }
+      ],
       "clock": "09:00",
       "extra": [
         {
@@ -26359,6 +26376,1374 @@
           "if": {
             "flags": [
               "celeste_truce"
+            ]
+          }
+        }
+      ]
+    },
+    "w7_wake": {
+      "title": "The Lodge – front door",
+      "character": "juno",
+      "text": "Week Seven starts with a bang, literally: at seven in the morning, Juno bursts through the front door of the Lodge so hard that the little bell over it falls off.\n\n\"I need a favor,\" she says, breathless, frill wide open. \"A huge favor. The hugest.\"\n\nThe whole cafeteria turns to look at her. She's in a coat over her pajamas. Her hair is a disaster. In one hand she's holding a crumpled letter on violet paper.\n\n\"Celeste,\" she says, \"has invented a holiday. Swap Night. Every bar owner in the city takes the night off, and someone else runs their bar.\" She waves the letter. \"She's already found someone for the Glasshouse. Big Bea's going to run the Bilge's own kitchen in reverse, I don't know what that means. And I said 'sure, sounds fun,' because it was two in the morning and she poured me a very strong drink.\" She takes a deep breath. \"So I need someone to run the Tar Pit. Tonight. Alone.\"\n\nShe looks at you.",
+      "options": [
+        {
+          "text": "\"Me? I've never run a bar.\"",
+          "goto": "w7_wake2"
+        },
+        {
+          "text": "\"I've been waiting my whole life for this.\"",
+          "goto": "w7_wake2",
+          "effects": {
+            "set_flag": [
+              "w7_eager"
+            ]
+          }
+        }
+      ],
+      "clock": "07:00"
+    },
+    "w7_wake2": {
+      "append": true,
+      "text": "\"You've watched me do it a hundred times,\" Juno says. \"You know where everything is. You know the regulars. You helped at the mixer.\" She grabs your hands. \"Please. You're the only one I trust with the jukebox.\"\n\n\"What will you be doing?\"\n\nJuno's frill droops a little. \"That's the other part of Swap Night,\" she says. \"The owners have to be customers. All night. At their own bar.\" She looks faintly ill. \"I have to sit on the wrong side of my own counter. And order drinks. And not touch anything.\"\n\nBehind her, Lia says, \"Oh, this is going to be the best night of my life.\"\n\nMs. Rex, without looking up from her coffee: \"Crew rotation covers your afternoon. Go. Don't burn it down.\"",
+      "options": [
+        {
+          "text": "Spend the afternoon learning the Tar Pit's secrets",
+          "goto": "w7_swap_prep",
+          "effects": {
+            "time": 360
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "Juno kisses you on the forehead, hard. \"If you're good at this,\" she says, \"I'm going to be so jealous. If you're bad at this, I'm going to be so in love. Either way, I win.\"",
+          "if": {
+            "flags": [
+              "dating_juno"
+            ]
+          }
+        }
+      ]
+    },
+    "w7_swap_prep": {
+      "title": "The Tar Pit – before opening",
+      "character": "juno",
+      "text": "Juno gives you a crash course behind the bar. It's like learning a language at gunpoint.\n\nThe taps: the left one sticks, kick it. The jukebox: it plays whatever it wants unless you thump it in a very specific spot, here, no, here. The regulars: old Gus wants his beer before he sits down, the triplets all order different drinks and then swap them, never ask the lady in the green hat about her ex-wife. The House Special: \"it's a secret,\" Juno says, and then tells you, and it's mostly cherry juice and confidence.\n\n\"And the stool,\" Juno says, finally, very seriously. \"The last stool, at the end of the bar. Sometimes people come in who need to be kept. Who've had a bad day. Who just need somewhere warm to be for a little while.\" She looks at you. \"The Tar Pit has always done that. If someone asks for the last stool, you know what it means.\"\n\n\"Do I have to?\"\n\n\"You never have to,\" Juno says. \"But you can.\"",
+      "options": [
+        {
+          "text": "Open the Tar Pit",
+          "goto": "w7_swap"
+        }
+      ],
+      "clock": "14:00"
+    },
+    "w7_swap": {
+      "title": "The Tar Pit – Swap Night",
+      "character": "juno",
+      "text": "At seven o'clock you flip the sign, and the Tar Pit fills up faster than you thought possible. Word has spread. Everybody wants to see the rookie behind the bar.\n\nLia is first through the door, already in a bartender's waistcoat she made herself so she can \"be your apprentice,\" which you did not agree to. Vera takes a stool and orders \"something tactical.\" Big Bea has abandoned the Bilge to her cook and is here \"for moral support,\" eating all the peanuts. And at the end of the bar, on the wrong side of the counter, perched on a stool with her hands flat on the wood as if she's trying not to grab anything, is Juno.\n\n\"One cherry juice,\" she says, through her teeth. \"Please. Bartender.\"\n\nThe first rush hits. Three orders at once, the jukebox playing a polka, and the left tap sticking.",
+      "options": [
+        {
+          "text": "Kick the tap and power through",
+          "check": {
+            "stat": "strength",
+            "target": 6,
+            "pass": "w7_swap_good",
+            "fail": "w7_swap_chaos"
+          }
+        },
+        {
+          "text": "Move fast, juggle everything",
+          "check": {
+            "stat": "agility",
+            "target": 6,
+            "pass": "w7_swap_good",
+            "fail": "w7_swap_chaos"
+          }
+        },
+        {
+          "text": "Put Lia to work",
+          "goto": "w7_swap_lia"
+        }
+      ],
+      "clock": "19:00"
+    },
+    "w7_swap_good": {
+      "append": true,
+      "text": "You find the rhythm. Kick, pour, slide. Old Gus gets his beer before he sits down and looks at you with dawning respect. The triplets order their drinks and swap them and you've already swapped them back, and they burst out laughing. You thump the jukebox in exactly the right spot and the polka turns into something slow and amber.\n\nAt the end of the bar, Juno is watching you with an expression you can't read. Pride. Envy. Something soft. Her fingers keep twitching toward a glass that needs polishing, and she keeps pulling them back.\n\n\"You're good at this,\" she says, when you bring her a refill she didn't ask for. \"That's so annoying.\"",
+      "options": [
+        {
+          "text": "Keep going",
+          "goto": "w7_swap_stool"
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "w7_bar_good"
+        ]
+      }
+    },
+    "w7_swap_chaos": {
+      "append": true,
+      "text": "It goes wrong. Gloriously, spectacularly wrong. The tap sticks, and then unsticks, and sprays Vera. The jukebox thumping produces only louder polka. The triplets swap their drinks and you swap them back and somehow everyone ends up with Big Bea's soup. You serve old Gus a cherry juice. He drinks it, in silence, and then says it's the best thing he's had in years.\n\nAt the end of the bar, Juno is shaking. You think she's furious. Then you realize she's laughing so hard she can't breathe, both hands over her face, frill fluttering.\n\n\"This is the best night of my life,\" she wheezes. \"Do it again. Do the tap again.\"",
+      "options": [
+        {
+          "text": "Keep going",
+          "goto": "w7_swap_stool"
+        }
+      ],
+      "effects": {
+        "add_condition": [
+          "slimy"
+        ]
+      }
+    },
+    "w7_swap_lia": {
+      "append": true,
+      "text": "\"Apprentice!\" you shout. \"Taps!\" Lia salutes and vaults the bar, and the next hour is the most chaotic, joyful double act the Tar Pit has ever seen. Lia pours like she flies: fast, bold, with a lot of spillage. You handle the jukebox and the regulars. Together you invent a new drink, the Skywhale, which is blue and comes with a paper umbrella and an unsettling amount of foam. It sells out by nine.\n\nJuno, at the end of the bar, has her head on her arms and is laughing helplessly into the wood. \"She's licking the foam,\" she says. \"Lia's licking the foam off the tap. That's a health code violation. I can't stop her. I'm a customer.\"",
+      "options": [
+        {
+          "text": "Keep going",
+          "goto": "w7_swap_stool"
+        }
+      ],
+      "effects": {
+        "relationship": {
+          "lia": 2
+        },
+        "set_flag": [
+          "w7_skywhale"
+        ]
+      }
+    },
+    "w7_swap_stool": {
+      "title": "The Tar Pit – the last stool",
+      "text": "Around ten, the door opens, and someone comes down the stairs slowly.\n\nIt's one of the visitors from this week's bus: a tall, tired-looking woman in a crumpled travel coat, with a small backpack and red eyes. She stops at the bottom of the stairs, looks at the crowd, and almost turns around. Then she sees the last stool, empty, at the far end of the bar, and walks to it like it's the only dry land in a flood.\n\nShe sits. She looks at you. And very quietly, she says: \"I heard... someone on the bus said... if you ask for the last stool...\" She stops. \"I've had a really bad week.\"\n\nThe bar has gone a little quieter. Juno, three stools away, has gone very still, watching you.",
+      "options": [
+        {
+          "text": "\"Then you're in the right place.\" Keep her.",
+          "goto": "w7_swap_keep"
+        },
+        {
+          "text": "Pour her a drink and listen",
+          "goto": "w7_swap_listen"
+        },
+        {
+          "text": "Look at Juno",
+          "goto": "w7_swap_juno_does"
+        }
+      ],
+      "clock": "22:00"
+    },
+    "w7_swap_keep": {
+      "title": "The Tar Pit – behind the bar",
+      "text": "\"You're in the right place,\" you say, and you come around the end of the bar.\n\nHer name is Marisol. She tells you that much while you sit down on the stool next to hers, and take her hands, and tell her about tapping twice. She's a little taller than you and very tired, and when you take her in, slow and steady and careful, she doesn't resist at all: she just lets out a long, shaking breath, and goes soft, and settles inside you like someone falling into bed after a very long journey.\n\nThe Tar Pit doesn't stop. The jukebox plays. Lia handles the taps. And you go back behind the bar with a warm, quiet weight inside you, and keep pouring drinks, one hand resting over her.\n\nEvery so often, you feel her shift. Once, you feel her cry, quietly, for a while, and you rub slow circles until she stops. Once, you feel her laugh, at something Big Bea says too loudly. Around midnight, you feel her fall asleep.\n\nAt the end of the bar, Juno doesn't say anything. But when you look up, her eyes are wet, and she raises her cherry juice to you, very slightly.",
+      "options": [
+        {
+          "text": "Close up the bar",
+          "goto": "w7_swap_close",
+          "effects": {
+            "time": 120,
+            "add_condition": [
+              "cozy"
+            ],
+            "set_flag": [
+              "w7_kept_marisol"
+            ],
+            "relationship": {
+              "juno": 3
+            }
+          }
+        }
+      ],
+      "clock": "22:15"
+    },
+    "w7_swap_listen": {
+      "title": "The Tar Pit – the last stool",
+      "text": "You pour her a cherry juice, the House Special, and slide it across, and lean on the bar, and listen.\n\nHer name is Marisol. She tells you about the week: a job that ended, a flat she lost, a sister who stopped calling. A bus ticket bought on impulse, to the strangest place she'd ever heard of, because she needed to be somewhere nobody knew her. She talks for an hour. You listen. You refill the cherry juice twice and charge her for neither.\n\nWhen she's finished, she wipes her eyes, and looks at the last stool, and at you, and smiles a little. \"I think I just needed someone to listen,\" she says. \"That was the warm room. Wasn't it.\"\n\n\"Sometimes,\" you say.\n\nAt the end of the bar, Juno is watching you with a look you've never seen on her face before. Later, she tells you: \"That's the hardest one. Knowing when someone needs keeping, and when they just need to be heard.\" She bumps her shoulder against yours. \"You got it right.\"",
+      "options": [
+        {
+          "text": "Close up the bar",
+          "goto": "w7_swap_close",
+          "effects": {
+            "time": 120,
+            "relationship": {
+              "juno": 3
+            },
+            "set_flag": [
+              "w7_listened_marisol"
+            ]
+          }
+        }
+      ],
+      "clock": "22:15"
+    },
+    "w7_swap_juno_does": {
+      "title": "The Tar Pit – the last stool",
+      "character": "juno",
+      "text": "You look at Juno. She looks back at you. She's a customer tonight. It's the rules. Celeste's rules.\n\nYou tilt your head toward the last stool, and toward the woman sitting on it, and then back at Juno.\n\nIt's all the permission she needs. Juno is off her stool and around the bar so fast she knocks over her cherry juice, and she sits down next to the tired woman, and takes her hands, and says, very gently, \"Hi. I'm Juno. This is my bar. It's a long story. Do you want to tell me about your week, or do you want to be somewhere warm for a while? Either one is okay.\"\n\nThe woman, Marisol, starts crying. Juno keeps her. Right there on the stool next to her own counter, slow and gentle, the way she's done it a hundred times, with one hand on the woman's back the whole way down.\n\n\"I know,\" Juno says to you, afterward, sitting back with both arms around her middle and a soft, tired smile. \"I broke Swap Night.\" She shrugs. \"Some things you don't swap.\"",
+      "options": [
+        {
+          "text": "Close up the bar",
+          "goto": "w7_swap_close",
+          "effects": {
+            "time": 120,
+            "relationship": {
+              "juno": 4
+            },
+            "set_flag": [
+              "w7_juno_marisol"
+            ]
+          }
+        }
+      ],
+      "clock": "22:15"
+    },
+    "w7_swap_close": {
+      "title": "The Tar Pit – after closing",
+      "character": "juno",
+      "text": "At closing, you flip the sign. The last regulars wander up the stairs into the night. Lia is asleep in a booth with a paper umbrella behind her ear.\n\nJuno comes behind the bar for the first time all night. She runs her hand along the counter, the way someone might touch a friend's face after a long time away. Then she looks at the till, and at the stack of clean glasses, and at you.\n\n\"You didn't burn it down,\" she says.\n\n\"I didn't burn it down.\"\n\n\"Celeste is going to want to know how it went,\" Juno says. \"She's going to call it a triumph. She's going to say it was her idea.\" A pause. \"It was her idea.\" She sighs. \"Next year, I'm making her run the Tar Pit. In an apron. With the left tap.\"",
+      "options": [
+        {
+          "text": "Walk home",
+          "goto": "w7_d2_wake",
+          "effects": {
+            "time": 60,
+            "next_day": "07:30"
+          }
+        }
+      ],
+      "clock": "01:00",
+      "extra": [
+        {
+          "text": "Inside you, Marisol wakes up and taps twice. You let her out in the corner booth, carefully. She blinks at the empty bar, and then at you, and hugs you so tight it hurts. \"I'm going to stay,\" she says. \"In Terrarium. I don't know how yet. But I'm staying.\"",
+          "if": {
+            "flags": [
+              "w7_kept_marisol"
+            ]
+          }
+        },
+        {
+          "text": "Juno climbs up onto the bar, and lies down on it, on her back, and laughs at the ceiling. \"You were better than me,\" she says. \"Don't tell anyone. Come here.\" You climb up and lie next to her, and she pulls you in, and takes you in, right there on top of her own bar, and falls asleep that way.",
+          "if": {
+            "flags": [
+              "dating_juno",
+              "w7_bar_good"
+            ]
+          }
+        }
+      ]
+    },
+    "w7_d2_wake": {
+      "title": "The Lodge – cafeteria",
+      "character": "ilsa",
+      "text": "Tuesday morning, Ilsa comes to breakfast with Gerald on her shoulder and a look of manic triumph.\n\n\"I've built something,\" she says. \"In the old research wing. The empty labs, from before. I've been working on it for three weeks.\" She slaps a stack of tickets on the table. \"An escape room. The first one in Terrarium. Scientifically designed. Puzzles, locks, riddles, a timer. Teams of three. Sixty minutes to get out.\"\n\n\"What happens if you don't get out?\" asks Tess, warily.\n\nIlsa beams. \"Gerald gets very disappointed in you.\"\n\nGerald, on her shoulder, ruffles his feathers ominously.\n\n\"Also,\" she adds, \"some of the puzzles may require one team member to... carry another. Through small spaces. Internally.\" She adjusts her glasses. \"For science. And for fun. Mostly for fun. I've been told I need more fun.\"",
+      "options": [
+        {
+          "text": "Sign up with Lia and Vera",
+          "goto": "w7_escape",
+          "effects": {
+            "set_flag": [
+              "esc_lv"
+            ],
+            "time": 600
+          }
+        },
+        {
+          "text": "Sign up with Tess and Zip",
+          "goto": "w7_escape",
+          "effects": {
+            "set_flag": [
+              "esc_tz"
+            ],
+            "time": 600
+          }
+        },
+        {
+          "text": "Sign up with Wren and Mara",
+          "goto": "w7_escape",
+          "if": {
+            "flags": [
+              "met_wren"
+            ]
+          },
+          "effects": {
+            "set_flag": [
+              "esc_wm"
+            ],
+            "time": 600
+          }
+        }
+      ],
+      "clock": "07:30"
+    },
+    "w7_escape": {
+      "title": "The old research wing – Dr. Smilodon's Lab",
+      "character": "ilsa",
+      "text": "The old research wing is dusty, flickering, and deeply atmospheric. Ilsa has really committed. There's a fake laboratory full of glass jars of colored water, a chalkboard covered in nonsense equations, and an enormous steel door with a keypad and a red digital timer above it.\n\n\"The premise,\" says Ilsa, in a dramatic voice, through a speaker in the ceiling, \"is that you are scientists. You've been locked in the lab by your rival, the evil Dr. Smilodon. Sixty minutes until the air runs out. Escape!\" A pause. \"The air isn't really running out. Please breathe normally.\"\n\nThe timer starts. 60:00. 59:59.\n\nYour team scatters across the lab.",
+      "options": [
+        {
+          "text": "Search the chalkboard for clues",
+          "goto": "w7_esc_board"
+        }
+      ],
+      "clock": "18:00",
+      "extra": [
+        {
+          "text": "Lia immediately starts shaking every jar to see if there's a key inside. Vera stands in the middle of the room with her arms folded, studying it, saying \"don't touch anything,\" and nobody listens.",
+          "if": {
+            "flags": [
+              "esc_lv"
+            ]
+          }
+        },
+        {
+          "text": "Zip runs around the entire room four times in the first ten seconds. Tess follows her with a notebook, carefully writing down everything Zip knocks over.",
+          "if": {
+            "flags": [
+              "esc_tz"
+            ]
+          }
+        },
+        {
+          "text": "Wren goes straight to the bookshelf with a soft gasp of joy. Mara stands very still in the corner, watching the flickering light, and says, \"there's a draft. Coming from the floor.\"",
+          "if": {
+            "flags": [
+              "esc_wm"
+            ]
+          }
+        }
+      ]
+    },
+    "w7_esc_board": {
+      "title": "Dr. Smilodon's Lab – 47:12",
+      "text": "The chalkboard is covered in equations, but three numbers are circled in red: the number of legs on a spider, the number of hearts on a squid, and the number of Gerald's toes.\n\n\"Eight,\" you say. \"Three. And...\"\n\nEveryone looks at Gerald, who is visible through a small window in the observation room, perched on Ilsa's shoulder. Gerald, very deliberately, lifts one foot.\n\nYou punch the numbers into a small lockbox on the desk. It clicks open. Inside: a key, and a note in Ilsa's handwriting. THE NEXT CLUE IS IN THE VENT. ONLY ONE PERSON FITS. THEY WILL HAVE TO BE CARRIED THROUGH BY SOMEONE WHO DOES. SCIENCE!\n\nYou look at the vent. It's low on the wall, a square metal grate, just wide enough for one person to crawl through. Behind it, a narrow duct leads off into darkness.\n\n\"Ah,\" says the ceiling speaker. \"The vent puzzle. My favorite.\"",
+      "options": [
+        {
+          "text": "Crawl through, carrying a teammate inside you",
+          "goto": "w7_esc_vent_carry"
+        },
+        {
+          "text": "Let a teammate carry you through",
+          "goto": "w7_esc_vent_carried"
+        }
+      ],
+      "clock": "18:13"
+    },
+    "w7_esc_vent_carry": {
+      "append": true,
+      "text": "You kneel by the grate. Your teammate kneels with you.",
+      "options": [
+        {
+          "text": "Crawl into the dark",
+          "goto": "w7_esc_vault",
+          "effects": {
+            "add_condition": [
+              "cozy"
+            ],
+            "set_flag": [
+              "esc_you_carry"
+            ]
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "It's Lia, of course, who volunteers to be carried. \"Vera's too tactical, she'll give you directions the whole time,\" she whispers. Vera, overhearing: \"That's fair.\" You take Lia in quick, the way she likes, with a giggle that echoes off the metal, and crawl into the duct with a pteranodon humming happily inside you and shouting \"LEFT! No, other left!\" through the walls.",
+          "if": {
+            "flags": [
+              "esc_lv"
+            ]
+          }
+        },
+        {
+          "text": "It's Tess who volunteers. Zip has already tried to fit through the vent, and is now stuck halfway, legs kicking. While Ilsa's voice sighs over the speaker, you pull Zip out, and then take Tess in, slow and careful. \"Sorry,\" Tess whispers from inside you. \"Sorry, sorry. Thank you.\" You crawl into the dark with her warm and quiet inside you, while Zip yells encouragement down the duct after you.",
+          "if": {
+            "flags": [
+              "esc_tz"
+            ]
+          }
+        },
+        {
+          "text": "It's Wren who volunteers, before Mara can. \"I'm the smallest,\" she says, very bravely. \"That's science.\" You take her in, slow, and she's so light you barely notice her until she whispers, from inside, \"I've read about vent crawling in four separate spy novels. I'm very excited.\" Behind you, Mara rumbles a laugh and says she'll find the other way.",
+          "if": {
+            "flags": [
+              "esc_wm"
+            ]
+          }
+        }
+      ]
+    },
+    "w7_esc_vent_carried": {
+      "append": true,
+      "text": "You kneel by the grate. Your teammate kneels with you.",
+      "options": [
+        {
+          "text": "Ride through the dark",
+          "goto": "w7_esc_vault",
+          "effects": {
+            "add_condition": [
+              "slimy"
+            ],
+            "set_flag": [
+              "esc_you_carried"
+            ]
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "Vera volunteers to do the carrying, with a look of grim determination. \"I've done crawlspace drills,\" she says. She takes you in efficiently, precisely, like a field medic, and then gets on her hands and knees and slithers into the vent at speed, with Lia shrieking \"GO GO GO\" behind you. Inside her, you can hear her muttering a count of every turn in the duct.",
+          "if": {
+            "flags": [
+              "esc_lv"
+            ]
+          }
+        },
+        {
+          "text": "Zip volunteers to do the carrying, before anyone can stop her. She takes you in at about a thousand miles an hour, then wriggles into the vent at the same speed, and the next three minutes are like being inside a pinball machine. You hear Tess, far behind, saying \"Zip, the CLUE, read the CLUE,\" and Zip yelling \"WHAT CLUE, I'M GOING SO FAST.\"",
+          "if": {
+            "flags": [
+              "esc_tz"
+            ]
+          }
+        },
+        {
+          "text": "Mara volunteers, and looks at the vent, and looks at herself, and says, \"No.\" Then Wren, very small and very brave, says \"I'll do it.\" You're bigger than she is, and it takes a while, and a lot of encouragement, and at one point she gets the hiccups. But then you're inside her, and she crawls into the duct slowly, breathing hard, whispering \"I can do it. I can do it. I'm doing it,\" the whole way.",
+          "if": {
+            "flags": [
+              "esc_wm"
+            ]
+          }
+        }
+      ]
+    },
+    "w7_esc_vault": {
+      "title": "Dr. Smilodon's Vault – 31:48",
+      "text": "The duct opens out into a small, dark room. When the carrier climbs out of the vent, a light comes on: a single bulb over a table, and on the table, a glass case. Inside the case is a fake skull, and a sign: DR. SMILODON'S VAULT. THE FINAL CODE IS INSIDE THE SKULL. TO OPEN THE CASE, ANSWER THE RIDDLE.\n\nThe riddle is painted on the wall in glowing letters.\n\nI am taken in, but never stolen. I am held tight, but never trapped. I am warm, and dark, and safe, and I end when you tap twice. What am I?",
+      "options": [
+        {
+          "text": "\"A hug.\"",
+          "goto": "w7_esc_wrong"
+        },
+        {
+          "text": "\"Being kept.\"",
+          "goto": "w7_esc_right"
+        },
+        {
+          "text": "\"A sleeping bag.\"",
+          "goto": "w7_esc_wrong"
+        }
+      ],
+      "clock": "18:29"
+    },
+    "w7_esc_wrong": {
+      "append": true,
+      "text": "A buzzer sounds. The lights flicker red. The ceiling speaker crackles. \"Incorrect!\" says Ilsa, sounding far too pleased. \"Dr. Smilodon laughs at your ignorance! Gerald is disappointed!\" A pause. \"Also, I'm adding ten minutes of penalty. That's science.\"\n\nYou try again. The answer, it turns out, is obvious once you've been in this city for six weeks.",
+      "options": [
+        {
+          "text": "\"Being kept.\"",
+          "goto": "w7_esc_right",
+          "effects": {
+            "set_flag": [
+              "esc_penalty"
+            ]
+          }
+        }
+      ]
+    },
+    "w7_esc_right": {
+      "append": true,
+      "text": "The case clicks open. Inside the skull is a slip of paper with four numbers on it. You let your teammate out (or they let you out) in the little dark room, and you both crawl back through the vent, damp and triumphant, and burst into the main lab, and punch in the code.\n\nThe great steel door hisses open.",
+      "options": [
+        {
+          "text": "Escape!",
+          "goto": "w7_esc_end"
+        }
+      ]
+    },
+    "w7_esc_end": {
+      "title": "The old research wing – outside the lab",
+      "character": "ilsa",
+      "text": "You stumble out into the corridor to the sound of Ilsa's recorded fanfare, which is just her humming into a microphone.\n\nIlsa herself is waiting with a clipboard and a stopwatch. \"Forty-one minutes,\" she says. \"That's a record. That's the only record, because you're the first team.\" She checks her clipboard. \"Feedback, please. Was it fun? Was it scientific? Was the vent puzzle too much?\" She lowers her voice. \"Gerald designed the vent puzzle.\"\n\nBehind you, the next team is filing in: Big Bea, Ms. Rex, and Celeste, who are going to destroy each other in there.",
+      "options": [
+        {
+          "text": "\"The vent puzzle was the best part.\"",
+          "goto": "w7_d3_wake",
+          "effects": {
+            "time": 120,
+            "relationship": {
+              "ilsa": 3
+            },
+            "next_day": "07:30"
+          }
+        },
+        {
+          "text": "\"Gerald is a genius.\"",
+          "goto": "w7_d3_wake",
+          "effects": {
+            "time": 120,
+            "relationship": {
+              "ilsa": 4
+            },
+            "set_flag": [
+              "gerald_fan"
+            ],
+            "next_day": "07:30"
+          }
+        }
+      ],
+      "clock": "18:41",
+      "extra": [
+        {
+          "text": "Ilsa makes a face. \"Fifty-one minutes, with the penalty. Still a record. Still the only record.\"",
+          "if": {
+            "flags": [
+              "esc_penalty"
+            ]
+          }
+        },
+        {
+          "text": "Later, you hear from Tess that the Rex-Bea-Celeste team took ninety minutes, because Ms. Rex refused to be carried, Celeste refused to carry, and Big Bea tried to carry both of them at once and got stuck in the vent for twenty minutes. Ilsa calls it \"a valuable data point.\"",
+          "if": {
+            "flags": [
+              "gerald_fan"
+            ]
+          }
+        }
+      ]
+    },
+    "w7_d3_wake": {
+      "title": "The Lodge – cafeteria",
+      "character": "vera",
+      "text": "Wednesday. Vera comes down to breakfast looking like she hasn't slept. She sits down across from you with her coffee and doesn't drink it.\n\n\"Ms. Rex,\" she says, \"wants to run the game tonight.\"\n\nThe whole table stops eating.\n\n\"She came to my room last night,\" Vera says. \"She had a box. An old one. Wooden. And inside it was...\" She swallows. \"The original Hollows and Hunger. The first draft. The one my mom wrote, before I was born. Handwritten. With notes in the margins.\" She looks at her hands. \"Ms. Rex said she was in the first group. With my mom. And the founder. She said they played every Wednesday for ten years.\" Vera's voice goes very small. \"I never knew.\"\n\n\"Are you okay?\" you ask.\n\n\"I don't know.\" Vera finally drinks her coffee. \"She wants me to play. As a player. Not the GM.\" A pause. \"I haven't been a player since I was twelve.\"",
+      "options": [
+        {
+          "text": "\"I'll be right there next to you.\"",
+          "goto": "w7_oldgame",
+          "effects": {
+            "time": 630,
+            "relationship": {
+              "vera": 2
+            }
+          }
+        },
+        {
+          "text": "\"Ms. Rex as a GM. This is going to be terrifying.\"",
+          "goto": "w7_oldgame",
+          "effects": {
+            "time": 630
+          }
+        }
+      ],
+      "clock": "07:30",
+      "extra": [
+        {
+          "text": "You reach across the table and take her hand. She holds on, hard, and doesn't let go until the coffee's cold.",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ]
+          }
+        }
+      ]
+    },
+    "w7_oldgame": {
+      "title": "The map room – the Pit of the Hungry King",
+      "character": "rex",
+      "text": "The map room is dark except for one lamp. Ms. Rex sits behind Vera's screen in her shirt sleeves, with the old wooden box open in front of her, and a handful of ancient, chipped dice. Admiral Pemberton sits on the shelf behind her like a gargoyle.\n\n\"The old rules,\" she says, when you've all sat down. Lia, Tess, Dot, Ilsa, you, and Vera, on the player side of the table for the first time in years, holding a blank character sheet like it might bite her. \"None of your modern nonsense. Characters can die. Characters will die. The dungeon is hungry.\" She rolls a die without looking at it. \"And the house rule from the first group: if the dungeon eats your character, the dungeon eats you.\" She taps her chest. \"I am the dungeon.\"\n\nLia whispers, \"Oh my god.\"\n\n\"The founder made that rule,\" Ms. Rex adds. \"She was the dungeon, first. I inherited it.\" She looks at Vera, and something in her face goes soft for just a moment. \"Your mother was the only one who ever beat the dungeon. Once. In ten years.\"\n\nVera stares at her.\n\n\"Roll up,\" says Ms. Rex. \"The Pit of the Hungry King awaits.\"",
+      "options": [
+        {
+          "text": "Make a sturdy warrior",
+          "goto": "w7_old_dungeon",
+          "effects": {
+            "set_flag": [
+              "old_warrior"
+            ]
+          }
+        },
+        {
+          "text": "Make a sneaky thief",
+          "goto": "w7_old_dungeon",
+          "effects": {
+            "set_flag": [
+              "old_thief"
+            ]
+          }
+        },
+        {
+          "text": "Make a cleric who heals the party",
+          "goto": "w7_old_dungeon",
+          "effects": {
+            "set_flag": [
+              "old_cleric"
+            ]
+          }
+        }
+      ],
+      "clock": "18:00"
+    },
+    "w7_old_dungeon": {
+      "title": "The map room – the throne of the Hungry King",
+      "character": "rex",
+      "text": "Ms. Rex's dungeon is brutal. Gloriously, old-fashionedly brutal.\n\nIlsa's wizard dies in the first room, to a trap, and Ms. Rex says \"dead\" without a flicker of emotion, and Ilsa, delighted, has to sit in the corner rolling up a new one. Dot's bard tries to sing to a door, and the door eats her lute. Tess's paladin falls into a pit, and is caught by Lia's ranger, and then they both fall into the pit. Ms. Rex rolls her chipped dice behind the screen and doesn't explain anything.\n\nAnd Vera. Vera plays a fighter called Hollis, and she plays like someone who's been waiting twenty years to play. She's careful. She's clever. She checks every floor tile. She keeps the party alive through a corridor of spinning blades by sheer stubbornness. Ms. Rex watches her across the table with an expression you can't quite read.\n\nThree hours in, you reach the bottom of the pit. A vast throne room. And on the throne, Ms. Rex says, in a voice like stones grinding together, sits THE HUNGRY KING.\n\n\"He's been waiting,\" she says. \"For a thousand years. He's very, very hungry.\" She looks around the table. \"And he only needs one.\"",
+      "options": [
+        {
+          "text": "Step forward. Protect Vera's character.",
+          "goto": "w7_old_king_you",
+          "effects": {
+            "relationship": {
+              "vera": 3
+            }
+          }
+        },
+        {
+          "text": "Hide behind Vera's character",
+          "goto": "w7_old_king_vera"
+        },
+        {
+          "text": "Challenge the King to a riddle contest",
+          "check": {
+            "stat": "agility",
+            "target": 7,
+            "pass": "w7_old_riddle",
+            "fail": "w7_old_king_you"
+          }
+        }
+      ],
+      "clock": "21:00",
+      "extra": [
+        {
+          "text": "Your warrior has carried the party's wounded for two hours. Your shield is notched. Your hit points are, Ms. Rex informs you, \"technically negative, but I'll allow it.\"",
+          "if": {
+            "flags": [
+              "old_warrior"
+            ]
+          }
+        },
+        {
+          "text": "Your thief has stolen eleven things, three of which were cursed, one of which is now singing.",
+          "if": {
+            "flags": [
+              "old_thief"
+            ]
+          }
+        },
+        {
+          "text": "Your cleric has healed everyone at least four times, and has one healing spell left, and has been saving it.",
+          "if": {
+            "flags": [
+              "old_cleric"
+            ]
+          }
+        }
+      ]
+    },
+    "w7_old_king_you": {
+      "title": "Inside the Hungry King",
+      "character": "rex",
+      "text": "You stand up. In the game, your character steps between the Hungry King and Vera's fighter. Out of the game, your chair scrapes, and everyone looks at you.\n\n\"Take me,\" you say. \"Leave the others.\"\n\nMs. Rex looks at you for a long, long moment. Then she stands, and comes around the screen, and she is very tall, and in the lamplight, with her old dice in her hand, she looks every inch the dungeon.\n\n\"The Hungry King accepts,\" she says. \"He opens his mouth...\"\n\nShe takes you in right there by the table, unhurried and very sure, the way she does everything, and sits back down behind the screen with a grunt, one hand resting over you. Inside, it's warm and dark and enormous and quiet, and her heartbeat booms slow as a bell.\n\n\"Now,\" she says, to the table, rolling a die, \"the party has a choice. Fight the King, and maybe free your friend. Or flee, and live.\" A pause. \"And you, in there,\" she raps her knuckles on her middle, \"can try to fight your way out yourself. The founder always said the dungeon respects a fighter.\"",
+      "struggle": {
+        "enemy": "rex_play",
+        "intent": "play",
+        "win": "w7_old_escape",
+        "lose": "w7_old_saved",
+        "restart": false
+      },
+      "clock": "21:10"
+    },
+    "w7_old_king_vera": {
+      "title": "The map room – the throne of the Hungry King",
+      "character": "rex",
+      "text": "You duck behind Vera's fighter. In the game, your character cowers. Out of it, you look at Vera, and you see it on her face: she's already made up her mind.\n\n\"Hollis steps forward,\" Vera says, standing. Her voice is very steady. \"Take me. Leave them.\"\n\nMs. Rex looks at her. And for a moment, just a moment, Ms. Rex isn't the dungeon. She's someone remembering a girl, twenty-five years ago, who stood up from this exact table and said exactly those words.\n\n\"Your mother said that,\" Ms. Rex says quietly. \"Same words. Same room.\"\n\nShe takes Vera in. Gently, very gently, and sits back with both hands folded over her. From inside, faintly, comes Vera's voice: \"What did my mom do next?\"\n\nMs. Rex looks at the rest of you. \"Her party came for her,\" she says. \"Every one of them. They fought the King together.\" She rolls a die. \"Well?\"",
+      "options": [
+        {
+          "text": "\"We fight for Hollis!\"",
+          "goto": "w7_old_party",
+          "effects": {
+            "set_flag": [
+              "old_party_saved_vera"
+            ]
+          }
+        }
+      ],
+      "clock": "21:10"
+    },
+    "w7_old_party": {
+      "append": true,
+      "text": "The whole table is on its feet. Lia's ranger fires every arrow she has. Tess's paladin swings her sword. Dot's bard sings without a lute, and Ilsa's new wizard, who's been alive for exactly forty minutes, casts the only spell she has, which is \"minor light.\"\n\nMs. Rex rolls and rolls her chipped dice behind the screen. The table screams with every number.\n\nAnd your character, small and scared, behind them all, does the only thing you can think of: walks right up to the Hungry King, and pats his enormous belly, and says \"please give her back. She's my friend.\"\n\nMs. Rex stops rolling.\n\n\"That,\" she says slowly, \"is exactly what the founder did.\" She looks at you. \"In the first game. When your mother was inside.\" She sets the dice down. \"The Hungry King had never been asked nicely before. He let her go.\"\n\nShe lets Vera out, gently. Vera is red-eyed and damp and absolutely silent, and she sits down, and Ms. Rex reaches over, and for the first time any of you have ever seen, she puts a hand on top of Vera's head, briefly, like a blessing.",
+      "options": [
+        {
+          "text": "End the session",
+          "goto": "w7_old_end",
+          "effects": {
+            "relationship": {
+              "vera": 4,
+              "rex": 3
+            },
+            "set_flag": [
+              "old_king_beaten"
+            ]
+          }
+        }
+      ]
+    },
+    "w7_old_riddle": {
+      "append": true,
+      "text": "\"I challenge the King,\" you say, \"to a riddle contest.\"\n\nMs. Rex's eyebrows rise, very slightly. Then a slow, terrible smile spreads across her face. \"The old way,\" she says. \"Nobody's tried that since...\" She doesn't finish. \"Very well. Three riddles each. If you win, the King lets you pass. If you lose...\" She taps her stomach.\n\nThe contest takes half an hour. Ms. Rex's riddles are ancient and fiendish. Yours are mostly ones you remember from the back of cereal boxes. But somehow, maybe because she's tired, maybe because she's enjoying herself, you get to the last one tied.\n\n\"Last riddle,\" she says. \"Yours.\"\n\nYou think about it. Then you ask: \"What did the founder say to you, the first time she kept you?\"\n\nThe room goes silent. Ms. Rex looks at you for a long, long time.\n\n\"That's not a riddle,\" she says finally.\n\n\"Isn't it?\"\n\nAnd Ms. Rex laughs: the rusty, engine laugh, the one from the poker game. \"'You'll do,'\" she says. \"She said 'You'll do.'\" She sweeps the dice off the table. \"The King yields. The party passes. Damn it.\"",
+      "options": [
+        {
+          "text": "End the session",
+          "goto": "w7_old_end",
+          "effects": {
+            "relationship": {
+              "rex": 4,
+              "vera": 2
+            },
+            "set_flag": [
+              "old_king_beaten",
+              "old_riddle"
+            ]
+          }
+        }
+      ]
+    },
+    "w7_old_escape": {
+      "title": "The map room – the throne of the Hungry King",
+      "character": "rex",
+      "text": "You fight. You push and kick and wriggle against the walls of the Hungry King, while outside, the whole party fights too: Lia firing imaginary arrows, Vera shouting tactics, Dot singing a war song. Ms. Rex rolls her dice and grunts and squeezes and, at one point, actually laughs out loud.\n\nAnd then, with one last heave, you're out, tumbling onto the map room floor at her feet.\n\nThe table erupts. Ms. Rex looks down at you, breathing a little hard, one hand pressed to her middle.\n\n\"Well,\" she says. \"Nobody's done that since your mother.\" She looks at Vera. \"She did it exactly like that. Feet first. Shouting.\" She picks up her dice. \"The Hungry King is defeated. The party claims his treasure.\" A pause. \"There is no treasure. It's a dungeon. But you may all have a biscuit.\"",
+      "options": [
+        {
+          "text": "End the session",
+          "goto": "w7_old_end",
+          "effects": {
+            "relationship": {
+              "rex": 3,
+              "vera": 3
+            },
+            "add_condition": [
+              "slimy"
+            ],
+            "set_flag": [
+              "old_king_beaten"
+            ]
+          }
+        }
+      ]
+    },
+    "w7_old_saved": {
+      "title": "The map room – the throne of the Hungry King",
+      "character": "rex",
+      "text": "You can't get out. Ms. Rex is far too strong, and far too calm, and every time you push, she simply waits you out, solid as a mountain.\n\nBut outside, you hear Vera stand up.\n\n\"Hollis attacks the King,\" she says. \"For her friend.\" And then everyone is standing: Lia, Tess, Dot, Ilsa, all of them, throwing everything they have at the dungeon. You hear the dice roll, again and again. You hear Ms. Rex grunt. You hear her laugh.\n\nAnd then you hear Vera's voice, closer, quieter: \"Please. She's my friend. Give her back.\"\n\nThere's a long silence. Then, very softly, Ms. Rex says: \"That's what the founder said. To me. When your mother was inside.\" And she lets you out, slowly, gently, into Vera's waiting arms.",
+      "options": [
+        {
+          "text": "End the session",
+          "goto": "w7_old_end",
+          "effects": {
+            "relationship": {
+              "rex": 2,
+              "vera": 4
+            },
+            "add_condition": [
+              "slimy"
+            ],
+            "set_flag": [
+              "old_king_beaten"
+            ]
+          }
+        }
+      ]
+    },
+    "w7_old_end": {
+      "title": "The map room – after the game",
+      "character": "vera",
+      "text": "After the others have gone to bed, Vera stays behind. You stay too, by the door, not sure if you should.\n\nMs. Rex packs the old dice into the box, one by one. Then she takes out a photograph, faded and creased, and hands it to Vera without a word. You can see it over Vera's shoulder: a group of young women around this same table, laughing. A tall one with a stern face who's trying not to smile: Ms. Rex, forty years younger. A raptor girl with Vera's eyes, holding up a die. And in the middle, a woman you've never seen before, with a crown of feathers and a wide, wicked grin.\n\n\"The founder,\" says Ms. Rex. \"And your mother. And me.\" She closes the box. \"Keep it.\"\n\nVera holds the photograph for a long time. Then, very quietly: \"Will you play with us again? Next month?\"\n\nMs. Rex picks up Admiral Pemberton and tucks him under one arm. \"If you'll have an old dungeon,\" she says, and goes up to bed.",
+      "options": [
+        {
+          "text": "Walk Vera to her room",
+          "goto": "w7_d4_wake",
+          "effects": {
+            "time": 60,
+            "relationship": {
+              "vera": 2
+            },
+            "next_day": "07:30"
+          }
+        }
+      ],
+      "clock": "22:30",
+      "extra": [
+        {
+          "text": "At her door, Vera turns around and pulls you in, and takes you in, right there in the doorway, without a word, and carries you to bed, and falls asleep with both hands over you and the photograph on her pillow.",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ]
+          }
+        }
+      ]
+    },
+    "w7_d4_wake": {
+      "title": "The Lodge – your door",
+      "text": "Thursday. A note is pinned to your door when you wake up, in big, careful letters, written with a thick pencil:\n\nTHE MOONFLOWERS ARE OPENING TONIGHT. ONCE A YEAR. COME TO THE GARDEN AFTER DARK. BRING A BLANKET. —M.\n\nUnder it, another note, in tiny neat handwriting, on paper torn from a notebook: The sequel is ready. Archive, any time after four. P.S. The step squeaked twice yesterday. I think it's showing off. —W.",
+      "options": [
+        {
+          "text": "Go to the Archive first",
+          "goto": "w7_wren",
+          "if": {
+            "any_flags": [
+              "dating_wren",
+              "wren_friend",
+              "met_wren"
+            ]
+          },
+          "effects": {
+            "time": 510
+          }
+        },
+        {
+          "text": "Spend the day working, then go to the garden",
+          "goto": "w7_garden",
+          "effects": {
+            "time": 750
+          }
+        }
+      ],
+      "clock": "07:30"
+    },
+    "w7_wren": {
+      "title": "The City Archive – the reading chair",
+      "character": "wren",
+      "text": "Wren is waiting at the top of the Archive stairs, holding a new book against her chest. The third step squeaks as you come up. She doesn't even jump this time. She just smiles.\n\n\"The sequel,\" she says, holding up the book. \"The Lighthouse Keeper's Wife. The mermaid gets a job. And then there's a storm. And then...\" She stops herself. \"No spoilers. I'm not doing spoilers.\"\n\nShe leads you to the reading chair by the round window. Then she stops, and turns, and you can see her working up to something.\n\n\"I want to try something different,\" she says. \"This time. If that's okay.\" She takes a breath. \"I want you to keep me. And I'll read from inside. Like I did before. But...\" Her ears go pink. \"I want to stay until it's dark. And then you could carry me to the garden. To see the moonflowers. Mara invited me too. I've never... I've never been carried anywhere at night.\"",
+      "options": [
+        {
+          "text": "\"Climb in, bookworm.\"",
+          "goto": "w7_wren_keep"
+        },
+        {
+          "text": "\"Or I could get in, and you carry me there.\"",
+          "goto": "w7_wren_kept"
+        }
+      ],
+      "clock": "16:00"
+    },
+    "w7_wren_keep": {
+      "append": true,
+      "text": "You settle into the reading chair, and Wren climbs into your lap with her book and her tiny clip-on reading light, and you take her in, slow and easy. It's practiced now, a little. She knows to hold her breath. You know to go slow at the end. She settles inside you with a happy little wriggle and a click, and then her voice comes through, warm and muffled.\n\n\"Chapter one. The lighthouse keeper had been married for exactly one week when the storm came.\"\n\nThe afternoon slips by. She reads. You listen, and watch the light change through the round window, and feel her shift and laugh and, at chapter seven, gasp out loud. The mermaid gets a job. The mermaid is terrible at the job. The mermaid saves a ship.\n\nWhen the window is dark and full of the city's lights, she finishes the last page, and taps twice. Not to come out. Just: thank you.\n\nYou carry her down the Archive stairs and across the dark city to the garden, with her still inside you, talking about the ending all the way.",
+      "options": [
+        {
+          "text": "Walk to the garden",
+          "goto": "w7_garden",
+          "effects": {
+            "time": 240,
+            "relationship": {
+              "wren": 3
+            },
+            "add_condition": [
+              "cozy"
+            ],
+            "set_flag": [
+              "w7_wren_garden",
+              "w7_wren_in_you",
+              "kept_wren"
+            ]
+          }
+        }
+      ]
+    },
+    "w7_wren_kept": {
+      "append": true,
+      "text": "Wren's eyes go wide. \"Me? Carry you? Across the city?\" She looks down at herself, small in her enormous cardigan. \"I'm very small.\"\n\n\"You carried me through a vent.\"\n\n\"That was a very short vent,\" she says. But she's smiling. \"Okay. Okay. Yes.\"\n\nShe takes you in, in the reading chair, with real effort and a lot of determination and one apologetic hiccup, and then sits there for a while, catching her breath, with you curled up warm inside her and the book open on her lap. And she reads. Her voice is all around you, the walls of her humming with it.\n\nWhen it's dark, she stands up, wobbling a little, and wraps her cardigan around both of you, and walks you across the city to the garden. It takes her forty minutes. She stops to rest on every bench. Every time, she pats you and says, \"still here. still okay.\" You tap twice back, every time.",
+      "options": [
+        {
+          "text": "Arrive at the garden",
+          "goto": "w7_garden",
+          "effects": {
+            "time": 240,
+            "relationship": {
+              "wren": 4
+            },
+            "add_condition": [
+              "cozy",
+              "slimy"
+            ],
+            "set_flag": [
+              "w7_wren_garden",
+              "w7_you_in_wren"
+            ]
+          }
+        }
+      ]
+    },
+    "w7_garden": {
+      "title": "The garden – the moonflowers",
+      "character": "mara",
+      "text": "The garden at night is a different world. The paths glow faintly with little moss lanterns. The air is thick with the smell of earth and night-blooming jasmine. Fireflies drift between the trees, and somewhere in the dark, frogs are singing.\n\nAnd in the center of the garden, in Mara's big round bed of soft earth, the moonflowers are opening. Hundreds of them. Big white trumpets, unfurling slowly in the dark, glowing faintly silver, as if they're made of light.\n\nMara is sitting at the edge of the bed with a basket and a thermos and a pile of blankets. She looks up when you arrive, and her slow, warm smile spreads across her face.\n\n\"You came,\" she rumbles. \"Good. Sit. They take hours. That's the best part.\"\n\nYou're not the only guests. Lia is lying on her back in the grass, pointing at fireflies. Nell has come up from the lake and is curled in the pond at the edge of the garden, just her eyes and crest above the water. Dot is humming something very soft. Even Ms. Rex is here, sitting on a bench at the edge of the clearing with a cup of tea and Admiral Pemberton in her lap.",
+      "options": [
+        {
+          "text": "Sit with Mara and watch the flowers",
+          "goto": "w7_garden2"
+        }
+      ],
+      "clock": "21:00",
+      "extra": [
+        {
+          "text": "You let Wren out on a blanket at the edge of the moonflower bed. She sits up, damp and blinking, and sees the flowers, and doesn't say anything at all for a very long time. Then she whispers, \"That's not in any book.\"",
+          "if": {
+            "flags": [
+              "w7_wren_in_you"
+            ]
+          }
+        },
+        {
+          "text": "Wren lets you out on a blanket at the edge of the moonflower bed and collapses next to you, exhausted and triumphant. \"I did it,\" she pants. \"Across the whole city. That's... that's six stars.\"",
+          "if": {
+            "flags": [
+              "w7_you_in_wren"
+            ]
+          }
+        }
+      ]
+    },
+    "w7_garden2": {
+      "append": true,
+      "text": "The moonflowers open slowly, one by one, all night long. You lie on the blankets and drink Mara's tea, which tastes of honey and something green, and watch.\n\nAround midnight, when most of the others are asleep in the grass, Mara turns to you. Her big hands are folded on her knees. In the silver light of the flowers, her face is very soft.\n\n\"I want to tell you something,\" she says. \"When I was little, before I came here, nobody wanted to be near me. I was too big. Too hungry. Too...\" She searches for the word. \"Too much.\" She looks at the flowers. \"I came here. I made a garden. Things grew. I stopped being too much.\" She looks at you. \"Then you came. You weren't scared of me. Even when you should have been.\"\n\nShe holds out one big hand.\n\n\"I want to keep you while the last flowers open. Not because I'm hungry. Because I want to share them with someone. From the inside, you can hear them. Did you know that? They make a sound. Very quiet. Like breathing.\"",
+      "options": [
+        {
+          "text": "\"Show me.\"",
+          "goto": "w7_garden_kept",
+          "effects": {
+            "relationship": {
+              "mara": 4
+            }
+          }
+        },
+        {
+          "text": "\"Can I keep you instead? You always look after everyone.\"",
+          "goto": "w7_garden_keep",
+          "effects": {
+            "relationship": {
+              "mara": 4
+            }
+          }
+        },
+        {
+          "text": "\"I'd rather just sit here with you.\"",
+          "goto": "w7_garden_sit",
+          "effects": {
+            "relationship": {
+              "mara": 2
+            }
+          }
+        }
+      ]
+    },
+    "w7_garden_kept": {
+      "title": "The garden – inside Mara",
+      "character": "mara",
+      "text": "Mara takes you in slowly, slowly, the way the flowers open, with her big warm hands steadying you the whole time and a low, contented rumble in her chest that you feel through your whole body. And then you're inside her, in the warmest, softest dark you've ever known, and she lies back on the blankets in the middle of the moonflowers with both hands folded over you.\n\nAnd she's right. You can hear them.\n\nIt's very faint. A soft, whispering sigh, rising and falling, all around you, carried through the earth and through Mara herself: hundreds of petals unfolding in the dark. It sounds like the whole garden is breathing. It sounds like the whole garden is asleep.\n\nMara hums along with it, very softly, until you can't tell which sound is which.\n\nYou fall asleep inside her, in the middle of the moonflowers, and wake at dawn to the sound of birds, and Mara's slow heartbeat, and her voice, very low: \"They're all open now. Come and see.\"",
+      "options": [
+        {
+          "text": "Friday",
+          "goto": "w7_d5_wake",
+          "effects": {
+            "time": 480,
+            "add_condition": [
+              "cozy"
+            ],
+            "set_flag": [
+              "mara_moonflowers"
+            ],
+            "next_day": "08:30"
+          }
+        }
+      ]
+    },
+    "w7_garden_keep": {
+      "title": "The garden – the moonflowers",
+      "character": "mara",
+      "text": "Mara blinks at you. Slowly. \"Me?\" she says. \"Inside you?\" She looks down at herself, big and broad, and then at you. \"I'm much bigger.\"\n\n\"Not that much bigger.\"\n\nShe considers it. Then she laughs, a deep, startled, rumbling laugh that wakes Lia up in the grass. \"Nobody's ever offered,\" she says. \"In my whole life. Nobody.\"\n\nIt takes a long time, and a lot of patience, and a lot of Mara giggling, which you never knew she could do. But eventually she's curled up inside you, the gentle giant of the garden, warm and heavy and astonished. You lie back on the blankets in the middle of the moonflowers with both arms around your middle, and after a while you hear her, very softly, start to cry. Happy crying. The kind that comes from very deep down.\n\n\"Thank you,\" she whispers. \"Thank you.\"\n\nYou stay that way all night. The flowers open around you, silver and slow. Around dawn, Mara falls asleep inside you, and snores, very softly, like a cat.",
+      "options": [
+        {
+          "text": "Friday",
+          "goto": "w7_d5_wake",
+          "effects": {
+            "time": 480,
+            "add_condition": [
+              "cozy",
+              "tired"
+            ],
+            "set_flag": [
+              "kept_mara"
+            ],
+            "next_day": "08:30"
+          }
+        }
+      ]
+    },
+    "w7_garden_sit": {
+      "append": true,
+      "text": "Mara nods, slowly, and doesn't seem disappointed at all. She just shifts a little closer, so your shoulders touch, and pours you more tea, and the two of you sit together at the edge of the bed and watch the flowers open, one by one, all night.\n\nYou don't talk much. You don't need to. Around four, she puts one big arm around you, and you lean into her, and she's warm as a sunlit wall.\n\nAt dawn, the last moonflower opens. Mara sighs, a long, happy sigh. \"That's the best one,\" she says. \"Every year. The last one.\"",
+      "options": [
+        {
+          "text": "Friday",
+          "goto": "w7_d5_wake",
+          "effects": {
+            "time": 480,
+            "add_condition": [
+              "tired"
+            ],
+            "next_day": "08:30"
+          }
+        }
+      ]
+    },
+    "w7_d5_wake": {
+      "title": "The Tar Pit – lunch",
+      "character": "juno",
+      "text": "Friday. The joint game night has arrived: the first monthly Glasshouse and Tar Pit game night, announced last week. This month's theme, according to a gold-edged invitation slid under every door in the Lodge, is CASINO NIGHT. Formal dress. Fake money. Real stakes.\n\n\"What are the real stakes?\" you ask Juno, when you drop by the Tar Pit at lunch.\n\nJuno, who is inexpertly ironing a shirt on the bar, makes a face. \"Celeste's idea. Everybody gets a hundred chips. Play anything you want. At midnight, whoever has the most chips gets to spin the Wheel.\" She points at the corner, where a huge, ornate wooden wheel is leaning against the wall, painted with names. All the crew's names. Everybody's names. \"Wherever it lands, that person keeps the winner for the last dance.\" She sighs. \"Or gets kept by them. Winner's choice.\"\n\n\"That's... very Celeste.\"\n\n\"That's very Celeste,\" Juno agrees.",
+      "options": [
+        {
+          "text": "Find something formal to wear",
+          "goto": "w7_casino",
+          "effects": {
+            "time": 540
+          }
+        }
+      ],
+      "clock": "12:00"
+    },
+    "w7_casino": {
+      "title": "The Glasshouse – Casino Night",
+      "character": "celeste",
+      "text": "The Glasshouse has been transformed. Green felt tables under the crystal chandeliers. Celeste's trio playing something with a lot of saxophone. Juno behind a pop-up bar at one end of the room, in a waistcoat; Celeste gliding between the tables at the other, in a silver dress that makes her look like the moon.\n\nEverybody is dressed up. Lia is wearing a suit that's slightly too big and a bowtie she keeps adjusting. Vera, in a sharp black dress, looks like an assassin at a gala. Tess and Zip are matching, in orange. Big Bea is wearing a tuxedo and has already eaten the decorative fruit. Wren is in the corner in a velvet cardigan, which she insists is formal. Even Ms. Rex has come, in a dark suit, and is sitting at the blackjack table with the expression of a shark at a fish market.\n\nYou have a hundred chips. The night is young.",
+      "options": [
+        {
+          "text": "Play blackjack against Ms. Rex",
+          "check": {
+            "stat": "agility",
+            "target": 7,
+            "pass": "w7_cas_win",
+            "fail": "w7_cas_lose"
+          }
+        },
+        {
+          "text": "Play roulette with Lia and bet everything on red",
+          "random": [
+            {
+              "goto": "w7_cas_win",
+              "weight": 1
+            },
+            {
+              "goto": "w7_cas_lose",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "text": "Arm-wrestle Big Bea for chips",
+          "check": {
+            "stat": "strength",
+            "target": 8,
+            "pass": "w7_cas_win",
+            "fail": "w7_cas_lose"
+          }
+        },
+        {
+          "text": "Skip the games. Dance.",
+          "goto": "w7_cas_dance"
+        }
+      ],
+      "clock": "21:00"
+    },
+    "w7_cas_win": {
+      "append": true,
+      "text": "It's your night. You can feel it. Every card falls right, every number comes up, every bet pays. By eleven, there's a small crowd around your table. By eleven-thirty, Ms. Rex has folded with a grunt of respect, Big Bea is cheering you on, and your stack of chips is taller than your drink.\n\nAt midnight, the saxophone stops. Celeste glides to the center of the room and taps a glass.\n\n\"Darlings,\" she says. \"The counts are in.\" She looks at you. \"We have a winner. Come and spin the Wheel.\"\n\nThe crowd parts. The Wheel stands in the middle of the room, huge and gaudy, painted with every name you know.",
+      "options": [
+        {
+          "text": "Spin the Wheel",
+          "goto": "w7_wheel"
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "w7_casino_won"
+        ]
+      }
+    },
+    "w7_cas_lose": {
+      "append": true,
+      "text": "It's not your night. The cards fall wrong. The roulette ball hates you personally. By eleven, you have three chips left, and one of those is actually a button. You spend the last hour at Juno's bar, broke and happy, watching everybody else lose too.\n\nAt midnight, Celeste announces the winner: Big Bea, who won every hand by accident, and is so delighted she lifts the roulette table over her head. She spins the Wheel with so much force it nearly takes off.\n\nIt spins and spins, names blurring past. And it lands on yours.",
+      "options": [
+        {
+          "text": "Get kept by Big Bea for the last dance",
+          "goto": "w7_cas_bea"
+        }
+      ]
+    },
+    "w7_cas_bea": {
+      "title": "The Glasshouse – the last dance",
+      "character": "bea",
+      "text": "\"TABLE SEVEN!\" Big Bea roars, with total joy. \"AGAIN!\"\n\nShe scoops you up in your formal clothes and swallows you in two big cheerful gulps in the middle of the Glasshouse, under the chandeliers, to wild applause. Then she dances. Big Bea dances like she does everything: enthusiastically, loudly, and with no regard for furniture. The trio plays a waltz. Bea does not waltz. She stomps, and spins, and laughs, and inside her it's like being in a warm, soup-scented washing machine.\n\nWhen she lets you out, you're crumpled and damp and dizzy, and your formal clothes will never be the same. Bea hugs you. \"Best friend,\" she says. \"You're my best friend. Is that okay? You can say no.\"\n\nIt's okay.",
+      "options": [
+        {
+          "text": "Head home",
+          "goto": "w7_final",
+          "effects": {
+            "time": 60,
+            "relationship": {
+              "bea": 4
+            },
+            "add_condition": [
+              "slimy"
+            ],
+            "next_day": "10:00"
+          }
+        }
+      ]
+    },
+    "w7_wheel": {
+      "append": true,
+      "text": "You grab the edge of the Wheel and give it a good, hard spin. It whirls, clicking, names blurring past. Lia. Vera. Mara. Juno. Wren. Celeste. Bea. Rex. The whole room holds its breath.\n\nIt slows. Slows. Ticks past one name, then another.\n\nAnd stops.",
+      "options": [
+        {
+          "text": "See where it landed",
+          "random": [
+            {
+              "goto": "w7_wheel_lia",
+              "weight": 1
+            },
+            {
+              "goto": "w7_wheel_vera",
+              "weight": 1
+            },
+            {
+              "goto": "w7_wheel_juno",
+              "weight": 1
+            },
+            {
+              "goto": "w7_wheel_celeste",
+              "weight": 1
+            },
+            {
+              "goto": "w7_wheel_rex",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "text": "\"Actually, I want to pick.\"",
+          "goto": "w7_wheel_pick"
+        }
+      ]
+    },
+    "w7_wheel_pick": {
+      "append": true,
+      "text": "\"Darling,\" says Celeste, scandalized, \"that's not how the Wheel works.\"\n\n\"Winner's choice,\" you say. \"You said.\"\n\nCeleste opens her mouth, and closes it, and then laughs. \"I did say that. How annoying.\" She gestures, elegantly, at the room. \"Go on, then. Pick.\"",
+      "options": [
+        {
+          "text": "Lia",
+          "goto": "w7_wheel_lia"
+        },
+        {
+          "text": "Vera",
+          "goto": "w7_wheel_vera"
+        },
+        {
+          "text": "Juno",
+          "goto": "w7_wheel_juno"
+        },
+        {
+          "text": "Wren",
+          "goto": "w7_wheel_wren",
+          "if": {
+            "any_flags": [
+              "met_wren"
+            ]
+          }
+        },
+        {
+          "text": "Celeste",
+          "goto": "w7_wheel_celeste"
+        },
+        {
+          "text": "Ms. Rex",
+          "goto": "w7_wheel_rex"
+        }
+      ]
+    },
+    "w7_wheel_lia": {
+      "title": "The Glasshouse – the last dance",
+      "character": "lia",
+      "text": "LIA.\n\nLia shrieks, and throws her bowtie in the air, and runs across the room and leaps on you so hard you both nearly go over. \"Me! Me! Keep me! Or I keep you! No, you keep me! No...!\"\n\nYou keep her. In the middle of the Glasshouse dance floor, in her oversized suit, she lets you take her in with a giggle that turns into a happy sigh. Then you dance the last dance with a pteranodon humming inside you, swaying under the chandeliers, while the whole crew whistles.\n\n\"Best casino night,\" Lia says, muffled. \"Best everything night. I'm staying in here. Forever. Tell the crew I've moved.\"",
+      "options": [
+        {
+          "text": "Head home",
+          "goto": "w7_final",
+          "effects": {
+            "time": 60,
+            "relationship": {
+              "lia": 4
+            },
+            "add_condition": [
+              "cozy"
+            ],
+            "next_day": "10:00"
+          }
+        }
+      ]
+    },
+    "w7_wheel_vera": {
+      "title": "The Glasshouse – the last dance",
+      "character": "vera",
+      "text": "VERA.\n\nVera, by the blackjack table, goes very still. Then she walks across the room in her sharp black dress, with everyone watching, and stops in front of you.\n\n\"Winner's choice,\" she says quietly. \"Keep, or be kept.\"\n\n\"What do you want?\"\n\nVera looks at you for a long moment. \"I want to be kept,\" she says. \"In public. In front of everyone. I want to not be the strong one for one song.\" Her ears are bright red. \"Is that stupid?\"\n\nIt's not stupid. You take her in on the dance floor, slow and careful, and she lets go of something as she goes, you can feel it: a long, long breath, like a door unlocking. You dance the last dance with her curled up quiet inside you. Nobody whistles. Everyone just watches, very softly.",
+      "options": [
+        {
+          "text": "Head home",
+          "goto": "w7_final",
+          "effects": {
+            "time": 60,
+            "relationship": {
+              "vera": 4
+            },
+            "add_condition": [
+              "cozy"
+            ],
+            "next_day": "10:00"
+          }
+        }
+      ]
+    },
+    "w7_wheel_juno": {
+      "title": "The Glasshouse – the last dance",
+      "character": "juno",
+      "text": "JUNO.\n\nBehind the pop-up bar, Juno drops a cocktail shaker. \"No,\" she says. \"No, I'm working, I'm...\" Celeste, gliding past, takes the second shaker out of her hand. \"Go, darling. I'll mind your bar.\" It's become a thing between them. Juno stares at her, and then comes around the bar, untying her waistcoat.\n\n\"Winner's choice,\" she says, and her frill opens, gold and red under the chandeliers. \"But I want to keep you. Please. I've been watching you win all night and I'm so proud I think I'm going to burst.\"\n\nShe takes you in, in the middle of the dance floor, slow and steady, the way she pours the last drink of the night. Then she dances. Not well. Juno can't dance at all. She sways and stumbles and laughs, both arms wrapped around her middle, and the trio plays something slow, and it's perfect.",
+      "options": [
+        {
+          "text": "Head home",
+          "goto": "w7_final",
+          "effects": {
+            "time": 60,
+            "relationship": {
+              "juno": 4
+            },
+            "add_condition": [
+              "cozy"
+            ],
+            "next_day": "10:00"
+          }
+        }
+      ]
+    },
+    "w7_wheel_wren": {
+      "title": "The Glasshouse – the last dance",
+      "character": "wren",
+      "text": "WREN.\n\nIn the corner, in her velvet cardigan, Wren drops her drink. Then she stands up, very slowly, with everyone in the Glasshouse turning to look at her, and she goes the color of a fire engine.\n\n\"Me?\" she squeaks. \"In front of... everyone?\"\n\n\"Your choice,\" you say. \"Keep, be kept, or just dance.\"\n\nWren looks at the crowd. Then at you. Then she squares her small shoulders, and walks across the dance floor, and takes your hands. \"Keep me,\" she says. \"In front of everyone. That's this week's new thing. Last one of the week.\"\n\nYou take her in under the chandeliers, slow and easy, and the whole Glasshouse goes \"awww\" so loudly the trio stops playing. From inside you, very muffled, Wren says: \"Oh no. Oh no, they're all looking.\" And then: \"I don't care. I don't care at all.\"",
+      "options": [
+        {
+          "text": "Head home",
+          "goto": "w7_final",
+          "effects": {
+            "time": 60,
+            "relationship": {
+              "wren": 4
+            },
+            "add_condition": [
+              "cozy"
+            ],
+            "set_flag": [
+              "kept_wren"
+            ],
+            "next_day": "10:00"
+          }
+        }
+      ]
+    },
+    "w7_wheel_celeste": {
+      "title": "The Glasshouse – the last dance",
+      "character": "celeste",
+      "text": "CELESTE.\n\nThe room goes quiet. Celeste, at the center of the room, looks at the Wheel. Then at you. For the first time since you've known her, she looks genuinely flustered.\n\n\"Darling,\" she says. \"The house doesn't play.\"\n\n\"The Wheel says it does.\"\n\nJuno, from the bar, calls: \"Go on, Celeste. I'll mind your bar.\" And Celeste looks at her, startled, and then laughs, and the laugh is real.\n\nShe lets you keep her. She's taller than you, all long limbs and folded wings, and it takes a while, and the whole room helps by not watching too obviously. But then the queen of the Glasshouse is curled up inside you on her own dance floor, under her own chandeliers, and you dance the last dance with her, and she says nothing at all. But near the end, very quietly, you hear her humming along to the trio.",
+      "options": [
+        {
+          "text": "Head home",
+          "goto": "w7_final",
+          "effects": {
+            "time": 60,
+            "relationship": {
+              "celeste": 4
+            },
+            "add_condition": [
+              "cozy"
+            ],
+            "next_day": "10:00"
+          }
+        }
+      ]
+    },
+    "w7_wheel_rex": {
+      "title": "The Glasshouse – the last dance",
+      "character": "rex",
+      "text": "MS. REX.\n\nThe whole room turns to look at the blackjack table. Ms. Rex, in her dark suit, slowly puts down her cards.\n\n\"No,\" she says.\n\n\"The Wheel says yes, darling,\" says Celeste.\n\nMs. Rex looks at the Wheel. Then at you. Then, very slowly, she stands up, and buttons her jacket, and walks across the dance floor with the dignity of a ship coming into harbor. She stops in front of you.\n\n\"The poker game,\" she says, quietly, so only you can hear, \"was very nice. I'd like that again.\" A pause. \"Don't tell anyone I said that.\"\n\nShe lets you keep her. The tallest woman in the city, curled up inside you on the Glasshouse dance floor, while the trio plays something slow and old-fashioned that she apparently requested. You dance, slowly. The whole crew watches with their mouths open. From inside, very faintly, you hear Ms. Rex humming.",
+      "options": [
+        {
+          "text": "Head home",
+          "goto": "w7_final",
+          "effects": {
+            "time": 60,
+            "relationship": {
+              "rex": 4
+            },
+            "add_condition": [
+              "cozy",
+              "tired"
+            ],
+            "next_day": "10:00"
+          }
+        }
+      ]
+    },
+    "w7_cas_dance": {
+      "title": "The Glasshouse – the balcony",
+      "text": "You skip the tables entirely and spend the night on the dance floor. You dance with Lia, who dances like a hurricane. With Tess, who apologizes every time she steps on your foot. With Zip, who is very fast. With Wren, who has no rhythm at all and doesn't care. With Ms. Rex, briefly, who turns out to waltz beautifully and refuses to discuss where she learned.\n\nAt midnight, Big Bea wins the casino by accident and spins the Wheel, and it lands on Celeste, and Big Bea keeps the queen of the Glasshouse for the last dance with a roar of triumph, and Celeste's face from inside Bea's stomach is, according to Lia, \"the best thing that has ever happened.\"\n\nYou end the night on a balcony with a glass of something sparkling, looking out over the lights of the city, slightly out of breath, very happy.",
+      "options": [
+        {
+          "text": "Head home",
+          "goto": "w7_final",
+          "effects": {
+            "time": 60,
+            "next_day": "10:00"
+          }
+        }
+      ],
+      "clock": "00:30"
+    },
+    "w7_final": {
+      "title": "The Lodge – your room",
+      "text": "Saturday. You sleep until ten, and then lie in bed for another hour, listening to the Lodge wake up slowly around you.\n\nSeven weeks. A bar you ran for one night. A woman named Marisol who's staying. A vent, a riddle, and Gerald's disappointment. A dungeon older than anyone at the table, and a photograph of three young women laughing. A garden full of moonflowers that breathe. A Wheel, and a last dance.\n\nDownstairs, someone's making pancakes. Someone else is arguing about whether pancakes count as a game. You get up.\n\nEnd of Week Seven. To be continued...",
+      "options": [],
+      "clock": "10:00",
+      "extra": [
+        {
+          "text": "On the cafeteria wall, someone has pinned up the old photograph. Under it, in Vera's handwriting: THE FIRST CREW. And under that, in a stern hand: Hollows and Hunger, first Wednesday of every month. All welcome. —R.",
+          "if": {
+            "flags": [
+              "old_king_beaten"
+            ]
+          }
+        },
+        {
+          "text": "A moonflower, dried and pressed, is waiting on your pillow. No note. You know who it's from.",
+          "if": {
+            "any_flags": [
+              "mara_moonflowers",
+              "kept_mara"
+            ]
+          }
+        },
+        {
+          "text": "On the Tar Pit's chalkboard, under the drinks, Juno has added: THE SKYWHALE (seasonal). Ask Lia. Don't let Lia near the tap.",
+          "if": {
+            "flags": [
+              "w7_skywhale"
             ]
           }
         }
@@ -26831,6 +28216,37 @@
         "rex": 5,
         "celeste": 2,
         "bea": 4
+      }
+    },
+    {
+      "id": "w7_wren",
+      "name": "Week Seven (dating Wren)",
+      "scene": "w7_wake",
+      "day": 42,
+      "time": "07:00",
+      "flags": [
+        "why_curious",
+        "tess_ally",
+        "met_juno",
+        "zip_stayed",
+        "met_wren",
+        "dating_wren",
+        "wren_book",
+        "celeste_truce",
+        "tess_zip"
+      ],
+      "relationship": {
+        "lia": 7,
+        "vera": 6,
+        "mara": 4,
+        "juno": 6,
+        "dot": 7,
+        "tess": 8,
+        "wren": 10,
+        "rex": 6,
+        "celeste": 5,
+        "bea": 4,
+        "nell": 3
       }
     }
   ]
