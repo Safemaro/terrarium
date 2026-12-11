@@ -556,3 +556,41 @@ O jogo termina em `w5_final`. As semanas 6 a 16 foram cortadas; cópia em `/mnt/
 Cada noite tem poucos caminhos longos (um por noite) em vez de menus com várias mini-atividades.
 Fio da Mara: Semana 2 `w2_mara_hunt` (caçada da semana; final `w2_free_mara` na tempestade), Semana 3 `w3_mara_dawn` ("open season", flag `mara_game2`; piscina `w3_private_mara`; lobo no baile `w3_ball_wolf`), Semana 4 (escada no apagão com a Rook `w4_dark_stairs`, esconderijo no terror, cobertor no pijama, roda-gigante), Semana 5 (Vex comeu a Mara no ninho `w5_month_mara`, final `w5_mara_finale`, flag `dating_mara`).
 Presas novas: `mara`, `vera`, `anna`.
+
+## Risco de digestão em todo engolimento (2026-12-11)
+
+**Brigas que "não eram pra valer"** (`intent: "play"` ou `restart: false`) agora podem virar. Quando você perde, ou ela fica entediada, existe a chance de ela decidir te manter ou esquecer de você. Nesse caso a briga continua, agora pra valer (ácido, vida volta a ~35). Se você perder de novo, é digerido e o dia recomeça.
+
+```json
+"struggle": { "enemy": "vera_play", ..., "keep": {
+  "chance": 0.35,
+  "text":  ["fala dela quando decide te manter"],
+  "bored": ["texto de quando ela esquece de você (fim por tédio)"],
+  "end":   ["texto da digestão desta cena\n\nYou've been digested."]
+} }
+```
+
+- `chance` é opcional (padrão 0.35). Ganha +0.15 quando ela fica entediada e cai um pouco quanto maior o relacionamento.
+- `"keep": false` desliga o risco. Use só quando ela prometeu desde o começo que ia te soltar (ex.: `d5_demo_mara`, "just for show, I promise").
+- Quando a briga vira, a flag `kept_turn_<inimigo>` é marcada.
+
+**Cena de digestão narrativa:** `"digested": true` numa cena mostra o texto e só o botão "Wake up" (reinicia o dia). Exemplo: `w2_rpg_inside_dg`.
+
+**Engolimentos narrativos com risco:** a opção usa `random` entre a continuação segura e a cena `_dg`. O peso depende da escolha: comportar-se dá pouco risco; provocar, chutar ou cochilar dá mais.
+
+```json
+{ "text": "Stay silent, like a ghost", "random": [{"goto": "w4_horror_end", "weight": 55}, {"goto": "w4_horror_dg", "weight": 45}], "reply": "..." }
+```
+
+**Cenas com isso:**
+- Sardinhas: Lia, Vera e as duas da Vera.
+- RPG semana 2 (house rule) e semana 3.
+- Dardos da semana 3, assassinato da Lia, terror da Vera.
+- Kiki e Juno no pijama.
+- Sable, VIP da Celeste.
+- Mara no telhado, no salgueiro, no baile e no ninho do pijama.
+
+**Mara nas sardinhas:** ela não entra no jogo, ela caça.
+1. `w2_sard_mara_caught` é uma briga pra valer.
+2. Se você perde, ela te segura até o fim (`w2_sard_mara_kept`).
+3. Aí você tem duas saídas: uma última briga (`w2_sard_mara_last`, digestão se perder) ou esperar que ela cumpra a palavra (35% ela solta, 65% digere).
