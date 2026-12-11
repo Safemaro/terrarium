@@ -594,3 +594,14 @@ Presas novas: `mara`, `vera`, `anna`.
 1. `w2_sard_mara_caught` é uma briga pra valer.
 2. Se você perde, ela te segura até o fim (`w2_sard_mara_kept`).
 3. Aí você tem duas saídas: uma última briga (`w2_sard_mara_last`, digestão se perder) ou esperar que ela cumpra a palavra (35% ela solta, 65% digere).
+
+### Nada é garantido + estamina (Samuel, 2026-12-11 18h40)
+
+- **Estamina zerada numa briga é derrota na hora.**
+  - Brigas `digest`: você é digerido.
+  - Brigas `play`: você perde, e ainda pode cair na chance do `keep`.
+  - Quando você está devorando alguém, estamina zerada solta a presa.
+  - Abaixo de 30% aparece o aviso "Almost spent".
+- **Nenhum engolimento é 100% seguro**, nem os de "tap twice". Todos têm uma escolha mais cuidadosa (risco de 7–15%) e outra mais solta (25–45%).
+  - A briga `d5_demo_mara` agora tem `keep` com chance 0.2 ("I lied").
+  - Use `"keep": false` só se o Samuel pedir.

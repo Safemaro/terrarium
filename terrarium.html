@@ -7301,7 +7301,18 @@
             "A child in the front row says \"wow.\""
           ]
         },
-        "keep": false
+        "keep": {
+          "chance": 0.2,
+          "text": [
+            "\"Just for show,\" Mara tells the cameras, and pats you. Then, lower, only for you: \"I lied.\" The crowd laughs, thinking it's part of the act."
+          ],
+          "bored": [
+            "The crowd starts drifting off. Mara stops performing. She sits down on the edge of the stage, very comfortable, and forgets there was ever a show."
+          ],
+          "end": [
+            "Your strength runs out. Mara spreads her arms to forty cameras and takes a bow. \"The allosaurus technique,\" she says, patting her middle. \"Results guaranteed.\"\n\nYou've been digested."
+          ]
+        }
       }
     },
     "d5_demo_win": {
@@ -15457,10 +15468,37 @@
       "options": [
         {
           "text": "Stay a while",
-          "goto": "w2_juno_special3",
+          "random": [
+            {
+              "goto": "w2_juno_special3",
+              "weight": 88
+            },
+            {
+              "goto": "w2_juno_special_dg",
+              "weight": 12
+            }
+          ],
           "effects": {
             "time": 40
-          }
+          },
+          "reply": "You stay, and listen, and every so often you tap once, so she knows you're there."
+        },
+        {
+          "text": "Let yourself drift right off",
+          "random": [
+            {
+              "goto": "w2_juno_special3",
+              "weight": 65
+            },
+            {
+              "goto": "w2_juno_special_dg",
+              "weight": 35
+            }
+          ],
+          "effects": {
+            "time": 40
+          },
+          "reply": "You stop keeping track. Her voice goes soft and far away."
         }
       ],
       "extra": [
@@ -16496,7 +16534,16 @@
       "options": [
         {
           "text": "Stay a while longer",
-          "goto": "w2_sardines_end",
+          "random": [
+            {
+              "goto": "w2_sardines_end",
+              "weight": 88
+            },
+            {
+              "goto": "w2_sardines_lia_dg",
+              "weight": 12
+            }
+          ],
           "effects": {
             "time": 40,
             "relationship": {
@@ -16509,7 +16556,36 @@
             "set_flag": [
               "kept_by_lia"
             ]
-          }
+          },
+          "reply": "You stay. Lia hums, and whispers, and holds on."
+        },
+        {
+          "text": "Tell her you'll never leave Terrarium",
+          "random": [
+            {
+              "goto": "w2_sardines_end",
+              "weight": 75
+            },
+            {
+              "goto": "w2_sardines_lia_dg",
+              "weight": 25
+            }
+          ],
+          "effects": {
+            "time": 40,
+            "relationship": {
+              "lia": 4
+            },
+            "add_condition": [
+              "slimy",
+              "cozy"
+            ],
+            "set_flag": [
+              "kept_by_lia",
+              "promised_lia"
+            ]
+          },
+          "reply": "Lia goes very quiet. Then her hand presses down over you, hard. \"Promise?\" she whispers. \"Because I'll hold you to it.\""
         }
       ]
     },
@@ -18345,11 +18421,38 @@
       "text": "\"Hold your breath,\" Nell says, kindly. \"Only for a second.\"\n\nShe slides into the water and takes you with her, and the world goes cool and green and then warm and dark, all in one long, smooth motion, like falling asleep. Then you're curled up inside her, and it's quiet. So quiet. The party is gone. The music is gone. There's only Nell's heartbeat, deep and slow as a tide, and the soft rush of water sliding past outside as she swims.\n\nShe's swimming. You can feel it: the long, lazy push of her tail, the gentle sway, the way the world turns in slow circles around you. And then, faintly, through the walls and the water, you hear her start to sing.\n\nIt's the same old tune from the raft. But in here, it isn't a sound. It's everywhere. It's in the warmth and the dark and the slow rocking and your own heartbeat, which has slowed down to match hers without you noticing.\n\nYou understand, now, what she couldn't describe. You curl up tighter, and let the lake carry you.",
       "options": [
         {
-          "text": "Let her carry you around the lake",
-          "goto": "w2_party_nell_inside2",
+          "text": "Hum along, so she remembers you're there",
+          "random": [
+            {
+              "goto": "w2_party_nell_inside2",
+              "weight": 85
+            },
+            {
+              "goto": "w2_nell_dg",
+              "weight": 15
+            }
+          ],
           "effects": {
             "time": 40
-          }
+          },
+          "reply": "You hum her old tune back at her, faint and off-key. The song around you wobbles, then smiles."
+        },
+        {
+          "text": "Let the lake carry you, and drift off",
+          "random": [
+            {
+              "goto": "w2_party_nell_inside2",
+              "weight": 60
+            },
+            {
+              "goto": "w2_nell_dg",
+              "weight": 40
+            }
+          ],
+          "effects": {
+            "time": 40
+          },
+          "reply": "You let go. The rocking and the dark and the song fold over you, and Nell swims on, and on."
         }
       ],
       "effects": {
@@ -18857,10 +18960,37 @@
       "options": [
         {
           "text": "Stay with her until the last one fades",
-          "goto": "w2_party_dot_keep2",
+          "random": [
+            {
+              "goto": "w2_party_dot_keep2",
+              "weight": 85
+            },
+            {
+              "goto": "w2_dot_dg",
+              "weight": 15
+            }
+          ],
           "effects": {
             "time": 30
-          }
+          },
+          "reply": "You keep your palm right where her hand is, and every time she flinches, you press back."
+        },
+        {
+          "text": "Knock, so she knows she can let you out any time",
+          "random": [
+            {
+              "goto": "w2_party_dot_keep2",
+              "weight": 70
+            },
+            {
+              "goto": "w2_dot_dg",
+              "weight": 30
+            }
+          ],
+          "effects": {
+            "time": 30
+          },
+          "reply": "You knock. Dot jumps, and panics, and squeezes. \"No, no, stay, please stay till it's over.\""
         }
       ],
       "effects": {
@@ -19178,10 +19308,37 @@
       "options": [
         {
           "text": "Stay with her through the storm",
-          "goto": "w2_free_lia_kept2",
+          "random": [
+            {
+              "goto": "w2_free_lia_kept2",
+              "weight": 85
+            },
+            {
+              "goto": "w2_lia_storm_dg",
+              "weight": 15
+            }
+          ],
           "effects": {
             "time": 60
-          }
+          },
+          "reply": "You stay, and nudge, and pat, and every time the thunder rolls, you're there."
+        },
+        {
+          "text": "Fall asleep and let her do the holding",
+          "random": [
+            {
+              "goto": "w2_free_lia_kept2",
+              "weight": 65
+            },
+            {
+              "goto": "w2_lia_storm_dg",
+              "weight": 35
+            }
+          ],
+          "effects": {
+            "time": 60
+          },
+          "reply": "You drift off. Lia doesn't. She holds on, and holds on, and holds on."
         }
       ],
       "effects": {
@@ -19376,7 +19533,36 @@
       "options": [
         {
           "text": "Sleep",
-          "goto": "w2_free_mara3"
+          "random": [
+            {
+              "goto": "w2_free_mara3",
+              "weight": 85
+            },
+            {
+              "goto": "w2_mara_night_dg",
+              "weight": 15
+            }
+          ],
+          "reply": "You sleep. Above you, around you, the purr goes on."
+        },
+        {
+          "text": "Whisper \"Mine too\" before you drift off",
+          "random": [
+            {
+              "goto": "w2_free_mara3",
+              "weight": 70
+            },
+            {
+              "goto": "w2_mara_night_dg",
+              "weight": 30
+            }
+          ],
+          "effects": {
+            "relationship": {
+              "mara": 1
+            }
+          },
+          "reply": "Mara goes completely still. Then her arms lock round her middle, tight, and she makes a sound you've never heard her make."
         }
       ]
     },
@@ -19489,10 +19675,40 @@
       "options": [
         {
           "text": "Settle in for the night",
-          "goto": "w2_free_juno4",
+          "random": [
+            {
+              "goto": "w2_free_juno4",
+              "weight": 87
+            },
+            {
+              "goto": "w2_juno_couch_dg",
+              "weight": 13
+            }
+          ],
           "effects": {
             "time": 120
-          }
+          },
+          "reply": "You curl up. Juno pulls the blanket higher and starts to talk."
+        },
+        {
+          "text": "Tell her you'll stay forever",
+          "random": [
+            {
+              "goto": "w2_free_juno4",
+              "weight": 70
+            },
+            {
+              "goto": "w2_juno_couch_dg",
+              "weight": 30
+            }
+          ],
+          "effects": {
+            "time": 120,
+            "relationship": {
+              "juno": 1
+            }
+          },
+          "reply": "Juno goes very quiet. \"Don't say that,\" she whispers, \"unless you mean it.\""
         }
       ],
       "effects": {
@@ -19615,7 +19831,16 @@
       "options": [
         {
           "text": "Sleep",
-          "goto": "w2_fort_end",
+          "random": [
+            {
+              "goto": "w2_fort_end",
+              "weight": 80
+            },
+            {
+              "goto": "w2_fort_dot_dg",
+              "weight": 20
+            }
+          ],
           "effects": {
             "time": 90,
             "relationship": {
@@ -19628,6 +19853,34 @@
               "kept_by_dot"
             ]
           }
+        },
+        {
+          "text": "Stay awake until she lets you out",
+          "random": [
+            {
+              "goto": "w2_fort_end",
+              "weight": 92
+            },
+            {
+              "goto": "w2_fort_dot_dg",
+              "weight": 8
+            }
+          ],
+          "effects": {
+            "time": 90,
+            "stamina": -20,
+            "relationship": {
+              "dot": 2
+            },
+            "add_condition": [
+              "cozy",
+              "tired"
+            ],
+            "set_flag": [
+              "kept_by_dot"
+            ]
+          },
+          "reply": "You fight off sleep the whole movie, pinching yourself, counting her heartbeats."
         }
       ]
     },
@@ -19663,7 +19916,16 @@
       "options": [
         {
           "text": "Sleep",
-          "goto": "w2_fort_end",
+          "random": [
+            {
+              "goto": "w2_fort_end",
+              "weight": 78
+            },
+            {
+              "goto": "w2_fort_tess_dg",
+              "weight": 22
+            }
+          ],
           "effects": {
             "time": 90,
             "relationship": {
@@ -19676,6 +19938,34 @@
               "kept_by_tess"
             ]
           }
+        },
+        {
+          "text": "Stay awake and listen to her describe the movie",
+          "random": [
+            {
+              "goto": "w2_fort_end",
+              "weight": 92
+            },
+            {
+              "goto": "w2_fort_tess_dg",
+              "weight": 8
+            }
+          ],
+          "effects": {
+            "time": 90,
+            "stamina": -20,
+            "relationship": {
+              "tess": 2
+            },
+            "add_condition": [
+              "cozy",
+              "tired"
+            ],
+            "set_flag": [
+              "kept_by_tess"
+            ]
+          },
+          "reply": "You stay awake, and answer every scene with a little pat, so she knows you're listening."
         }
       ]
     },
@@ -21378,7 +21668,16 @@
       "options": [
         {
           "text": "Stay until you're both pruny",
-          "goto": "w3_spring_end",
+          "random": [
+            {
+              "goto": "w3_spring_end",
+              "weight": 80
+            },
+            {
+              "goto": "w3_pool_lia_dg",
+              "weight": 20
+            }
+          ],
           "effects": {
             "time": 40,
             "relationship": {
@@ -21388,6 +21687,29 @@
               "cozy"
             ]
           }
+        },
+        {
+          "text": "Nudge her to get out before you both overheat",
+          "random": [
+            {
+              "goto": "w3_spring_end",
+              "weight": 92
+            },
+            {
+              "goto": "w3_pool_lia_dg",
+              "weight": 8
+            }
+          ],
+          "effects": {
+            "time": 25,
+            "relationship": {
+              "lia": 2
+            },
+            "add_condition": [
+              "cozy"
+            ]
+          },
+          "reply": "You nudge. Lia groans, \"Fiiine,\" and wades to the cooler end of the pool."
         }
       ]
     },
@@ -21452,7 +21774,16 @@
       "options": [
         {
           "text": "Stay until the lanterns dim",
-          "goto": "w3_spring_end",
+          "random": [
+            {
+              "goto": "w3_spring_end",
+              "weight": 80
+            },
+            {
+              "goto": "w3_pool_juno_dg",
+              "weight": 20
+            }
+          ],
           "effects": {
             "time": 40,
             "relationship": {
@@ -21462,6 +21793,29 @@
               "cozy"
             ]
           }
+        },
+        {
+          "text": "Keep tapping so she stays awake",
+          "random": [
+            {
+              "goto": "w3_spring_end",
+              "weight": 92
+            },
+            {
+              "goto": "w3_pool_juno_dg",
+              "weight": 8
+            }
+          ],
+          "effects": {
+            "time": 30,
+            "relationship": {
+              "juno": 2
+            },
+            "add_condition": [
+              "cozy"
+            ]
+          },
+          "reply": "You tap, every minute or so. \"I'm awake,\" Juno grumbles. \"I'm awake. Bossy.\""
         }
       ]
     },
@@ -21956,21 +22310,35 @@
     },
     "w3_ball_hugged": {
       "append": true,
-      "text": "The world goes warm and soft and dark, and you're inside someone, curled up, small and safe.\n\nIt's quick, but it's so gentle. Whoever she is, she's careful in a way that feels almost apologetic. You can hear her heart, fast and nervous. You can hear her humming, very softly. The lighthouse song.\n\nAnd you can smell, faintly, through everything, something clean and familiar.\n\nDish soap.\n\nFour minutes later, you're sitting on the balcony floor, damp, relaxed, a little dazed, and alone. On the railing in front of you is a single paper moth, folded very neatly.",
+      "text": "The world goes warm and soft and dark, and you're inside someone, curled up, small and safe.\n\nIt's quick, but it's so gentle. Whoever she is, she's careful in a way that feels almost apologetic. You can hear her heart, fast and nervous. You can hear her humming, very softly. The lighthouse song.\n\nAnd you can smell, faintly, through everything, something clean and familiar.\n\nDish soap.",
       "options": [
         {
-          "text": "Go back inside, thinking hard",
-          "goto": "w3_ball_hub",
-          "effects": {
-            "time": 10,
-            "set_flag": [
-              "w3_clue_soap",
-              "w3_clue_song"
-            ],
-            "add_condition": [
-              "cozy"
-            ]
-          }
+          "text": "Stay still and let her go",
+          "random": [
+            {
+              "goto": "w3_ball_hugged_out",
+              "weight": 88
+            },
+            {
+              "goto": "w3_phantom_dg",
+              "weight": 12
+            }
+          ],
+          "reply": "You stay still. The humming steadies."
+        },
+        {
+          "text": "Try to turn round and see who she is",
+          "random": [
+            {
+              "goto": "w3_ball_hugged_out",
+              "weight": 65
+            },
+            {
+              "goto": "w3_phantom_dg",
+              "weight": 35
+            }
+          ],
+          "reply": "You twist in the dark. She freezes."
         }
       ]
     },
@@ -22187,7 +22555,16 @@
       "options": [
         {
           "text": "Go to bed, warm and sleepy",
-          "goto": "w3_ball_night",
+          "random": [
+            {
+              "goto": "w3_ball_night",
+              "weight": 85
+            },
+            {
+              "goto": "w3_tess_list_dg",
+              "weight": 15
+            }
+          ],
           "effects": {
             "time": 20,
             "relationship": {
@@ -22197,6 +22574,29 @@
               "cozy"
             ]
           }
+        },
+        {
+          "text": "Tell her the list was always worth it",
+          "random": [
+            {
+              "goto": "w3_ball_night",
+              "weight": 75
+            },
+            {
+              "goto": "w3_tess_list_dg",
+              "weight": 25
+            }
+          ],
+          "effects": {
+            "time": 20,
+            "relationship": {
+              "tess": 4
+            },
+            "add_condition": [
+              "cozy"
+            ]
+          },
+          "reply": "Tess goes very still. Her arms tighten. \"Then I should keep the best one,\" she whispers. \"Shouldn't I?\""
         }
       ],
       "extra": [
@@ -23927,7 +24327,16 @@
       "options": [
         {
           "text": "Hear how it ends",
-          "goto": "w4_horror_end",
+          "random": [
+            {
+              "goto": "w4_horror_end",
+              "weight": 85
+            },
+            {
+              "goto": "w4_horror_lia_dg",
+              "weight": 15
+            }
+          ],
           "effects": {
             "relationship": {
               "lia": 3
@@ -23936,6 +24345,28 @@
               "cozy"
             ]
           }
+        },
+        {
+          "text": "Pat her every time she squeezes, to calm her down",
+          "random": [
+            {
+              "goto": "w4_horror_end",
+              "weight": 93
+            },
+            {
+              "goto": "w4_horror_lia_dg",
+              "weight": 7
+            }
+          ],
+          "effects": {
+            "relationship": {
+              "lia": 3
+            },
+            "add_condition": [
+              "cozy"
+            ]
+          },
+          "reply": "Every time her arms tighten, you pat back. Every time, they loosen again."
         }
       ]
     },
@@ -23946,7 +24377,16 @@
       "options": [
         {
           "text": "Hear how it ends",
-          "goto": "w4_horror_end",
+          "random": [
+            {
+              "goto": "w4_horror_end",
+              "weight": 80
+            },
+            {
+              "goto": "w4_horror_mara_dg",
+              "weight": 20
+            }
+          ],
           "effects": {
             "relationship": {
               "mara": 3
@@ -23955,6 +24395,28 @@
               "cozy"
             ]
           }
+        },
+        {
+          "text": "Bite her, gently, when she gets too comfortable",
+          "random": [
+            {
+              "goto": "w4_horror_end",
+              "weight": 70
+            },
+            {
+              "goto": "w4_horror_mara_dg",
+              "weight": 30
+            }
+          ],
+          "effects": {
+            "relationship": {
+              "mara": 2
+            },
+            "add_condition": [
+              "cozy"
+            ]
+          },
+          "reply": "Mara jumps, and laughs, low. \"Careful,\" she murmurs. \"You'll give me ideas.\""
         }
       ]
     },
@@ -23965,7 +24427,16 @@
       "options": [
         {
           "text": "Hear how it ends",
-          "goto": "w4_horror_end",
+          "random": [
+            {
+              "goto": "w4_horror_end",
+              "weight": 85
+            },
+            {
+              "goto": "w4_horror_juno_dg",
+              "weight": 15
+            }
+          ],
           "effects": {
             "relationship": {
               "juno": 3
@@ -23974,6 +24445,28 @@
               "cozy"
             ]
           }
+        },
+        {
+          "text": "Tap her a reminder every few minutes",
+          "random": [
+            {
+              "goto": "w4_horror_end",
+              "weight": 93
+            },
+            {
+              "goto": "w4_horror_juno_dg",
+              "weight": 7
+            }
+          ],
+          "effects": {
+            "relationship": {
+              "juno": 2
+            },
+            "add_condition": [
+              "cozy"
+            ]
+          },
+          "reply": "Tap. \"I know.\" Tap. \"I KNOW.\" But she's smiling."
         }
       ]
     },
@@ -24611,7 +25104,16 @@
       "options": [
         {
           "text": "Sleep",
-          "goto": "w4_d5_wake",
+          "random": [
+            {
+              "goto": "w4_d5_wake",
+              "weight": 80
+            },
+            {
+              "goto": "w4_sl_lia_dg",
+              "weight": 20
+            }
+          ],
           "effects": {
             "next_day": "09:00",
             "stamina": 100,
@@ -24629,6 +25131,37 @@
               "lia": 3
             }
           }
+        },
+        {
+          "text": "Make her promise to let you out at sunrise",
+          "random": [
+            {
+              "goto": "w4_d5_wake",
+              "weight": 90
+            },
+            {
+              "goto": "w4_sl_lia_dg",
+              "weight": 10
+            }
+          ],
+          "effects": {
+            "next_day": "09:00",
+            "stamina": 100,
+            "health": 40,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "tired",
+              "bruised"
+            ],
+            "add_condition": [
+              "cozy"
+            ],
+            "relationship": {
+              "lia": 3
+            }
+          },
+          "reply": "\"Sunrise,\" Lia mumbles. \"Pinky promise.\" She pats you with her pinky."
         }
       ]
     },
@@ -25149,7 +25682,16 @@
       "options": [
         {
           "text": "Ride the whole way round",
-          "goto": "w4_fest_hub",
+          "random": [
+            {
+              "goto": "w4_fest_hub",
+              "weight": 85
+            },
+            {
+              "goto": "w4_wheel_lia_dg",
+              "weight": 15
+            }
+          ],
           "effects": {
             "time": 20,
             "relationship": {
@@ -25159,6 +25701,29 @@
               "cozy"
             ]
           }
+        },
+        {
+          "text": "Ask her to describe everything, so she keeps talking",
+          "random": [
+            {
+              "goto": "w4_fest_hub",
+              "weight": 93
+            },
+            {
+              "goto": "w4_wheel_lia_dg",
+              "weight": 7
+            }
+          ],
+          "effects": {
+            "time": 20,
+            "relationship": {
+              "lia": 3
+            },
+            "add_condition": [
+              "cozy"
+            ]
+          },
+          "reply": "Lia never runs out of things to describe. That's the whole point."
         }
       ]
     },
@@ -25226,7 +25791,16 @@
       "options": [
         {
           "text": "Ride the whole way round",
-          "goto": "w4_fest_hub",
+          "random": [
+            {
+              "goto": "w4_fest_hub",
+              "weight": 85
+            },
+            {
+              "goto": "w4_wheel_juno_dg",
+              "weight": 15
+            }
+          ],
           "effects": {
             "time": 20,
             "relationship": {
@@ -25236,6 +25810,29 @@
               "cozy"
             ]
           }
+        },
+        {
+          "text": "Remind her she's got a bar to get back to",
+          "random": [
+            {
+              "goto": "w4_fest_hub",
+              "weight": 92
+            },
+            {
+              "goto": "w4_wheel_juno_dg",
+              "weight": 8
+            }
+          ],
+          "effects": {
+            "time": 20,
+            "relationship": {
+              "juno": 2
+            },
+            "add_condition": [
+              "cozy"
+            ]
+          },
+          "reply": "\"The twin,\" Juno groans. \"The free punch.\" She sits up straight. \"Right. One lap.\""
         }
       ]
     },
@@ -26605,7 +27202,35 @@
       "options": [
         {
           "text": "Begin the journey",
-          "goto": "w5_rpg_storm"
+          "random": [
+            {
+              "goto": "w5_rpg_storm",
+              "weight": 85
+            },
+            {
+              "goto": "w5_traveler_dg",
+              "weight": 15
+            }
+          ]
+        },
+        {
+          "text": "Ask your Keeper to check on you every mile",
+          "random": [
+            {
+              "goto": "w5_rpg_storm",
+              "weight": 93
+            },
+            {
+              "goto": "w5_traveler_dg",
+              "weight": 7
+            }
+          ],
+          "effects": {
+            "set_flag": [
+              "w5_rpg_checkins"
+            ]
+          },
+          "reply": "\"Every mile,\" your Keeper promises, and pats you, and you hold her to it."
         }
       ],
       "effects": {
@@ -27100,7 +27725,16 @@
       "options": [
         {
           "text": "Stay until the last star falls",
-          "goto": "w5_star_end",
+          "random": [
+            {
+              "goto": "w5_star_end",
+              "weight": 82
+            },
+            {
+              "goto": "w5_star_mara_dg",
+              "weight": 18
+            }
+          ],
           "effects": {
             "time": 90,
             "relationship": {
@@ -27110,6 +27744,29 @@
               "cozy"
             ]
           }
+        },
+        {
+          "text": "Gasp extra loud, every time, so she never forgets",
+          "random": [
+            {
+              "goto": "w5_star_end",
+              "weight": 92
+            },
+            {
+              "goto": "w5_star_mara_dg",
+              "weight": 8
+            }
+          ],
+          "effects": {
+            "time": 90,
+            "relationship": {
+              "mara": 3
+            },
+            "add_condition": [
+              "cozy"
+            ]
+          },
+          "reply": "You gasp at every single one. Mara laughs so hard she nearly rolls off the dome."
         }
       ]
     },
@@ -27478,21 +28135,34 @@
     },
     "w5_month_dot2": {
       "append": true,
-      "text": "Dot takes you in on the end of her dock, as the sun goes down, slow and soft and humming. And then she lies back on the warm boards, with you curled up inside her, and sings.\n\nNot to an audience. Not for a contest. Just to you, and to the lake, and to the first stars coming out over the glass. Every song she knows. The lighthouse song. Dame Harmonia's nine songs. The song Nell sang under the water. And at the end, very softly, a new one, one you've never heard, about a girl who sat in the front row.\n\nOut in the lake, Nell hums along.\n\nWhen Dot finally lets you out, it's full dark, and she's crying, and smiling, and she hugs you so tight your ribs creak.\n\n\"I'll come back,\" she says. \"I'll always come back. Keep my seat.\"",
+      "text": "Dot takes you in on the end of her dock, as the sun goes down, slow and soft and humming. And then she lies back on the warm boards, with you curled up inside her, and sings.\n\nNot to an audience. Not for a contest. Just to you, and to the lake, and to the first stars coming out over the glass. Every song she knows. The lighthouse song. Dame Harmonia's nine songs. The song Nell sang under the water. And at the end, very softly, a new one, one you've never heard, about a girl who sat in the front row.\n\nOut in the lake, Nell hums along.",
       "options": [
         {
-          "text": "One month down",
-          "goto": "w5_final",
-          "effects": {
-            "time": 120,
-            "relationship": {
-              "dot": 3
+          "text": "Listen until the last song",
+          "random": [
+            {
+              "goto": "w5_month_dot2_out",
+              "weight": 85
             },
-            "add_condition": [
-              "cozy"
-            ],
-            "next_day": "08:00"
-          }
+            {
+              "goto": "w5_dot_dock_dg",
+              "weight": 15
+            }
+          ]
+        },
+        {
+          "text": "Knock along to the rhythm, so she knows you're with her",
+          "random": [
+            {
+              "goto": "w5_month_dot2_out",
+              "weight": 92
+            },
+            {
+              "goto": "w5_dot_dock_dg",
+              "weight": 8
+            }
+          ],
+          "reply": "You knock the beat. Dot laughs mid-song and sings louder."
         }
       ]
     },
@@ -32700,23 +33370,35 @@
     "w4_wheel_mara_kept": {
       "title": "The Big Wheel – the top",
       "character": "mara",
-      "text": "Mara takes you at the top of the world, slow and warm, with the whole city glowing beneath you. Then she settles back against the creaking gondola and rumbles, contented, and the whole wheel sways a little with the sound.\n\nThrough her you can feel the breeze, and the slow sway of the gondola, and the warmth of a thousand lanterns rising up from below.\n\n\"Best view in Terrarium,\" she says, patting her middle. \"And it's all mine.\"\n\nThe wheel starts again, ten minutes later. She doesn't let you out until the bottom. Then she lets you out on the platform in front of the whole queue, and kisses the top of your head, and walks off without a word, tail swaying.",
+      "text": "Mara takes you at the top of the world, slow and warm, with the whole city glowing beneath you. Then she settles back against the creaking gondola and rumbles, contented, and the whole wheel sways a little with the sound.\n\nThrough her you can feel the breeze, and the slow sway of the gondola, and the warmth of a thousand lanterns rising up from below.\n\n\"Best view in Terrarium,\" she says, patting her middle. \"And it's all mine.\"",
       "options": [
         {
-          "text": "Stagger after her",
-          "goto": "w4_fest_float",
-          "effects": {
-            "time": 20,
-            "set_flag": [
-              "mara_kept_wheel"
-            ],
-            "relationship": {
-              "mara": 3
+          "text": "Kick, so she knows you want down",
+          "random": [
+            {
+              "goto": "w4_wheel_mara_out",
+              "weight": 75
             },
-            "add_condition": [
-              "slimy"
-            ]
-          }
+            {
+              "goto": "w4_wheel_mara_dg",
+              "weight": 25
+            }
+          ],
+          "reply": "You kick. Mara laughs, and pats you, and doesn't hurry."
+        },
+        {
+          "text": "Stay still and enjoy the view through her",
+          "random": [
+            {
+              "goto": "w4_wheel_mara_out",
+              "weight": 60
+            },
+            {
+              "goto": "w4_wheel_mara_dg",
+              "weight": 40
+            }
+          ],
+          "reply": "You go still. Mara's rumble deepens. \"Good,\" she murmurs. \"Stay like that.\""
         }
       ]
     },
@@ -33012,7 +33694,16 @@
       "options": [
         {
           "text": "One month down",
-          "goto": "w5_final",
+          "random": [
+            {
+              "goto": "w5_final",
+              "weight": 85
+            },
+            {
+              "goto": "w5_mara_month_dg",
+              "weight": 15
+            }
+          ],
           "effects": {
             "time": 480,
             "next_day": "08:00",
@@ -33026,6 +33717,33 @@
               "cozy"
             ]
           }
+        },
+        {
+          "text": "Tap twice more, just to hear her answer",
+          "random": [
+            {
+              "goto": "w5_final",
+              "weight": 90
+            },
+            {
+              "goto": "w5_mara_month_dg",
+              "weight": 10
+            }
+          ],
+          "effects": {
+            "time": 480,
+            "next_day": "08:00",
+            "set_flag": [
+              "mara_kept_month"
+            ],
+            "relationship": {
+              "mara": 3
+            },
+            "add_condition": [
+              "cozy"
+            ]
+          },
+          "reply": "Two taps. Two taps back, slow, certain. \"Still here,\" she says. \"Still mine.\""
         }
       ]
     },
@@ -33736,6 +34454,260 @@
       "digested": true,
       "title": "The pantry – dark",
       "character": "mara"
+    },
+    "w2_sardines_lia_dg": {
+      "text": "\"Is it weird,\" Lia whispers, a long time later, \"that I don't want to give you back?\"\n\nYou laugh, muffled. She doesn't.\n\n\"I'm serious. Everyone always leaves. Everyone always gets on the bus out.\" Her arms tighten round her middle, slow and deliberate. \"You can't get on a bus from in there.\"\n\nYou kick, like she said you could. She feels it. She tells you she feels it. \"I know,\" she whispers. \"I know. I'm sorry. I'm so sorry.\" And she doesn't let go.\n\nDot finds her at dawn, still sitting in the dark by the telescope, hugging her flat stomach and crying.\n\nYou've been digested.",
+      "options": [],
+      "digested": true,
+      "title": "The observatory – night",
+      "character": "lia"
+    },
+    "w2_nell_dg": {
+      "text": "Nell swims, and sings, and swims. Out past the raft. Out past the lanterns. Out into the deep middle of the lake, where it's cold and dark and very quiet, and the party is only a smudge of light on the far shore.\n\nThe song gets slower. So does she. She drifts down, and down, into the cool weeds at the bottom, and curls up there, the way she does every night, and goes to sleep.\n\nYou knock. Nell doesn't wake. Nell, as everybody in Terrarium knows, sleeps for days.\n\nThe lake keeps its secrets.\n\nYou've been digested.",
+      "options": [],
+      "digested": true,
+      "title": "The lake – deep water",
+      "character": "nell"
+    },
+    "w2_dot_dg": {
+      "text": "The fireworks get louder. Dot's humming gets higher, and tighter, and her arms clamp round her middle at every bang.\n\n\"I've got you,\" she whispers. \"I've got you, I've got you, I've got you.\"\n\nShe doesn't let go when the last one fades. She doesn't let go when the party calls her name. She sits on the raft in the dark, rocking, holding you, too frightened of the quiet after the noise to open her arms, and the warm dark around you, which only wanted to be kind, does what stomachs do.\n\nWhen she finally understands, her scream carries all the way across the lake.\n\nYou've been digested.",
+      "options": [],
+      "digested": true,
+      "title": "The lake – Dot's raft",
+      "character": "dot"
+    },
+    "w2_lia_storm_dg": {
+      "text": "The storm doesn't wear itself out. It gets worse.\n\nThunder right overhead, again and again, and every time Lia's arms clamp tighter, and she whispers, \"I've got you, I've got you, don't go, don't go,\" and somewhere in the middle of the night it stops being comfort and starts being a grip she can't let go of, even when you push.\n\nBy the time the rain stops and the sky goes grey, she's asleep, exhausted, curled up on the shelter floor with both wings wrapped round her middle.\n\nWhen she wakes, it's very, very quiet.\n\nYou've been digested.",
+      "options": [],
+      "digested": true,
+      "title": "The shelter – storm",
+      "character": "lia"
+    },
+    "w2_mara_night_dg": {
+      "text": "You wake, once, in the deep middle of the night. It's hotter than it was. Much hotter.\n\nYou tap twice.\n\nFor a long moment nothing happens. Then Mara stirs, and her hand comes down over you, slow and heavy, and her voice rolls through the dark, thick with sleep and something else.\n\n\"I know,\" she murmurs. \"I feel it. I'll always feel it.\" Her arms tighten. \"I just... don't want to.\"\n\nYou tap again, and again. The rain drums on the tarp. The purr doesn't stop.\n\nIn the morning the garden is washed clean and gold, and Mara sits in her nest with her knees pulled up and her face in her hands, and doesn't move for a long time.\n\nYou've been digested.",
+      "options": [],
+      "digested": true,
+      "title": "The garden – Mara's nest",
+      "character": "mara"
+    },
+    "w2_juno_special_dg": {
+      "text": "Juno talks to you, and then hums, and then goes quiet. You drift.\n\nWhen you surface again, the jukebox has stopped. The lamps are off. Juno is asleep on her stool with her head on the bar and one arm folded over her middle, and the bar is locked, and the city outside is dark.\n\nYou tap twice. She doesn't feel it. Six years of standing behind a bar, and Juno sleeps like the dead.\n\nThe cleaner finds her at nine, still asleep on the bar, with a bar towel folded neatly on the stool next to her that nobody ever used.\n\nYou've been digested.",
+      "options": [],
+      "digested": true,
+      "title": "The Tar Pit – after hours",
+      "character": "juno"
+    },
+    "w2_juno_couch_dg": {
+      "text": "Some time after midnight, Juno says, very softly, \"I'm not letting you go back out there.\"\n\nYou think she means the rain. She doesn't.\n\n\"Everybody leaves the Tar Pit,\" she says. \"Last call, and they go. Every night for six years.\" Her arms tighten round her middle. \"Not you. Not tonight. Not ever.\"\n\nYou tap twice. She covers the spot with her hand, gently, like covering a glass so nothing gets in. \"I know,\" she whispers. \"I know. I'm sorry.\"\n\nIn the morning the chalkboard still says your name.\n\nYou've been digested.",
+      "options": [],
+      "digested": true,
+      "title": "The Tar Pit – after hours",
+      "character": "juno"
+    },
+    "w2_fort_dot_dg": {
+      "text": "Dot falls asleep halfway through the movie too.\n\nHer humming slows, and stops, and her arms stay wrapped round her middle, and she sleeps the deep, dreamless sleep of someone who has been scared of storms her whole life and isn't any more.\n\nYou don't wake up until it's far too late. Neither does she.\n\nYou've been digested.",
+      "options": [],
+      "digested": true,
+      "title": "The blanket fort",
+      "character": "dot"
+    },
+    "w2_fort_tess_dg": {
+      "text": "Tess whispers the whole movie to you, and then the credits, and then she keeps whispering, about the bus, and the auditor, and the bell, and how sorry she is, for everything, and how she's never going to be sorry again, and how she'll keep you safe now.\n\nSomewhere in there, the whispering turns into a decision.\n\n\"You're the last one on my list,\" she breathes, half asleep. \"I'm keeping this one.\"\n\nYou don't wake up.\n\nYou've been digested.",
+      "options": [],
+      "digested": true,
+      "title": "The blanket fort",
+      "character": "tess"
+    },
+    "w3_pool_lia_dg": {
+      "text": "It's double warm. Then it's triple warm. Then it's much, much too warm, and you push, and Lia sighs \"five more minutes,\" and sinks lower in the water, and her eyes close.\n\nThe hot springs make everyone sleepy. Everyone in Terrarium knows that. It's on a sign at the entrance, which neither of you read.\n\nThe attendant finds Lia an hour later, asleep with the water up to her chin and a blissful smile, and has to shake her awake, and Lia looks down at herself, and the smile goes.\n\nYou've been digested.",
+      "options": [],
+      "digested": true,
+      "title": "The Steam Caves – private pool",
+      "character": "lia"
+    },
+    "w3_pool_juno_dg": {
+      "text": "\"Best room in the house,\" Juno murmurs again, sleepier. \"Got an upgrade.\"\n\nThe water laps. The moss glows. Six years of standing behind a bar melt out of her back, and her hands go slack on her middle, and she falls asleep in the hot water with her frill spread out on the surface like a lily pad.\n\nThe heat does the rest.\n\nYou've been digested.",
+      "options": [],
+      "digested": true,
+      "title": "The Steam Caves – private pool",
+      "character": "juno"
+    },
+    "w3_phantom_dg": {
+      "text": "You squirm, trying to turn round, trying to see who it is.\n\nThe humming stops. The heart, already fast, goes faster. Whoever she is, she's terrified of being found out, and you're the one person who can find her out.\n\n\"Sorry,\" a voice breathes, so softly you barely hear it. \"Sorry, sorry, I'm so sorry.\"\n\nAnd she runs. Down the back stairs, out of the ball, into the dark of the city, with you inside her, and the Phantom of the Molting Ball is never caught, and neither is the crew girl who went out on the balcony and didn't come back.\n\nYou've been digested.",
+      "options": [],
+      "digested": true,
+      "title": "The balcony – the Molting Ball"
+    },
+    "w3_tess_list_dg": {
+      "text": "Tess hums the lighthouse song from beginning to end. Then she starts again.\n\n\"Last one on the list,\" she murmurs, leaning on the railing. \"The list's done.\" A long pause. \"I don't know what I do when the list's done.\"\n\nShe doesn't let you out. She doesn't seem to notice she isn't letting you out. She just stands on the balcony with the city glittering below, humming, holding on, until it's over.\n\nYou've been digested.",
+      "options": [],
+      "digested": true,
+      "title": "The balcony",
+      "character": "tess"
+    },
+    "w4_horror_lia_dg": {
+      "text": "Every scary bit, Lia squeezes. Every jump scare, harder. By the end of the story she's rigid with fear, both arms locked round her middle, whispering \"I've got you\" over and over, and she doesn't feel you pushing at all.\n\nThe lights come back on. Lia opens her eyes. She looks down.\n\n\"...Guys?\" she says, in a very small voice.\n\nYou've been digested.",
+      "options": [],
+      "digested": true,
+      "title": "The map room – blackout",
+      "character": "lia"
+    },
+    "w4_horror_mara_dg": {
+      "text": "\"The scariest thing in Hollowhearth is me,\" Mara says again, later, softer, when the story's over and the others have gone for cocoa. \"And I'm on your side.\"\n\nA long, slow swallow.\n\n\"Mostly.\"\n\nThe blackout comes back after midnight. When the lights return, Mara is gone from her corner, and so are you.\n\nYou've been digested.",
+      "options": [],
+      "digested": true,
+      "title": "The map room – blackout",
+      "character": "mara"
+    },
+    "w4_horror_juno_dg": {
+      "text": "Juno survives Hollowhearth. You survive Hollowhearth. Then Vera tells one more story, the real one, about the blackout of forty years ago, and Juno's hands clamp round her middle and stay there.\n\n\"Not letting go,\" she whispers. \"Not in the dark. Not tonight.\"\n\nShe means it kindly. She doesn't let go when the lights come back, either.\n\nYou've been digested.",
+      "options": [],
+      "digested": true,
+      "title": "The map room – blackout",
+      "character": "juno"
+    },
+    "w4_sl_lia_dg": {
+      "text": "Lia sleeps the way she does everything: enthusiastically. She rolls over in the night and curls up into a tight, contented ball, wings and all, round you.\n\nShe doesn't wake when you push. She doesn't wake when you knock. She mumbles \"sleepover special\" and smiles.\n\nIn the morning she sits up in the glitter and the pillows, stretches, and the smile falls off her face.\n\nYou've been digested.",
+      "options": [],
+      "digested": true,
+      "title": "Room 3 – the slumber party",
+      "character": "lia"
+    },
+    "w4_wheel_lia_dg": {
+      "text": "The wheel creaks round. Then it stops, near the top, and doesn't start again. Somewhere below, someone shouts about the generator.\n\nLia doesn't mind. Lia is telling you about the stars. And then about the lanterns. And then she's quiet, watching, and the quiet goes on, and her hand on you stops moving.\n\nBy the time the wheel starts again, an hour later, she's fallen asleep against the window, smiling.\n\nYou've been digested.",
+      "options": [],
+      "digested": true,
+      "title": "The Big Wheel – the top",
+      "character": "lia"
+    },
+    "w4_wheel_juno_dg": {
+      "text": "Juno tells you the story of every person she can see below. It takes a long time. There are a lot of people.\n\nThe wheel goes round twice. Three times. The operator waves. Juno waves back and stays on. \"One more lap,\" she says. \"I've never had a night off like this.\"\n\nBy the last lap, she's run out of stories, and she's warm, and she's tired, and she leans her head on the glass and closes her eyes, and forgets.\n\nYou've been digested.",
+      "options": [],
+      "digested": true,
+      "title": "The Big Wheel – the top",
+      "character": "juno"
+    },
+    "w4_wheel_mara_dg": {
+      "text": "The wheel starts again. Comes down. Goes round. Mara doesn't get off.\n\n\"Again,\" she tells the operator, and pays, and again, and again, until the queue gives up and the festival winds down and the lanterns go out one by one below you.\n\n\"All mine,\" she murmurs, at the top of the very last lap, with the whole dark city beneath her. \"I said it was all mine.\"\n\nShe means the view. She means you.\n\nYou've been digested.",
+      "options": [],
+      "digested": true,
+      "title": "The Big Wheel – the top",
+      "character": "mara"
+    },
+    "w5_traveler_dg": {
+      "text": "",
+      "options": [],
+      "digested": true,
+      "title": "The map room – the Keepers",
+      "extra": [
+        {
+          "text": "The storm in the story passes. The session goes on. The pizza comes. Lia keeps narrating the desert, cactus by cactus, and then she gets distracted arguing with Tess about whether glass wolves can swim, and then she's laughing, and then she's eating, and the Traveler inside her goes completely out of her head.\n\n\"Where's my Traveler?\" says Vera at the end, smiling.\n\nLia puts a hand on her stomach. The smile on her face goes very, very still.\n\nYou've been digested.",
+          "if": {
+            "flags": [
+              "w5_pair_lia"
+            ]
+          }
+        },
+        {
+          "text": "\"Captain Ash has never lost a Traveler,\" Vera says again, at the end of the session, very quietly, with her hand over you.\n\n\"Because Captain Ash never lets them go.\"\n\nThe table laughs. Vera doesn't. You push, and her hand presses down, steady and certain, and she closes her notebook.\n\nYou've been digested.",
+          "if": {
+            "flags": [
+              "w5_pair_vera"
+            ]
+          }
+        },
+        {
+          "text": "Juno carries you across the Shardlands, and the storm, and the session, and then the session ends and she's so tired from closing the bar early three nights running that she falls asleep in her chair, apron and all, both arms round her middle.\n\nNobody wants to wake her. She looks so peaceful.\n\nYou've been digested.",
+          "if": {
+            "flags": [
+              "w5_pair_juno"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_star_mara_dg": {
+      "text": "The meteors fall for hours. Every time you gasp, Mara laughs. And then, near the end, when the sky is quiet and the dome is cooling, you stop gasping.\n\n\"Hey,\" says Mara. \"Hey, crew star. You asleep?\"\n\nShe pats you. She waits. She pats you again, softer, and the laugh doesn't come.\n\n\"Oh,\" she says, very small, alone on top of the world.\n\nYou've been digested.",
+      "options": [],
+      "digested": true,
+      "title": "The observatory dome – starfall",
+      "character": "mara"
+    },
+    "w5_dot_dock_dg": {
+      "text": "Dot sings every song she knows, and then she sings them again, and the stars come out, and the lake goes black and still.\n\n\"I'm going on tour tomorrow,\" she whispers, at the end. \"Six weeks. Eight cities.\" Her arms fold round her middle. \"I'm so scared of going alone.\"\n\nShe doesn't mean to. She'd never mean to. But in the morning the tour bus leaves from the gates, and Dot is on it, in the front seat, hugging herself, and nobody on the crew can work out where you went.\n\nYou've been digested.",
+      "options": [],
+      "digested": true,
+      "title": "The lake – Dot's dock",
+      "character": "dot"
+    },
+    "w5_mara_month_dg": {
+      "text": "\"A hundred more months,\" Mara murmurs again, much later, when the fireflies have gone.\n\nThen, softer, in the dark: \"Or just this one. Forever.\"\n\nYou tap twice. She taps back twice. You tap again, harder, and this time she doesn't answer. She only holds on, and rumbles, and the nest is so warm, and she has wanted this, you realise, since the very first day on the garden path.\n\nIn the morning she sits alone in the flowers, with both hands pressed to her stomach, and nobody comes near the garden for a week.\n\nYou've been digested.",
+      "options": [],
+      "digested": true,
+      "title": "The garden – Mara's nest",
+      "character": "mara"
+    },
+    "w3_ball_hugged_out": {
+      "append": true,
+      "text": "Four minutes later, you're sitting on the balcony floor, damp, relaxed, a little dazed, and alone. On the railing in front of you is a single paper moth, folded very neatly.",
+      "options": [
+        {
+          "text": "Go back inside, thinking hard",
+          "goto": "w3_ball_hub",
+          "effects": {
+            "time": 10,
+            "set_flag": [
+              "w3_clue_soap",
+              "w3_clue_song"
+            ],
+            "add_condition": [
+              "cozy"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_wheel_mara_out": {
+      "append": true,
+      "text": "The wheel starts again, ten minutes later. She doesn't let you out until the bottom. Then she lets you out on the platform in front of the whole queue, and kisses the top of your head, and walks off without a word, tail swaying.",
+      "options": [
+        {
+          "text": "Stagger after her",
+          "goto": "w4_fest_float",
+          "effects": {
+            "time": 20,
+            "set_flag": [
+              "mara_kept_wheel"
+            ],
+            "relationship": {
+              "mara": 3
+            },
+            "add_condition": [
+              "slimy"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_month_dot2_out": {
+      "append": true,
+      "text": "When Dot finally lets you out, it's full dark, and she's crying, and smiling, and she hugs you so tight your ribs creak.\n\n\"I'll come back,\" she says. \"I'll always come back. Keep my seat.\"",
+      "options": [
+        {
+          "text": "One month down",
+          "goto": "w5_final",
+          "effects": {
+            "time": 120,
+            "relationship": {
+              "dot": 3
+            },
+            "add_condition": [
+              "cozy"
+            ],
+            "next_day": "08:00"
+          }
+        }
+      ]
     }
   },
   "prey": {
@@ -35274,6 +36246,7 @@ function renderFight() {
   if (f.vuln) tags.push("You're Vulnerable");
   if (f.repeat) tags.push(`Repeating: ${f.last}`);
   tags.unshift(f.intent === "play" ? `She's ${playName(f.turn)}` : `Acid: ${acidName(f.turn)}`);
+  if (state.stats.stamina > 0 && state.stats.stamina < state.max.stamina * 0.3) tags.push("Almost spent: if you run out, you lose");
   if (f.revealed) tags.push(`Her next move: ${MOVE_NAMES[f.plan]}`);
   foe.append(head, bar, el("div", "bar-lbl", `You: ${staminaState(state.stats.stamina, state.max.stamina)}`), sbar, el("div", "tags", tags.join(" · ")));
   box.append(foe);
@@ -35560,18 +36533,21 @@ async function playerAction(action) {
   renderHud();
 
   if (f.grip <= 0) { await sleep(500); return endStruggle(true); }
+  if (state.stats.stamina <= 0) { await sleep(400); return spentOut(f); }
 
   await sleep(450);
   if (fight !== f) return;
   enemyMove(f.plan, guard);
   renderHud();
   if (state.stats.health <= 0) { await sleep(500); if (tryKeep(false)) { f.busy = false; renderFight(); return; } return endStruggle(false); }
+  if (state.stats.stamina <= 0) { await sleep(400); return spentOut(f); }
   acidTick();
   tauntTick();
   burpTick(f.plan);
   interludeTick();
   renderHud();
   if (state.stats.health <= 0) { await sleep(500); if (tryKeep(false)) { f.busy = false; renderFight(); return; } return endStruggle(false); }
+  if (state.stats.stamina <= 0) { await sleep(400); return spentOut(f); }
 
   // "play": she isn't digesting you, so the fight can't go on forever. After "bored_after" turns
   // (default 12) she gets bored and lets you out. That counts as losing.
@@ -35760,7 +36736,7 @@ function restartDay() {
  * bored, a little lower the more she likes you. "keep": false turns it off (for scenes where
  * she promised to let you out). */
 const KEEP_DEFAULT = ["{enemy} doesn't let go. \"You know what?\" she says. \"You're already in there. Why would I let you out?\" And the warmth around you starts, slowly, to bite."];
-function tryKeep(bored) {
+function tryKeep(bored, final) {
   const f = fight;
   if (!f || f.turned || !state.dayStart) return false;
   const k = f.cfg.keep === undefined ? (f.def.keep === undefined ? {} : f.def.keep) : f.cfg.keep;
@@ -35780,11 +36756,20 @@ function tryKeep(bored) {
   state.stats.stamina = Math.max(state.stats.stamina, 30);
   const lines = (bored && k.bored && k.bored.length) ? k.bored : (k.text && k.text.length ? k.text : KEEP_DEFAULT);
   addLog([{ text: fillText(pick(lines).replaceAll("{enemy}", f.def.name)), cls: "bad" }]);
-  addLog([{ text: "She isn't playing any more. Get out, or you're not getting out.", cls: "bad" }]);
+  if (!final) addLog([{ text: "She isn't playing any more. Get out, or you're not getting out.", cls: "bad" }]);
   const tag = "kept_turn_" + (f.cfg.enemy || "");
   if (!state.flags.includes(tag)) state.flags.push(tag);
   renderHud();
   return true;
+}
+/* Running out of stamina in a fight is an instant defeat: you can't fight any more.
+ * Watch your stamina and Rest before it hits zero. */
+function spentOut(f) {
+  if (fight !== f) return;
+  addLog([{ text: `You have nothing left. Your arms won't move, your legs won't push, and ${f.def.name} feels it the moment you go limp.`, cls: "bad" }]);
+  state.stats.stamina = 0;
+  tryKeep(false, true);
+  return endStruggle(false);
 }
 function endStruggle(won, talked) {
   const f = fight;
@@ -36029,6 +37014,7 @@ async function mealAction(action) {
   m.turn++;
   renderHud();
   if (m.escape >= 100) { await sleep(500); return endDevour(false); }
+  if (state.stats.stamina <= 0) { await sleep(400); addLog([{ text: `You're spent. Your hold goes slack, and ${m.def.name} feels it at once.`, cls: "bad" }]); return endDevour(false); }
   m.busy = false;
   renderMeal();
 }
