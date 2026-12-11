@@ -19638,9 +19638,16 @@
       ]
     },
     "w4_d3_wake": {
-      "title": "To be continued",
-      "text": "Wednesday is coming. (Week Four continues in the next update.)",
-      "options": []
+      "title": "The Lodge – blackout",
+      "character": "anna",
+      "text": "Wednesday. Halfway through the afternoon, the lights go out.\n\nAll of them. Everywhere. The Lodge, the market, the monorail, the streetlamps along the canal. The weather crew had scheduled a storm, and the storm turned out bigger than scheduled, and something, somewhere in the city's tangle of old wiring, has given up.\n\n\"It happens once a year,\" says Anna, calmly lighting candles at the reception desk by feel. \"The engineers will have it fixed by morning. Probably. In the meantime...\" She hands you a candle. \"Vera wants everyone in the map room. She says, and I quote, 'it's the perfect night for it.'\"\n\n\"For what?\"\n\nAnna smiles in the flickering light. \"Horror, dear.\"",
+      "options": [
+        {
+          "text": "Climb the dark stairs to the map room",
+          "goto": "w4_horror"
+        }
+      ],
+      "clock": "16:00"
     },
     "w4_wake": {
       "title": "Room 3 – morning",
@@ -20544,6 +20551,1503 @@
               "w4_solved"
             ]
           }
+        }
+      ]
+    },
+    "w4_horror": {
+      "title": "The map room – blackout",
+      "character": "vera",
+      "text": "The map room is lit only by candles. Dozens of them, on every surface, throwing long jittery shadows across the painted stars. Rain is hammering on the dome. Every so often, lightning flashes through the glass and turns everything white for half a second.\n\nEveryone is here: Lia wrapped in a blanket, Tess wrapped in two blankets, Dot hugging her golden microphone like a teddy bear, Ilsa with Gerald, Zip with a flashlight she's been told three times not to turn on. Vera sits behind her screen, which tonight has been draped in black cloth. She isn't wearing the cloak. She's wearing a long gray shawl and her hair down, and she looks, in the candlelight, genuinely unsettling.\n\n\"Tonight,\" she says, very quietly, \"a one-shot. A single night. No dragons. No heroes.\" She blows out the candle nearest her. \"Tonight, you are guests at a house on a hill. And the house,\" she says, \"is hungry.\"\n\nThunder. Tess squeaks.",
+      "options": [
+        {
+          "text": "Lean in",
+          "goto": "w4_horror1"
+        }
+      ],
+      "clock": "19:00",
+      "extra": [
+        {
+          "text": "Juno is here too, in a borrowed blanket, looking deeply skeptical. \"I'm not scared of a game,\" she says. Lightning flashes. She is, very briefly, scared of a game.",
+          "if": {
+            "flags": [
+              "dating_juno"
+            ]
+          }
+        },
+        {
+          "text": "Mara is here too. She came in through the window, soaked. \"No lights at the garden,\" she says. \"Got bored.\" She curls up in the corner behind you like a big, damp, warm wall.",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_horror1": {
+      "append": true,
+      "text": "\"The house is called Hollowhearth,\" says Vera. \"You were invited for dinner. All of you. You don't remember who sent the invitations. You arrive at dusk. The front door is open. The table is set. The food is warm.\" A pause. \"Nobody is home.\"\n\nShe describes the house, room by room, and it's horrible and wonderful: portraits whose eyes follow you, a staircase that has one more step going down than going up, a grandfather clock that ticks backwards. Every few minutes, a guest goes missing. Not dramatically. Just: you turn around, and they're gone, and somewhere deep in the walls, you hear something swallow.\n\nOne by one, Vera \"takes\" the players. Zip's messenger runs into the cellar and doesn't come out. Ilsa's scientist opens the wrong door. Each time it happens, Vera just looks at the player and says, very softly, \"You hear the house swallow,\" and they have to put their figure in a little black box in the middle of the table, and sit silently for the rest of the game.\n\nIt's terrifying. Dot is holding Lia's hand. Lia is holding Tess's hand. Tess is holding your sleeve.",
+      "options": [
+        {
+          "text": "Keep playing",
+          "goto": "w4_horror2"
+        }
+      ]
+    },
+    "w4_horror2": {
+      "append": true,
+      "text": "\"It's past midnight,\" whispers Vera. \"Only a few of you are left. You're in the library. The candles are going out, one by one.\" In real life, she reaches out and snuffs a candle with her fingers. Then another. \"And you hear it. Behind the bookshelf. Breathing.\"\n\nThere's a knock on the map room door.\n\nA real knock. Three slow, heavy knocks.\n\nEverybody screams. Dot screams so loud through her crest that the dome rattles. Zip turns on her flashlight and drops it. Tess dives under the table. Lia flies straight up and gets stuck in the light fixture.\n\nThe door creaks open.",
+      "options": [
+        {
+          "text": "Look",
+          "goto": "w4_horror_door"
+        }
+      ]
+    },
+    "w4_horror_door": {
+      "title": "The map room – blackout",
+      "character": "bertha",
+      "text": "It's Big Bertha. She's bent nearly double to fit her head and shoulders through the map room door, holding a single tiny candle in her enormous hand, rain dripping off her hair, looking extremely apologetic.\n\n\"Sorry,\" she says, in her gentle cello voice. \"Sorry. The lights went out at the lake. Pip's scared of the dark. I thought maybe you had candles.\" Behind her, on the stairs, Pip the birdwatcher waves weakly.\n\nThere's a long silence while everyone's heart starts again.\n\n\"Come in,\" says Vera finally, in a strangled voice. \"Come in. Sit. Please. You're very welcome. You took four years off my life.\"\n\nBertha folds herself into the corner of the room like a gentle landslide. Pip sits on her knee. Lia gets down from the light fixture. Tess stays under the table.",
+      "options": [
+        {
+          "text": "Finish the game",
+          "goto": "w4_horror3"
+        }
+      ]
+    },
+    "w4_horror3": {
+      "append": true,
+      "text": "Vera picks up where she left off, but the mood has changed. Everyone's still scared, but now they're scared together, giggling, huddled. Bertha listens to the story with her eyes shining and gasps at every twist. Pip asks lots of questions about the architecture.\n\n\"The breathing behind the bookshelf grows louder,\" says Vera. \"Closer. The last candle in the library flickers.\" She looks around the table. \"Whoever is left. Something is coming for you. You can run, or you can hide. Or...\" She smiles a slow, terrible smile. \"You can hold onto each other.\"\n\nTess, still under the table, whispers, \"What does holding on do?\"\n\n\"If someone keeps you,\" says Vera, \"the house can't find you. It only eats the ones who are alone.\"\n\nEvery player at the table turns, very slowly, to look at the person next to them.",
+      "options": [
+        {
+          "text": "Hold onto Lia",
+          "goto": "w4_horror_lia",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "Ask Mara to hide you",
+          "goto": "w4_horror_mara",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ]
+          }
+        },
+        {
+          "text": "Hold onto Juno",
+          "goto": "w4_horror_juno",
+          "if": {
+            "flags": [
+              "dating_juno"
+            ]
+          }
+        },
+        {
+          "text": "Keep Tess safe under the table",
+          "goto": "w4_horror_tess",
+          "effects": {
+            "relationship": {
+              "tess": 2
+            }
+          }
+        },
+        {
+          "text": "Run. Alone. Into the dark.",
+          "goto": "w4_horror_run"
+        }
+      ],
+      "extra": [
+        {
+          "text": "Vera, behind the screen, catches your eye. Her mouth twitches. She's thinking about the gym, and the rain, and you know it.",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_horror_lia": {
+      "character": "lia",
+      "append": true,
+      "text": "\"In the game,\" says Lia, already reaching for you, \"and also in real life. I'm doing both. I'm too scared to do just one.\"\n\nShe pulls you into her blanket, and wraps her wings around you, and then, with a shaky little laugh, she takes you in, quick and warm, right there in her chair. The whole table \"ooooh\"s. Vera says \"that counts,\" and moves both your figures into the safe corner of the map.\n\nInside, it's dark and warm and drumming with Lia's heart, which is going very fast. You can hear the rain on the dome, muffled. You can hear Vera finishing the story, low and creepy. And every time something scary happens, Lia's arms tighten around her middle, around you, and she whispers \"I've got you, I've got you.\"\n\nYou're not sure, by the end, which one of you was keeping the other safe.",
+      "options": [
+        {
+          "text": "Hear how it ends",
+          "goto": "w4_horror_end",
+          "effects": {
+            "relationship": {
+              "lia": 3
+            },
+            "add_condition": [
+              "cozy"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_horror_mara": {
+      "character": "mara",
+      "append": true,
+      "text": "You turn around. Behind you, in the dark corner, two yellow eyes glint in the candlelight.\n\n\"Hide me,\" you whisper.\n\nMara's grin flashes white. \"Thought you'd never ask.\" And she pulls you back into the shadows, and then into the dark, and the dark is warm and enormous and rumbling, and nothing in any house, real or imaginary, could ever find you in there.\n\n\"That counts,\" says Vera, a little unsettled. \"That definitely counts.\"\n\n\"The scariest thing in Hollowhearth,\" says Mara, lazily, patting her round middle, \"is me. And I'm on your side.\"\n\nYou spend the rest of the story curled up in the warmest place in the world, listening to Vera's voice through Mara's slow, steady heartbeat, completely unafraid.",
+      "options": [
+        {
+          "text": "Hear how it ends",
+          "goto": "w4_horror_end",
+          "effects": {
+            "relationship": {
+              "mara": 3
+            },
+            "add_condition": [
+              "cozy"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_horror_juno": {
+      "character": "juno",
+      "append": true,
+      "text": "Juno looks at you. You look at Juno. The last candle flickers.\n\n\"I'm not scared,\" she says. Her frill is pressed flat against her neck. \"I just think it would be tactically sound if I kept you. For the game.\"\n\n\"For the game.\"\n\n\"For the game.\" She pulls you close, and takes you in, slow and steady even with her hands shaking a little, and you settle into the warm dark, and you can feel her whole body relax the second you're inside, all the tension just draining out of her.\n\n\"...Okay,\" she admits, after a moment, very quietly. \"Maybe I was a little scared.\"\n\nYou pat her. She pats you back. And together, you survive Hollowhearth.",
+      "options": [
+        {
+          "text": "Hear how it ends",
+          "goto": "w4_horror_end",
+          "effects": {
+            "relationship": {
+              "juno": 3
+            },
+            "add_condition": [
+              "cozy"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_horror_tess": {
+      "character": "tess",
+      "append": true,
+      "text": "You climb under the table. Tess is there, curled up in her two blankets, eyes huge in the dark.\n\n\"I'll keep you,\" you whisper. \"The house can't get you if someone's keeping you.\"\n\nTess nods, fast. She doesn't even say sorry. She just crawls into your arms, and you take her in, gently, under the table, in the candlelit dark, and she curls up inside you and goes very still.\n\n\"That counts,\" says Vera, peering under the table. \"Both safe.\"\n\nFrom inside you, a tiny voice: \"Is it over? Is the house gone?\"\n\n\"Not yet.\"\n\n\"Okay,\" says Tess. A pause. \"...This is the least scared I've been all night.\"",
+      "options": [
+        {
+          "text": "Hear how it ends",
+          "goto": "w4_horror_end",
+          "effects": {
+            "relationship": {
+              "tess": 3
+            },
+            "add_condition": [
+              "cozy"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_horror_run": {
+      "append": true,
+      "text": "\"I run,\" you say. \"Alone. Into the dark.\"\n\nThe whole table turns to stare at you. Lia whispers, \"Why would you DO that?\"\n\nVera leans forward. \"You run through the library. Down the hall. Past the portraits, whose eyes follow you. You reach the front door. It's open. Beyond it, the night, and the hill, and freedom.\" She pauses. \"Roll.\"",
+      "options": [
+        {
+          "text": "Roll",
+          "check": {
+            "stat": "agility",
+            "target": 7,
+            "pass": "w4_horror_escape",
+            "fail": "w4_horror_caught"
+          }
+        }
+      ]
+    },
+    "w4_horror_escape": {
+      "append": true,
+      "text": "You roll a twenty.\n\nThe table explodes. Vera stares at the die like it's betrayed her. \"You... you make it out,\" she says. \"You make it out the door. You're the only one who ever has.\" She shakes her head. \"Four years running this one-shot. Nobody has ever made it out.\"\n\n\"What's outside?\"\n\nVera thinks about it. Then she smiles. \"The sun's coming up.\"",
+      "options": [
+        {
+          "text": "Hear how it ends",
+          "goto": "w4_horror_end",
+          "effects": {
+            "relationship": {
+              "vera": 2
+            },
+            "set_flag": [
+              "w4_escaped_house"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_horror_caught": {
+      "character": "vera",
+      "append": true,
+      "text": "You roll a two.\n\n\"The door slams shut,\" whispers Vera. \"And behind you, the house breathes in.\" She stands up, very slowly, and walks around the table toward you, gray shawl trailing. \"You hear the house swallow.\"\n\nIn real life, she swallows you. Gently. Dramatically. The whole table shrieks.\n\nFrom inside, warm and dark and laughing, you hear her sit back down and finish the story with one hand over you, and her heart, under the creepy voice, beating fast and pleased.",
+      "options": [
+        {
+          "text": "Hear how it ends",
+          "goto": "w4_horror_end",
+          "effects": {
+            "relationship": {
+              "vera": 2
+            },
+            "add_condition": [
+              "slimy"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_horror_end": {
+      "title": "The map room – lights on",
+      "character": "vera",
+      "text": "\"And when the sun comes up over Hollowhearth,\" says Vera, \"the house is quiet again. And the ones who held onto each other walk out of the front door together, into the morning.\" She closes her notebook. \"And the ones who didn't...\" She looks at the little black box full of figures. \"...Well. They'll be released in the sequel.\"\n\nThunder rolls one last time, far away.\n\nAnd then, all at once, the lights come back on. Every single one. The candles look silly. Everyone blinks. Zip cheers. Bertha, in the corner, claps her enormous hands, and Pip, who fell asleep on her knee, wakes up with a start and says \"Did we win?\"",
+      "options": [
+        {
+          "text": "Head to bed",
+          "goto": "w4_d4_wake",
+          "effects": {
+            "next_day": "07:00",
+            "stamina": 100,
+            "health": 30,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "cozy",
+              "tired",
+              "bruised"
+            ]
+          }
+        }
+      ],
+      "clock": "23:30"
+    },
+    "w4_d4_wake": {
+      "title": "The Lodge – cafeteria",
+      "character": "lia",
+      "text": "Thursday. Lia has decided, overnight, that after the horror game everybody needs \"emotional recovery,\" and that the only cure is a slumber party. In Room 3. Tonight.\n\n\"Everybody's coming,\" she tells you at breakfast, counting on her fingers. \"Dot. Tess. Vera, she said no, which means yes. Zip. Juno said she'd try. Kiki said she'd come, which means she'll be there before we are and something will be missing.\" She pauses. \"I invited Mara. Mara said, and I quote, 'what's a slumber party.'\"\n\n\"Room 3 is very small.\"\n\n\"Room 3 is cozy,\" Lia corrects. \"Cozy is the point.\"",
+      "options": [
+        {
+          "text": "Help Lia get the room ready",
+          "goto": "w4_sleepover",
+          "effects": {
+            "time": 600
+          }
+        }
+      ],
+      "clock": "07:30"
+    },
+    "w4_sleepover": {
+      "title": "Room 3 – the slumber party",
+      "character": "lia",
+      "text": "By eight o'clock, Room 3 is unrecognizable. Both beds have been pushed together. Every pillow and blanket in the Lodge has been piled on top of them, and on the floor around them, so the whole room is one big soft nest. Fairy lights are strung across the ceiling. There's a mountain of snacks on the desk. There's a bowl of popcorn on the windowsill. There's a cake, because there's always a cake.\n\nAnd there are far too many people in a room for two.\n\nDot is in her pajamas, which have little microphones on them. Tess is in pajamas that still have the tags on, because she bought them this afternoon, because she's never been to a slumber party. Zip is upside down on the bed. Kiki is already here, of course, eating the cake. Vera is standing in the doorway in sweatpants, arms crossed, saying \"I'm only staying an hour.\"\n\n\"Welcome,\" says Lia, in a fuzzy dinosaur onesie, spreading her arms (and wings) wide, \"to the coziest night of your life.\"",
+      "options": [
+        {
+          "text": "Pillow fight",
+          "goto": "w4_sl_pillow",
+          "if": {
+            "not_visited": [
+              "w4_sl_pillow"
+            ]
+          },
+          "effects": {
+            "time": 20
+          }
+        },
+        {
+          "text": "Face masks and gossip",
+          "goto": "w4_sl_masks",
+          "if": {
+            "not_visited": [
+              "w4_sl_masks"
+            ]
+          },
+          "effects": {
+            "time": 30
+          }
+        },
+        {
+          "text": "Ghost stories with the lights off",
+          "goto": "w4_sl_ghost",
+          "if": {
+            "not_visited": [
+              "w4_sl_ghost"
+            ]
+          },
+          "effects": {
+            "time": 30
+          }
+        },
+        {
+          "text": "Truth or Dare",
+          "goto": "w4_sl_dare",
+          "if": {
+            "not_visited": [
+              "w4_sl_dare"
+            ]
+          },
+          "effects": {
+            "time": 30
+          }
+        },
+        {
+          "text": "Time to sleep",
+          "goto": "w4_sl_sleep",
+          "if": {
+            "any_visited": [
+              "w4_sl_pillow",
+              "w4_sl_masks",
+              "w4_sl_ghost",
+              "w4_sl_dare"
+            ]
+          }
+        }
+      ],
+      "clock": "20:00",
+      "extra": [
+        {
+          "text": "Juno arrives at nine, still in her work clothes, with a bag of bottles and a sheepish expression. \"I closed early,\" she says. \"Again. I'm a terrible businesswoman.\" Lia gives her a onesie. She puts it on. Her frill pokes out of the hood.",
+          "if": {
+            "flags": [
+              "dating_juno"
+            ]
+          }
+        },
+        {
+          "text": "Around nine, there's a knock at the window. Mara is outside, two floors up, hanging off the drainpipe, looking confused. \"Lia said slumber party,\" she says. \"I brought a blanket.\" She has brought, it turns out, an enormous blanket. It covers half the room.",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_sl_hub": {
+      "title": "Room 3 – the slumber party",
+      "text": "The party sprawls across the nest. Somebody's eating popcorn. Somebody's braiding somebody else's hair. The fairy lights twinkle overhead.",
+      "options": [
+        {
+          "text": "Pillow fight",
+          "goto": "w4_sl_pillow",
+          "if": {
+            "not_visited": [
+              "w4_sl_pillow"
+            ]
+          },
+          "effects": {
+            "time": 20
+          }
+        },
+        {
+          "text": "Face masks and gossip",
+          "goto": "w4_sl_masks",
+          "if": {
+            "not_visited": [
+              "w4_sl_masks"
+            ]
+          },
+          "effects": {
+            "time": 30
+          }
+        },
+        {
+          "text": "Ghost stories with the lights off",
+          "goto": "w4_sl_ghost",
+          "if": {
+            "not_visited": [
+              "w4_sl_ghost"
+            ]
+          },
+          "effects": {
+            "time": 30
+          }
+        },
+        {
+          "text": "Truth or Dare",
+          "goto": "w4_sl_dare",
+          "if": {
+            "not_visited": [
+              "w4_sl_dare"
+            ]
+          },
+          "effects": {
+            "time": 30
+          }
+        },
+        {
+          "text": "Time to sleep",
+          "goto": "w4_sl_sleep",
+          "if": {
+            "any_visited": [
+              "w4_sl_pillow",
+              "w4_sl_masks",
+              "w4_sl_ghost",
+              "w4_sl_dare"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_sl_pillow": {
+      "title": "Room 3 – pillow war",
+      "text": "It starts innocently. Kiki throws a pillow at Zip. Zip, who is the fastest person in Terrarium, throws four back before Kiki can blink. Dot gets caught in the crossfire, and retaliates with a pillow so big it takes out Tess, Lia, and the lamp.\n\nAnd then it's war.\n\nPillows everywhere. Feathers everywhere. Lia is flying around the ceiling dive-bombing people. Vera, who said she was only staying an hour, has built a fort out of the desk chair and is defending it with terrifying precision. Tess, who has never been in a pillow fight in her life, discovers she is extremely good at it.",
+      "options": [
+        {
+          "text": "Team up with Vera in her fort",
+          "goto": "w4_sl_pillow2",
+          "effects": {
+            "relationship": {
+              "vera": 2
+            },
+            "set_flag": [
+              "w4_pillow_vera"
+            ]
+          }
+        },
+        {
+          "text": "Go full chaos. Attack everyone.",
+          "goto": "w4_sl_pillow2",
+          "effects": {
+            "relationship": {
+              "zip": 1,
+              "kiki": 1
+            },
+            "set_flag": [
+              "w4_pillow_chaos"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_sl_pillow2": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Collapse into the nest, out of breath",
+          "goto": "w4_sl_hub",
+          "effects": {
+            "time": 10,
+            "stamina": -15
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "You dive into Vera's fort. She looks at you, looks at the incoming wave of pillows, and grins her sharpest grin. \"Finally. A soldier.\"\n\nTogether you hold the fort for twelve minutes against the combined forces of everyone else in the room, until Lia lands on the roof of it and the whole thing collapses, and you and Vera end up at the bottom of a pile of pillows and people, laughing so hard you can't breathe.",
+          "if": {
+            "flags": [
+              "w4_pillow_vera"
+            ]
+          }
+        },
+        {
+          "text": "You attack everyone. Indiscriminately. With a pillow in each hand. You take out Kiki. You take out Zip. You take out Dot, which is like taking out a mountain. You stand victorious on the bed, arms raised.\n\nThen Tess, quiet, gentle Tess, hits you in the back of the head with a pillow at roughly the speed of sound, and you go down like a tree.\n\n\"Sorry,\" she says, beaming. \"Not sorry. Is that how it goes? Not sorry!\"",
+          "if": {
+            "flags": [
+              "w4_pillow_chaos"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_sl_masks": {
+      "title": "Room 3 – face masks",
+      "character": "dot",
+      "text": "Dot has brought face masks, the green clay kind, and insists everyone wears one. Within ten minutes, the whole room looks like a convention of swamp monsters.\n\nLying in a row on the bed, faces green, cucumber slices on everyone's eyes, the conversation drifts, the way it does at night.\n\n\"Okay,\" says Dot. \"Okay. Who's everyone's first crush? In Terrarium. Go.\"\n\n\"Ms. Rex,\" says Zip, immediately. Everyone sits up. Cucumbers fall. \"What? She's very competent.\"",
+      "options": [
+        {
+          "text": "Listen to the confessions",
+          "goto": "w4_sl_masks2"
+        }
+      ]
+    },
+    "w4_sl_masks2": {
+      "append": true,
+      "text": "It goes around the bed. Tess's first crush was a girl in the research center who left two years ago. Kiki's was \"a very nice wallet.\" Dot's was Sable, obviously, and still is, and she doesn't want to talk about it, and then talks about it for ten minutes.\n\nLia's was \"the outside,\" she says. \"Like, the whole outside world. I used to sit up on the platform and stare at the roof and wonder what the sky looked like without glass.\" She's quiet for a second. \"I don't think about it so much anymore.\"\n\nThen it's your turn.",
+      "options": [
+        {
+          "text": "Tell them about the moment you knew you'd stay",
+          "goto": "w4_sl_hub",
+          "effects": {
+            "time": 15,
+            "relationship": {
+              "lia": 1,
+              "dot": 1,
+              "tess": 1
+            }
+          }
+        },
+        {
+          "text": "\"My first crush in Terrarium was this whole city.\"",
+          "goto": "w4_sl_hub",
+          "effects": {
+            "time": 15,
+            "relationship": {
+              "lia": 2
+            }
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "When you say it, Lia rolls over on the bed and looks at you, green face and all, and grins so wide the clay cracks.",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "From the doorway, Vera, who is pretending to be asleep, makes a very small sound.",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_sl_ghost": {
+      "title": "Room 3 – lights out",
+      "character": "tess",
+      "text": "Lights off. Flashlight under the chin. Everyone huddled in the nest.\n\nZip goes first, and tells a story about a ghost delivery girl who's still running her route a hundred years later, which is mostly about pizza. Kiki tells one about a cursed necklace, which turns out to be a confession about a necklace she stole. Dot tells one entirely in song.\n\nThen Tess clears her throat.\n\n\"This one's true,\" she says quietly. \"It happened in the Lodge. Before any of you got here.\"\n\nThe room goes very still.",
+      "options": [
+        {
+          "text": "Listen",
+          "goto": "w4_sl_ghost2"
+        }
+      ]
+    },
+    "w4_sl_ghost2": {
+      "append": true,
+      "text": "\"A long time ago,\" says Tess, \"there was a crew member who got lost in the Steam Caves. She went down alone, at night, and took a wrong turn, and never came back up. And they say that on stormy nights, you can still hear her down there, calling for someone to come and find her.\" She lowers the flashlight. \"And if you do go down, and you do find her...\"\n\n\"What?\" whispers Dot.\n\n\"She asks if you'll keep her,\" says Tess. \"Just for a little while. Because she's so cold. And if you say yes...\" Tess pauses. \"...she's warm again. And she leaves. Finally. Because that's all she ever wanted.\"\n\nSilence.\n\n\"That's not scary,\" says Zip. \"That's sad.\"\n\n\"It's both,\" says Tess. \"That's the best kind.\"\n\nNobody says anything for a while. Then Lia, very quietly, reaches over in the dark and squeezes Tess's hand.",
+      "options": [
+        {
+          "text": "Turn the lights back on",
+          "goto": "w4_sl_hub",
+          "effects": {
+            "time": 10,
+            "relationship": {
+              "tess": 2
+            }
+          }
+        }
+      ]
+    },
+    "w4_sl_dare": {
+      "title": "Room 3 – Truth or Dare",
+      "character": "kiki",
+      "text": "\"Truth or Dare,\" says Kiki, sitting cross-legged in the middle of the nest with an empty soda bottle. \"Slumber party rules. Spin it.\"\n\nIt goes round. Zip has to run to the cafeteria and back in under a minute, which she does in thirty-one seconds, carrying a pudding cup she wasn't asked for. Dot has to sing a song backwards, which is horrible and amazing. Vera picks truth, and is asked whether she's ever cried at a movie, and says \"no,\" and everyone looks at her until she says \"...the lighthouse one.\"\n\nThe bottle spins, and stops, on you.\n\n\"Truth or dare?\" says Kiki, eyes glittering.",
+      "options": [
+        {
+          "text": "\"Dare.\"",
+          "goto": "w4_sl_dare2"
+        },
+        {
+          "text": "\"Truth.\"",
+          "goto": "w4_sl_truth"
+        }
+      ]
+    },
+    "w4_sl_truth": {
+      "append": true,
+      "text": "Kiki thinks hard. \"Who in this room,\" she says, \"would you most like to be kept by? Tonight? All night?\"\n\nThe room goes \"ooooooh.\" Somebody throws a pillow.",
+      "options": [
+        {
+          "text": "Answer honestly",
+          "goto": "w4_sl_truth2"
+        }
+      ]
+    },
+    "w4_sl_truth2": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Back to the party",
+          "goto": "w4_sl_hub",
+          "effects": {
+            "time": 10
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "\"Lia,\" you say, without hesitating. Lia, in her onesie, goes so red she nearly matches the cake. \"Well,\" she says, very fast, \"that can be arranged,\" and the room howls.",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "\"Vera,\" you say. Vera, in the doorway, very still, says \"Shut up,\" and then, quieter, \"...okay,\" and the room howls.",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ],
+            "no_flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "\"Mara,\" you say. From the giant blanket in the corner, a low voice says, \"Heard that,\" and the blanket lifts invitingly, and the room howls.",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ],
+            "no_flags": [
+              "dating_lia",
+              "dating_vera"
+            ]
+          }
+        },
+        {
+          "text": "\"Juno,\" you say. Juno, in a dinosaur onesie with her frill poking out of the hood, puts her face in her hands. \"I'm never closing the bar for a slumber party again,\" she says, through her fingers. She's lying.",
+          "if": {
+            "flags": [
+              "dating_juno"
+            ],
+            "no_flags": [
+              "dating_lia",
+              "dating_vera",
+              "dating_mara"
+            ]
+          }
+        },
+        {
+          "text": "You think about it. \"Tess,\" you say finally, and Tess, wrapped in her blankets, looks up with huge, startled eyes, and then smiles, and the room \"ooooh\"s so loudly that someone bangs on the wall.",
+          "if": {
+            "no_flags": [
+              "dating_lia",
+              "dating_vera",
+              "dating_mara",
+              "dating_juno"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_sl_dare2": {
+      "append": true,
+      "text": "Kiki's grin goes very wide. \"I dare you,\" she says, \"to let me keep you. Until the next spin.\"\n\nThe room \"oooooh\"s. You look at Kiki. Kiki is {size:kiki}. Kiki has never, as far as you know, swallowed anyone in her life.\n\n\"Have you ever done this?\"\n\n\"No,\" Kiki says cheerfully. \"I've only ever been the one getting eaten. Mostly by people I stole from.\" She cracks her knuckles. \"First time for everything.\"",
+      "options": [
+        {
+          "text": "\"Okay. Go for it.\"",
+          "goto": "w4_sl_kiki",
+          "effects": {
+            "relationship": {
+              "kiki": 3
+            }
+          }
+        },
+        {
+          "text": "Take a forfeit instead: eat the rest of the cake",
+          "goto": "w4_sl_hub",
+          "effects": {
+            "time": 10,
+            "stamina": 20
+          }
+        }
+      ]
+    },
+    "w4_sl_kiki": {
+      "character": "kiki",
+      "append": true,
+      "text": "It's not graceful. Kiki is small and you are not, and there's a lot of huffing and wriggling and at one point she says \"hold on, hold on, I need a run-up.\" The whole room is crying with laughter. But she's determined, and very careful with you, in her own chaotic way, and eventually, with a final, triumphant gulp, you're inside, tucked up warm and tight and slightly squashed.\n\nKiki flops backwards onto the pillows, stretched round as a drum. \"I DID IT,\" she announces. \"I'm a PREDATOR now.\"\n\n\"You're something,\" says Vera.\n\nInside, it's warm and it's crowded and you can hear Kiki's heart going like a hummingbird's. And then, slowly, you feel her settle, and her hand comes to rest on you, a little shy.\n\n\"Huh,\" she says, much more quietly. \"So this is what it's like from the other side.\" A pause. \"It's nice. Holding something instead of taking it.\"\n\nShe keeps you through three more spins. When she finally lets you out, she checks your pockets, very carefully, and puts back a pencil she took from you on day four.",
+      "options": [
+        {
+          "text": "Back to the party",
+          "goto": "w4_sl_hub",
+          "effects": {
+            "time": 20,
+            "add_condition": [
+              "slimy"
+            ],
+            "set_flag": [
+              "w4_kept_by_kiki"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_sl_sleep": {
+      "title": "Room 3 – two in the morning",
+      "text": "Around two in the morning, the party runs out of energy all at once, the way slumber parties do. One minute everyone's talking. The next, the fairy lights are twinkling over a nest full of people asleep in a tangled heap, breathing slow.\n\nYou're somewhere in the middle of it. Warm. Drowsy. Not quite ready to sleep.",
+      "options": [
+        {
+          "text": "Fall asleep next to Lia",
+          "goto": "w4_sl_end_lia",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "Fall asleep next to Vera, who never left",
+          "goto": "w4_sl_end_vera",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ]
+          }
+        },
+        {
+          "text": "Crawl under Mara's blanket",
+          "goto": "w4_sl_end_mara",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ]
+          }
+        },
+        {
+          "text": "Fall asleep next to Juno",
+          "goto": "w4_sl_end_juno",
+          "if": {
+            "flags": [
+              "dating_juno"
+            ]
+          }
+        },
+        {
+          "text": "Fall asleep in the pile",
+          "goto": "w4_sl_end_pile"
+        }
+      ],
+      "clock": "02:00"
+    },
+    "w4_sl_end_lia": {
+      "character": "lia",
+      "append": true,
+      "text": "Lia is curled up at the edge of the bed in her onesie, half asleep, one wing stretched out over three other people like a blanket. When you lie down next to her, she opens one eye.\n\n\"Hey,\" she mumbles. \"Wanna be kept? Sleepover special. Room 3 only.\"\n\nShe takes you in, sleepy and slow and warm, and curls around you with a long, happy sigh. You fall asleep to the sound of her heartbeat and Dot's gentle snoring and the rain starting up again on the window, and it's the best sleep you've had in your life.",
+      "options": [
+        {
+          "text": "Sleep",
+          "goto": "w4_d5_wake",
+          "effects": {
+            "next_day": "09:00",
+            "stamina": 100,
+            "health": 40,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "tired",
+              "bruised"
+            ],
+            "add_condition": [
+              "cozy"
+            ],
+            "relationship": {
+              "lia": 3
+            }
+          }
+        }
+      ]
+    },
+    "w4_sl_end_vera": {
+      "character": "vera",
+      "append": true,
+      "text": "Vera is sitting up against the wall in the corner, the only one awake, a sleeping Tess slumped against her shoulder. \"Only staying an hour,\" she says, when she sees you. It's been six.\n\nYou sit down on her other side. She lifts her arm, and you lean in. And then, after a while, very quietly: \"You can... if you want. Same as the gym. I'm not going to sleep anyway.\"\n\nShe keeps you all night, sitting up against the wall, with Tess snoring on her shoulder and the fairy lights blinking, and one hand resting over you, and she doesn't sleep a wink, and she doesn't mind at all.",
+      "options": [
+        {
+          "text": "Sleep",
+          "goto": "w4_d5_wake",
+          "effects": {
+            "next_day": "09:00",
+            "stamina": 100,
+            "health": 40,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "tired",
+              "bruised"
+            ],
+            "add_condition": [
+              "cozy"
+            ],
+            "relationship": {
+              "vera": 3
+            }
+          }
+        }
+      ]
+    },
+    "w4_sl_end_mara": {
+      "character": "mara",
+      "append": true,
+      "text": "Mara's enormous blanket lifts in the corner as you crawl toward it. She's lying underneath, awake, yellow eyes glinting.\n\n\"So this is a slumber party,\" she says. \"Everyone gets loud, then everyone falls over.\" She sounds approving. \"Come here, crew star. Last one standing gets the best bed.\"\n\nThe best bed, it turns out, is Mara. You fall asleep inside her, curled up in the warmest dark in the city, while she purrs, a low rumble that keeps half the slumber party asleep with its sheer soothing volume.",
+      "options": [
+        {
+          "text": "Sleep",
+          "goto": "w4_d5_wake",
+          "effects": {
+            "next_day": "09:00",
+            "stamina": 100,
+            "health": 40,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "tired",
+              "bruised"
+            ],
+            "add_condition": [
+              "cozy"
+            ],
+            "relationship": {
+              "mara": 3
+            }
+          }
+        }
+      ]
+    },
+    "w4_sl_end_juno": {
+      "character": "juno",
+      "append": true,
+      "text": "Juno is asleep in her dinosaur onesie, sitting up, with her head tipped back and her mouth open, frill sticking out of the hood. When you lie down next to her, she wakes up just enough to say, \"Mm. House special?\" and pull you in, and take you in, half asleep, slow and gentle, and then fall straight back to sleep with both arms wrapped around you.\n\nYou fall asleep inside her, warm and drowsy, listening to her heartbeat and, very faintly, the song in the language you don't know, which it turns out she hums in her sleep.",
+      "options": [
+        {
+          "text": "Sleep",
+          "goto": "w4_d5_wake",
+          "effects": {
+            "next_day": "09:00",
+            "stamina": 100,
+            "health": 40,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "tired",
+              "bruised"
+            ],
+            "add_condition": [
+              "cozy"
+            ],
+            "relationship": {
+              "juno": 3
+            }
+          }
+        }
+      ]
+    },
+    "w4_sl_end_pile": {
+      "append": true,
+      "text": "You find a spot in the pile between Dot and Tess and Zip's feet, and pull a blanket over yourself, and close your eyes.\n\nSomewhere in the night, someone rolls over and puts an arm around you. Somewhere, someone starts to snore. Somewhere, Kiki takes a sock. It doesn't matter. You're warm, and you're surrounded, and you're asleep.",
+      "options": [
+        {
+          "text": "Sleep",
+          "goto": "w4_d5_wake",
+          "effects": {
+            "next_day": "09:00",
+            "stamina": 100,
+            "health": 40,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "tired",
+              "bruised"
+            ],
+            "add_condition": [
+              "cozy"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_d5_wake": {
+      "title": "The Lodge – reception",
+      "character": "anna",
+      "text": "Friday. You wake up in a nest of pillows with someone's foot in your face and glitter in places you can't explain. The slumber party survivors stagger down to breakfast together like the survivors of a shipwreck.\n\nAnna is at the reception desk, wearing a cardigan with little lanterns on it.\n\n\"Lantern Night,\" she says, before anyone can ask. \"Tonight. The whole city. Once a year, at the end of the rainy season, everybody lights a lantern and floats it down the canal, with a wish inside.\" She sips her tea. \"It's very old. Older than me. Older than the Lodge. Nobody remembers who started it.\" She smiles. \"This one's real.\"",
+      "options": [
+        {
+          "text": "Spend the day making a lantern",
+          "goto": "w4_lantern_make",
+          "effects": {
+            "time": 300
+          }
+        }
+      ],
+      "clock": "09:00"
+    },
+    "w4_lantern_make": {
+      "title": "The Lodge – cafeteria",
+      "text": "The whole crew spends the afternoon at the long cafeteria tables, folding paper lanterns. Lia's is shaped like a bird. Vera's is a perfect cube with very sharp corners. Dot's has a tiny microphone painted on it. Tess's is lopsided and covered in little drawings of everyone on the crew. Ilsa's has a working thermometer.\n\nYou fold yours carefully. On the inside of the paper, where nobody will see it, there's room for a wish.",
+      "options": [
+        {
+          "text": "Wish to stay here forever",
+          "goto": "w4_lantern_night",
+          "effects": {
+            "set_flag": [
+              "w4_wish_stay"
+            ]
+          }
+        },
+        {
+          "text": "Wish for everyone on the crew to be safe",
+          "goto": "w4_lantern_night",
+          "effects": {
+            "set_flag": [
+              "w4_wish_safe"
+            ]
+          }
+        },
+        {
+          "text": "Wish for something you won't even write down",
+          "goto": "w4_lantern_night",
+          "effects": {
+            "set_flag": [
+              "w4_wish_secret"
+            ]
+          }
+        }
+      ],
+      "clock": "14:00"
+    },
+    "w4_lantern_night": {
+      "title": "The market square – Lantern Night",
+      "text": "At sunset, the whole city comes out.\n\nThe market square is packed with stalls: games, food, music, lanterns for sale in every shape and color. Somebody has put up a Big Wheel, an old wooden Ferris wheel strung with lights, that creaks majestically as it turns above the rooftops. The canal is lined with residents and crew and the few visitors lucky enough to be here this week, all holding their lanterns, waiting for full dark.\n\nEveryone is here. Gwen has a pie stall, obviously. Nell is lounging in the canal under the bridge, waiting to help push the lanterns along. Rook is pretending not to be here, at the edge of the square, holding a lantern shaped like a fish. Big Bertha is sitting at the end of the canal, with Pip on her shoulder, so she can catch any lanterns that get stuck. Sable is singing on a little stage by the fountain, with Dot singing backup, glowing.\n\nIt's the most beautiful night you've seen in Terrarium.",
+      "options": [
+        {
+          "text": "Try the game stalls",
+          "goto": "w4_fest_games",
+          "if": {
+            "not_visited": [
+              "w4_fest_games"
+            ]
+          },
+          "effects": {
+            "time": 30
+          }
+        },
+        {
+          "text": "Eat your way down the food stalls",
+          "goto": "w4_fest_food",
+          "if": {
+            "not_visited": [
+              "w4_fest_food"
+            ]
+          },
+          "effects": {
+            "time": 30
+          }
+        },
+        {
+          "text": "Visit Juno's lantern bar on the bridge",
+          "goto": "w4_fest_juno",
+          "if": {
+            "not_visited": [
+              "w4_fest_juno"
+            ]
+          },
+          "effects": {
+            "time": 20
+          }
+        },
+        {
+          "text": "Ride the Big Wheel",
+          "goto": "w4_fest_wheel",
+          "if": {
+            "not_visited": [
+              "w4_fest_wheel"
+            ]
+          }
+        },
+        {
+          "text": "It's time to float the lanterns",
+          "goto": "w4_fest_float",
+          "if": {
+            "any_visited": [
+              "w4_fest_games",
+              "w4_fest_food",
+              "w4_fest_juno",
+              "w4_fest_wheel"
+            ]
+          }
+        }
+      ],
+      "clock": "19:00"
+    },
+    "w4_fest_hub": {
+      "title": "The market square – Lantern Night",
+      "text": "Music drifts across the square. The Big Wheel creaks overhead. Lanterns glow in every hand.",
+      "options": [
+        {
+          "text": "Try the game stalls",
+          "goto": "w4_fest_games",
+          "if": {
+            "not_visited": [
+              "w4_fest_games"
+            ]
+          },
+          "effects": {
+            "time": 30
+          }
+        },
+        {
+          "text": "Eat your way down the food stalls",
+          "goto": "w4_fest_food",
+          "if": {
+            "not_visited": [
+              "w4_fest_food"
+            ]
+          },
+          "effects": {
+            "time": 30
+          }
+        },
+        {
+          "text": "Visit Juno's lantern bar on the bridge",
+          "goto": "w4_fest_juno",
+          "if": {
+            "not_visited": [
+              "w4_fest_juno"
+            ]
+          },
+          "effects": {
+            "time": 20
+          }
+        },
+        {
+          "text": "Ride the Big Wheel",
+          "goto": "w4_fest_wheel",
+          "if": {
+            "not_visited": [
+              "w4_fest_wheel"
+            ]
+          }
+        },
+        {
+          "text": "It's time to float the lanterns",
+          "goto": "w4_fest_float",
+          "if": {
+            "any_visited": [
+              "w4_fest_games",
+              "w4_fest_food",
+              "w4_fest_juno",
+              "w4_fest_wheel"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_fest_games": {
+      "title": "The market – game stalls",
+      "character": "kiki",
+      "text": "The game stalls are run by residents, and every one of them has a twist. At the ring toss, the rings are thrown at the horns of a very patient triceratops builder. At the test-your-strength machine, the hammer is swung at a target held by Big Bertha, who giggles every time.\n\nAnd at the last stall, run by Kiki (legitimately, for once, with a permit she may or may not have forged), there's a game called Guess the Belly.\n\n\"Simple,\" says Kiki. \"Three volunteers. One of them's got somebody inside. You guess which. Win a prize.\" She grins. \"Lose, and you're the next volunteer's filling.\"\n\nThe three volunteers are Gwen, Mara, and Ms. Rex, standing in a row behind the counter with their arms crossed over their middles and completely blank expressions. Ms. Rex looks like she's been blackmailed.",
+      "options": [
+        {
+          "text": "Guess Gwen",
+          "goto": "w4_games_guess",
+          "effects": {
+            "set_flag": [
+              "w4_guess_gwen"
+            ]
+          }
+        },
+        {
+          "text": "Guess Mara",
+          "goto": "w4_games_guess",
+          "effects": {
+            "set_flag": [
+              "w4_guess_mara"
+            ]
+          }
+        },
+        {
+          "text": "Guess Ms. Rex",
+          "goto": "w4_games_guess",
+          "effects": {
+            "set_flag": [
+              "w4_guess_rex"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_games_guess": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Back to the festival",
+          "goto": "w4_fest_hub",
+          "effects": {
+            "time": 10
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "You point at Gwen. Gwen breaks into a huge grin, and pats her middle, and a muffled voice from inside says, \"Oh, thank goodness, it's so warm in here, I've been here for an hour.\" It's Pip. Gwen lets him out. He's holding a slice of pie. \"She fed me,\" he says, dazed. \"While I was inside. I don't know how.\"\n\nYou win a stuffed stegosaurus. You name him Gerald II.",
+          "if": {
+            "flags": [
+              "w4_guess_gwen"
+            ]
+          }
+        },
+        {
+          "text": "You point at Mara. Mara smirks, lifts her arms, and pats her completely flat stomach. \"Wrong, crew star.\"\n\n\"Then who...\"\n\nMs. Rex, beside her, sighs heavily. From inside Ms. Rex, a cheerful voice says, \"Hello, dear! It's Anna! I'm the prize!\"\n\nKiki claps her hands. \"Wrong guess! Wrong guess! Into the volunteer!\" She considers. \"Mara. You're up.\"\n\nMara grins. \"Finally.\" Ten seconds later you're curled up warm and dark inside the most smug stomach in Terrarium, listening to Kiki take money from the next customer. Mara lets you out after a round, with a stuffed stegosaurus \"for being a good sport.\"",
+          "if": {
+            "flags": [
+              "w4_guess_mara"
+            ]
+          }
+        },
+        {
+          "text": "You point at Ms. Rex. Ms. Rex closes her eyes, briefly, in what might be relief. \"Correct,\" she says. She lets out Anna, who is holding her teacup and a book. \"She volunteered. I did not. I'm here under protest.\"\n\n\"She lost a bet to me,\" Kiki whispers. \"Don't ask what kind.\" You win a stuffed stegosaurus. Ms. Rex, as you leave, says \"Thank you,\" very quietly, and you have no idea what for.",
+          "if": {
+            "flags": [
+              "w4_guess_rex"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_fest_food": {
+      "title": "The market – food stalls",
+      "character": "nell",
+      "text": "The food stalls go on forever. You eat a skewer of something grilled that Lia swears is mushrooms. You eat a swamp dumpling, which Margo would be proud of. You eat a slice of Gwen's pie, and then a second slice, because Gwen makes you. You eat a fried thing on a stick that nobody can identify, but which is delicious. You eat a lantern cookie, shaped like a lantern, glowing faintly because Dr. Ilsa made it and she won't tell anyone how.\n\nBy the end of the row, you're so full you have to sit down on the edge of the canal.\n\nNell's head pops up out of the water beside you. \"You look full,\" she says. \"Very full. Like a person who has eaten a whole festival.\" She considers you. \"Want a ride down the canal? You don't have to walk. I'll carry you. On top, this time.\"",
+      "options": [
+        {
+          "text": "Ride on Nell's back down the canal",
+          "goto": "w4_fest_food2",
+          "effects": {
+            "relationship": {
+              "nell": 2
+            }
+          }
+        },
+        {
+          "text": "Groan and lie down on the bridge",
+          "goto": "w4_fest_hub",
+          "effects": {
+            "time": 10,
+            "stamina": 20
+          }
+        }
+      ],
+      "effects": {
+        "stamina": 30
+      }
+    },
+    "w4_fest_food2": {
+      "append": true,
+      "text": "You climb onto Nell's back, between the tall fin of her sail and her shoulders, and she pushes off from the canal wall and glides, smooth as silk, down the length of the canal, under the bridges, past the lanterns, past the crowds. People wave from the banks. Kids from the visitor bus scream with joy. Nell hums as she swims, and you lie back against her sail and watch the lights go by overhead.\n\nIt's the best ten minutes of the whole festival. Maybe of the whole month.",
+      "options": [
+        {
+          "text": "Climb off at the bridge",
+          "goto": "w4_fest_hub",
+          "effects": {
+            "time": 15
+          }
+        }
+      ]
+    },
+    "w4_fest_juno": {
+      "title": "The bridge – Juno's lantern bar",
+      "character": "juno",
+      "text": "Juno has set up a bar on the bridge over the canal: one long plank across two barrels, lit by lanterns, with the whole festival spread out on either side. She's pouring something warm and spiced out of a big copper pot.\n\n\"Lantern punch,\" she says. \"Cinnamon, orange, honey, a little something. Keeps your hands warm while you wait.\" She ladles you a cup, and leans on the plank, and looks out at the crowd with you.",
+      "options": [
+        {
+          "text": "Stay with her a while",
+          "goto": "w4_fest_juno2",
+          "if": {
+            "flags": [
+              "dating_juno"
+            ]
+          }
+        },
+        {
+          "text": "Drink up and wander on",
+          "goto": "w4_fest_hub",
+          "effects": {
+            "time": 10,
+            "relationship": {
+              "juno": 1
+            }
+          }
+        }
+      ],
+      "effects": {
+        "add_condition": [
+          "tipsy"
+        ]
+      }
+    },
+    "w4_fest_juno2": {
+      "append": true,
+      "text": "You stay. She serves customers, and you sit on a barrel next to her, and between pours she leans back against you and tells you the stories of everyone who walks past: who owes who money, who used to date who, who once got stuck in the bakery chimney.\n\n\"My grandmother used to do this,\" she says, during a lull. \"Lantern bar on the bridge. Every year. I used to sit on a barrel, right where you are, and she'd tell me everyone's stories.\" She bumps her shoulder against yours. \"Now I've got someone to tell.\"\n\nShe tucks a little paper lantern into your hand. It's shaped like a bar glass, with a tiny frill painted on the side.\n\n\"I wrote a wish in it,\" she says. \"Don't read it. It's about you. It's embarrassing.\"",
+      "options": [
+        {
+          "text": "Kiss her and wander on",
+          "goto": "w4_fest_hub",
+          "effects": {
+            "time": 20,
+            "relationship": {
+              "juno": 3
+            }
+          }
+        }
+      ]
+    },
+    "w4_fest_wheel": {
+      "title": "The Big Wheel",
+      "text": "The Big Wheel is old and wooden and creaks like a ship, and every carriage is a little painted gondola big enough for two. The line goes halfway around the square.\n\nWhen you reach the front, the operator, one of the triceratops twins, looks at you, and then at whoever you're with, and opens the gondola door with a flourish.",
+      "options": [
+        {
+          "text": "Ride with Lia",
+          "goto": "w4_wheel_lia",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "Ride with Vera",
+          "goto": "w4_wheel_vera",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ]
+          }
+        },
+        {
+          "text": "Ride with Mara",
+          "goto": "w4_wheel_mara",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ]
+          }
+        },
+        {
+          "text": "Ride with Juno",
+          "goto": "w4_wheel_juno",
+          "if": {
+            "flags": [
+              "dating_juno"
+            ]
+          }
+        },
+        {
+          "text": "Ride with Dot",
+          "goto": "w4_wheel_dot",
+          "effects": {
+            "relationship": {
+              "dot": 2
+            }
+          }
+        },
+        {
+          "text": "Ride alone",
+          "goto": "w4_wheel_alone"
+        }
+      ],
+      "clock": "21:00"
+    },
+    "w4_wheel_lia": {
+      "character": "lia",
+      "append": true,
+      "text": "Lia laughs the whole way up. \"This is so funny. I can FLY. I fly every day. Why is this so exciting?\"\n\nBut when the gondola stops at the very top, and creaks gently in the breeze, and the whole festival is spread out below you like a box of jewels, the canal a river of light, she goes quiet.\n\n\"It looks like the sky,\" she says. \"From up here. With all the lanterns. It looks like the sky I always wanted to see.\"\n\nShe turns to you. In the lantern light her eyes are very bright.\n\n\"Can I keep you? Up here? Just till we get back down?\" She giggles, nervous. \"I want to remember this. With you as close as you can be.\"\n\nYou nod. And she takes you in, at the top of the Big Wheel, above the whole glowing city, and then you're curled up in the warm dark, listening to her heart race, and her voice telling you everything she can see: the lanterns, the canal, the fountain, Dot singing, Vera in the crowd, the glass roof, the stars beyond it.\n\n\"It's so beautiful,\" she whispers. \"And you're right here.\"",
+      "options": [
+        {
+          "text": "Ride the whole way round",
+          "goto": "w4_fest_hub",
+          "effects": {
+            "time": 20,
+            "relationship": {
+              "lia": 3
+            },
+            "add_condition": [
+              "cozy"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_wheel_vera": {
+      "character": "vera",
+      "append": true,
+      "text": "Vera sits stiffly on the bench of the gondola, gripping the rail. \"I don't like heights,\" she says. \"I'm fine with heights. I just don't like them.\"\n\nThe wheel creaks upward. She grips harder. At the very top, it stops, and sways, and she goes white.\n\n\"Hey,\" you say. \"Look at me. Not down. At me.\"\n\nShe looks at you. Her breathing slows, a little.\n\n\"You know what helps,\" she says, through her teeth, \"is... is when it's warm. And dark. And I can't see how high it is.\" She glances at you, and away, red even in the lantern light. \"Like the gym.\"\n\nYou take her in, right there at the top of the wheel, slow and gentle, and the second she's inside she lets out a breath like she's been holding it since she stepped into the gondola. You wrap both arms around your middle and hold on, and tell her what you can see, and the wheel turns, and she doesn't have to look down once.\n\n\"...This is the only way I'm ever riding this thing again,\" she mumbles. \"Every year. You're my seatbelt now.\"",
+      "options": [
+        {
+          "text": "Ride the whole way round",
+          "goto": "w4_fest_hub",
+          "effects": {
+            "time": 20,
+            "relationship": {
+              "vera": 3
+            },
+            "add_condition": [
+              "cozy"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_wheel_mara": {
+      "character": "mara",
+      "append": true,
+      "text": "Mara barely fits in the gondola. The twin operating the wheel looks at her, then at the gondola, then decides not to say anything.\n\nAt the top, the wheel stops. Mara looks out over the city, at the lanterns, at the canal glowing like a river of stars, and says nothing for a long time.\n\n\"Never been up here,\" she says finally. \"Always thought it was for couples.\" She glances at you. \"Guess I'm a couple now.\"\n\nThen she grins. \"You know what would make this even better?\"\n\nYou do know. She takes you in, slow and warm, and settles back against the creaking gondola, and rumbles, contented, and the whole wheel sways a little with the sound. Through her, you can feel the breeze, and the slow turning of the wheel, and the warmth of the lanterns rising up from below.\n\n\"Best view in Terrarium,\" she says, patting her middle. \"And it's all mine.\"",
+      "options": [
+        {
+          "text": "Ride the whole way round",
+          "goto": "w4_fest_hub",
+          "effects": {
+            "time": 20,
+            "relationship": {
+              "mara": 3
+            },
+            "add_condition": [
+              "cozy"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_wheel_juno": {
+      "character": "juno",
+      "append": true,
+      "text": "Juno left a twin in charge of the lantern bar. \"If he gives anyone free punch,\" she says, \"I'm eating him.\"\n\nAt the top of the wheel, she looks down at her bar on the bridge, tiny and glowing, and then out at the whole festival.\n\n\"I've never seen it from up here,\" she says. \"Six years. Always behind the bar.\" She leans her head on your shoulder. \"It's nice. Being on the other side of the counter.\"\n\nYou lean against her. She turns her head and kisses your hair. Then, quietly: \"House special? At the top of the world?\"\n\nShe takes you in, and you curl up in the warm dark, and she holds you there all the way round, telling you the stories of every person she can see below, one by one, like she's pouring them out of a bottle.",
+      "options": [
+        {
+          "text": "Ride the whole way round",
+          "goto": "w4_fest_hub",
+          "effects": {
+            "time": 20,
+            "relationship": {
+              "juno": 3
+            },
+            "add_condition": [
+              "cozy"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_wheel_dot": {
+      "character": "dot",
+      "append": true,
+      "text": "Dot climbs into the gondola still glowing from her set with Sable, the golden microphone sticking out of her bag.\n\nAt the top, she presses her face to the window like a child. \"Look! Look! You can see the lake! You can see my house! You can see Nell!\" She pauses. \"You can see Sable.\" Her crest whistles, very softly. \"She said I can open for her next tour. The outside. Real stages.\"\n\nShe's quiet for a moment.\n\n\"I'm scared,\" she says. \"But I think I'm going to say yes.\" She looks at you. \"Is that crazy?\"\n\n\"No. It's brave.\"\n\nDot beams. Then she hugs you so hard the whole gondola rocks, and the twin at the bottom shouts something about weight limits.",
+      "options": [
+        {
+          "text": "Ride the whole way round",
+          "goto": "w4_fest_hub",
+          "effects": {
+            "time": 20,
+            "relationship": {
+              "dot": 2
+            },
+            "set_flag": [
+              "w4_dot_tour"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_wheel_alone": {
+      "append": true,
+      "text": "You ride alone. At the top, the gondola stops, and sways, and you look out over the city.\n\nThe lanterns. The canal. The square full of people you know, and people who know you. The Lodge on its hill, the observatory dome catching the light. The glass roof, and beyond it, the stars.\n\nA month ago you got off a bus here with a map and no idea what you'd signed up for. Now you can name almost every light down there.\n\nIt's a good thing to see alone, once.",
+      "options": [
+        {
+          "text": "Ride the whole way round",
+          "goto": "w4_fest_hub",
+          "effects": {
+            "time": 20
+          }
+        }
+      ]
+    },
+    "w4_fest_float": {
+      "title": "The canal – Lantern Night",
+      "text": "At ten o'clock, Anna rings a little bell at the top of the canal, and the whole city goes quiet.\n\nOne by one, then dozens by dozens, then hundreds at a time, the lanterns go into the water. They catch the current and drift down the canal in a slow river of light: birds and cubes and fish and microphones, lopsided ones and perfect ones, every one with a wish inside. Nell swims among them, nudging the ones that get stuck. At the end of the canal, Big Bertha lifts them gently over the lock gate, one at a time, and sets them down on the lake, where they spread out across the dark water like a second sky.\n\nYou kneel on the edge of the canal and set yours in the water. It wobbles. Steadies. And drifts away.",
+      "options": [
+        {
+          "text": "Watch it go",
+          "goto": "w4_final"
+        }
+      ],
+      "clock": "22:00",
+      "extra": [
+        {
+          "text": "Inside it, in your handwriting: I want to stay. That's all. I want to stay.",
+          "if": {
+            "flags": [
+              "w4_wish_stay"
+            ]
+          }
+        },
+        {
+          "text": "Inside it, in your handwriting, a list of every name on the crew. And under it: keep them safe. Keep them all safe.",
+          "if": {
+            "flags": [
+              "w4_wish_safe"
+            ]
+          }
+        },
+        {
+          "text": "Inside it, nothing. You didn't write it down. You just held the paper and thought it, as hard as you could. That counts. Anna said so.",
+          "if": {
+            "flags": [
+              "w4_wish_secret"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_final": {
+      "title": "The canal – Lantern Night",
+      "text": "You stand on the canal bank with your crew and watch the lanterns drift out onto the lake until they're just tiny points of light, until you can't tell them from the reflections of the stars.\n\nFour weeks.\n\nYou've been swallowed in gardens and lakes and bars and ballrooms and dragons and Ferris wheels. You've been hunted, and rescued, and held. You've held other people: in thunderstorms, at the top of the world, under tables while the house was hungry. You came to a city where everyone wanted to eat you, and you found out that, sometimes, that's just how they say they want you close.\n\nA month in Terrarium. You can't imagine leaving.\n\nEnd of Week Four. To be continued...",
+      "options": [],
+      "clock": "23:00",
+      "extra": [
+        {
+          "text": "Lia's wing settles around your shoulders. She doesn't say anything. She doesn't have to.",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "Vera stands next to you, shoulder to shoulder, and when you glance at her, she's smiling at the water, and doesn't stop.",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ]
+          }
+        },
+        {
+          "text": "A big warm arm slides around you from behind. Mara rests her chin on your head, and rumbles, very softly.",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ]
+          }
+        },
+        {
+          "text": "Juno finds you on the bank with two cups of lantern punch. Her own lantern is out there, somewhere. She still won't tell you the wish.",
+          "if": {
+            "flags": [
+              "dating_juno"
+            ]
+          }
+        },
+        {
+          "text": "Out on the lake, a lantern shaped like a microphone is drifting next to one shaped like a fish. Dot and Rook are standing together at the end of the dock, not talking, watching them go.",
+          "if": {
+            "flags": [
+              "rook_party"
+            ]
+          }
+        },
+        {
+          "text": "Tess's lopsided lantern, with the little drawings of the crew, is the last one to leave the canal. She watches it the whole way, and you see her lips move: thank you."
         }
       ]
     }
