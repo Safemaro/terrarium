@@ -504,12 +504,19 @@ Cada `struggle` ou `devour` pode trazer as próprias falas, para a mesma persona
   "follow":  { "crush": [...] },
   "taunts":  { "start": [...], "tease": [...], "winning": [...], "losing": [...] },
   "reactions": { "hurt": [...], "slip": [...], "stage": [...] },
-  "you":     { "struggle": [...], "tease": [...], "win": [...] },
-  "talk":    { "success": [...], "fail": [...] },
+  "you":     { "struggle": [...], "rage": [...], "care": [...], "rest": [...], "wait": [...], "tease": [...], "insult": [...], "win": [...] },
+  "teased":  { "success": [...], "fail": [...], "insult": [...] },
+  "talk":    { "you": [...], "success": [...], "fail": [...] },
+  "narration": { "struggle": [...], "rage": [...], "care": [...], "rest": [...], "wait": [...] },
+  "interludes": [ { "text": "...", "minutes": 5 } ],
   "burps": [...], "win_burps": [...], "escape_burps": [...],
   "flavor": [...] }
 ```
 
 - `flavor`: frases de ambiente a cada turno (no lugar das frases genéricas de "play"/ácido).
 - Numa refeição (`devour`): `lines` usa struggle/thrash/rest/plead/tickle; `taunted` = resposta dela às suas provocações; `you.taunt` e `you.burp` = suas falas; `burps` = reação dela quando você arrota.
-- Todas as 39 brigas/refeições do jogo já têm falas próprias. Ao criar uma cena nova com briga, escreva as falas dela também.
+- `narration`: o que VOCÊ faz em cada ação, descrito no contexto da cena (sem dizer se deu certo). O motor acrescenta só uma frase curta de resultado ("It works.", "Nothing moves.", etc.).
+- `teased`: a reação dela quando você provoca (`success`/`fail`) ou insulta (`insult`). As provocações/insultos que acontecem sozinhos só aparecem se a cena tiver `you.tease`/`you.insult` e `teased`.
+- Numa refeição, `narration` usa hold/squeeze/soothe/rest, e `follow` usa struggle/thrash/rest/plead/tickle.
+- IMPORTANTE: o motor não usa mais textos genéricos de reserva para falas, provocações, insultos, conversa e comentários depois dos golpes. O que a cena não tiver simplesmente não aparece. Por isso, toda briga nova precisa do bloco completo acima, com textos que só fazem sentido naquela cena.
+- Todas as 39 brigas e 8 refeições do jogo já têm esse bloco completo.
