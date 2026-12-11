@@ -142,6 +142,14 @@
     {
       "id": "slimy",
       "name": "Slimy"
+    },
+    {
+      "id": "tipsy",
+      "name": "Tipsy"
+    },
+    {
+      "id": "cozy",
+      "name": "Cozy"
     }
   ],
   "characters": {
@@ -240,6 +248,12 @@
       "description": "Festival singer, parasaurolophus",
       "color": "#c27ba0",
       "height": 182
+    },
+    "juno": {
+      "name": "Juno",
+      "description": "Bartender at the Tar Pit, dilophosaurus · romance",
+      "color": "#5f9e8f",
+      "height": 174
     }
   },
   "enemies": {
@@ -1377,6 +1391,358 @@
         ],
         "losing": [
           "\"Yes! Yes, go! Get out! I believe in you!\""
+        ]
+      }
+    },
+    "juno": {
+      "name": "Juno",
+      "character": "juno",
+      "intent": "play",
+      "grip": 75,
+      "power": 6,
+      "rest_heal": 8,
+      "arrows": 5,
+      "bored_after": 10,
+      "moves": {
+        "crush": 1,
+        "squeeze": 2,
+        "shake": 2,
+        "rest": 2,
+        "massage": 3,
+        "blame": 1,
+        "distracted": 3
+      },
+      "lines": {
+        "crush": [
+          "Juno leans her whole weight on the bar, belly first. \"Last call,\" she says, to nobody in particular.",
+          "Juno crosses her arms over her middle and squeezes, like she's wringing out a bar towel."
+        ],
+        "squeeze": [
+          "Juno hugs her stomach with one arm and keeps polishing a glass with the other.",
+          "\"Settle down in there,\" Juno murmurs, pressing a palm flat against you."
+        ],
+        "shake": [
+          "Juno shakes a cocktail. Vigorously. For a very long time. You are, technically, also being shaken.",
+          "Someone puts a fast song on the jukebox and Juno sways to it behind the bar."
+        ],
+        "rest": [
+          "Juno swallows, slow and lazy, and the world tilts you back down.",
+          "\"Mm. Not done with you,\" Juno says, and gulps."
+        ],
+        "massage": [
+          "Juno rubs slow circles over her belly while she listens to a regular complain about his day.",
+          "Juno drums her fingers on her stomach in time with the jukebox. It's annoyingly soothing."
+        ],
+        "blame": [
+          "\"You made me spill a whole pint,\" Juno says. \"That's coming out of your tab.\""
+        ],
+        "distracted": [
+          "A customer waves. Juno turns to pour a drink, and forgets to hold on.",
+          "Juno's frill flicks open: someone's trying to pay with bottle caps again."
+        ]
+      },
+      "taunts": {
+        "start": [
+          "\"House special,\" Juno says. \"Comes with a warm room and no view.\""
+        ],
+        "tease": [
+          "\"You know you're the first one this month to actually earn it?\"",
+          "\"Wriggle all you like. I've had rowdier customers.\"",
+          "\"You're warm. Did you know you're warm? It's nice. Stop kicking.\""
+        ],
+        "winning": [
+          "\"There we go. Nobody leaves the Tar Pit sober or quickly.\""
+        ],
+        "losing": [
+          "\"Hey, hey. Closing time is when I say it is.\""
+        ]
+      },
+      "talk": {
+        "success": [
+          "\"Fine. Fine! You've got a mouth on you.\" Juno laughs, and up you come."
+        ],
+        "fail": [
+          "\"Uh huh,\" Juno says, wiping the bar. \"Tell me more about your feelings, sweetheart.\""
+        ]
+      },
+      "interludes": [
+        {
+          "text": "Juno serves an entire table of triceratops builders while you're inside. Every one of them tips extra. \"Must be the glow,\" she tells them, deadpan, patting her belly.",
+          "minutes": 8
+        },
+        {
+          "text": "Someone asks Juno to settle a bet about who's the toughest person in the room. She points at her stomach. \"Currently? She is.\"",
+          "minutes": 6
+        }
+      ],
+      "reactions": {
+        "hurt": [
+          "\"Oof. Okay, okay, that one landed.\""
+        ],
+        "slip": [
+          "\"Cute.\""
+        ],
+        "stage": [
+          "\"Don't you dare get out before I finish this round.\""
+        ]
+      }
+    },
+    "vera_play": {
+      "name": "Vera",
+      "character": "vera",
+      "intent": "play",
+      "grip": 80,
+      "power": 6,
+      "rest_heal": 8,
+      "arrows": 6,
+      "bored_after": 10,
+      "moves": {
+        "crush": 1,
+        "squeeze": 2,
+        "shake": 2,
+        "rest": 2,
+        "massage": 3,
+        "blame": 1,
+        "distracted": 3
+      },
+      "lines": {
+        "crush": [
+          "Vera tightens her core like she's holding a plank. Everything around you clenches.",
+          "\"Form check,\" Vera says, and squeezes."
+        ],
+        "squeeze": [
+          "Vera folds her arms over her stomach. Smug. You can feel the smugness through the walls.",
+          "Vera presses down with the heel of her hand. \"Still in there, rookie?\""
+        ],
+        "shake": [
+          "Vera does a lap around the room just to make a point.",
+          "Vera bounces on her toes like she's warming up for a sprint."
+        ],
+        "rest": [
+          "Vera swallows, quick and efficient, like everything else she does.",
+          "\"Nope,\" Vera says, and gulps you back down."
+        ],
+        "massage": [
+          "Vera's hand rests on her belly. She doesn't seem to notice she's rubbing it. You do."
+        ],
+        "blame": [
+          "\"You kicked my ribs. On purpose. Unbelievable.\""
+        ],
+        "distracted": [
+          "Somebody says Vera's name across the room and she whips around to glare at them.",
+          "Vera checks her watch. She's timing this. Of course she's timing this."
+        ]
+      },
+      "taunts": {
+        "start": [
+          "\"A bet's a bet, rookie. Two minutes. Try not to cry.\""
+        ],
+        "tease": [
+          "\"Your footwork is just as bad in there.\"",
+          "\"You're not even trying. I can tell.\"",
+          "\"...You okay? Kick once if you're okay. Good. Back to suffering.\""
+        ],
+        "winning": [
+          "\"That's what you get for betting against a veteran.\""
+        ],
+        "losing": [
+          "\"Hey! You don't get to win this too!\""
+        ]
+      },
+      "talk": {
+        "success": [
+          "Vera sighs. \"Fine. You argued well. Don't tell anyone I said that.\""
+        ],
+        "fail": [
+          "\"Rookie. I can't hear you over how much you lost.\""
+        ]
+      },
+      "interludes": [
+        {
+          "text": "Vera sits down at the bar and orders a soda with you sloshing around inside. When Juno raises an eyebrow, Vera just shrugs. \"She lost a bet.\"",
+          "minutes": 5
+        }
+      ],
+      "reactions": {
+        "hurt": [
+          "\"Okay. Okay! That was good.\""
+        ],
+        "slip": [
+          "\"Sloppy.\""
+        ],
+        "stage": [
+          "\"Don't you dare.\""
+        ]
+      }
+    },
+    "lia_play": {
+      "name": "Lia",
+      "character": "lia",
+      "intent": "play",
+      "grip": 60,
+      "power": 6,
+      "rest_heal": 8,
+      "arrows": 4,
+      "bored_after": 10,
+      "moves": {
+        "crush": 1,
+        "squeeze": 2,
+        "shake": 2,
+        "rest": 2,
+        "massage": 3,
+        "blame": 1,
+        "distracted": 3
+      },
+      "lines": {
+        "crush": [
+          "Lia hugs her belly with both wings. \"Gotcha gotcha gotcha.\"",
+          "Lia flops backwards onto a couch. You get squished."
+        ],
+        "squeeze": [
+          "Lia squeezes you like a pillow she's very fond of."
+        ],
+        "shake": [
+          "Lia does a little victory dance. A long victory dance.",
+          "Lia hops up and down, laughing. \"This is so weird! You're so wiggly!\""
+        ],
+        "rest": [
+          "Lia gulps, surprised at herself. \"Oops. Sorry. Reflex.\""
+        ],
+        "massage": [
+          "Lia pats her stomach and hums the elevator music from the monorail.",
+          "Lia drapes a wing over her belly like a blanket. It's very warm."
+        ],
+        "blame": [
+          "\"You elbowed my lunch!\""
+        ],
+        "distracted": [
+          "Lia gets distracted by a moth. A pretty big moth, to be fair.",
+          "Lia starts telling someone a story and forgets she's holding on."
+        ]
+      },
+      "taunts": {
+        "start": [
+          "\"Oh my gosh. Oh my gosh, I actually did it. Hi! Are you comfy?\""
+        ],
+        "tease": [
+          "\"You're like a heated blanket that complains.\"",
+          "\"If you get out, I'll make you breakfast. If you don't, I'll make me breakfast.\""
+        ],
+        "winning": [
+          "\"Aww, you're settling in. Roomie bonding!\""
+        ],
+        "losing": [
+          "\"Nooo, stay, I wasn't done being proud of myself!\""
+        ]
+      },
+      "talk": {
+        "success": [
+          "\"Okay, okay, you win, you're too cute.\" Lia lets you go."
+        ],
+        "fail": [
+          "\"La la la, can't hear you, you're in my tummy.\""
+        ]
+      },
+      "interludes": [
+        {
+          "text": "Lia keeps talking to her belly like you're on a phone call. \"And then Vera said... no, wait, you were there for that.\"",
+          "minutes": 5
+        }
+      ],
+      "reactions": {
+        "hurt": [
+          "\"Eep!\""
+        ],
+        "slip": [
+          "\"Hehe. Nope.\""
+        ],
+        "stage": [
+          "\"No no no, wait!\""
+        ]
+      }
+    },
+    "rex_play": {
+      "name": "Ms. Rex",
+      "character": "rex",
+      "intent": "play",
+      "grip": 95,
+      "power": 7,
+      "rest_heal": 10,
+      "arrows": 6,
+      "bored_after": 9,
+      "moves": {
+        "crush": 2,
+        "squeeze": 2,
+        "shake": 1,
+        "rest": 3,
+        "massage": 2,
+        "blame": 1,
+        "distracted": 2
+      },
+      "lines": {
+        "crush": [
+          "Ms. Rex shifts in her chair. That's all. It's enough.",
+          "Ms. Rex folds her arms over her stomach. The walls fold with them."
+        ],
+        "squeeze": [
+          "A slow, patient squeeze, like a handshake from a mountain."
+        ],
+        "shake": [
+          "Ms. Rex laughs at something Anna says. Once. It's an earthquake."
+        ],
+        "rest": [
+          "Ms. Rex swallows without looking up from her cards.",
+          "\"Stay,\" says Ms. Rex. You stay."
+        ],
+        "massage": [
+          "A big hand settles over you and stays there, warm and heavy as a sandbag."
+        ],
+        "blame": [
+          "\"You made me drop a card. Anna saw it. Now Anna knows I have the river trout.\""
+        ],
+        "distracted": [
+          "Ms. Rex studies her hand for a very long time.",
+          "Admiral Pemberton, the cat, wanders in and demands attention. Ms. Rex obeys."
+        ]
+      },
+      "taunts": {
+        "start": [
+          "\"House rules,\" Ms. Rex rumbles. \"Settle in.\""
+        ],
+        "tease": [
+          "\"You're doing better than Vera did. She cried.\"",
+          "\"Kicking is a valid strategy. It is not a good one.\""
+        ],
+        "winning": [
+          "\"That's it. Patience. You'll learn it in here or you'll learn it nowhere.\""
+        ],
+        "losing": [
+          "\"Hm.\" A pause. \"Not bad.\""
+        ]
+      },
+      "talk": {
+        "success": [
+          "\"...Fine. You've made your point.\" Ms. Rex lets you go, and you think she's impressed."
+        ],
+        "fail": [
+          "Ms. Rex does not reply. Ms. Rex plays a card."
+        ]
+      },
+      "interludes": [
+        {
+          "text": "Ms. Rex plays three entire hands of Snapjaw with you inside. She wins two. Anna accuses her of having an unfair advantage. \"I have a crew member in my stomach, Anna. If anything, it's a handicap.\"",
+          "minutes": 10
+        }
+      ],
+      "reactions": {
+        "hurt": [
+          "\"Hm.\""
+        ],
+        "slip": [
+          "\"No.\""
+        ],
+        "stage": [
+          "\"Interesting.\""
         ]
       }
     }
@@ -8926,8 +9292,23 @@
     },
     "d7_final": {
       "title": "One week in Terrarium",
-      "text": "Your first week at Terrarium is over.\n\nYou came with a badge, a map and no idea what you'd signed up for. You leave it with a crew, a city full of residents who know your name, and a stomach-shaped punching bag in the gym with your initials carved into it.\n\nSomewhere out in the dark, something big is roaring. Somewhere, a sign is pointing the wrong way. Somewhere, a resident is lying in the grass, pretending to sunbathe.\n\nTomorrow's another shift.\n\nEnd of Week One. To be continued...",
-      "options": [],
+      "text": "Your first week at Terrarium is over.\n\nYou came with a badge, a map and no idea what you'd signed up for. You leave it with a crew, a city full of residents who know your name, and a stomach-shaped punching bag in the gym with your initials carved into it.\n\nSomewhere out in the dark, something big is roaring. Somewhere, a sign is pointing the wrong way. Somewhere, a resident is lying in the grass, pretending to sunbathe.\n\nTomorrow's another shift.\n\nEnd of Week One.",
+      "options": [
+        {
+          "text": "Begin Week Two",
+          "goto": "w2_wake",
+          "effects": {
+            "next_day": "07:30",
+            "stamina": 100,
+            "health": 40,
+            "remove_condition": [
+              "tired",
+              "slimy",
+              "bruised"
+            ]
+          }
+        }
+      ],
       "clock": "23:30",
       "extra": [
         {
@@ -9775,6 +10156,3242 @@
         }
       ],
       "append": true
+    },
+    "w2_d10_wake": {
+      "title": "To be continued",
+      "text": "Wednesday is coming. (Week Two continues in the next update.)",
+      "options": []
+    },
+    "w2_wake": {
+      "title": "Room 3 – morning",
+      "character": "lia",
+      "text": "Monday. Day eight. Your head is full of cake and music and the memory of a brass badge being pressed into your hand.\n\nThe badge is on the nightstand. You check, twice, to make sure you didn't dream it. It's there, your name engraved slightly crooked, because the engraver in the market was apparently also eating a sandwich at the time.\n\nSomebody has slid a note under the door. It's on Lodge letterhead, in Ms. Rex's handwriting, which looks like it was carved rather than written.\n\nQUIET WEEK. Gates closed to visitors for maintenance. Light shifts only. Evenings: Lodge traditions. Attendance is not optional. Neither is fun. -R.\n\nFrom the other bed comes a long, croaking groan. Lia is buried under her blanket so completely that only one wingtip is sticking out, twitching like a flag of surrender.\n\n\"Did she write 'fun'?\" Lia's voice is muffled. \"She wrote 'fun.' That's how you know it's Quiet Week.\"",
+      "options": [
+        {
+          "text": "\"What's Quiet Week?\"",
+          "goto": "w2_wake_lia"
+        }
+      ],
+      "clock": "07:30",
+      "extra": [
+        {
+          "text": "Lia's half of the room is a disaster of party streamers. Some of them are in your bed. You're fairly sure some of them are in your hair.",
+          "if": {
+            "no_flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "Lia's pillow is on your bed. So, at some point last night, was Lia. She peeks out from the blanket and gives you a sleepy, very pleased smile.",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_wake_lia": {
+      "append": true,
+      "text": "Lia emerges like a cave creature, hair sticking up on one side, wings dragging behind her like a cape that's given up.\n\n\"So. Once a year, after Open Day, they close the gates. No visitors, no tours, no speeches. The city does repairs, the residents sleep a lot, and the crew...\" She holds up a finger for each day. \"Monday, we go to the Tar Pit. That's the bar downtown. Tuesday is game night in the cafeteria, and Anna will destroy you, and you'll thank her. Wednesday is...\" Her finger hesitates. \"Wednesday is Vera's thing.\"\n\n\"What's Vera's thing?\"\n\n\"We don't talk about Vera's thing before Wednesday. It's a rule. Vera made it.\" She moves on very quickly. \"Thursday is Dot's birthday, and she's having a party at the lake, and everybody's going, including people who aren't invited. And Friday is free.\" She wiggles her eyebrows. \"Free night. Everybody pairs off. It's very romantic and very gross.\"\n\nShe flops back onto the bed.\n\n\"Basically, it's the one week a year where nobody's working hard enough to get eaten by accident. Only on purpose.\"",
+      "options": [
+        {
+          "text": "Get dressed and head to work",
+          "goto": "w2_d8_desk",
+          "effects": {
+            "time": 20
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "\"And this year,\" Lia adds, peeking over at you, \"I have someone to drag to all of it.\"",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "\"So, you know.\" Lia shrugs, wings and all. \"If you were thinking of asking anyone anything. Friday. Just saying.\"",
+          "if": {
+            "no_flags": [
+              "dating_lia",
+              "dating_vera",
+              "dating_mara"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_d8_desk": {
+      "title": "The Lodge – reception",
+      "character": "anna",
+      "text": "Anna is behind the reception desk, as always, though today she's wearing a cardigan with little cartoon trilobites on it, which seems to be her version of a holiday.\n\n\"Light shifts,\" she says, before you can say good morning. \"That means I only have three jobs for you instead of thirty. Pick one, finish it before dinner, and then you're free until tomorrow.\"\n\nShe slides three slips of paper across the desk.\n\nThe first: Deliver crate of glasses, Tar Pit, downtown. \"Juno broke half her stock at the Open Day afterparty,\" Anna explains. \"Don't ask how. Actually, ask her how. It's a good story.\"\n\nThe second: Repaint the trail signs, east loop. With Vera. \"Somebody turned them all around last week. I wonder who.\" She doesn't say Ms. Quill's name. She doesn't have to.\n\nThe third: Gwen's Greens, inventory. \"Gwen's hip is bad today. She needs young knees to count onions. She'll feed you, so be careful.\"",
+      "options": [
+        {
+          "text": "Take the glasses to the Tar Pit",
+          "goto": "w2_d8_glasses",
+          "effects": {
+            "time": 30
+          }
+        },
+        {
+          "text": "Repaint signs with Vera",
+          "goto": "w2_d8_signs",
+          "effects": {
+            "time": 30
+          }
+        },
+        {
+          "text": "Count onions for Gwen",
+          "goto": "w2_d8_gwen",
+          "effects": {
+            "time": 30
+          }
+        }
+      ]
+    },
+    "w2_d8_glasses": {
+      "title": "The Tar Pit",
+      "character": "juno",
+      "text": "The Tar Pit is in the oldest part of the city, down a flight of stone steps under a bakery. The door is heavy and black, with a brass handle shaped like a bone.\n\nIt's not open yet. You knock with your elbow, since your hands are full of crate.\n\nThe woman who opens the door is {size:juno}, with cropped teal hair, a constellation of freckles across her nose, and her shirtsleeves rolled up to the elbow. Folded against the back of her neck is a frill, thin as paper and pale green, like a fan that's been tucked away. When she sees the crate, it flicks half open.\n\n\"Oh, thank god,\" she says. Her voice is low and dry and a little rough, like it's been talking over music since she was born. \"Come in. Mind the floor, I've been mopping. That's a lie. I've been thinking about mopping.\"\n\nInside, the bar is all dark wood and amber lamps. On the walls hang the bones of something enormous, which you're almost sure are replicas. The jukebox in the corner is older than you.\n\nShe takes the crate off you like it weighs nothing and starts unpacking glasses, holding each one up to the light.\n\n\"Juno,\" she says, without looking at you. \"I run this place. You're the new one. The badge one.\" Now she looks. Her eyes are amber, the same color as the lamps. \"Heard you climbed out of Quill. That true?\"",
+      "options": [
+        {
+          "text": "\"Every word. Want the long version?\"",
+          "goto": "w2_d8_glasses2",
+          "effects": {
+            "relationship": {
+              "juno": 2
+            },
+            "set_flag": [
+              "juno_story"
+            ]
+          }
+        },
+        {
+          "text": "\"Anna said to ask how you broke all the glasses.\"",
+          "goto": "w2_d8_glasses2",
+          "effects": {
+            "relationship": {
+              "juno": 1
+            },
+            "set_flag": [
+              "juno_asked_glasses"
+            ]
+          }
+        },
+        {
+          "text": "\"I just do deliveries, ma'am.\"",
+          "goto": "w2_d8_glasses2",
+          "effects": {
+            "set_flag": [
+              "juno_formal"
+            ]
+          }
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "met_juno"
+        ]
+      }
+    },
+    "w2_d8_glasses2": {
+      "append": true,
+      "text": "Juno listens while she works. She has a way of listening that makes you feel like you're the only noise in the room, even when the jukebox kicks on by itself halfway through and starts playing something with a lot of saxophone.",
+      "options": [
+        {
+          "text": "Head back to the Lodge",
+          "goto": "w2_d8_evening",
+          "effects": {
+            "time": 120
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "You tell her the whole thing: the audit, the bell, the chase across the monorail platform. She stops unpacking somewhere around the bell. By the end she's leaning on the bar with her chin in her hand, frill spread wide open behind her head like a halo.\n\n\"Okay,\" she says. \"Okay. You're drinking free tonight. First one, anyway. I'm not running a charity.\"",
+          "if": {
+            "flags": [
+              "juno_story"
+            ]
+          }
+        },
+        {
+          "text": "Juno's frill snaps shut, embarrassed. \"Anna told you to ask that. Of course she did.\"\n\nIt turns out that at the Open Day afterparty, a triceratops builder bet Juno that she couldn't spit a cherry pit across the whole bar and into his glass. Dilophosaurus, he said. Isn't that your whole thing? Juno, who had been drinking, said that it was a myth, a stereotype, deeply offensive, and then did it. The pit hit the glass. The glass hit the shelf. The shelf hit every other shelf.\n\n\"Worth it,\" she says. \"Don't tell Anna I said worth it.\"",
+          "if": {
+            "flags": [
+              "juno_asked_glasses"
+            ]
+          }
+        },
+        {
+          "text": "You keep it professional. Juno raises one eyebrow at \"ma'am,\" and the corner of her mouth twitches like she's trying very hard not to laugh at you.\n\n\"Sure thing, delivery girl,\" she says. \"Ma'am will be behind the bar tonight, if delivery girl wants a drink.\"",
+          "if": {
+            "flags": [
+              "juno_formal"
+            ]
+          }
+        },
+        {
+          "text": "When you leave, she calls after you: \"Crew's coming tonight, right? Tell Vera I still have her dart. The one she threw at the ceiling.\" A pause. \"And come say hi. I mean it.\""
+        }
+      ]
+    },
+    "w2_d8_signs": {
+      "title": "The east loop",
+      "character": "vera",
+      "text": "Vera is already on the east loop when you get there, kneeling in front of a signpost with a can of paint and an expression of pure, focused hatred.\n\nThe sign says LAKE, with an arrow pointing directly into a thornbush.\n\n\"She turned all of them,\" Vera says. \"Every single one. Thirty-one signs. Do you know how many visitors I had to pull out of the swamp last week?\" She stabs a brush into the paint. \"Eleven. One of them twice.\"\n\nYou get to work. It's quiet, sunny, the kind of slow job that makes a morning disappear. Vera paints the way she does everything, fast and precise and slightly angry, and after an hour she's done twice as many signs as you and pretends not to notice.\n\nAround the twentieth sign, she stops, brush dripping.\n\n\"Hey. Rookie.\" She doesn't look at you. \"Tonight. At the Tar Pit. There's a dartboard.\" Her tail swishes once. \"I'm undefeated.\"\n\n\"Is that a challenge?\"\n\n\"It's a fact. The challenge is whether you're stupid enough to bet against it.\"",
+      "options": [
+        {
+          "text": "\"I'll take that bet.\"",
+          "goto": "w2_d8_signs2",
+          "effects": {
+            "relationship": {
+              "vera": 2
+            },
+            "set_flag": [
+              "vera_dart_bet"
+            ]
+          }
+        },
+        {
+          "text": "\"What are the stakes?\"",
+          "goto": "w2_d8_signs2",
+          "effects": {
+            "relationship": {
+              "vera": 1
+            },
+            "set_flag": [
+              "vera_dart_bet",
+              "vera_asked_stakes"
+            ]
+          }
+        },
+        {
+          "text": "\"I'll pass. I like my dignity.\"",
+          "goto": "w2_d8_signs2"
+        }
+      ],
+      "effects": {
+        "relationship": {
+          "vera": 1
+        }
+      }
+    },
+    "w2_d8_signs2": {
+      "append": true,
+      "text": "You finish the last sign together. It says LODGE, and the arrow points at the Lodge, and Vera stands back and looks at it for a long, satisfied moment, like it's a painting in a museum.",
+      "options": [
+        {
+          "text": "Head back to the Lodge",
+          "goto": "w2_d8_evening",
+          "effects": {
+            "time": 120
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "Vera's grin is sharp and slow. \"Loser spends two minutes in the winner's stomach. In front of everyone.\"\n\nYou must look alarmed, because she snorts. \"Crew tradition. It's not mean. It's humbling. You'll love it.\"",
+          "if": {
+            "flags": [
+              "vera_asked_stakes"
+            ]
+          }
+        },
+        {
+          "text": "Vera smirks. \"Good. Stakes are a surprise. You'll find out when you lose.\"",
+          "if": {
+            "flags": [
+              "vera_dart_bet"
+            ],
+            "no_flags": [
+              "vera_asked_stakes"
+            ]
+          }
+        },
+        {
+          "text": "Vera rolls her eyes. \"Coward,\" she says, but she's smiling when she says it.",
+          "if": {
+            "no_flags": [
+              "vera_dart_bet"
+            ]
+          }
+        },
+        {
+          "text": "She wipes a smear of white paint off your cheek with her thumb, on the way back. She doesn't say anything about it. Neither do you.",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_d8_gwen": {
+      "title": "Gwen's Greens",
+      "character": "gwen",
+      "text": "Gwen's Greens smells like earth and sun and something baking. Gwen herself is enthroned on a stool behind the counter with a heating pad strapped to her hip and a cup of tea in each hand, for some reason.\n\n\"There's my sweetie,\" she says. \"Onions are in the back. Potatoes are in the other back. Don't touch the tomatoes, the tomatoes know what they did.\"\n\nYou count onions. Then potatoes. Then, because Gwen keeps finding new things for you to count, carrots, radishes, a box of mystery roots, and three very old jars of pickles that Gwen insists were a gift from her grandmother.\n\nEvery half hour, she sends you a snack. A buttered roll. A slice of pie. A second slice of pie, because the first one \"looked lonely.\" A bowl of soup.\n\nBy noon, you are so full that you have to sit down on the potato sacks.\n\n\"Oh, look at you,\" Gwen says fondly, peering over the counter. \"All nice and round and slow.\" Her eyes crinkle. \"I'm only teasing, sweetie. Mostly. You're a guest. I don't eat guests.\" A pause. \"On weekdays.\"",
+      "options": [
+        {
+          "text": "\"Gwen. Is this a trap?\"",
+          "goto": "w2_d8_gwen2",
+          "effects": {
+            "relationship": {
+              "gwen": 1
+            }
+          }
+        },
+        {
+          "text": "Ask for the pie recipe",
+          "goto": "w2_d8_gwen2",
+          "effects": {
+            "relationship": {
+              "gwen": 2
+            },
+            "set_flag": [
+              "gwen_recipe"
+            ]
+          }
+        }
+      ],
+      "effects": {
+        "relationship": {
+          "gwen": 1
+        },
+        "stamina": 30,
+        "set_flag": [
+          "met_gwen_jam"
+        ]
+      }
+    },
+    "w2_d8_gwen2": {
+      "append": true,
+      "text": "Gwen laughs, a deep, warm, barnyard laugh that makes the jars rattle.",
+      "options": [
+        {
+          "text": "Waddle back to the Lodge",
+          "goto": "w2_d8_evening",
+          "effects": {
+            "time": 120
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "\"If it was a trap, sweetie, you'd already be in it.\" She pats the counter. \"Gwen doesn't need tricks. Gwen has pie.\"\n\nShe lets you go with a jar of jam for the crew and a warning: \"Tonight at the Tar Pit, don't let Juno talk you into the house special. Or do. I'm not your mother.\"",
+          "if": {
+            "no_flags": [
+              "gwen_recipe"
+            ]
+          }
+        },
+        {
+          "text": "\"Oh, aren't you precious.\" She writes it out for you on the back of an onion invoice in curly old handwriting. The secret ingredient is underlined three times. You can't read it. That, she explains, is the secret.\n\n\"Tonight at the Tar Pit,\" she adds, \"don't let Juno talk you into the house special. Or do. I'm not your mother.\"",
+          "if": {
+            "flags": [
+              "gwen_recipe"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_d8_evening": {
+      "title": "The Tar Pit",
+      "character": "juno",
+      "text": "The whole crew walks downtown together after dinner, a noisy, straggling parade under the glass roof. The city looks different at night: the canopy lit from below by lanterns, the canal full of floating candles that someone puts out every evening for reasons nobody remembers. Residents nod at the crew as they pass. A few of them look at you, specifically, and nod twice.\n\nThe Tar Pit is already loud when you get there. The amber lamps are all lit. The jukebox is playing something with a lot of brass. There are triceratops builders at the long table, two ankylosaurus sisters arguing over a chessboard, and at the bar, three residents you don't know, all of whom turn to look when the door opens, size up the crew, and decide, wisely, to go back to their drinks.\n\nBehind the bar, Juno looks up. Her frill flicks open, just a little.\n\n\"Crew's here,\" she calls. \"Hide the good stuff.\"\n\nLia is already pulling you towards the jukebox. Vera has made a beeline for the dartboard and is glaring at it like it owes her money. Dot, the festival singer, is standing on a chair by the karaoke machine, waving both arms at you. In the corner, Ms. Rex has taken the darkest booth, ordered a single glass of something brown, and is staring at it in what you think might be peace.",
+      "options": [
+        {
+          "text": "Sing karaoke with Dot",
+          "goto": "w2_bar_karaoke",
+          "if": {
+            "not_visited": [
+              "w2_bar_karaoke"
+            ]
+          },
+          "effects": {
+            "time": 30
+          }
+        },
+        {
+          "text": "Play darts against Vera",
+          "goto": "w2_bar_darts",
+          "if": {
+            "not_visited": [
+              "w2_bar_darts"
+            ]
+          },
+          "effects": {
+            "time": 20
+          }
+        },
+        {
+          "text": "Sit at the bar and talk to Juno",
+          "goto": "w2_bar_juno",
+          "if": {
+            "not_visited": [
+              "w2_bar_juno"
+            ]
+          },
+          "effects": {
+            "time": 20
+          }
+        },
+        {
+          "text": "Join the drinking game at the big table",
+          "goto": "w2_bar_game",
+          "if": {
+            "not_visited": [
+              "w2_bar_game"
+            ]
+          },
+          "effects": {
+            "time": 30
+          }
+        },
+        {
+          "text": "Find Mara in the back booth",
+          "goto": "w2_bar_mara",
+          "if": {
+            "not_visited": [
+              "w2_bar_mara"
+            ],
+            "flags": [
+              "dating_mara"
+            ]
+          },
+          "effects": {
+            "time": 20
+          }
+        },
+        {
+          "text": "Dance with Lia",
+          "goto": "w2_bar_lia_dance",
+          "if": {
+            "not_visited": [
+              "w2_bar_lia_dance"
+            ],
+            "flags": [
+              "dating_lia"
+            ]
+          },
+          "effects": {
+            "time": 20
+          }
+        },
+        {
+          "text": "Last call",
+          "goto": "w2_bar_lastcall",
+          "if": {
+            "any_visited": [
+              "w2_bar_karaoke",
+              "w2_bar_darts",
+              "w2_bar_juno",
+              "w2_bar_game"
+            ]
+          }
+        }
+      ],
+      "clock": "20:00",
+      "extra": [
+        {
+          "text": "\"Glass girl!\" Juno points at you. \"First one's on me. I said what I said.\"",
+          "if": {
+            "flags": [
+              "juno_story"
+            ]
+          }
+        },
+        {
+          "text": "\"Ah,\" Juno says, spotting you. \"Delivery girl. Ma'am says hello.\"",
+          "if": {
+            "flags": [
+              "juno_formal"
+            ]
+          }
+        },
+        {
+          "text": "Behind the bar, a single cherry pit sits in a little glass dish of honor. Juno catches you looking at it and narrows her eyes.",
+          "if": {
+            "flags": [
+              "juno_asked_glasses"
+            ]
+          }
+        },
+        {
+          "text": "Juno gives you a nod across the room. You're the new one; she clocks you, the badge, the way the crew closes around you.",
+          "if": {
+            "no_flags": [
+              "met_juno"
+            ]
+          }
+        },
+        {
+          "text": "Gwen's jam is passed around the crew table and devoured in about ninety seconds.",
+          "if": {
+            "flags": [
+              "met_gwen_jam"
+            ]
+          }
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "tar_pit_night"
+        ]
+      }
+    },
+    "w2_bar_hub": {
+      "title": "The Tar Pit",
+      "character": "juno",
+      "text": "The night rolls on. Somebody orders another round. The jukebox changes songs by itself, which Juno insists is a feature. Through the haze of lamplight and noise, you spot the next thing worth doing.",
+      "options": [
+        {
+          "text": "Sing karaoke with Dot",
+          "goto": "w2_bar_karaoke",
+          "if": {
+            "not_visited": [
+              "w2_bar_karaoke"
+            ]
+          },
+          "effects": {
+            "time": 30
+          }
+        },
+        {
+          "text": "Play darts against Vera",
+          "goto": "w2_bar_darts",
+          "if": {
+            "not_visited": [
+              "w2_bar_darts"
+            ]
+          },
+          "effects": {
+            "time": 20
+          }
+        },
+        {
+          "text": "Sit at the bar and talk to Juno",
+          "goto": "w2_bar_juno",
+          "if": {
+            "not_visited": [
+              "w2_bar_juno"
+            ]
+          },
+          "effects": {
+            "time": 20
+          }
+        },
+        {
+          "text": "Join the drinking game at the big table",
+          "goto": "w2_bar_game",
+          "if": {
+            "not_visited": [
+              "w2_bar_game"
+            ]
+          },
+          "effects": {
+            "time": 30
+          }
+        },
+        {
+          "text": "Find Mara in the back booth",
+          "goto": "w2_bar_mara",
+          "if": {
+            "not_visited": [
+              "w2_bar_mara"
+            ],
+            "flags": [
+              "dating_mara"
+            ]
+          },
+          "effects": {
+            "time": 20
+          }
+        },
+        {
+          "text": "Dance with Lia",
+          "goto": "w2_bar_lia_dance",
+          "if": {
+            "not_visited": [
+              "w2_bar_lia_dance"
+            ],
+            "flags": [
+              "dating_lia"
+            ]
+          },
+          "effects": {
+            "time": 20
+          }
+        },
+        {
+          "text": "Last call",
+          "goto": "w2_bar_lastcall",
+          "if": {
+            "any_visited": [
+              "w2_bar_karaoke",
+              "w2_bar_darts",
+              "w2_bar_juno",
+              "w2_bar_game"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_bar_karaoke": {
+      "title": "The Tar Pit – karaoke corner",
+      "character": "dot",
+      "text": "Dot grabs both of your hands the second you get close. She's {size:dot}, with a long, curved crest sweeping back from her head like a horn on a sculpture, and dark curls tied up in a ribbon that matches her dress. When she gets excited, which is always, her crest whistles faintly.\n\n\"You came! You came! Okay, okay, okay.\" She shoves a microphone into your hand. \"I've been waiting all week for a duet partner who isn't Lia. No offense, Lia.\"\n\n\"Some offense taken!\" Lia yells from the jukebox.\n\n\"She does harmonies,\" Dot whispers. \"Badly. On purpose.\"\n\nThe song she picks is a power ballad about two sailors lost at sea who find each other in a lighthouse. It's eight minutes long. Dot has choreography.",
+      "options": [
+        {
+          "text": "Commit completely. Belt it.",
+          "goto": "w2_bar_karaoke2",
+          "effects": {
+            "relationship": {
+              "dot": 2
+            },
+            "set_flag": [
+              "karaoke_belt"
+            ]
+          }
+        },
+        {
+          "text": "Sing softly and let Dot shine",
+          "goto": "w2_bar_karaoke2",
+          "effects": {
+            "relationship": {
+              "dot": 1
+            },
+            "set_flag": [
+              "karaoke_soft"
+            ]
+          }
+        },
+        {
+          "text": "Do the sailor voice. Do the whole sailor voice.",
+          "goto": "w2_bar_karaoke2",
+          "effects": {
+            "relationship": {
+              "dot": 1,
+              "lia": 1
+            },
+            "set_flag": [
+              "karaoke_sailor"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_bar_karaoke2": {
+      "append": true,
+      "text": "The first verse is shaky. The second verse is better. By the chorus, the triceratops builders are swaying with their arms around each other's shoulders, and one of the ankylosaurus sisters has abandoned her chess game to film it.",
+      "options": [
+        {
+          "text": "Take a bow",
+          "goto": "w2_bar_hub",
+          "effects": {
+            "time": 10
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "You belt it. You belt it like your life depends on it, like there's a lighthouse at the end of the bar and you have to reach it before the storm. Dot's eyes go huge. Then she belts it too, and her crest joins in, a deep resonant hoot under her voice like a church organ, and the two of you hit the final note together so hard that a glass behind the bar quietly cracks.\n\nJuno looks at the glass. Juno looks at you. \"That's coming out of your tab,\" she says, but she's clapping.",
+          "if": {
+            "flags": [
+              "karaoke_belt"
+            ]
+          }
+        },
+        {
+          "text": "You keep your voice low and steady and let Dot carry the song, and it turns out that's exactly what she needed. Her voice opens up like a door. It's gorgeous, enormous, the kind of voice that should be in a concert hall and not a basement bar under a bakery. The whole Tar Pit goes quiet to listen.\n\nAt the end, she squeezes your hand. \"You made me sound good,\" she whispers. \"Nobody ever lets me sound good. They all try to win.\"",
+          "if": {
+            "flags": [
+              "karaoke_soft"
+            ]
+          }
+        },
+        {
+          "text": "You do the sailor voice. You do the whole sailor voice, gravelly and terrible, with an imaginary pipe. Dot laughs so hard on the second chorus that she has to hold onto the microphone stand, and her crest honks every time she tries to breathe. Lia falls off her chair. Vera, at the dartboard, pretends not to be laughing, and fails.\n\n\"Arr,\" you say, at the end, and the bar erupts.",
+          "if": {
+            "flags": [
+              "karaoke_sailor"
+            ]
+          }
+        },
+        {
+          "text": "As you climb down, Dot catches your sleeve. \"Thursday. My birthday. You're coming, right?\" Her crest gives a hopeful little whistle. \"There's going to be a cake. And a surprise. And it's a good surprise, I promise, nobody gets eaten. Well. Nobody gets eaten by me.\""
+        }
+      ]
+    },
+    "w2_bar_darts": {
+      "title": "The Tar Pit – dartboard",
+      "character": "vera",
+      "text": "Vera has already marked a line on the floor with a strip of tape. She has her own darts, in a case, which she opens with the care of a surgeon.\n\n\"Rules,\" she says. \"Three throws each, five rounds. Highest score wins. No distracting me.\"\n\n\"What happens if I distract you?\"\n\n\"Nothing. Because you won't.\" She throws her first dart without looking. Bullseye.\n\nAround you, the crew drifts closer. Even Ms. Rex turns her head from her booth. Lia is already taking bets.",
+      "options": [
+        {
+          "text": "Throw carefully. Focus.",
+          "check": {
+            "stat": "agility",
+            "target": 7,
+            "pass": "w2_bar_darts_win",
+            "fail": "w2_bar_darts_lose"
+          }
+        },
+        {
+          "text": "Distract her. Compliment her throwing arm.",
+          "check": {
+            "stat": "agility",
+            "target": 6,
+            "pass": "w2_bar_darts_win",
+            "fail": "w2_bar_darts_lose"
+          },
+          "effects": {
+            "set_flag": [
+              "darts_flirt"
+            ]
+          }
+        },
+        {
+          "text": "Throw as hard as you can",
+          "check": {
+            "stat": "strength",
+            "target": 7,
+            "pass": "w2_bar_darts_win",
+            "fail": "w2_bar_darts_lose"
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "\"And remember the bet,\" Vera adds. \"Loser goes in. Two minutes. In front of everyone.\"",
+          "if": {
+            "flags": [
+              "vera_dart_bet"
+            ]
+          }
+        },
+        {
+          "text": "\"Since you didn't ask,\" Vera adds, \"loser goes in. Crew tradition. Two minutes. In front of everyone.\" She sees your face. \"Should have taken the bet when you had the chance to negotiate, rookie.\"",
+          "if": {
+            "no_flags": [
+              "vera_dart_bet"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_bar_darts_win": {
+      "append": true,
+      "text": "The fifth round. Vera is three points ahead. Your last dart.\n\nThe bar goes quiet. Lia has both hands over her mouth. Dot is whistling through her crest without meaning to. You breathe in, breathe out, and throw.\n\nBullseye.\n\nFor a second nobody moves. Then the Tar Pit explodes. The builders pound the table. Lia screams. Juno rings the bell behind the bar, the one that's apparently only for special occasions, and Ms. Rex, in her booth, raises her glass one inch off the table, which is the most enthusiasm anyone has ever seen from her.\n\nVera stares at the board. Then at you. Her tail is lashing.\n\n\"Undefeated,\" she says quietly. \"Four years.\"\n\nAnd then she laughs, a real, surprised laugh, and claps you on the back hard enough to knock the wind out of you. \"Okay, rookie. Okay. You won fair.\" She squares her shoulders. \"Bet's a bet. I don't welch.\"",
+      "options": [
+        {
+          "text": "Collect your winnings: swallow Vera",
+          "goto": "w2_bar_darts_eat",
+          "if": {
+            "flags": [
+              "vera_dart_bet"
+            ]
+          }
+        },
+        {
+          "text": "Let her off the hook. \"Buy me a drink instead.\"",
+          "goto": "w2_bar_darts_mercy",
+          "effects": {
+            "relationship": {
+              "vera": 2
+            }
+          }
+        },
+        {
+          "text": "\"Rematch next week. Same stakes.\"",
+          "goto": "w2_bar_darts_mercy",
+          "effects": {
+            "relationship": {
+              "vera": 1
+            },
+            "set_flag": [
+              "vera_rematch"
+            ]
+          }
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "beat_vera_darts"
+        ],
+        "relationship": {
+          "vera": 1
+        }
+      },
+      "extra": [
+        {
+          "text": "\"And for the record,\" she mutters, \"my throwing arm is fine. Stop looking at it.\" Her ears are pink.",
+          "if": {
+            "flags": [
+              "darts_flirt"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_bar_darts_eat": {
+      "character": "vera",
+      "append": true,
+      "text": "Vera stands in front of you with her arms crossed and her chin up, like a soldier at an execution. The crew forms a circle. Somebody starts a drumroll on the table.\n\n\"Go on,\" she says. \"Before I change my mind.\"\n\nYou've done this before, but never like this: not in a fight, not in a panic. Just Vera, standing very still, letting you. You put your hands on her shoulders. She's {size:vera}. Her hair smells like paint thinner and the cheap shampoo from the Lodge showers.\n\n\"Two minutes,\" she says. \"I'm counting.\"\n\nIt goes surprisingly smoothly. Vera is all lean muscle and stubbornness, and she doesn't fight it, not once; she just tucks her arms in and goes, grumbling the whole way down. The last thing to disappear is the tip of her tail, which flicks you on the nose on its way in, very deliberately.\n\nThe bar cheers. You sit down heavily on a stool, one hand on your stomach, which is very full and very warm and, from the feel of it, crossing its arms.\n\nA muffled voice: \"...This is so humiliating.\"\n\n\"One minute fifty,\" says Lia, holding up a stopwatch.\n\n\"I KNOW, Lia.\"",
+      "options": [
+        {
+          "text": "Pat your belly and say something nice",
+          "goto": "w2_bar_darts_eat2",
+          "effects": {
+            "relationship": {
+              "vera": 2
+            },
+            "set_flag": [
+              "ate_vera_kind"
+            ]
+          }
+        },
+        {
+          "text": "Pat your belly and gloat",
+          "goto": "w2_bar_darts_eat2",
+          "effects": {
+            "relationship": {
+              "vera": -1,
+              "lia": 1
+            },
+            "set_flag": [
+              "ate_vera_gloat"
+            ]
+          }
+        },
+        {
+          "text": "Order a drink and make her wait the whole two minutes in silence",
+          "goto": "w2_bar_darts_eat2",
+          "effects": {
+            "set_flag": [
+              "ate_vera_silent"
+            ]
+          }
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "ate_vera"
+        ]
+      }
+    },
+    "w2_bar_darts_eat2": {
+      "append": true,
+      "text": "Two minutes is longer than it sounds.",
+      "options": [
+        {
+          "text": "Back to the bar",
+          "goto": "w2_bar_hub",
+          "effects": {
+            "time": 15,
+            "stamina": -10
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "You put a hand over the spot where you can feel her shoulder pressed against you. \"You're a great shot,\" you say quietly, just for her. \"I got lucky. You know I got lucky.\"\n\nSilence from inside. Then, very quietly: \"...You didn't get lucky. You were good.\" A pause. \"Don't let it go to your head.\"\n\nWhen the two minutes are up and you let her out, damp and rumpled and scowling, she doesn't say anything. But she sits next to you for the rest of the night, closer than she needs to.",
+          "if": {
+            "flags": [
+              "ate_vera_kind"
+            ]
+          }
+        },
+        {
+          "text": "\"Comfy in there, champ?\" you say, patting your stomach like a drum. \"Undefeated, huh? Four years?\"\n\nThe crew howls. From inside comes a sound like a wet cat being told it's going to the vet.\n\nWhen you let her out, Vera stands up, wrings out her hair, looks you dead in the eye, and says, \"Rematch. Next week. And I will make you SUFFER.\" Then she stalks off to the bathroom with as much dignity as someone can have while squelching.",
+          "if": {
+            "flags": [
+              "ate_vera_gloat"
+            ]
+          }
+        },
+        {
+          "text": "You order a soda. You drink it slowly. You do not say a word. Juno leans on the bar to watch, delighted. After about ninety seconds of silence, a small voice from your stomach says, \"...Are you drinking something? While I'm in here? I can hear it. I can hear it going past.\"\n\nYou let her out at exactly two minutes. She is furious. She is also, you notice, trying very hard not to laugh.",
+          "if": {
+            "flags": [
+              "ate_vera_silent"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_bar_darts_mercy": {
+      "append": true,
+      "text": "Vera blinks at you, thrown completely off balance. She was ready for humiliation. She was not ready for kindness.\n\n\"You're serious.\"\n\n\"Dead serious.\"\n\nShe looks at you for a long moment, and something in her face goes soft around the edges. Then she turns to the bar. \"Juno! Whatever she wants. On me.\"\n\n\"Ooh,\" says Juno. \"Big spender.\" She slides you something amber and fizzy that tastes like honey and lightning. Vera clinks her soda against it.\n\n\"Next week,\" Vera says. \"Same board. And I'm not going easy on you just because you were nice to me.\" She sips. \"...That was really nice, though. Thanks.\"",
+      "options": [
+        {
+          "text": "Back to the bar",
+          "goto": "w2_bar_hub",
+          "effects": {
+            "time": 10,
+            "add_condition": [
+              "tipsy"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_bar_darts_lose": {
+      "append": true,
+      "text": "You don't lose by much. That's the worst part. Two points, on the last dart, which hits the wire between twenty and one and bounces, with a horrible little plink, onto the floor.\n\nThe crew groans. Somebody, probably Lia, shouts \"NOOO\" like it's a movie.\n\nVera doesn't gloat. She just sets her darts back in their case, one by one, closes it, and turns around with a terrible, patient little smile.\n\n\"Good game, rookie,\" she says. \"You almost had me. Almost.\" She cracks her knuckles. \"Now. Bet's a bet.\"\n\nThe drumroll on the table starts again.",
+      "options": [
+        {
+          "text": "Accept your fate with dignity",
+          "goto": "w2_bar_darts_eaten",
+          "effects": {
+            "relationship": {
+              "vera": 1
+            }
+          }
+        },
+        {
+          "text": "Try to run",
+          "goto": "w2_bar_darts_eaten",
+          "effects": {
+            "set_flag": [
+              "ran_from_vera"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_bar_darts_eaten": {
+      "character": "vera",
+      "append": true,
+      "text": "You don't get far. Vera is a velociraptor; she was born to catch things that try to leave. She hooks an arm around your waist, swings you round, and before you can finish saying \"wait, I've changed my mind,\" the world goes warm and dark and tight, and you hear the bar cheering through a wall of muscle.\n\n\"Two minutes,\" says her voice, all around you, smug as a cat. \"Starting now. Try to keep up.\"",
+      "struggle": {
+        "enemy": "vera_play",
+        "intent": "play",
+        "win": "w2_bar_darts_escape",
+        "lose": "w2_bar_darts_spat",
+        "restart": false
+      },
+      "extra": [
+        {
+          "text": "The last thing you hear before she swallows is Lia yelling \"I bet on you! I bet ten on you!\""
+        }
+      ]
+    },
+    "w2_bar_darts_escape": {
+      "title": "The Tar Pit – dartboard",
+      "character": "vera",
+      "text": "You push, and wriggle, and push again, and Vera, who was absolutely not expecting this, makes a startled noise and coughs you out onto the floor of the Tar Pit in a heap.\n\n\"That was ninety seconds,\" she says, outraged, looking at her watch. \"You were supposed to stay two minutes!\"\n\n\"Wasn't in the rules.\"\n\nVera opens her mouth. Closes it. Looks at Lia, who shrugs. \"It wasn't in the rules.\"\n\nVera glares at you. Then she offers you a hand up, and when you take it, she doesn't let go right away.\n\n\"...Fine,\" she says. \"You're annoying. I like it.\"",
+      "options": [
+        {
+          "text": "Dry off and head back to the bar",
+          "goto": "w2_bar_hub",
+          "effects": {
+            "time": 10,
+            "add_condition": [
+              "slimy"
+            ],
+            "relationship": {
+              "vera": 2
+            }
+          }
+        }
+      ]
+    },
+    "w2_bar_darts_spat": {
+      "title": "The Tar Pit – dartboard",
+      "character": "vera",
+      "text": "The two minutes pass. Then a third, because Vera \"lost count,\" which she absolutely did not. Then she lets you out in one smooth, practiced motion, catches you before you hit the floor, and sets you on a stool like a doll.\n\nYou are damp. You are dizzy. You are, for some reason, very relaxed.\n\n\"See?\" Vera says, patting your head. \"Humbling. Builds character.\" She hands you a bar towel. \"You did fine, rookie. Better than I did, my first time.\"\n\n\"What happened your first time?\"\n\nVera's face goes very still. \"Ms. Rex,\" she says. \"Fifteen minutes. We don't talk about it.\"",
+      "options": [
+        {
+          "text": "Dry off and head back to the bar",
+          "goto": "w2_bar_hub",
+          "effects": {
+            "time": 10,
+            "add_condition": [
+              "slimy"
+            ],
+            "relationship": {
+              "vera": 1
+            }
+          }
+        }
+      ]
+    },
+    "w2_bar_juno": {
+      "title": "The Tar Pit – the bar",
+      "character": "juno",
+      "text": "You slide onto a stool at the end of the bar, the quiet end, where the lamps are dimmer and the noise of the crew is just a warm blur behind you.\n\nJuno finishes pouring something for a builder, wipes her hands on a towel tucked into her belt, and drifts over. Up close, you notice things: a little scar through one eyebrow, a silver ring on her thumb, the way her frill rests against her neck when she's relaxed and lifts, a fraction, when she's paying attention. It's lifting now.\n\n\"So,\" she says. \"What can I get you?\"",
+      "options": [
+        {
+          "text": "\"Surprise me.\"",
+          "goto": "w2_bar_juno2",
+          "effects": {
+            "relationship": {
+              "juno": 2
+            },
+            "set_flag": [
+              "juno_surprise"
+            ],
+            "add_condition": [
+              "tipsy"
+            ]
+          }
+        },
+        {
+          "text": "\"Something without alcohol. I'm on call.\"",
+          "goto": "w2_bar_juno2",
+          "effects": {
+            "relationship": {
+              "juno": 1
+            },
+            "set_flag": [
+              "juno_soda"
+            ]
+          }
+        },
+        {
+          "text": "\"What's the house special?\"",
+          "goto": "w2_bar_juno2",
+          "effects": {
+            "relationship": {
+              "juno": 1
+            },
+            "set_flag": [
+              "juno_special_asked"
+            ]
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "\"Your free one,\" she adds. \"I remember.\"",
+          "if": {
+            "flags": [
+              "juno_story"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_bar_juno2": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "\"How long have you run this place?\"",
+          "goto": "w2_bar_juno3",
+          "effects": {
+            "relationship": {
+              "juno": 1
+            }
+          }
+        },
+        {
+          "text": "\"Your frill does a thing when you like someone, doesn't it?\"",
+          "goto": "w2_bar_juno3",
+          "effects": {
+            "relationship": {
+              "juno": 2
+            },
+            "set_flag": [
+              "juno_frill_tease"
+            ]
+          }
+        },
+        {
+          "text": "Just enjoy the quiet with her",
+          "goto": "w2_bar_juno3",
+          "effects": {
+            "relationship": {
+              "juno": 1
+            },
+            "set_flag": [
+              "juno_quiet"
+            ]
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "Juno's mouth curves. She turns around, takes down three bottles without looking at the labels, and starts building something in a tall glass: something dark at the bottom, something gold in the middle, and on top, a thin layer of foam that she shapes, with the end of a spoon, into a little dinosaur footprint.\n\n\"Tar Pit,\" she says, sliding it over. \"Named after the bar. Or the bar was named after it. Nobody remembers.\"\n\nIt tastes like smoke and oranges and, very faintly, like cinnamon. It goes straight to your head in the most pleasant way possible.",
+          "if": {
+            "flags": [
+              "juno_surprise"
+            ]
+          }
+        },
+        {
+          "text": "\"Responsible.\" She sounds approving. She makes you something cold and green with mint and lime and crushed ice, and puts a tiny paper umbrella in it with a completely straight face. \"The Lifeguard. Very popular with the crew. Also with the lifeguards.\"",
+          "if": {
+            "flags": [
+              "juno_soda"
+            ]
+          }
+        },
+        {
+          "text": "Juno leans her elbows on the bar, which brings her face very close to yours. Her eyes are bright with something that might be mischief.\n\n\"The house special,\" she says, \"is not on the menu. You have to earn it. And you have to ask nicely.\" A slow smile. \"And it comes with a very warm room and no view.\"\n\nIt takes you a second. Then you go red to the ears, and she laughs, low, delighted, and pours you a soda while you recover.",
+          "if": {
+            "flags": [
+              "juno_special_asked"
+            ]
+          }
+        },
+        {
+          "text": "Somewhere behind you, the crew is shouting. Here, at the end of the bar, it's quiet."
+        }
+      ]
+    },
+    "w2_bar_juno3": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Back to the crew",
+          "goto": "w2_bar_hub",
+          "effects": {
+            "time": 15
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "Her frill snaps shut so fast it makes a little paper sound. She stares at you.\n\n\"Who told you that?\"\n\n\"Nobody. It just did it again.\"\n\nJuno puts a hand over the back of her neck, as if she could hide it. Her cheeks have gone faintly pink under the freckles. \"It's an involuntary response,\" she says, with great dignity, \"to stimulus. It doesn't mean anything.\" The frill creeps open again behind her hand, slowly, traitorously. She closes her eyes. \"Okay. Okay, it means something. Shut up. Drink your drink.\"",
+          "if": {
+            "flags": [
+              "juno_frill_tease"
+            ]
+          }
+        },
+        {
+          "text": "Juno tells you the Tar Pit was her grandmother's. Her grandmother won it in a card game from a stegosaurus who had won it in a card game from someone else, and nobody knows who built it, or why there are bones on the walls, or where the jukebox gets its records from. \"It just has new ones sometimes,\" she says. \"I don't ask.\"\n\nShe tells you she wanted to leave once, to see the outside, the real sky. She got as far as the gates and turned around.\n\n\"Why?\"\n\nShe shrugs, looking out at the room: the builders, the chess game, the crew, Ms. Rex in her booth. \"Who'd pour their drinks?\"",
+          "if": {
+            "no_flags": [
+              "juno_frill_tease",
+              "juno_quiet"
+            ]
+          }
+        },
+        {
+          "text": "You don't say anything. Neither does she. She polishes glasses, and you sip your drink, and the jukebox plays something slow, and for a few minutes the whole loud world shrinks down to the end of a bar and a woman with freckles humming along under her breath.\n\nWhen you finally get up, she says, without looking at you, \"You're good company. Most people can't shut up.\" A pause. \"Come back when it's not crew night. It's quieter. I'll make you something new.\"",
+          "if": {
+            "flags": [
+              "juno_quiet"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_bar_game": {
+      "title": "The Tar Pit – the big table",
+      "character": "lia",
+      "text": "The big table in the middle of the Tar Pit has been commandeered by Lia, the triceratops twins, Dot, and Tess, who is allowed out of the dish room for Quiet Week and looks like she can't believe it. In the middle of the table is an empty bottle lying on its side.\n\n\"Gulp or Gossip!\" Lia announces, pulling out a chair for you. \"Rules: spin the bottle. Whoever it points at has to tell a secret, or get gulped by whoever spun it. One minute, no fighting, no digesting. Juno's the referee.\"\n\n\"I am not,\" says Juno, from the bar.\n\n\"She's the referee,\" Lia repeats.\n\nOne of the twins spins first. It lands on her sister, who rolls her eyes and confesses that she's the one who's been eating the cafeteria's emergency pudding cups. Tess spins and gets Dot, who panics and says she's never seen the ocean, which isn't really a secret, but everyone is so moved that they let it count. Dot spins, and it lands on Lia, and Lia, grinning, says \"Gulp,\" and Dot turns bright pink and very politely swallows her, and Lia waves at everyone from inside the whole minute, a lump under Dot's dress, shouting muffled commentary.\n\nThen it's your turn to be spun at.\n\nTess spins. The bottle turns, and turns, and slows, and stops. On you.\n\nTess looks like she wants to dissolve. \"Oh. Um. I can... I can pick someone else to...\"\n\n\"Nope!\" says Lia, damp and cheerful, back in her chair. \"Rules are rules. Gulp or gossip, {name}?\"",
+      "options": [
+        {
+          "text": "\"Gossip.\" Tell them a real secret.",
+          "goto": "w2_bar_game_gossip",
+          "effects": {
+            "relationship": {
+              "lia": 1,
+              "tess": 1
+            }
+          }
+        },
+        {
+          "text": "\"Gulp.\" Let Tess swallow you.",
+          "goto": "w2_bar_game_tess",
+          "effects": {
+            "relationship": {
+              "tess": 3
+            }
+          }
+        },
+        {
+          "text": "\"Gossip.\" Make up something outrageous.",
+          "goto": "w2_bar_game_lie",
+          "effects": {
+            "relationship": {
+              "dot": 1
+            }
+          }
+        }
+      ]
+    },
+    "w2_bar_game_gossip": {
+      "append": true,
+      "text": "You think about it. Then you tell them something true.",
+      "options": [
+        {
+          "text": "Keep playing a little longer",
+          "goto": "w2_bar_game_spin"
+        },
+        {
+          "text": "Leave the game",
+          "goto": "w2_bar_hub",
+          "effects": {
+            "time": 10
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "You tell them that you almost didn't take this job. That you came for the money, and on the bus you nearly got off at the stop before the gates and went home. That you're really, really glad you didn't.\n\nNobody says anything for a second. Then Dot sniffles, and one of the twins says \"dude,\" and Lia reaches across the table and squeezes your hand.",
+          "if": {
+            "flags": [
+              "why_money"
+            ]
+          }
+        },
+        {
+          "text": "You tell them that you came here to start over, and that you were scared nobody would like the new version of you. That the first night, you lay awake listening to Lia snore and thought: maybe this time.\n\nLia, who does not snore, is so touched that she doesn't even argue.",
+          "if": {
+            "flags": [
+              "why_fresh"
+            ]
+          }
+        },
+        {
+          "text": "You tell them you keep a notebook of every stomach you've been inside. Ratings. Temperature. Acoustics. Comfort. There are stars.\n\nThe table goes silent. Then Lia says, \"...What did I get?\" and the twins demand to know theirs, and you refuse to tell anyone anything for the rest of the night, which is the correct decision.",
+          "if": {
+            "flags": [
+              "why_curious"
+            ]
+          }
+        },
+        {
+          "text": "You tell them that you took this job because somebody once didn't come to help you, a long time ago, and you swore that you'd be the one who came. That's all. That's the whole thing.\n\nTess looks at you for a long time. Later, she'll say it was the first time she understood why you didn't just turn her in.",
+          "if": {
+            "flags": [
+              "why_protect"
+            ]
+          }
+        },
+        {
+          "text": "You tell them you sleep with a stuffed stegosaurus. His name is Gerald. Dr. Ilsa's fern is also named Gerald. It's a coincidence. You are going to talk to Dr. Ilsa about it.",
+          "if": {
+            "no_flags": [
+              "why_money",
+              "why_fresh",
+              "why_curious",
+              "why_protect"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_bar_game_lie": {
+      "append": true,
+      "text": "\"Gossip,\" you say, and lean in. The table leans in with you. \"I'm actually Ms. Rex's long-lost daughter. She sent me here to spy on all of you.\"\n\nThere is a horrible silence.\n\nEvery head at the table turns, slowly, towards the dark booth in the corner, where Ms. Rex has, apparently, been listening the entire time.\n\nMs. Rex looks at you. Ms. Rex takes a long, slow sip of her drink.\n\n\"Sit up straight, sweetheart,\" she says. \"Mother's watching.\"\n\nLia makes a sound like a kettle. Dot falls off her chair. Tess puts her head down on the table and shakes with silent, desperate laughter. It takes ten minutes before anyone can spin the bottle again.",
+      "options": [
+        {
+          "text": "Keep playing a little longer",
+          "goto": "w2_bar_game_spin",
+          "effects": {
+            "relationship": {
+              "rex": 1
+            }
+          }
+        },
+        {
+          "text": "Leave the game while you're ahead",
+          "goto": "w2_bar_hub",
+          "effects": {
+            "time": 10,
+            "relationship": {
+              "rex": 1
+            }
+          }
+        }
+      ]
+    },
+    "w2_bar_game_tess": {
+      "character": "tess",
+      "append": true,
+      "text": "Tess stares at you. \"Really?\"\n\n\"Rules are rules.\"\n\nShe's {size:tess}, with a choppy dark bob that never stays out of her eyes and a tail that won't hold still, especially now. She gets up, wipes her hands on her apron, which she is still wearing for some reason, and comes around the table. Her hands are shaking.\n\n\"I've never... I mean, not since... not nicely,\" she says, too quietly for the others to hear. \"Last time I did this I was trying to get you fired.\"\n\n\"I know. Try it nicely this time.\"\n\nAnd she does. She's slow about it, and careful, and terribly apologetic the entire time. \"Sorry. Sorry, is this okay? Sorry.\" Then the world goes soft and dark and very warm, and through it you can hear her heartbeat, which is going a mile a minute, and the whole table cheering.\n\nTess sits down hard in her chair. You can feel her hand pressing gently against you, the way you'd put a hand on a sleeping cat.\n\n\"Oh,\" she says, sounding amazed. \"Oh, you're so warm. Is that... I didn't know it could be like this. It's like holding someone.\"\n\n\"It is holding someone,\" says Lia.\n\nThe minute goes by. Tess lets you out like she's handing over something precious, and you come back into the lamplight damp, sleepy, and sitting in her lap. She's crying a little. She says it's allergies.",
+      "options": [
+        {
+          "text": "Hug her",
+          "goto": "w2_bar_game_tess2",
+          "effects": {
+            "relationship": {
+              "tess": 2
+            },
+            "set_flag": [
+              "tess_hug"
+            ]
+          }
+        },
+        {
+          "text": "\"See? You're not a monster.\"",
+          "goto": "w2_bar_game_tess2",
+          "effects": {
+            "relationship": {
+              "tess": 2
+            }
+          }
+        }
+      ],
+      "effects": {
+        "add_condition": [
+          "slimy"
+        ],
+        "set_flag": [
+          "gulped_by_tess"
+        ]
+      }
+    },
+    "w2_bar_game_tess2": {
+      "append": true,
+      "text": "Tess laughs, a wet, startled sound, and wipes her eyes on her apron. \"Thank you,\" she says. \"For tonight. For, you know. Everything else.\"\n\nWhen she goes back to the dish room the next morning, someone will notice she's humming.",
+      "options": [
+        {
+          "text": "Keep playing a little longer",
+          "goto": "w2_bar_game_spin"
+        },
+        {
+          "text": "Leave the game",
+          "goto": "w2_bar_hub",
+          "effects": {
+            "time": 10
+          }
+        }
+      ]
+    },
+    "w2_bar_game_spin": {
+      "append": true,
+      "text": "It's your turn to spin. The bottle clatters around the table, catches the lamplight, and slows.",
+      "options": [
+        {
+          "text": "Spin",
+          "random": [
+            {
+              "goto": "w2_bar_spin_lia",
+              "weight": 2
+            },
+            {
+              "goto": "w2_bar_spin_twin",
+              "weight": 2
+            },
+            {
+              "goto": "w2_bar_spin_juno",
+              "weight": 1
+            }
+          ]
+        }
+      ]
+    },
+    "w2_bar_spin_lia": {
+      "character": "lia",
+      "append": true,
+      "text": "The bottle points at Lia.\n\nShe grins at you, upside down, because she's somehow lying backwards across her chair. \"Ohhh, it's on. Gulp. Obviously gulp. I'm not telling you my secrets, I live with you.\"\n\nSo you do. Lia is easy to swallow, light and wiry, and she wriggles the entire way down out of pure excitement, wings folding tight against her back. Once she's inside she settles with a huge contented sigh, like someone sinking into a hot bath.\n\n\"Oh, this is nice,\" she says, muffled and dreamy. \"You're so much comfier than Dot. Sorry, Dot.\"\n\n\"I heard that!\"\n\nFor a minute, you sit with your roommate curled up warm in your middle, her voice humming through you as she keeps right on chatting with the table like nothing's happened. It's absurdly cozy. You catch yourself rubbing your belly and stop. Then start again.",
+      "options": [
+        {
+          "text": "Let her out and leave the game",
+          "goto": "w2_bar_hub",
+          "effects": {
+            "time": 15,
+            "relationship": {
+              "lia": 2
+            }
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "\"Five stars,\" Lia says, as she slides out into your lap, damp and beaming. \"Write that in your notebook.\"",
+          "if": {
+            "flags": [
+              "why_curious"
+            ]
+          }
+        },
+        {
+          "text": "When she climbs out, she stays in your lap. Nobody comments. Everybody notices.",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_bar_spin_twin": {
+      "append": true,
+      "text": "The bottle points at one of the triceratops twins, the one with the braid. She thinks about it with the slow seriousness of a philosopher. Then she says, \"Gossip,\" and leans over the table.\n\n\"Ms. Rex,\" she whispers, \"has a cat.\"\n\nThe table gasps. Even Juno, at the bar, looks over.\n\n\"A tiny one. Orange. It sleeps in her hat. Its name,\" the twin says, savoring the moment, \"is Admiral Fluffington.\"\n\nFrom the dark booth, without turning around, Ms. Rex says: \"Pemberton.\"\n\nEveryone freezes.\n\n\"His name is Admiral Pemberton,\" Ms. Rex says, \"and he outranks all of you.\"",
+      "options": [
+        {
+          "text": "Leave the game, stunned",
+          "goto": "w2_bar_hub",
+          "effects": {
+            "time": 15,
+            "set_flag": [
+              "knows_pemberton"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_bar_spin_juno": {
+      "character": "juno",
+      "append": true,
+      "text": "The bottle spins, wobbles off the edge of the table, rolls across the floor, and comes to a stop, pointing directly at the bar.\n\nAt Juno.\n\nThe whole table turns to look at her. Juno, who has been pretending very hard not to watch the game, slowly lowers the glass she's polishing.\n\n\"No,\" she says. \"I'm the referee.\"\n\n\"You said you weren't the referee,\" says Lia.\n\nJuno looks at you. Her frill is doing the thing. \"Fine,\" she says. \"Gossip. Here's a secret.\" She leans on the bar. \"Nobody's ever gotten the house special without asking nicely.\" A beat. \"And nobody's asked nicely in about three years.\"\n\nShe goes back to polishing the glass. The table erupts in \"ooooh\"s. Your face is burning, and you're not sure why.",
+      "options": [
+        {
+          "text": "Leave the game, very red",
+          "goto": "w2_bar_hub",
+          "effects": {
+            "time": 15,
+            "relationship": {
+              "juno": 2
+            },
+            "set_flag": [
+              "juno_secret"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_bar_mara": {
+      "title": "The Tar Pit – back booth",
+      "character": "mara",
+      "text": "Mara is in the back booth, the one with the torn leather seats, sprawled across the whole bench like a cat in a sunbeam. She came in late, through the back door, which Juno leaves unlocked for her. The other customers have given her booth a very wide berth.\n\n\"There she is,\" Mara rumbles, and lifts an arm so you can slide in under it. \"My little crew star. Your table's loud.\"\n\nYou curl into her side. She's warm and enormous and smells like crushed figs and night air.\n\n\"I don't come here much,\" she says. \"Everyone gets twitchy when I order.\" She sips something from a glass that looks like a goldfish bowl. \"But Juno said you'd be here. So.\"\n\nShe glances down at you, and her grin turns sly.\n\n\"You know,\" she murmurs, \"a lot of people in this bar are thinking about eating you tonight. I can see it on their faces. The builders. That chess lady. Juno, maybe.\" She tightens her arm around you, just a little. \"Makes me feel very possessive.\"",
+      "options": [
+        {
+          "text": "\"Then keep me.\"",
+          "goto": "w2_bar_mara_keep",
+          "effects": {
+            "relationship": {
+              "mara": 2
+            }
+          }
+        },
+        {
+          "text": "Kiss her cheek and stay tucked under her arm",
+          "goto": "w2_bar_mara_stay",
+          "effects": {
+            "relationship": {
+              "mara": 1
+            }
+          }
+        },
+        {
+          "text": "\"You're jealous. That's adorable.\"",
+          "goto": "w2_bar_mara_stay",
+          "effects": {
+            "relationship": {
+              "mara": 1
+            },
+            "set_flag": [
+              "mara_jealous_tease"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_bar_mara_stay": {
+      "append": true,
+      "text": "Mara huffs, but she doesn't loosen her grip. For a while you just sit there together, watching the crew make fools of themselves, while she plays absently with your hair and makes low, contented rumbling noises that you can feel through her ribs.",
+      "options": [
+        {
+          "text": "Back to the crew",
+          "goto": "w2_bar_hub",
+          "effects": {
+            "time": 15
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "\"I'm not jealous,\" she says. \"I'm an apex predator. We don't get jealous. We get territorial.\" She sniffs. \"Totally different thing.\"",
+          "if": {
+            "flags": [
+              "mara_jealous_tease"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_bar_mara_keep": {
+      "append": true,
+      "text": "Mara goes very still. Then she looks at you, really looks, the way she looked at you on the observatory roof that first night, except now there's nothing hungry in it. Just a slow, surprised warmth.\n\n\"Here?\"\n\n\"Here. Just for a little while. So everyone knows.\"\n\nShe laughs, low in her chest. \"You're going to get me a reputation.\" Then, softly: \"...A different reputation.\"\n\nShe doesn't make a show of it. She pulls you close, cups the back of your head in one big hand, and you go down easy, slow, safe, into a dark that's warm as a bath and thrumming with her heartbeat. She settles back into the booth with a deep, satisfied sigh, one arm draped over her rounded middle.\n\nFrom outside, faintly, you hear the bar go quiet. Then Juno's voice: \"...Is that the crew girl?\"\n\n\"Mine,\" Mara says, mildly. \"Another one of these, please.\"\n\nInside, you curl up. Her stomach is so warm it makes your bones go soft. Every time she laughs at something, it rolls through you like distant thunder. She rubs slow circles over you with her thumb, absent and fond, and murmurs things you only half hear. Nonsense. Nice nonsense.\n\nAfter twenty minutes, or an hour, she lets you out into the lamplight, rumpled and drowsy and damp. She tucks you back under her arm like nothing happened.\n\nNobody in the Tar Pit looks at you funny for the rest of the night. Nobody even looks at you. Mara's reputation, it turns out, works both ways.",
+      "options": [
+        {
+          "text": "Back to the crew, warm all the way through",
+          "goto": "w2_bar_hub",
+          "effects": {
+            "time": 40,
+            "add_condition": [
+              "slimy",
+              "cozy"
+            ],
+            "set_flag": [
+              "mara_kept_bar"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_bar_lia_dance": {
+      "title": "The Tar Pit – the floor",
+      "character": "lia",
+      "text": "The jukebox changes songs by itself, from brass to something slow, with a lot of strings, and Lia pulls you up off your chair before you can argue.\n\n\"Dance with me,\" she says. \"I'm terrible at it. It'll be great.\"\n\nShe is terrible at it. She steps on your feet. She spins you into a builder. She tries to dip you and nearly drops you, and her wings flare out for balance and knock over a whole tray of empty glasses, and Juno yells something about tabs.\n\nBut halfway through the song she stops trying to lead and just leans into you, her head on your shoulder, her wings folded around both of you like a cloak, and you sway there in the middle of the Tar Pit while everyone pretends not to watch.\n\n\"This is the best week,\" she mumbles into your collar. \"Every year it's the best week. This year it's the best best week.\"",
+      "options": [
+        {
+          "text": "Hold her until the song ends",
+          "goto": "w2_bar_hub",
+          "effects": {
+            "time": 15,
+            "relationship": {
+              "lia": 2
+            }
+          }
+        }
+      ]
+    },
+    "w2_bar_lastcall": {
+      "title": "The Tar Pit",
+      "character": "juno",
+      "text": "Juno rings the bell behind the bar, a long, brassy note. \"Last call! Drink up, pay up, get out.\"\n\nThe crew groans. Somebody tries to start a song and gets shushed. Ms. Rex rises from her booth like a mountain standing up, puts a stack of coins on the table, and says, \"Lodge by midnight. Anyone not back by midnight gets the early shift tomorrow.\" Half the crew is out the door before she finishes the sentence.\n\nLia grabs your arm. \"Come on, come on, the early shift is cleaning the aquarium filters, you do not want to clean the aquarium filters.\"",
+      "options": [
+        {
+          "text": "Walk home with the crew",
+          "goto": "w2_d8_walk"
+        },
+        {
+          "text": "Hang back. Help Juno close up.",
+          "goto": "w2_bar_close",
+          "if": {
+            "relationship": {
+              "juno": 4
+            }
+          }
+        }
+      ],
+      "clock": "23:00",
+      "extra": [
+        {
+          "text": "As you pass the bar, Juno catches your eye. She doesn't say anything. She just tilts her head, very slightly, at the stool at the quiet end.",
+          "if": {
+            "relationship": {
+              "juno": 4
+            }
+          }
+        }
+      ]
+    },
+    "w2_bar_close": {
+      "title": "The Tar Pit – after hours",
+      "character": "juno",
+      "text": "\"Go on without me,\" you tell Lia. \"I'll be quick.\"\n\nLia looks at you. Looks at Juno. Looks back at you. Her eyebrows climb into her hair. \"Uh huh,\" she says. \"Quick. Sure. Midnight, roomie. I'm not cleaning filters for you.\"\n\nThen it's just you and Juno, and the empty bar, and the jukebox, which has chosen something soft and old with a woman singing in a language you don't know.\n\nYou stack chairs. She wipes down tables. Neither of you talks much. When it's done, she pours two glasses of something pale and sweet and sits down on a stool next to you instead of behind the bar, which feels like a big deal, though you couldn't say why.\n\n\"So,\" she says. \"That secret.\"\n\n\"The house special.\"\n\n\"Mm.\" Her frill is open. She doesn't try to hide it. \"I wasn't lying. It's been three years. The last one was a guy who thought it'd be funny. It wasn't. I spat him out on the steps.\" She turns her glass in her hands. \"I don't do it for laughs. I do it for people I like. When they ask.\"\n\nShe looks at you sideways.\n\n\"You don't have to ask. It's not a test. I just wanted you to know it was there.\"",
+      "options": [
+        {
+          "text": "\"Juno. Can I have the house special?\"",
+          "goto": "w2_juno_special",
+          "effects": {
+            "relationship": {
+              "juno": 3
+            }
+          }
+        },
+        {
+          "text": "\"Not tonight. But I'll remember.\"",
+          "goto": "w2_bar_close_no",
+          "effects": {
+            "relationship": {
+              "juno": 1
+            },
+            "set_flag": [
+              "juno_later"
+            ]
+          }
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "juno_after_hours"
+        ]
+      }
+    },
+    "w2_bar_close_no": {
+      "append": true,
+      "text": "Juno smiles, and for once it isn't dry or teasing at all. It's just a smile.\n\n\"Good,\" she says. \"I'd rather you remember than rush.\"\n\nShe walks you to the top of the steps. The bakery above is dark; the city is quiet; the candles on the canal have burned down to little red embers. At the door, she hesitates, then leans down and kisses you on the forehead, quick and light.\n\n\"Go,\" she says. \"Before Rex puts you on filters.\"",
+      "options": [
+        {
+          "text": "Run for the Lodge",
+          "goto": "w2_d8_night",
+          "effects": {
+            "time": 30,
+            "relationship": {
+              "juno": 1
+            }
+          }
+        }
+      ]
+    },
+    "w2_juno_special": {
+      "character": "juno",
+      "append": true,
+      "text": "Juno's breath goes out of her in a little laugh, like she can't quite believe it.\n\n\"Nicely,\" she says. \"You asked nicely.\" She sets down her glass. \"Okay. Come here.\"\n\nShe stands, and you stand, and she takes your face in her hands. Her palms are cool from the glasses and smell like lime. She's {size:juno}; she has to tilt your head just so.\n\n\"Tap twice if you want out,\" she says quietly. \"Any time. I mean it. I'll feel it.\"\n\nThen she kisses your forehead, and then, very gently, she swallows you.\n\nIt isn't like a fight. There's no panic, no rush, nothing grabbing or squeezing. It's slow. Careful. Like being lowered into warm water by someone who's afraid of dropping you. Then you're curled up in the dark, and the dark is soft and close and warm as fresh bread, and you can hear her heart, steady, and the jukebox, faint and far away, and her voice, humming along to the song.\n\nShe sits back down on her stool. You feel her settle, feel her hand come to rest on you, feel her thumb move in a slow, absent arc.\n\n\"Hi,\" she says. Her voice is everywhere, low and close. \"You okay in there?\"",
+      "options": [
+        {
+          "text": "Tap once, gently, to say yes",
+          "goto": "w2_juno_special2"
+        },
+        {
+          "text": "\"This is the best room in the house.\"",
+          "goto": "w2_juno_special2",
+          "effects": {
+            "relationship": {
+              "juno": 1
+            },
+            "set_flag": [
+              "juno_best_room"
+            ]
+          }
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "juno_special"
+        ]
+      }
+    },
+    "w2_juno_special2": {
+      "append": true,
+      "text": "She laughs, and the laugh rolls all the way through you. \"Good,\" she says. \"Good.\"",
+      "options": [
+        {
+          "text": "Stay a while",
+          "goto": "w2_juno_special3",
+          "effects": {
+            "time": 40
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "\"Best room in the house,\" she repeats, sounding pleased beyond reason. \"I'm putting that on a sign. No, I'm not. Yes, I am.\"",
+          "if": {
+            "flags": [
+              "juno_best_room"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_juno_special3": {
+      "append": true,
+      "text": "Then she talks to you. Not much, not loud. She tells you about her grandmother, who taught her to pour a drink and to throw a punch and to never let a customer see you cry. She tells you about the time a sauropod got stuck in the stairwell. She tells you that the bones on the walls are real, actually, and they belonged to a resident who asked to be put up there when she died, because she loved the bar so much, and Juno says good night to her every evening when she locks up.\n\nYou listen, curled up in the warm dark, while her voice hums through you like a cello. Somewhere along the way, she stops talking and just hums. Somewhere along the way after that, you start to drift.\n\nYou don't quite fall asleep. But you get close.\n\nWhen she finally lets you out, she does it the same way she took you in: slowly, carefully, like you're made of glass. You end up sitting on the stool next to her, warm and damp and rumpled and blinking, wrapped in a clean bar towel that she must have gotten out while you were inside.\n\n\"So,\" she says, not quite looking at you. Her frill is wide open. \"That's the house special.\"\n\n\"Five stars.\"\n\n\"Shut up.\" But she's grinning. \"Go home. It's nearly midnight. And come back Friday, if you want.\" A pause. \"When it's not crew night.\"",
+      "options": [
+        {
+          "text": "Run for the Lodge, glowing",
+          "goto": "w2_d8_night",
+          "effects": {
+            "time": 20,
+            "relationship": {
+              "juno": 2
+            },
+            "add_condition": [
+              "slimy",
+              "cozy"
+            ],
+            "set_flag": [
+              "juno_friday"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_d8_walk": {
+      "title": "The canal path – night",
+      "text": "The crew walks home in a loose, tipsy cluster, arms around shoulders, someone singing the lighthouse song off-key. The candles on the canal have burned down to embers. The glass roof is full of stars.\n\nVera falls into step beside you, hands in her pockets. Lia is ahead, hanging off Dot's arm, telling a story with enormous gestures. Ms. Rex brings up the rear like a sheepdog, counting heads under her breath.\n\nIt's a nice walk. It's the kind of walk you'll remember for a long time without knowing exactly why.",
+      "options": [
+        {
+          "text": "Head up to Room 3",
+          "goto": "w2_d8_night",
+          "effects": {
+            "time": 30
+          }
+        }
+      ],
+      "clock": "23:15",
+      "extra": [
+        {
+          "text": "Vera bumps your shoulder with hers. \"Good darts,\" she says, gruffly. \"Don't get used to it.\"",
+          "if": {
+            "visited": [
+              "w2_bar_darts_win"
+            ]
+          }
+        },
+        {
+          "text": "Vera bumps your shoulder with hers. \"You lasted pretty well in there,\" she says. \"For a rookie.\"",
+          "if": {
+            "any_visited": [
+              "w2_bar_darts_spat",
+              "w2_bar_darts_escape"
+            ]
+          }
+        },
+        {
+          "text": "You're a little unsteady on your feet. The stars swim pleasantly. Lia drops back to hook her arm through yours, \"for balance,\" she says, though she isn't any steadier than you.",
+          "if": {
+            "condition": [
+              "tipsy"
+            ]
+          }
+        },
+        {
+          "text": "You're still warm all the way through from Mara's booth. You keep catching yourself smiling at nothing.",
+          "if": {
+            "flags": [
+              "mara_kept_bar"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_d8_night": {
+      "title": "Room 3 – night",
+      "text": "Back in Room 3, you peel off your boots and fall into bed. The ceiling spins gently, or doesn't. Through the wall, you can hear Vera's radio playing something quiet. Lia is already asleep, or pretending to be, one wing hanging off the bed.\n\nTomorrow: game night. Lia's words come back to you. Anna will destroy you, and you'll thank her.",
+      "options": [
+        {
+          "text": "Sleep",
+          "goto": "w2_d9_wake",
+          "effects": {
+            "next_day": "07:00",
+            "stamina": 100,
+            "health": 30,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "cozy",
+              "tired",
+              "bruised"
+            ]
+          }
+        }
+      ],
+      "clock": "23:50",
+      "extra": [
+        {
+          "text": "You fall asleep with the taste of lime in your memory and the sound of a low voice humming a song in a language you don't know.",
+          "if": {
+            "flags": [
+              "juno_special"
+            ]
+          }
+        },
+        {
+          "text": "Your forehead is still tingling where Juno kissed it. You fall asleep thinking about Friday.",
+          "if": {
+            "flags": [
+              "juno_later"
+            ]
+          }
+        },
+        {
+          "text": "Lia's not asleep. \"Roomie,\" she whispers into the dark. \"Tonight was really fun.\" A pause. \"You're really fun.\" Then she actually is asleep, snoring, which she will deny in the morning.",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_d9_wake": {
+      "title": "Room 3 – morning",
+      "character": "lia",
+      "text": "Tuesday. Day nine. You wake up to the sound of Lia doing push-ups on the floor, badly, while reading a book about card games that's propped up against her pillow.\n\n\"Studying,\" she pants. \"For tonight. Anna has won game night eleven years in a row. Eleven! She's been here eleven years! She's never lost!\" She collapses onto the rug. \"This is my year. I can feel it.\"\n\nDown the hall, someone is screaming. It turns out to be one of the crew who didn't make it back before midnight, discovering what the aquarium filters look like up close.",
+      "options": [
+        {
+          "text": "Go see what Anna has for you today",
+          "goto": "w2_d9_desk",
+          "effects": {
+            "time": 30
+          }
+        }
+      ],
+      "clock": "07:00",
+      "extra": [
+        {
+          "text": "Lia stops mid-push-up and squints at you. \"You came home late. Like, late late. With a towel. A Tar Pit towel.\" Her eyes go wide. \"Did you get the house special?! Nobody gets the house special!\"",
+          "if": {
+            "flags": [
+              "juno_special"
+            ]
+          }
+        },
+        {
+          "text": "At breakfast, Vera sits down across from you and silently slides over a bowl of oatmeal. It's a peace offering, or a threat. With Vera it's often both.",
+          "if": {
+            "flags": [
+              "ate_vera"
+            ]
+          }
+        },
+        {
+          "text": "At breakfast, Vera has a bandage on her pride and nowhere else. She points her spoon at you. \"Rematch,\" is all she says.",
+          "if": {
+            "flags": [
+              "beat_vera_darts"
+            ],
+            "no_flags": [
+              "ate_vera"
+            ]
+          }
+        },
+        {
+          "text": "Tess waves at you from the dish room. She's humming.",
+          "if": {
+            "flags": [
+              "gulped_by_tess"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_d9_desk": {
+      "title": "The Lodge – reception",
+      "character": "anna",
+      "text": "Anna's cardigan today has little cartoon ammonites on it. She has her reading glasses pushed up into her silver hair, and a deck of cards on the desk in front of her, which she is shuffling one-handed without looking, the cards flowing between her fingers like water.\n\n\"Good morning,\" she says pleasantly. \"Light shift. Three choices again.\" Shuffle, shuffle. \"Dr. Ilsa needs help moving equipment. Lia needs help with the monorail lights. And Ms. Rex is doing a perimeter walk and has asked, specifically, for you.\"\n\nThe cards keep flowing. You can't stop watching them.\n\n\"Oh, this?\" Anna follows your gaze and smiles sweetly. \"Just warming up, dear. For tonight.\"",
+      "options": [
+        {
+          "text": "Help Dr. Ilsa",
+          "goto": "w2_d9_ilsa",
+          "effects": {
+            "time": 30
+          }
+        },
+        {
+          "text": "Fix the monorail lights with Lia",
+          "goto": "w2_d9_lia",
+          "effects": {
+            "time": 30
+          }
+        },
+        {
+          "text": "Walk the perimeter with Ms. Rex",
+          "goto": "w2_d9_rex",
+          "effects": {
+            "time": 30
+          }
+        }
+      ]
+    },
+    "w2_d9_ilsa": {
+      "title": "Research center – new wing",
+      "character": "ilsa",
+      "text": "Dr. Ilsa's lab is half packed into crates. She's {size:ilsa}, round glasses, a messy bun skewered with three pencils, and a lab coat with more pockets than seem possible. Feathery plumes sweep back from her temples like a pair of extravagant eyebrows that have gotten out of hand. They bob when she talks, which is constantly.\n\n\"Moving everything to the new wing,\" she says. \"Ms. Rex says I'm not allowed near the old wing anymore, which is fair, given the... well. Given everything.\" She hands you a crate labelled FRAGILE / MAYBE ALIVE. \"Gently. Gently! Thank you.\"\n\nYou spend the morning carrying crates. Gerald, the fern, rides on top of the last one like a king on a parade float.\n\n\"So,\" Ilsa says, as you set him down in the new lab. \"Game night.\" She pushes her glasses up. \"I want you to know that I've calculated the probability of every card in Snapjaw, every roll in Raptor Dice, and the precise structural failure point of a Bone Tower.\" She sighs. \"And Anna still beats me. Every year. It defies statistics. I've started to think she might be a witch.\"",
+      "options": [
+        {
+          "text": "\"Want to team up tonight?\"",
+          "goto": "w2_d9_evening",
+          "effects": {
+            "time": 180,
+            "relationship": {
+              "ilsa": 2
+            },
+            "set_flag": [
+              "ilsa_team"
+            ]
+          }
+        },
+        {
+          "text": "\"Maybe Anna's just good.\"",
+          "goto": "w2_d9_evening",
+          "effects": {
+            "time": 180,
+            "relationship": {
+              "ilsa": 1
+            }
+          }
+        }
+      ],
+      "effects": {
+        "relationship": {
+          "ilsa": 1
+        }
+      }
+    },
+    "w2_d9_lia": {
+      "title": "The monorail platform – high",
+      "character": "lia",
+      "text": "The monorail lights are strung along the track like pearls, high above the canopy, and about a third of them are out. Lia flies the replacement bulbs up one at a time while you work the ladder at the platforms.\n\nIt's slow, easy, sunny work. Lia talks the whole time, swooping past your ladder to tell you something, swooping off again before you can answer, then swooping back to hear what you were going to say.\n\nAround noon you sit together on the edge of the highest platform, legs dangling over a hundred feet of jungle, eating sandwiches. Below you, the whole city spreads out like a map: the lake glittering, the market roofs, the Lodge with its observatory dome, the Tar Pit's bakery chimney puffing.\n\n\"I come up here when I need to think,\" Lia says. \"Nobody else can get up here without the ladder. It's like having a secret room in the sky.\"\n\nShe's quiet for a moment, swinging her feet.\n\n\"You can come up here too,\" she says. \"If you want. It can be both of ours.\"",
+      "options": [
+        {
+          "text": "\"I'd love that.\"",
+          "goto": "w2_d9_evening",
+          "effects": {
+            "time": 180,
+            "relationship": {
+              "lia": 2
+            },
+            "set_flag": [
+              "lia_sky_room"
+            ]
+          }
+        },
+        {
+          "text": "\"Only if you promise to help me down. This is very high.\"",
+          "goto": "w2_d9_evening",
+          "effects": {
+            "time": 180,
+            "relationship": {
+              "lia": 1
+            },
+            "set_flag": [
+              "lia_sky_room"
+            ]
+          }
+        }
+      ],
+      "effects": {
+        "relationship": {
+          "lia": 1
+        }
+      }
+    },
+    "w2_d9_rex": {
+      "title": "The perimeter wall",
+      "character": "rex",
+      "text": "Ms. Rex walks the perimeter the same way she does everything: slowly, silently, and with an air of total authority, as if the glass walls of the city would crack if she didn't personally inspect them every Tuesday.\n\nYou walk beside her. She's {size:rex}, broad-shouldered, with close-cropped dark hair going gray at the temples and a long, heavy tail that sways in a slow, even rhythm as she walks. She's wearing a long coat and a wide-brimmed hat, which is new.\n\nFor the first hour, she doesn't say anything. You don't either. It turns out to be very peaceful.\n\nThen, at the far end of the east wall, she stops, takes off her hat, and holds it out to you. Curled up inside, asleep, is a very small orange cat.\n\n\"Admiral Pemberton,\" she says. \"Since you all know now.\"",
+      "options": [
+        {
+          "text": "Pet the Admiral, very gently",
+          "goto": "w2_d9_rex2",
+          "effects": {
+            "relationship": {
+              "rex": 2
+            }
+          }
+        },
+        {
+          "text": "Salute the Admiral",
+          "goto": "w2_d9_rex2",
+          "effects": {
+            "relationship": {
+              "rex": 3
+            },
+            "set_flag": [
+              "saluted_admiral"
+            ]
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "You heard about him at the Tar Pit. Apparently, so did Ms. Rex.",
+          "if": {
+            "flags": [
+              "knows_pemberton"
+            ]
+          }
+        },
+        {
+          "text": "You had no idea. Nobody did, probably, until last night at the Tar Pit, when someone let it slip. You didn't hear the whole story. You get the feeling you just got the real version.",
+          "if": {
+            "no_flags": [
+              "knows_pemberton"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_d9_rex2": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Head back to the Lodge",
+          "goto": "w2_d9_evening",
+          "effects": {
+            "time": 180
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "You salute. Very seriously. Admiral Pemberton opens one eye, considers you, and closes it again.\n\nMs. Rex makes a sound you've never heard before. It takes you a moment to realize she's laughing. It's quiet, and rusty, like a door that hasn't been opened in years.\n\n\"He accepts,\" she says, and puts her hat back on, and you're fairly sure you've just been promoted in some way that will never appear on paper.",
+          "if": {
+            "flags": [
+              "saluted_admiral"
+            ]
+          }
+        },
+        {
+          "text": "Admiral Pemberton purrs like a tiny engine. Ms. Rex watches you pet him with an expression you can't read.\n\n\"Most new hires are scared of me,\" she says. \"Good. They should be. It keeps them alive.\" She settles the hat, cat and all, back onto her head. \"You stopped being scared about day three. I noticed.\"",
+          "if": {
+            "no_flags": [
+              "saluted_admiral"
+            ]
+          }
+        },
+        {
+          "text": "On the walk back, she says: \"Tonight. Game night. Anna will try to make you bet things.\" A pause. \"Don't bet your stomach. She's very good at finding someone to fill it.\""
+        }
+      ]
+    },
+    "w2_d9_evening": {
+      "title": "The Lodge – game night",
+      "character": "anna",
+      "text": "By seven o'clock, the cafeteria has been transformed. The long tables have been pushed into islands. Every surface is covered in boxes, boards, dice, cards, and snacks. Someone has hung paper lanterns from the herb racks. The stegosaurus cook has made a mountain of popcorn in the stew pot, and is guarding it with a ladle.\n\nIn the place of honor, at the head of the room, is Anna.\n\nShe sits at a small round table with a green cloth, a deck of cards, and a cup of tea. She's {size:anna}, a tiny, silver-haired lady in a trilobite cardigan, with a short, armored tail that she taps on the floor when she's thinking, and a sweet, grandmotherly smile. Behind her, on the wall, hangs a framed list: GAME NIGHT CHAMPIONS. Every single line says ANNA.\n\n\"Welcome, dear,\" she says, as you come in. \"Please, play anything you like. Have fun.\" Her eyes glitter behind her glasses. \"And when you're ready to lose, you know where to find me.\"",
+      "options": [
+        {
+          "text": "Sit down at Anna's Snapjaw table",
+          "goto": "w2_gn_cards",
+          "if": {
+            "not_visited": [
+              "w2_gn_cards"
+            ]
+          },
+          "effects": {
+            "time": 30
+          }
+        },
+        {
+          "text": "Join the Bone Tower game",
+          "goto": "w2_gn_tower",
+          "if": {
+            "not_visited": [
+              "w2_gn_tower"
+            ]
+          },
+          "effects": {
+            "time": 25
+          }
+        },
+        {
+          "text": "Play charades with Dot and Vera",
+          "goto": "w2_gn_charades",
+          "if": {
+            "not_visited": [
+              "w2_gn_charades"
+            ]
+          },
+          "effects": {
+            "time": 25
+          }
+        },
+        {
+          "text": "Roll Raptor Dice with Dr. Ilsa",
+          "goto": "w2_gn_dice",
+          "if": {
+            "not_visited": [
+              "w2_gn_dice"
+            ]
+          },
+          "effects": {
+            "time": 20
+          }
+        },
+        {
+          "text": "It's getting late. Find out what's next.",
+          "goto": "w2_gn_late",
+          "if": {
+            "any_visited": [
+              "w2_gn_cards",
+              "w2_gn_tower",
+              "w2_gn_charades",
+              "w2_gn_dice"
+            ]
+          }
+        }
+      ],
+      "clock": "19:00",
+      "extra": [
+        {
+          "text": "Dr. Ilsa waves at you frantically from a corner table, where she's set up a whiteboard covered in equations. \"Partner! Over here! I've made a chart!\"",
+          "if": {
+            "flags": [
+              "ilsa_team"
+            ]
+          }
+        },
+        {
+          "text": "Lia is doing stretches in the corner, like she's about to run a race. \"This is my year,\" she mutters. \"My year.\""
+        }
+      ]
+    },
+    "w2_gn_hub": {
+      "title": "The Lodge – game night",
+      "character": "anna",
+      "text": "The cafeteria is loud with the clatter of dice, the slap of cards, and the occasional scream of someone losing. The popcorn mountain is noticeably smaller. Anna sips her tea at her green table, waiting.",
+      "options": [
+        {
+          "text": "Sit down at Anna's Snapjaw table",
+          "goto": "w2_gn_cards",
+          "if": {
+            "not_visited": [
+              "w2_gn_cards"
+            ]
+          },
+          "effects": {
+            "time": 30
+          }
+        },
+        {
+          "text": "Join the Bone Tower game",
+          "goto": "w2_gn_tower",
+          "if": {
+            "not_visited": [
+              "w2_gn_tower"
+            ]
+          },
+          "effects": {
+            "time": 25
+          }
+        },
+        {
+          "text": "Play charades with Dot and Vera",
+          "goto": "w2_gn_charades",
+          "if": {
+            "not_visited": [
+              "w2_gn_charades"
+            ]
+          },
+          "effects": {
+            "time": 25
+          }
+        },
+        {
+          "text": "Roll Raptor Dice with Dr. Ilsa",
+          "goto": "w2_gn_dice",
+          "if": {
+            "not_visited": [
+              "w2_gn_dice"
+            ]
+          },
+          "effects": {
+            "time": 20
+          }
+        },
+        {
+          "text": "It's getting late. Find out what's next.",
+          "goto": "w2_gn_late",
+          "if": {
+            "any_visited": [
+              "w2_gn_cards",
+              "w2_gn_tower",
+              "w2_gn_charades",
+              "w2_gn_dice"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_gn_cards": {
+      "title": "The Lodge – Anna's table",
+      "character": "anna",
+      "text": "You sit down across from Anna. She smiles, and deals.\n\nSnapjaw, she explains as she goes, is very simple. Every card is a creature: a fish, a frog, a fern, a raptor, a rex. Bigger creatures eat smaller ones. You play a card face down; she plays a card face down; you flip. Bigger card wins. You can bluff, and push your card forward and claim it's bigger than it is, and if she believes you, she folds.\n\n\"And at the end,\" Anna says, still smiling, \"the loser goes in the pot.\"\n\n\"The pot?\"\n\n\"Game night tradition. The loser of my table gets eaten.\" She sips her tea. \"Oh, not by me, dear. I'm much too small, and I've just had dinner. By whoever the winner chooses.\" She looks thoughtfully around the room. Her gaze settles on the corner, where Ms. Rex is sitting with a cup of coffee and Admiral Pemberton in her lap. \"I usually choose Ms. Rex.\"\n\nMs. Rex, without looking up, raises her coffee in acknowledgment.\n\nYou look at your cards. You have a frog, a fern, a raptor, and the rex.",
+      "options": [
+        {
+          "text": "Play it safe. Lead with the raptor.",
+          "goto": "w2_gn_cards2",
+          "effects": {
+            "set_flag": [
+              "cards_safe"
+            ]
+          }
+        },
+        {
+          "text": "Bluff. Push the fern forward like it's the rex.",
+          "goto": "w2_gn_cards2",
+          "effects": {
+            "set_flag": [
+              "cards_bluff"
+            ]
+          }
+        },
+        {
+          "text": "Watch her hands. Try to read her.",
+          "goto": "w2_gn_cards2",
+          "effects": {
+            "set_flag": [
+              "cards_read"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_gn_cards2": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Final hand",
+          "check": {
+            "stat": "agility",
+            "target": 8,
+            "pass": "w2_gn_cards_win",
+            "fail": "w2_gn_cards_lose"
+          }
+        },
+        {
+          "text": "Final hand, with Lia cheating for you behind Anna's back",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          },
+          "check": {
+            "stat": "agility",
+            "target": 5,
+            "pass": "w2_gn_cards_win",
+            "fail": "w2_gn_cards_lose"
+          },
+          "effects": {
+            "set_flag": [
+              "lia_cheated"
+            ]
+          }
+        },
+        {
+          "text": "Final hand, with Dr. Ilsa signaling the odds from across the room",
+          "if": {
+            "flags": [
+              "ilsa_team"
+            ]
+          },
+          "check": {
+            "stat": "agility",
+            "target": 6,
+            "pass": "w2_gn_cards_win",
+            "fail": "w2_gn_cards_lose"
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "You lead with the raptor. Anna flips a frog. You win the first hand. She smiles like you've just done something adorable. Then she wins the next four in a row, each time flipping exactly the card she needs, as if she's reading them through the backs.",
+          "if": {
+            "flags": [
+              "cards_safe"
+            ]
+          }
+        },
+        {
+          "text": "You push the fern forward with total confidence. \"Rex,\" you say. Anna looks at you over her glasses for a long, long time. Then she folds. You've won the hand with a fern. The table around you gasps. Anna smiles, very slightly, and something in her eyes goes sharp. \"Oh,\" she says. \"Oh, we're going to have fun.\"",
+          "if": {
+            "flags": [
+              "cards_bluff"
+            ]
+          }
+        },
+        {
+          "text": "You watch Anna's hands. They don't give anything away. Then you watch her tail. When she has something good, it taps the floor, very softly, twice. When she's bluffing, it doesn't move at all. She sees you looking. \"Clever girl,\" she murmurs, and the tail goes perfectly still for the rest of the game.",
+          "if": {
+            "flags": [
+              "cards_read"
+            ]
+          }
+        },
+        {
+          "text": "It comes down to one last hand. Everyone has drifted over to watch. You're holding the rex. You're almost sure Anna is holding the rex too."
+        }
+      ]
+    },
+    "w2_gn_cards_win": {
+      "append": true,
+      "text": "You flip the rex. Anna flips the raptor.\n\nThe whole cafeteria goes completely silent.\n\nAnna looks at the cards for a long moment. Then she sets down her teacup, very carefully, and starts to clap. Slowly. Then everyone else does, and it turns into a roar, and Lia is screaming and spinning in circles, and somebody actually picks you up and puts you on their shoulders.\n\n\"Eleven years,\" Anna says, when the noise dies down. Her voice is perfectly calm. \"Eleven years, dear.\" She takes off her glasses and polishes them. \"Well. Rules are rules.\" She looks up at you with her sweet, terrible smile. \"Who goes in the pot?\"",
+      "options": [
+        {
+          "text": "\"Anna goes in Ms. Rex.\"",
+          "goto": "w2_gn_anna_pot",
+          "effects": {
+            "relationship": {
+              "anna": 1,
+              "rex": 1
+            }
+          }
+        },
+        {
+          "text": "\"Nobody. Let's call it a truce.\"",
+          "goto": "w2_gn_cards_truce",
+          "effects": {
+            "relationship": {
+              "anna": 3
+            }
+          }
+        },
+        {
+          "text": "\"I'll do it myself.\"",
+          "goto": "w2_gn_anna_eat",
+          "if": {
+            "taller_than": [
+              "anna"
+            ]
+          }
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "beat_anna"
+        ]
+      },
+      "extra": [
+        {
+          "text": "Across the room, Lia is very carefully not looking at anyone, and whistling.",
+          "if": {
+            "flags": [
+              "lia_cheated"
+            ]
+          }
+        },
+        {
+          "text": "In the corner, Dr. Ilsa is standing on a chair, shaking her whiteboard over her head. \"STATISTICS!\" she screams. \"STATISTICS WINS!\"",
+          "if": {
+            "flags": [
+              "ilsa_team"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_gn_anna_pot": {
+      "character": "rex",
+      "append": true,
+      "text": "Anna stands, smooths her cardigan, and walks across the cafeteria to Ms. Rex's chair like a duchess going to her coronation.\n\n\"Hello, dear,\" she says.\n\n\"Anna,\" says Ms. Rex.\n\n\"Eleven years.\"\n\n\"I know.\"\n\nMs. Rex hands Admiral Pemberton to the nearest crew member, who holds him like a bomb. Then she leans down, and Anna, with enormous dignity, takes off her glasses, folds them, puts them in her cardigan pocket, and is gently, efficiently swallowed whole.\n\nMs. Rex sits back in her chair and resumes drinking her coffee. Her coat is buttoned slightly tighter. From somewhere inside it, a small, muffled, perfectly polite voice says, \"Lovely and warm, Rebecca, thank you.\"\n\nEveryone in the cafeteria turns to stare.\n\n\"Her name is Rebecca?\" Lia whispers.\n\nMs. Rex stares into her coffee. \"Nobody heard that,\" she says.",
+      "options": [
+        {
+          "text": "Back to the games",
+          "goto": "w2_gn_hub",
+          "effects": {
+            "time": 15,
+            "set_flag": [
+              "knows_rebecca"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_gn_cards_truce": {
+      "append": true,
+      "text": "Anna blinks. For a moment, she looks completely, genuinely surprised, which you suspect has not happened in a long time.\n\n\"A truce,\" she repeats.\n\n\"You've been champion for eleven years. I don't need to put you in a pot.\"\n\nAnna looks at you for a long moment. Then she reaches over and pats your hand, her eyes very bright behind her glasses.\n\n\"That's the nicest thing anyone's done at this table,\" she says. \"I'm going to remember it.\" She picks up the deck and starts shuffling. \"Of course, I'm also going to destroy you next year. But I'm going to remember it.\"\n\nLater that night, you notice a new line on the framed list behind her table, freshly added in small, neat handwriting: and {name}, once.",
+      "options": [
+        {
+          "text": "Back to the games",
+          "goto": "w2_gn_hub",
+          "effects": {
+            "time": 15
+          }
+        }
+      ]
+    },
+    "w2_gn_anna_eat": {
+      "append": true,
+      "text": "The cafeteria goes \"ooooooh.\"\n\nAnna raises an eyebrow. \"Well,\" she says. \"That's new.\" She stands, smooths her cardigan, and looks up at you; she's {size:anna}, and you've never been so aware of it. \"Be gentle with the cardigan. My niece knitted it.\"\n\nShe's small and neat and goes down easily, tucked up like a parcel, with a polite little \"oh!\" at the end. Then she settles inside you, warm and compact and astonishingly calm, and you sit down at the green table and pick up her teacup, because it seems like the thing to do.\n\n\"Comfortable?\" you ask.\n\n\"Perfectly, dear.\" Her voice is muffled and pleasant. \"You're a little more acidic than Rebecca. Must be the cafeteria coffee.\" A pause. \"Deal the cards, would you? I'll play from here.\"\n\nShe does. You hold the cards up so she can hear you read them out. She wins three hands in a row from inside your stomach.",
+      "options": [
+        {
+          "text": "Let her out and get back to the games",
+          "goto": "w2_gn_hub",
+          "effects": {
+            "time": 20,
+            "relationship": {
+              "anna": 2
+            },
+            "set_flag": [
+              "ate_anna",
+              "knows_rebecca"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_gn_cards_lose": {
+      "append": true,
+      "text": "You flip the rex. Anna flips the rex.\n\n\"A tie,\" she says. \"How exciting. In a tie, the smaller creature wins.\" She smiles. \"Because she's harder to catch.\"\n\n\"That's not a real rule.\"\n\n\"It's my table, dear.\" She turns in her chair. \"Rebecca?\"\n\nIn the corner, Ms. Rex sighs, hands Admiral Pemberton to the nearest crew member, and stands up.",
+      "options": [
+        {
+          "text": "Go to your fate",
+          "goto": "w2_gn_rex_pot"
+        }
+      ]
+    },
+    "w2_gn_rex_pot": {
+      "character": "rex",
+      "append": true,
+      "text": "The cafeteria parts in front of Ms. Rex like the sea. Lia gives you a sad little salute. Vera, from the charades table, mouths good luck.\n\nMs. Rex looks down at you. Up close, she's even bigger than you remember, broad and warm and smelling faintly of coffee and cat.\n\n\"Fifteen minutes,\" she says. \"House rules. Don't kick the ribs.\"\n\nThen she picks you up like a sack of flour, and the world goes dark and warm and very, very tight, and you hear her settle back into her chair, pick up her coffee, and say, \"Your deal, Anna.\"",
+      "struggle": {
+        "enemy": "rex_play",
+        "intent": "play",
+        "win": "w2_gn_rex_escape",
+        "lose": "w2_gn_rex_spat",
+        "restart": false
+      }
+    },
+    "w2_gn_rex_escape": {
+      "title": "The Lodge – game night",
+      "character": "rex",
+      "text": "You push and squirm and push, and finally, with a great heaving effort, Ms. Rex coughs once into her fist, delicately, and you spill out onto the cafeteria floor in a damp heap.\n\nThe room goes quiet.\n\n\"Six minutes,\" says Anna, looking at her watch. \"Out of fifteen.\"\n\nMs. Rex looks down at you. Then she reaches down and hauls you to your feet with one hand.\n\n\"Vera lasted the full fifteen,\" she says. \"She cried.\" A pause. \"You didn't.\" She sits back down. \"Go dry off, crew member.\"\n\nYou're fairly sure that, by Ms. Rex's standards, that was a parade.",
+      "options": [
+        {
+          "text": "Dry off and get back to the games",
+          "goto": "w2_gn_hub",
+          "effects": {
+            "time": 10,
+            "add_condition": [
+              "slimy"
+            ],
+            "relationship": {
+              "rex": 2
+            },
+            "set_flag": [
+              "escaped_rex"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_gn_rex_spat": {
+      "title": "The Lodge – game night",
+      "character": "rex",
+      "text": "Fifteen minutes is a long time inside Ms. Rex. You spend most of it lying very still in the dark, listening to her heartbeat, which is slow and deep and steady as a clock in a big old house, and to the sound of cards slapping onto the table above you.\n\nIt's strange: once you stop fighting, it's almost peaceful. Like being tucked in. Every so often, a big, heavy hand settles over you for a moment, and stays.\n\nWhen she finally lets you out, you're so relaxed you can barely stand. She catches you and props you up in a chair.\n\n\"Good,\" she says. \"You learned patience.\" She pushes a cup of cocoa across the table to you. \"Most people don't.\"",
+      "options": [
+        {
+          "text": "Drink the cocoa and get back to the games",
+          "goto": "w2_gn_hub",
+          "effects": {
+            "time": 10,
+            "add_condition": [
+              "slimy"
+            ],
+            "relationship": {
+              "rex": 1
+            }
+          }
+        }
+      ]
+    },
+    "w2_gn_tower": {
+      "title": "The Lodge – Bone Tower table",
+      "character": "lia",
+      "text": "The Bone Tower is exactly what it sounds like: a tower of little wooden bones, stacked crosswise, taller than it has any right to be. Lia, Tess, and one of the triceratops twins are crouched around it like surgeons around a patient.\n\n\"Rules,\" says Lia, without looking up. \"Take a bone, put it on top. Whoever knocks it over gets gulped by the person on their left.\"\n\nYou look to your left. It's Tess. Tess gives you a tiny, nervous wave.\n\nYou look to your right. It's Lia. Lia grins.\n\nThe tower sways. The twin pulls a bone. It holds. Tess pulls a bone, sweating. It holds. Lia pulls a bone, with a flourish, using only her wingtip. It holds.\n\nYour turn.",
+      "options": [
+        {
+          "text": "Pull a bone from the bottom, slowly",
+          "check": {
+            "stat": "agility",
+            "target": 6,
+            "pass": "w2_gn_tower_win",
+            "fail": "w2_gn_tower_lose"
+          }
+        },
+        {
+          "text": "Pull a bone from the middle and blow on the tower to make Lia flinch",
+          "check": {
+            "stat": "agility",
+            "target": 7,
+            "pass": "w2_gn_tower_lia",
+            "fail": "w2_gn_tower_lose"
+          }
+        }
+      ]
+    },
+    "w2_gn_tower_win": {
+      "append": true,
+      "text": "You slide the bone out, slow as a sunrise. The tower creaks. Sways. Holds.\n\nYou set it on top. The table breathes out.\n\nThree more rounds. The tower leans like a drunk. And then, on the twin's turn, it goes, all at once, with a sound like a xylophone falling down the stairs.\n\nThe twin looks to her left. It's Lia.\n\n\"Oh, yes,\" says Lia. \"Oh, I've been waiting for this.\"\n\nLia swallows the twin, who is about the same height as her and roughly twice as wide, in one long, determined, comically difficult gulp, wings flapping for balance the whole way, and then collapses backwards onto the floor, round and triumphant, both arms in the air.\n\n\"I DID IT,\" she announces to the ceiling.\n\n\"Get off my horns,\" says the twin, from inside.",
+      "options": [
+        {
+          "text": "Back to the games",
+          "goto": "w2_gn_hub",
+          "effects": {
+            "time": 10,
+            "relationship": {
+              "lia": 1,
+              "tess": 1
+            }
+          }
+        }
+      ]
+    },
+    "w2_gn_tower_lia": {
+      "character": "lia",
+      "append": true,
+      "text": "You pull the bone from the middle and, at the same time, blow a little puff of air at the top of the tower. It doesn't move. But Lia flinches like it did.\n\nOn her next turn, her wingtip is shaking. She pulls, and the tower groans, and leans, and goes down in a long, clattering cascade.\n\n\"NO,\" says Lia. \"No, no, that was sabotage, she BLEW on it—\"\n\n\"Didn't see anything,\" says Tess.\n\nLia looks to her left. It's you.\n\n\"...Oh,\" she says, and her face goes pink. \"Oh, okay. Okay. Um. Gulp me, then, I guess. Rules are rules.\"\n\nYou do. She's light and warm and squirmy and she giggles the whole way down, and once she's inside, she curls up with a long, happy sigh and starts narrating the rest of the game to you from your stomach, like a sports commentator.\n\n\"And Tess goes for the top bone, folks, a bold move, a bold move, oh, she's sweating, she's sweating—\"\n\n\"Lia, I can hear you.\"\n\n\"I'm not talking to you, Tess, I'm talking to my audience.\"",
+      "options": [
+        {
+          "text": "Let her out and get back to the games",
+          "goto": "w2_gn_hub",
+          "effects": {
+            "time": 15,
+            "relationship": {
+              "lia": 2
+            }
+          }
+        }
+      ]
+    },
+    "w2_gn_tower_lose": {
+      "append": true,
+      "text": "You pull the bone. The tower sways. Sways a little more. You hold your breath. It holds.\n\nThen you sneeze.\n\nThe tower comes down like a building being demolished, bones bouncing off the table, onto the floor, into the popcorn. The stegosaurus cook glares at you from across the room.\n\nYou look to your left. Tess is staring at you with wide, horrified eyes.\n\n\"Oh no,\" she says. \"Oh no, oh no. Again?\"",
+      "options": [
+        {
+          "text": "\"It's okay. Rules are rules.\"",
+          "goto": "w2_gn_tower_tess",
+          "effects": {
+            "relationship": {
+              "tess": 2
+            }
+          }
+        }
+      ]
+    },
+    "w2_gn_tower_tess": {
+      "character": "tess",
+      "append": true,
+      "text": "This time, Tess is less nervous. Not much less. But a bit.\n\n\"Okay,\" she says, mostly to herself. \"Okay. Like last time. Gentle.\" She takes your hand first, which is a nice touch. Then she's careful and slow and murmurs \"sorry\" only twice, which is a big improvement, and you slide down into the warm dark of her stomach, curled up, her heartbeat thumping against your ear.\n\nShe sits back on her heels. \"Hi,\" she whispers. \"You okay?\"\n\nYou poke her, gently, to say yes. She giggles. It sounds like the first time she's laughed in a while.",
+      "options": [
+        {
+          "text": "Stay a minute, then get back to the games",
+          "goto": "w2_gn_hub",
+          "effects": {
+            "time": 15,
+            "add_condition": [
+              "slimy"
+            ],
+            "relationship": {
+              "tess": 2
+            }
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "\"You're getting used to this,\" Tess says, pressing a palm over you. \"I'm getting used to it too.\" A pause. \"That's probably weird. Is it weird? Lia says it's not weird.\"",
+          "if": {
+            "flags": [
+              "gulped_by_tess"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_gn_charades": {
+      "title": "The Lodge – charades",
+      "character": "dot",
+      "text": "The charades table is chaos. Dot and Vera are on opposite teams, and Vera is taking it extremely seriously.\n\n\"Resident charades,\" Dot explains, beaming. \"You act out someone who lives in Terrarium, and your team guesses who. No talking. Crests are allowed.\"\n\n\"Crests are NOT allowed,\" says Vera.\n\nYou're on Dot's team. Your first card says: MARA.",
+      "options": [
+        {
+          "text": "Lie on the floor and pretend to sunbathe menacingly",
+          "goto": "w2_gn_charades2",
+          "effects": {
+            "set_flag": [
+              "charade_sunbathe"
+            ]
+          }
+        },
+        {
+          "text": "Chase Vera around the table",
+          "goto": "w2_gn_charades2",
+          "effects": {
+            "set_flag": [
+              "charade_chase"
+            ],
+            "relationship": {
+              "vera": 1
+            }
+          }
+        },
+        {
+          "text": "Pat your stomach smugly and wink",
+          "goto": "w2_gn_charades2",
+          "effects": {
+            "set_flag": [
+              "charade_smug"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_gn_charades2": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Back to the games",
+          "goto": "w2_gn_hub",
+          "effects": {
+            "time": 15,
+            "relationship": {
+              "dot": 1
+            }
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "You lie down on the floor in the middle of the cafeteria, stretch out like you're in a sunbeam, close your eyes, and smile a slow, terrible smile with one eye just barely open.\n\n\"MARA!\" Dot screams instantly, along with about nine people at other tables who aren't even playing.\n\nIt takes ten seconds. It's a record. Vera is furious.",
+          "if": {
+            "flags": [
+              "charade_sunbathe"
+            ]
+          }
+        },
+        {
+          "text": "You leap up and start chasing Vera around the table with your arms out and your mouth open. Vera, who is a trained professional, immediately runs. It's instinct. She can't help it.\n\n\"Rook!\" shouts Dot. \"No, Mara! No, Vera's mom!\"\n\n\"My mom isn't a RESIDENT,\" Vera yells, over her shoulder, still running.\n\nYou get her in the end. Dot guesses Mara. Vera, panting, admits it was a good performance, \"for someone with no cardio.\"",
+          "if": {
+            "flags": [
+              "charade_chase"
+            ]
+          }
+        },
+        {
+          "text": "You pat your stomach slowly, smugly, and wink at your team.\n\nDot thinks about it. \"Gwen,\" she says. Wrong. \"Juno?\" Wrong. \"Me?\" Wrong. \"Lia? Every single person in the city?\"\n\nTime runs out. Vera, from the other team, says \"Mara, obviously,\" with total contempt. \"That's Mara's face. That's exactly Mara's stupid smug face.\"",
+          "if": {
+            "flags": [
+              "charade_smug"
+            ]
+          }
+        },
+        {
+          "text": "Then it's Vera's turn. She draws a card, looks at it, goes red, and very stiffly starts acting out someone who is clearly yelling at a clipboard and then getting eaten. \"Ms. Quill!\" everyone shouts at once. Vera looks relieved. Then she looks at you. \"Too soon?\" she mutters."
+        }
+      ]
+    },
+    "w2_gn_dice": {
+      "title": "The Lodge – Raptor Dice",
+      "character": "ilsa",
+      "text": "Dr. Ilsa has an entire setup: a felt-lined tray, five bone-white dice, a notebook, and a calculator the size of a brick.\n\n\"Raptor Dice,\" she says. \"You roll five dice. Every raptor face is a point. Every rex face eats one of your points. You can keep rolling as long as you like, but if you roll three rexes in one turn, you lose everything.\" She pushes her glasses up. \"It's a game about greed. I've studied it for nine years. I have a ninety-four percent strategy.\" She sighs. \"Anna has a hundred percent strategy. She just doesn't tell anyone what it is.\"",
+      "options": [
+        {
+          "text": "Roll once and stop",
+          "goto": "w2_gn_dice2",
+          "effects": {
+            "set_flag": [
+              "dice_safe"
+            ]
+          }
+        },
+        {
+          "text": "Keep rolling. Push your luck.",
+          "random": [
+            {
+              "goto": "w2_gn_dice_big",
+              "weight": 1
+            },
+            {
+              "goto": "w2_gn_dice_bust",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "text": "Ask Ilsa to explain the ninety-four percent strategy",
+          "goto": "w2_gn_dice2",
+          "effects": {
+            "set_flag": [
+              "dice_lecture"
+            ],
+            "relationship": {
+              "ilsa": 2
+            }
+          }
+        }
+      ]
+    },
+    "w2_gn_dice2": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Back to the games",
+          "goto": "w2_gn_hub",
+          "effects": {
+            "time": 15
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "You roll once: two raptors, no rexes. You stop. Ilsa nods approvingly and writes it down. \"Conservative,\" she says. \"Low variance. Very sensible. Completely boring. I respect it.\"",
+          "if": {
+            "flags": [
+              "dice_safe"
+            ]
+          }
+        },
+        {
+          "text": "Ilsa's eyes light up like you've asked her to marry you. She spends twenty minutes on the whiteboard explaining expected values, conditional probability, and something she calls \"the rex gradient,\" with diagrams. Halfway through, Gerald the fern is brought out to illustrate a point.\n\nYou understand perhaps a third of it. But Ilsa is so happy, flapping her plumes and drawing arrows, that you don't mind at all.\n\n\"Nobody ever asks,\" she says at the end, a bit breathless. \"Thank you. Really.\"",
+          "if": {
+            "flags": [
+              "dice_lecture"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_gn_dice_big": {
+      "append": true,
+      "text": "You roll. Three raptors. You roll again. Two more. Again. A rex, but just one. Again. Again. The crowd is gathering. Ilsa has stopped writing and is just staring at the dice with her mouth open.\n\nYou stop at twenty-one points.\n\n\"That's...\" Ilsa punches numbers into her calculator. Punches them again. \"That's a point-three percent outcome. That's not possible. That's...\" She looks up at you, feathery plumes standing straight up. \"Can I take your blood pressure?\"",
+      "options": [
+        {
+          "text": "\"Sure, why not.\"",
+          "goto": "w2_gn_hub",
+          "effects": {
+            "time": 15,
+            "relationship": {
+              "ilsa": 2
+            },
+            "set_flag": [
+              "dice_legend"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_gn_dice_bust": {
+      "append": true,
+      "text": "You roll. Two raptors. Again. Two more. Again. Rex. Rex.\n\nThe table goes silent.\n\nYou roll again.\n\nRex.\n\nIlsa winces in sympathy. \"Three rexes. Everything's gone.\" She pats your shoulder. \"If it helps, that's exactly what the math predicted. You were never going to make it. Nobody does.\" She brightens. \"Want to see a chart about it?\"",
+      "options": [
+        {
+          "text": "\"...Yes, actually.\"",
+          "goto": "w2_gn_hub",
+          "effects": {
+            "time": 15,
+            "relationship": {
+              "ilsa": 1
+            }
+          }
+        }
+      ]
+    },
+    "w2_gn_late": {
+      "title": "The Lodge – lights out",
+      "text": "Around ten, the energy in the room changes. The popcorn is gone. The board games are being packed away. Someone has turned off half the lanterns.\n\nLia climbs onto a table and claps her hands. \"Okay! Okay! Last game of the night! Lodge tradition!\" She spreads her wings dramatically. \"SARDINES.\"\n\nA cheer goes up. You look around blankly.\n\n\"Hide and seek, but backwards,\" Vera explains, leaning against the wall. \"One person hides. Everyone else looks. When you find her, you don't shout. You squeeze into the hiding spot with her. Last one to find the group loses.\" She shrugs. \"Except in Terrarium, 'squeezing in' sometimes means something else. If the hiding spot's too small.\"\n\n\"It's always too small,\" says Lia happily.\n\nThe lights go out. Somebody counts to a hundred.\n\n\"{name} hides first!\" Lia yells, and you realize you're already running.",
+      "options": [
+        {
+          "text": "Hide in the observatory",
+          "goto": "w2_sardines_obs"
+        },
+        {
+          "text": "Hide in the laundry room",
+          "goto": "w2_sardines_laundry"
+        },
+        {
+          "text": "Hide in the pantry",
+          "goto": "w2_sardines_pantry"
+        }
+      ],
+      "clock": "22:00"
+    },
+    "w2_sardines_obs": {
+      "title": "The observatory – dark",
+      "text": "You climb the spiral stairs to the observatory in the dark and fold yourself into the gap between the big brass telescope and the wall. The dome is open. Above you, through the glass roof of the city, the stars are out, and the telescope's shadow lies across you like a blanket.\n\nIt's a good spot. Quiet. You can hear, far below, the crew shrieking and laughing as they search the Lodge.\n\nYou wait.",
+      "options": [
+        {
+          "text": "Let Lia swallow you",
+          "goto": "w2_sardines_lia",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "Swallow Lia instead",
+          "goto": "w2_sardines_lia_eat",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "Let Vera keep you",
+          "goto": "w2_sardines_vera",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ],
+            "no_flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "Ask Mara to keep you",
+          "goto": "w2_sardines_mara",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ],
+            "no_flags": [
+              "dating_lia",
+              "dating_vera"
+            ]
+          }
+        },
+        {
+          "text": "Say yes to Tess",
+          "goto": "w2_sardines_tess",
+          "if": {
+            "no_flags": [
+              "dating_lia",
+              "dating_vera",
+              "dating_mara"
+            ]
+          }
+        },
+        {
+          "text": "Squeeze over and share the space instead",
+          "goto": "w2_sardines_share"
+        }
+      ],
+      "extra": [
+        {
+          "text": "Footsteps. Soft ones. A light thump of someone landing. Then a pair of wings rustles in the dark, and a voice whispers, \"Found you.\"\n\nIt's Lia. Of course it's Lia. She squeezes in next to you, warm and shivering with suppressed giggles, and there's not quite room for two.\n\n\"It's too small,\" she whispers. \"Rules are rules.\" And then, softer, almost shy: \"Can I... keep you? Just till they find us?\"",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "Footsteps, quick and silent. Then a hand closes over your mouth in the dark. \"Shh,\" says Vera's voice, right by your ear. \"Found you first. Obviously.\"\n\nShe squeezes in. There's no room. Her knee is in your back and her tail is in your face. She's very warm.\n\n\"This is stupid,\" she whispers. \"There's no room. One of us has to...\" A pause. You can hear her swallow, nervously. \"...I could keep you. If you want. Just till they find us. It's not weird. It's tactical.\"",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ],
+            "no_flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "For a long time, nothing. Then, from the window, a soft scrape, and a big shape blots out the stars, and a low, amused voice says: \"Juno told me it was game night.\"\n\nMara climbs in through the window. She is absolutely not crew and absolutely not invited, and she does not care.\n\n\"Found you,\" she rumbles. \"Now. There's no room in here for both of us. So.\" Her grin glints in the dark. \"Unless you'd rather I go?\"",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ],
+            "no_flags": [
+              "dating_lia",
+              "dating_vera"
+            ]
+          }
+        },
+        {
+          "text": "Footsteps. A quiet \"eep\" as somebody bumps into something. Then a choppy dark bob pokes into your hiding place.\n\n\"Found you,\" whispers Tess, surprised at herself. \"I actually found you. I never find anybody.\"\n\nShe squeezes in. There isn't room. She looks at you, and then at the door, and then back at you, nervously.\n\n\"Um. The rule. The too-small rule.\" She swallows. \"You can say no.\"",
+          "if": {
+            "no_flags": [
+              "dating_lia",
+              "dating_vera",
+              "dating_mara"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_sardines_laundry": {
+      "title": "The laundry room – dark",
+      "text": "You slip into the laundry room and climb inside the big folding cabinet, between stacks of warm towels still smelling of soap from the dryer. You pull the door almost shut behind you. It's dark and soft and absurdly cozy, and you have to fight the urge to fall asleep right there.\n\nOutside, in the hall, you hear someone run past, laughing.\n\nYou wait.",
+      "options": [
+        {
+          "text": "Let Lia swallow you",
+          "goto": "w2_sardines_lia",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "Swallow Lia instead",
+          "goto": "w2_sardines_lia_eat",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "Let Vera keep you",
+          "goto": "w2_sardines_vera",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ],
+            "no_flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "Ask Mara to keep you",
+          "goto": "w2_sardines_mara",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ],
+            "no_flags": [
+              "dating_lia",
+              "dating_vera"
+            ]
+          }
+        },
+        {
+          "text": "Say yes to Tess",
+          "goto": "w2_sardines_tess",
+          "if": {
+            "no_flags": [
+              "dating_lia",
+              "dating_vera",
+              "dating_mara"
+            ]
+          }
+        },
+        {
+          "text": "Squeeze over and share the space instead",
+          "goto": "w2_sardines_share"
+        }
+      ],
+      "extra": [
+        {
+          "text": "Footsteps. Soft ones. A light thump of someone landing. Then a pair of wings rustles in the dark, and a voice whispers, \"Found you.\"\n\nIt's Lia. Of course it's Lia. She squeezes in next to you, warm and shivering with suppressed giggles, and there's not quite room for two.\n\n\"It's too small,\" she whispers. \"Rules are rules.\" And then, softer, almost shy: \"Can I... keep you? Just till they find us?\"",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "Footsteps, quick and silent. Then a hand closes over your mouth in the dark. \"Shh,\" says Vera's voice, right by your ear. \"Found you first. Obviously.\"\n\nShe squeezes in. There's no room. Her knee is in your back and her tail is in your face. She's very warm.\n\n\"This is stupid,\" she whispers. \"There's no room. One of us has to...\" A pause. You can hear her swallow, nervously. \"...I could keep you. If you want. Just till they find us. It's not weird. It's tactical.\"",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ],
+            "no_flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "For a long time, nothing. Then, from the window, a soft scrape, and a big shape blots out the stars, and a low, amused voice says: \"Juno told me it was game night.\"\n\nMara climbs in through the window. She is absolutely not crew and absolutely not invited, and she does not care.\n\n\"Found you,\" she rumbles. \"Now. There's no room in here for both of us. So.\" Her grin glints in the dark. \"Unless you'd rather I go?\"",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ],
+            "no_flags": [
+              "dating_lia",
+              "dating_vera"
+            ]
+          }
+        },
+        {
+          "text": "Footsteps. A quiet \"eep\" as somebody bumps into something. Then a choppy dark bob pokes into your hiding place.\n\n\"Found you,\" whispers Tess, surprised at herself. \"I actually found you. I never find anybody.\"\n\nShe squeezes in. There isn't room. She looks at you, and then at the door, and then back at you, nervously.\n\n\"Um. The rule. The too-small rule.\" She swallows. \"You can say no.\"",
+          "if": {
+            "no_flags": [
+              "dating_lia",
+              "dating_vera",
+              "dating_mara"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_sardines_pantry": {
+      "title": "The pantry – dark",
+      "text": "You duck into the cafeteria pantry and squeeze behind the sacks of flour on the bottom shelf. It smells like bread and cinnamon and dust. Somewhere above you, a jar of pickles is watching.\n\nIn the dark beyond the door, you can hear the stegosaurus cook muttering about people touching her flour.\n\nYou wait.",
+      "options": [
+        {
+          "text": "Let Lia swallow you",
+          "goto": "w2_sardines_lia",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "Swallow Lia instead",
+          "goto": "w2_sardines_lia_eat",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "Let Vera keep you",
+          "goto": "w2_sardines_vera",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ],
+            "no_flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "Ask Mara to keep you",
+          "goto": "w2_sardines_mara",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ],
+            "no_flags": [
+              "dating_lia",
+              "dating_vera"
+            ]
+          }
+        },
+        {
+          "text": "Say yes to Tess",
+          "goto": "w2_sardines_tess",
+          "if": {
+            "no_flags": [
+              "dating_lia",
+              "dating_vera",
+              "dating_mara"
+            ]
+          }
+        },
+        {
+          "text": "Squeeze over and share the space instead",
+          "goto": "w2_sardines_share"
+        }
+      ],
+      "extra": [
+        {
+          "text": "Footsteps. Soft ones. A light thump of someone landing. Then a pair of wings rustles in the dark, and a voice whispers, \"Found you.\"\n\nIt's Lia. Of course it's Lia. She squeezes in next to you, warm and shivering with suppressed giggles, and there's not quite room for two.\n\n\"It's too small,\" she whispers. \"Rules are rules.\" And then, softer, almost shy: \"Can I... keep you? Just till they find us?\"",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "Footsteps, quick and silent. Then a hand closes over your mouth in the dark. \"Shh,\" says Vera's voice, right by your ear. \"Found you first. Obviously.\"\n\nShe squeezes in. There's no room. Her knee is in your back and her tail is in your face. She's very warm.\n\n\"This is stupid,\" she whispers. \"There's no room. One of us has to...\" A pause. You can hear her swallow, nervously. \"...I could keep you. If you want. Just till they find us. It's not weird. It's tactical.\"",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ],
+            "no_flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "For a long time, nothing. Then, from the window, a soft scrape, and a big shape blots out the stars, and a low, amused voice says: \"Juno told me it was game night.\"\n\nMara climbs in through the window. She is absolutely not crew and absolutely not invited, and she does not care.\n\n\"Found you,\" she rumbles. \"Now. There's no room in here for both of us. So.\" Her grin glints in the dark. \"Unless you'd rather I go?\"",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ],
+            "no_flags": [
+              "dating_lia",
+              "dating_vera"
+            ]
+          }
+        },
+        {
+          "text": "Footsteps. A quiet \"eep\" as somebody bumps into something. Then a choppy dark bob pokes into your hiding place.\n\n\"Found you,\" whispers Tess, surprised at herself. \"I actually found you. I never find anybody.\"\n\nShe squeezes in. There isn't room. She looks at you, and then at the door, and then back at you, nervously.\n\n\"Um. The rule. The too-small rule.\" She swallows. \"You can say no.\"",
+          "if": {
+            "no_flags": [
+              "dating_lia",
+              "dating_vera",
+              "dating_mara"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_sardines_lia": {
+      "character": "lia",
+      "append": true,
+      "text": "\"Yes,\" you whisper.\n\nLia lets out a breath like she's been holding it all night. Then her wings fold around you in the dark, and her arms, and she pulls you close, and she swallows you slowly, carefully, so carefully, like you're the most fragile thing she's ever held.\n\nAnd then you're curled up inside her, in the warm dark, wrapped in the soft drum of her heartbeat. It's going fast. Then, gradually, it slows.\n\n\"Hi,\" she whispers. Her voice is everywhere, small and close. \"Is this okay? You can kick if it's not okay.\"\n\nYou put your palm flat against the wall of her stomach, where her hand is resting on the other side. She presses back.\n\n\"Okay,\" she breathes. \"Okay. Good.\" A shaky little laugh. \"I've wanted to do this since, like, day two. Is that weird? Don't answer that.\"\n\nThe two of you stay like that for a long time, hidden in the dark, while the crew goes room by room hunting for you. Lia hums under her breath. Every few minutes she whispers something to you: a joke, a thought, \"you're so warm,\" \"I really like you,\" \"they're never going to find us, we're too good at this.\" Once, very quietly, she just says your name.\n\nWhen Dot finally finds you, about forty minutes later, she opens the door, sees Lia sitting there alone with her arms wrapped around her rounded middle and a dreamy smile on her face, and says, \"Oh,\" and quietly closes the door again.",
+      "options": [
+        {
+          "text": "Stay a while longer",
+          "goto": "w2_sardines_end",
+          "effects": {
+            "time": 40,
+            "relationship": {
+              "lia": 3
+            },
+            "add_condition": [
+              "slimy",
+              "cozy"
+            ],
+            "set_flag": [
+              "kept_by_lia"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_sardines_lia_eat": {
+      "character": "lia",
+      "append": true,
+      "text": "\"Come here,\" you whisper, and Lia squeaks, and then laughs, and wriggles into your arms.\n\nShe goes down easy, light and warm and smelling like the wind, wings folded tight, giggling right up until the end. Then she's curled inside you, and the giggling turns into a long, deep, contented sigh that you feel all the way down to your toes.\n\n\"Oh,\" she says. Muffled. Dreamy. \"Oh, this is the best hiding spot.\"\n\nYou lean back against the wall, one hand resting over her. She's so warm. You can feel her shift around until she's comfortable, like a cat turning circles on a blanket, and then settle.\n\n\"Hey,\" she whispers. \"Can you feel that?\"\n\n\"Feel what?\"\n\n\"My heart. It's going super fast.\" A pause. \"That's because of you, by the way. In case you were wondering.\"\n\nYou stay hidden for a long time. Lia talks to you the whole time, softly: about the sky room, about the stars, about how she was scared you'd quit the first day like all the others, about how glad she is that you didn't. Eventually her voice goes slower, and sleepier, and then she's asleep, curled up in the warm dark, breathing slow.\n\nYou stay very, very still so you won't wake her.",
+      "options": [
+        {
+          "text": "Stay until they find you",
+          "goto": "w2_sardines_end",
+          "effects": {
+            "time": 40,
+            "relationship": {
+              "lia": 3
+            },
+            "add_condition": [
+              "cozy"
+            ],
+            "set_flag": [
+              "kept_lia"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_sardines_vera": {
+      "character": "vera",
+      "append": true,
+      "text": "\"Okay,\" you whisper. \"Tactically.\"\n\nVera exhales through her nose, which is the closest she gets to laughing when she's nervous. \"Tactically,\" she agrees.\n\nShe's careful. You'd never have guessed Vera could be careful like this: no rush, no grip, no smugness. Just her hands steady on your shoulders, and a long, slow swallow, and then darkness and heat and the strong, quick drum of her heart.\n\nShe sits very still for a long moment.\n\n\"...You okay?\"\n\nYou poke her gently. She huffs. Then, very slowly, as if she isn't sure she's allowed, she puts her hand over you and leaves it there.\n\n\"I've never done this,\" she says quietly. \"Not like this. It's always a fight, or a dare, or a bet. I don't...\" She stops. Starts again. \"I don't usually let people this close. In any direction.\"\n\nYou don't say anything. You just curl up against the warm wall, close to where her hand is, and listen to her heartbeat slowly come down from a sprint to a walk.\n\n\"This is nice,\" Vera admits, after a long time, so quietly you almost miss it. \"Don't tell anyone I said that. I'll deny it. I'll deny it in court.\"",
+      "options": [
+        {
+          "text": "Stay until they find you",
+          "goto": "w2_sardines_end",
+          "effects": {
+            "time": 40,
+            "relationship": {
+              "vera": 3
+            },
+            "add_condition": [
+              "slimy",
+              "cozy"
+            ],
+            "set_flag": [
+              "kept_by_vera"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_sardines_mara": {
+      "character": "mara",
+      "append": true,
+      "text": "\"Stay,\" you whisper. \"Keep me.\"\n\nMara makes a low, pleased sound in her chest, like a big cat purring. \"Wasn't going to leave,\" she says. Then she gathers you up into her lap, and you go down easy and warm and slow, into the dark, into the steady, thunderous rhythm of her heart.\n\nIt's so warm inside Mara. Warmer than anywhere. She leans back against the wall with a deep, satisfied sigh, and the whole world around you shifts and settles, and then she starts to rumble, a low, contented, continuous sound that fills the entire dark and goes right through your bones.\n\n\"Little crew star,\" she murmurs. \"Hiding from your friends inside the scariest girl in the city.\" She pats you. \"Smart.\"\n\nOutside, distantly, you hear the crew searching. Someone opens the door, sees Mara sitting there in the dark, rounded and grinning, and closes it again very fast.\n\n\"Nobody's going to find you,\" Mara says, sounding very smug about it. \"Nobody's going to look.\"",
+      "options": [
+        {
+          "text": "Stay until the game is long over",
+          "goto": "w2_sardines_end",
+          "effects": {
+            "time": 50,
+            "relationship": {
+              "mara": 3
+            },
+            "add_condition": [
+              "slimy",
+              "cozy"
+            ],
+            "set_flag": [
+              "kept_by_mara"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_sardines_tess": {
+      "character": "tess",
+      "append": true,
+      "text": "\"Yes,\" you whisper. \"It's okay.\"\n\nTess lets out a breath. Then she's careful, more careful than ever, and you slide down into the warm dark, curled up, listening to her heart race.\n\nIt slows down faster this time.\n\n\"Thank you,\" she whispers, after a while. \"I know it's just a game. But the last few months, everyone looked at me like I was poison. And you just... let me.\" She pats you. \"Let me hide you. Like you trust me.\"\n\nYou do, you realize. You do trust her. You poke her once, to tell her so.\n\nShe laughs, very quietly, and stays very still so the others won't find you, and for the rest of the game, the two of you are the best hiding spot in the Lodge.",
+      "options": [
+        {
+          "text": "Stay until they find you",
+          "goto": "w2_sardines_end",
+          "effects": {
+            "time": 40,
+            "relationship": {
+              "tess": 3
+            },
+            "add_condition": [
+              "slimy"
+            ],
+            "set_flag": [
+              "kept_by_tess"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_sardines_share": {
+      "append": true,
+      "text": "You shuffle over. Somehow, with a lot of elbows and knees and stifled laughter, you both fit, squashed together in the dark like two sardines in an actual tin.\n\nThen the door creaks, and someone else squeezes in. And then another. Dot gets stuck halfway, crest wedged against the doorframe, and starts honking with laughter, which gives the whole thing away. By the end there are seven crew members crammed into the hiding spot in a giggling, groaning pile, and one of the twins is very definitely sitting on your foot.\n\nThe last person to find you is Ms. Rex, who opens the door, looks at the pile of her entire crew in the dark, and closes it again without a word.\n\n\"She loses,\" Lia whispers. \"She always loses on purpose.\" A pause. \"I think it's her favorite game.\"",
+      "options": [
+        {
+          "text": "Untangle yourself eventually",
+          "goto": "w2_sardines_end",
+          "effects": {
+            "time": 40,
+            "relationship": {
+              "lia": 1,
+              "dot": 1,
+              "tess": 1
+            }
+          }
+        }
+      ]
+    },
+    "w2_sardines_end": {
+      "title": "The Lodge – cafeteria, late",
+      "text": "By midnight, the game has fallen apart into a cluster of people sprawled on the cafeteria floor, sharing the last of the cocoa, too tired to get up.\n\nAnna is asleep in her chair, cardigan buttoned to the chin. Ms. Rex is carrying Admiral Pemberton around in her hat. Somebody has started a pile of blankets in the corner, and it's slowly turning into a fort.\n\n\"Tomorrow,\" Lia says, yawning, \"is Wednesday.\"\n\nAcross the room, Vera goes very still.\n\n\"Vera's thing,\" Lia whispers, and wiggles her eyebrows.\n\n\"We don't talk about it,\" says Vera, loudly, to nobody, \"before Wednesday.\"\n\n\"It's Wednesday in seven minutes.\"\n\nVera stands up, picks up her blanket, and leaves the room with as much dignity as possible.",
+      "options": [
+        {
+          "text": "Go to bed",
+          "goto": "w2_d9_night"
+        }
+      ],
+      "clock": "23:50",
+      "extra": [
+        {
+          "text": "You're still warm all the way through. Every so often, you catch someone looking at you from across the room, and looking away, smiling.",
+          "if": {
+            "condition": [
+              "cozy"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_d9_night": {
+      "title": "Room 3 – night",
+      "text": "You fall into bed with your head full of dice and cards and the soft dark of the hiding spot.",
+      "options": [
+        {
+          "text": "Sleep",
+          "goto": "w2_d10_wake",
+          "effects": {
+            "next_day": "07:00",
+            "stamina": 100,
+            "health": 30,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "cozy",
+              "tired",
+              "bruised"
+            ]
+          }
+        }
+      ],
+      "clock": "23:59",
+      "extra": [
+        {
+          "text": "Lia falls asleep in her own bed, but her wing reaches across the gap between the beds and rests on your arm.",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "Through the wall, faintly, you hear Vera muttering to herself, the rustle of paper, and the clatter of what sounds like a great many dice."
+        }
+      ]
     }
   },
   "prey": {
