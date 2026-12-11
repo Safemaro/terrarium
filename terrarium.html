@@ -22340,7 +22340,7 @@
       "options": [
         {
           "text": "Climb the dark stairs to the map room",
-          "goto": "w4_horror"
+          "goto": "w4_dark_stairs"
         }
       ],
       "clock": "16:00"
@@ -23437,6 +23437,14 @@
       "clock": "19:00",
       "extra": [
         {
+          "text": "You're still shaking from the stairs. Your sleeves smell of lake water. Every time thunder rolls, you look at the door.",
+          "if": {
+            "flags": [
+              "rook_blackout"
+            ]
+          }
+        },
+        {
           "text": "Juno is here too, in a borrowed blanket, looking deeply skeptical. \"I'm not scared of a game,\" she says. Lightning flashes. She is, very briefly, scared of a game.",
           "if": {
             "flags": [
@@ -23502,9 +23510,25 @@
           "text": "Ask Mara to hide you",
           "goto": "w4_horror_mara",
           "if": {
-            "flags": [
-              "dating_mara"
+            "any_flags": [
+              "dating_mara",
+              "mara_game2"
             ]
+          }
+        },
+        {
+          "text": "Hide inside Mara, whether she likes it or not",
+          "if": {
+            "any_flags": [
+              "dating_mara",
+              "mara_game2"
+            ]
+          },
+          "check": {
+            "stat": "strength",
+            "target": 7,
+            "pass": "w4_horror_mara_ate",
+            "fail": "w4_horror_mara"
           }
         },
         {
@@ -23802,67 +23826,8 @@
       "text": "The party sprawls across the nest. Somebody's eating popcorn. Somebody's braiding somebody else's hair. The fairy lights twinkle overhead.",
       "options": [
         {
-          "text": "Pillow fight",
-          "goto": "w4_sl_pillow",
-          "if": {
-            "not_visited": [
-              "w4_sl_pillow"
-            ]
-          },
-          "effects": {
-            "time": 20
-          }
-        },
-        {
-          "text": "Face masks and gossip",
-          "goto": "w4_sl_masks",
-          "if": {
-            "not_visited": [
-              "w4_sl_masks"
-            ]
-          },
-          "effects": {
-            "time": 30
-          }
-        },
-        {
-          "text": "Ghost stories with the lights off",
-          "goto": "w4_sl_ghost",
-          "if": {
-            "not_visited": [
-              "w4_sl_ghost"
-            ]
-          },
-          "effects": {
-            "time": 30
-          }
-        },
-        {
-          "text": "Truth or Dare",
-          "goto": "w4_sl_dare",
-          "if": {
-            "not_visited": [
-              "w4_sl_dare"
-            ],
-            "no_flags": [
-              "gone_kiki"
-            ]
-          },
-          "effects": {
-            "time": 30
-          }
-        },
-        {
           "text": "Time to sleep",
-          "goto": "w4_sl_sleep",
-          "if": {
-            "any_visited": [
-              "w4_sl_pillow",
-              "w4_sl_masks",
-              "w4_sl_ghost",
-              "w4_sl_dare"
-            ]
-          }
+          "goto": "w4_sl_sleep"
         }
       ]
     },
@@ -24176,11 +24141,12 @@
           }
         },
         {
-          "text": "Crawl under Mara's blanket",
+          "text": "Crawl under Mara's blanket in the corner",
           "goto": "w4_sl_end_mara",
           "if": {
-            "flags": [
-              "dating_mara"
+            "any_flags": [
+              "dating_mara",
+              "mara_game2"
             ]
           }
         },
@@ -24257,28 +24223,37 @@
       ]
     },
     "w4_sl_end_mara": {
+      "title": "Room 3 – the nest",
       "character": "mara",
-      "append": true,
-      "text": "Mara's enormous blanket lifts in the corner as you crawl toward it. She's lying underneath, awake, yellow eyes glinting.\n\n\"So this is a slumber party,\" she says. \"Everyone gets loud, then everyone falls over.\" She sounds approving. \"Come here, crew star. Last one standing gets the best bed.\"\n\nThe best bed, it turns out, is Mara. You fall asleep inside her, curled up in the warmest dark in the city, while she purrs, a low rumble that keeps half the slumber party asleep with its sheer soothing volume.",
+      "text": "Mara's enormous blanket lifts in the corner as you crawl toward it. She's lying underneath, awake, gold eyes glinting in the fairy lights.\n\n\"Shh,\" she breathes. \"Everyone's asleep.\" She lifts the blanket higher. \"Open season. But if anyone wakes up, we both lose.\"\n\nYou crawl under. It's warm and dark and smells of figs. She rolls onto her side to face you, close, so close your noses touch, and doesn't move. Neither do you. Somewhere in the pile, Dot snores.\n\n\"Your heart's going really fast,\" Mara whispers.\n\n\"So's yours.\"\n\nHer hand finds your waist under the blanket. Her thumb moves, slowly. Neither of you is breathing properly.",
       "options": [
         {
-          "text": "Sleep",
-          "goto": "w4_d5_wake",
+          "text": "Go for her, silently",
+          "check": {
+            "stat": "strength",
+            "target": 7,
+            "pass": "w4_sl_mara_ate",
+            "fail": "w4_sl_mara_kept"
+          }
+        },
+        {
+          "text": "Kiss her, very quietly",
+          "goto": "w4_sl_mara_kiss",
           "effects": {
-            "next_day": "09:00",
-            "stamina": 100,
-            "health": 40,
-            "remove_condition": [
-              "tipsy",
-              "slimy",
-              "tired",
-              "bruised"
-            ],
-            "add_condition": [
-              "cozy"
-            ],
             "relationship": {
               "mara": 3
+            },
+            "set_flag": [
+              "mara_kissed"
+            ]
+          }
+        },
+        {
+          "text": "Let her",
+          "goto": "w4_sl_mara_kept",
+          "effects": {
+            "relationship": {
+              "mara": 2
             }
           }
         }
@@ -24460,64 +24435,8 @@
       "text": "Music drifts across the square. The Big Wheel creaks overhead. Lanterns glow in every hand.",
       "options": [
         {
-          "text": "Try the game stalls",
-          "goto": "w4_fest_games",
-          "if": {
-            "not_visited": [
-              "w4_fest_games"
-            ],
-            "no_flags": [
-              "gone_kiki"
-            ]
-          },
-          "effects": {
-            "time": 30
-          }
-        },
-        {
-          "text": "Eat your way down the food stalls",
-          "goto": "w4_fest_food",
-          "if": {
-            "not_visited": [
-              "w4_fest_food"
-            ]
-          },
-          "effects": {
-            "time": 30
-          }
-        },
-        {
-          "text": "Visit Juno's lantern bar on the bridge",
-          "goto": "w4_fest_juno",
-          "if": {
-            "not_visited": [
-              "w4_fest_juno"
-            ]
-          },
-          "effects": {
-            "time": 20
-          }
-        },
-        {
-          "text": "Ride the Big Wheel",
-          "goto": "w4_fest_wheel",
-          "if": {
-            "not_visited": [
-              "w4_fest_wheel"
-            ]
-          }
-        },
-        {
           "text": "It's time to float the lanterns",
-          "goto": "w4_fest_float",
-          "if": {
-            "any_visited": [
-              "w4_fest_games",
-              "w4_fest_food",
-              "w4_fest_juno",
-              "w4_fest_wheel"
-            ]
-          }
+          "goto": "w4_fest_float"
         }
       ]
     },
@@ -24713,8 +24632,9 @@
           "text": "Ride with Mara",
           "goto": "w4_wheel_mara",
           "if": {
-            "flags": [
-              "dating_mara"
+            "any_flags": [
+              "dating_mara",
+              "mara_game2"
             ]
           }
         },
@@ -24784,21 +24704,38 @@
       ]
     },
     "w4_wheel_mara": {
+      "title": "The Big Wheel – the top",
       "character": "mara",
-      "append": true,
-      "text": "Mara barely fits in the gondola. The twin operating the wheel looks at her, then at the gondola, then decides not to say anything.\n\nAt the top, the wheel stops. Mara looks out over the city, at the lanterns, at the canal glowing like a river of stars, and says nothing for a long time.\n\n\"Never been up here,\" she says finally. \"Always thought it was for couples.\" She glances at you. \"Guess I'm a couple now.\"\n\nThen she grins. \"You know what would make this even better?\"\n\nYou do know. She takes you in, slow and warm, and settles back against the creaking gondola, and rumbles, contented, and the whole wheel sways a little with the sound. Through her, you can feel the breeze, and the slow turning of the wheel, and the warmth of the lanterns rising up from below.\n\n\"Best view in Terrarium,\" she says, patting her middle. \"And it's all mine.\"",
+      "text": "Mara barely fits in the gondola. The twin operating the wheel looks at her, then at the gondola, and decides not to say anything.\n\nAt the very top, the wheel stops. It creaks. It sways. Far below, the twin shouts something about a stuck gear and \"five minutes, maybe ten.\"\n\nMara looks out over the city, at the lanterns, at the canal glowing like a river of stars. Then she looks at you, across the little swaying gondola, and her eyes go slowly gold.\n\n\"Stuck,\" she says softly. \"Up here. Nowhere to run.\"\n\n\"Nowhere for you to run either.\"\n\nThe gondola sways. Neither of you looks away.",
       "options": [
         {
-          "text": "Ride the whole way round",
-          "goto": "w4_fest_hub",
+          "text": "Rock the gondola and go for her while she grabs the rail",
+          "check": {
+            "stat": "agility",
+            "target": 6,
+            "pass": "w4_wheel_mara_ate",
+            "fail": "w4_wheel_mara_kept"
+          }
+        },
+        {
+          "text": "Kiss her at the top of the world",
+          "goto": "w4_wheel_mara_kiss",
           "effects": {
-            "time": 20,
             "relationship": {
               "mara": 3
             },
-            "add_condition": [
-              "cozy"
+            "set_flag": [
+              "mara_kissed"
             ]
+          }
+        },
+        {
+          "text": "Let her",
+          "goto": "w4_wheel_mara_kept",
+          "effects": {
+            "relationship": {
+              "mara": 2
+            }
           }
         }
       ]
@@ -31457,6 +31394,505 @@
             "add_condition": [
               "slimy"
             ]
+          }
+        }
+      ]
+    },
+    "w4_dark_stairs": {
+      "title": "The Lodge – dark stairs",
+      "character": "rook",
+      "text": "The Lodge is completely dark. Your candle makes a little circle of gold on the stairs and nothing else. Rain is hammering on the roof. Somewhere far above, in the map room, you can hear the crew laughing.\n\nOn the second landing, your candle catches something wet on the floorboards. A footprint. Long and narrow. Then another. Lake water, still cold.\n\nEvery door in the city unlocked itself when the power went out.\n\nBehind you, at the bottom of the stairs, something breathes.\n\nYou turn. Two yellow eyes in the dark, at the height of your own. Very still. Very patient.\n\n\"Crew,\" says Rook softly. \"All alone.\"",
+      "options": [
+        {
+          "text": "Run for the map room",
+          "check": {
+            "stat": "agility",
+            "target": 6,
+            "pass": "w4_dark_ran",
+            "fail": "w4_dark_caught"
+          }
+        },
+        {
+          "text": "Throw the candle in her face and fight",
+          "check": {
+            "stat": "strength",
+            "target": 6,
+            "pass": "w4_dark_fought",
+            "fail": "w4_dark_caught"
+          }
+        },
+        {
+          "text": "Blow out the candle and hold perfectly still",
+          "random": [
+            {
+              "goto": "w4_dark_still",
+              "weight": 1
+            },
+            {
+              "goto": "w4_dark_caught",
+              "weight": 1
+            }
+          ]
+        }
+      ],
+      "clock": "18:50"
+    },
+    "w4_dark_ran": {
+      "title": "The map room",
+      "character": "rex",
+      "text": "You run. Up the stairs two at a time, three at a time, candle flame streaming, and behind you there's nothing, no footsteps at all, which is worse.\n\nYou burst into the map room so hard the door bangs against the wall. Twelve faces turn to look at you in the candlelight. Tess screams.\n\n\"Rook,\" you pant. \"On the stairs.\"\n\nMs. Rex puts down her cocoa. She picks up a candle. She walks out of the room without a word, and the door closes behind her, and a minute later, very faintly, through the rain, you hear a single, enormous, wordless roar.\n\nShe comes back. She sits down. She picks up her cocoa. \"Carry on, Vera,\" she says.",
+      "options": [
+        {
+          "text": "Sit down, shaking",
+          "goto": "w4_horror",
+          "effects": {
+            "set_flag": [
+              "rook_blackout"
+            ],
+            "relationship": {
+              "rex": 1
+            }
+          }
+        }
+      ]
+    },
+    "w4_dark_fought": {
+      "title": "The Lodge – dark stairs",
+      "text": "You fling the candle straight at her. It hits her square in the face in a burst of sparks and hot wax, and Rook hisses and reels back, blinded, and you hit her with your shoulder with everything you've got.\n\nShe goes down the stairs backwards in a long, tumbling crash. When the lightning flashes, the hall below is empty, the garden door is swinging in the storm, and there's a trail of wet footprints leading out into the rain.\n\nYou stand on the landing in total darkness, shaking, and then you go and find another candle.",
+      "options": [
+        {
+          "text": "Go up to the map room",
+          "goto": "w4_horror",
+          "effects": {
+            "set_flag": [
+              "rook_blackout",
+              "rook_burned"
+            ],
+            "add_condition": [
+              "bruised"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_dark_still": {
+      "title": "The Lodge – dark stairs",
+      "text": "You blow out the candle.\n\nTotal darkness. Rain. Your own heart, so loud you're sure she can hear it.\n\nSomething passes you on the stairs. Close enough that you feel the cold of lake water on your arm. Close enough to touch. It pauses. You don't breathe.\n\nThen, from upstairs, the whole crew screams at once at something in Vera's story, and the something on the stairs flinches and is gone, down and away, and a moment later you hear the garden door bang in the storm.\n\nIt takes you a long time to find the matches.",
+      "options": [
+        {
+          "text": "Go up to the map room, very quietly",
+          "goto": "w4_horror",
+          "effects": {
+            "set_flag": [
+              "rook_blackout"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_dark_caught": {
+      "title": "The Lodge – dark stairs",
+      "character": "rook",
+      "text": "You're not fast enough. You never were, against her. One long hand closes over your mouth from behind, and the candle hits the floor and goes out, and you're in total darkness with Rook's breath cold on your neck.\n\n\"Shh,\" she says. \"They're telling stories upstairs. Don't spoil it.\"",
+      "struggle": {
+        "enemy": "rook",
+        "win": "w4_dark_escape",
+        "lose": "w4_dark_lose",
+        "intro": "The blackout unlocked every door in the city, and Rook walked right into the Lodge. She isn't playing. Get out before the lake hunter finishes her meal in the dark.",
+        "lines": {
+          "crush": [
+            "Rook presses you back against the stair wall with her whole lean weight, and the old wood creaks.",
+            "Rook lies down on the dark landing, flat on her front, and lets the floor and her ribs do the work."
+          ],
+          "squeeze": [
+            "Rook tightens, slow and silent, a hunter's grip, no wasted effort.",
+            "Rook holds her breath and clenches, the way she'd hold a fish still underwater."
+          ],
+          "shake": [
+            "Rook prowls down the dark corridor, fast and low, and you swing with every long stride.",
+            "Lightning cracks, and Rook flinches and spins toward the window, and you tumble."
+          ],
+          "rest": [
+            "Rook swallows, tidy and precise, and you slide deeper.",
+            "\"Quiet,\" Rook breathes, and gulps."
+          ],
+          "massage": [
+            "Rook stands perfectly still in the dark and waits. The stillness presses in from every side.",
+            "Rook drums her fingers on her belly, slow, counting your heartbeats."
+          ],
+          "blame": [
+            "\"You kicked me in the garden. You beat me at the lake. Now it's dark.\"",
+            "\"Every door in the city's unlocked tonight. You should have stayed in your room.\""
+          ],
+          "distracted": [
+            "Somebody laughs, upstairs, in the map room. Rook freezes, head tilted, listening.",
+            "A candle gutters out on the landing, and Rook turns to watch the smoke."
+          ]
+        },
+        "taunts": {
+          "start": [
+            "\"Dark. Finally. Fair now.\"",
+            {
+              "text": "\"No rules. Like at the party. Remember?\"",
+              "if": {
+                "visited": [
+                  "w2_party_rook_hunt"
+                ]
+              }
+            }
+          ],
+          "tease": [
+            "\"They're all upstairs telling ghost stories. Nobody's listening for real ones.\"",
+            "\"Kick. The house is creaking anyway.\""
+          ],
+          "winning": [
+            "\"There. Still. Like the bottom of the lake.\"",
+            "\"Nobody's coming down those stairs.\""
+          ],
+          "losing": [
+            "\"No. NO. Not again.\""
+          ]
+        },
+        "reactions": {
+          "hurt": [
+            "\"Tch.\"",
+            "\"Stop that.\""
+          ],
+          "slip": [
+            "\"No.\"",
+            "\"Pointless.\""
+          ],
+          "stage": [
+            "\"Stubborn.\""
+          ]
+        },
+        "burps": [
+          "Rook lets out a short, low burp, and the sound rolls away down the dark corridor.",
+          "A sharp little belch from Rook. She goes still afterward, listening, as if it might have given her away."
+        ],
+        "flavor": [
+          "Rain hammers on the Lodge roof. Somewhere upstairs, Vera's voice is telling a story.",
+          "It smells of lake water and old wood and candle smoke.",
+          "Every few seconds, lightning turns the dark into a dim red glow through her."
+        ],
+        "you": {
+          "struggle": [
+            "\"Let me OUT, Rook! The crew is RIGHT upstairs!\"",
+            "\"Not in my own house!\""
+          ],
+          "rage": [
+            "\"This is the LODGE, you swamp log!\""
+          ],
+          "care": [
+            "\"Stay hard. Stay small. She wants you to panic.\""
+          ],
+          "rest": [
+            "\"Breathe. Wait for the lightning.\""
+          ],
+          "wait": [
+            "\"You flinch at thunder, Rook. Every time.\""
+          ],
+          "tease": [
+            "\"Scared of the storm, Rook?\""
+          ],
+          "insult": [
+            "\"You only win in the dark, don't you?\""
+          ],
+          "win": [
+            "You come out onto the dark landing in a cold, slippery heap and scramble up the stairs on your hands and knees."
+          ]
+        },
+        "teased": {
+          "success": [
+            "Rook hisses, thrown off, and her grip falters."
+          ],
+          "fail": [
+            "Rook says nothing at all."
+          ],
+          "insult": [
+            "\"ONLY IN THE DARK?\" Rook surges upright, furious, and her grip goes wild."
+          ]
+        },
+        "talk": {
+          "you": [
+            "\"Rook, Ms. Rex is upstairs. With a candle. She'll smell the lake on you.\"",
+            "\"You came all this way in the storm. You don't have to do this alone.\""
+          ],
+          "success": [
+            "Rook goes very still. \"...Rex,\" she mutters. And then, very fast, she coughs you out onto the landing and is gone into the dark."
+          ],
+          "fail": [
+            "\"Rex is busy being scared of a story.\""
+          ]
+        },
+        "narration": {
+          "struggle": [
+            "You shove up through Rook toward the cold air of the stairwell, inch by inch.",
+            "You push off her ribs and claw upward in the dark."
+          ],
+          "rage": [
+            "You thrash until the banister rattles.",
+            "You fight like something cornered in a cellar."
+          ],
+          "care": [
+            "You curl up hard and small and wait out her grip.",
+            "You brace and cover your face."
+          ],
+          "rest": [
+            "You lie still and listen to the rain.",
+            "You breathe and wait for the lightning."
+          ],
+          "wait": [
+            "Thunder's coming. She always flinches. You're ready.",
+            "You wait for her to listen to the voices upstairs."
+          ]
+        },
+        "follow": {
+          "crush": [
+            "The stairs creak under her."
+          ],
+          "squeeze": [
+            "Nothing friendly about it at all."
+          ],
+          "shake": [
+            "The dark corridor tilts."
+          ],
+          "massage": [
+            "Her stillness is the worst part."
+          ],
+          "rest": [
+            "The cold of the lake seeps in, then the warmth."
+          ]
+        },
+        "win_burps": [
+          "Rook lets out one low, final burp and slips back down the stairs and out into the storm."
+        ],
+        "escape_burps": [
+          "Rook coughs and burps as you tear free, and her yellow eyes stare up at you from the dark landing."
+        ],
+        "interludes": [
+          {
+            "text": "Rook slips down the back stairs and through the kitchen, silent, past the cold stoves, toward the garden door. Upstairs, everyone screams at once at something in the story, and then laughs.",
+            "minutes": 10
+          },
+          {
+            "text": "Rook crouches under the reception desk in the dark while a candle goes by in the hall: Anna, humming, heading for the map room with a tray of cocoa. The candle doesn't stop.",
+            "minutes": 10
+          }
+        ]
+      }
+    },
+    "w4_dark_lose": {
+      "title": "The Lodge – dark",
+      "text": "The rain gets very far away.",
+      "options": [
+        {
+          "text": "...",
+          "goto": "w4_horror"
+        }
+      ]
+    },
+    "w4_dark_escape": {
+      "title": "The Lodge – dark stairs",
+      "text": "You come out onto the dark landing in a cold, slithering rush and scramble up three stairs on your hands before you look back.\n\nRook is crouched at the bottom of the stairs, breathing hard, yellow eyes on you. For a long moment neither of you moves.\n\nThen she's gone. Out through the garden door, into the storm.",
+      "options": [
+        {
+          "text": "Get to the map room",
+          "goto": "w4_horror",
+          "effects": {
+            "set_flag": [
+              "rook_blackout",
+              "beat_rook_dark"
+            ],
+            "add_condition": [
+              "slimy"
+            ]
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "A second later there's a crash outside, and a furious yowl, and a voice you'd know anywhere: \"NOT. HER. Not ever. Do you hear me?\" Mara. Then the sound of something big and wet running away across the garden, very fast.",
+          "if": {
+            "any_flags": [
+              "mara_game2",
+              "dating_mara"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_horror_mara_ate": {
+      "title": "The map room – dark",
+      "text": "\"Hide me,\" you whisper, and before Mara can grin, you're on her.\n\nShe's so surprised she topples backwards into the corner. It's dark and it's loud with rain and the whole table is staring and you get her, all of her, in great stubborn gulps, while she laughs and swears and kicks over two candles.\n\n\"That counts,\" says Vera, very unsettled. \"That... definitely counts. The house can't find either of you.\"\n\n\"The scariest thing in Hollowhearth,\" Mara says, muffled, \"is apparently inside the new girl.\"\n\nYou spend the rest of the story with the scariest girl in the city curled up warm inside you, listening to Vera's voice, completely unafraid. Once, at the worst part, you feel Mara grab hold of you from the inside and squeeze. She's scared. She'll never admit it.",
+      "options": [
+        {
+          "text": "Hear how it ends",
+          "goto": "w4_horror_end",
+          "effects": {
+            "set_flag": [
+              "ate_mara_horror"
+            ],
+            "relationship": {
+              "mara": 3
+            },
+            "condition_minutes": {
+              "full": 180
+            }
+          }
+        }
+      ]
+    },
+    "w4_sl_mara_ate": {
+      "title": "Room 3 – the nest",
+      "text": "You move first. Mara's eyes go wide in the dark, and she opens her mouth to protest and then shuts it again, because Vera is asleep a foot away.\n\nIt's the quietest fight in history. No kicking. No swearing. Just a long, silent, desperate struggle under a blanket, both of you shaking with suppressed laughter, while the slumber party snores around you. Once Mara's foot knocks over a cup and you both freeze for a full minute. Nobody wakes.\n\nAnd then she's inside you, a huge warm weight, and you lie very, very still under her blanket and breathe.\n\n\"I hate you,\" Mara whispers, from inside, so softly you feel it more than hear it. \"I hate you so much.\" And then she starts to purr, and can't stop, and the whole slumber party sleeps even deeper.",
+      "options": [
+        {
+          "text": "Sleep",
+          "goto": "w4_d5_wake",
+          "effects": {
+            "next_day": "09:00",
+            "stamina": 100,
+            "health": 40,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "tired",
+              "bruised"
+            ],
+            "add_condition": [
+              "cozy"
+            ],
+            "set_flag": [
+              "ate_mara_sleepover"
+            ],
+            "relationship": {
+              "mara": 3
+            },
+            "condition_minutes": {
+              "full": 240
+            }
+          }
+        }
+      ]
+    },
+    "w4_sl_mara_kept": {
+      "title": "Room 3 – the nest",
+      "character": "mara",
+      "text": "Mara takes you so slowly and so quietly that nobody in the whole nest stirs. Her hand cradles the back of your head. Her breath is warm on your face until the very last moment.\n\nAnd then you're inside her, in the warmest dark in the city, and she settles under her blanket with a long, silent, shuddering sigh, and wraps both arms round her middle.\n\nThe purr starts a minute later. It's so low and so steady that half the slumber party sighs in its sleep and burrows deeper. You fall asleep to it. You don't mean to. It just happens.",
+      "options": [
+        {
+          "text": "Sleep",
+          "goto": "w4_d5_wake",
+          "effects": {
+            "next_day": "09:00",
+            "stamina": 100,
+            "health": 40,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "tired",
+              "bruised"
+            ],
+            "add_condition": [
+              "cozy"
+            ],
+            "set_flag": [
+              "mara_kept_sleepover"
+            ],
+            "relationship": {
+              "mara": 3
+            }
+          }
+        }
+      ]
+    },
+    "w4_sl_mara_kiss": {
+      "title": "Room 3 – the nest",
+      "character": "mara",
+      "text": "You kiss her. Very quietly, under the blanket, in the dark.\n\nShe kisses you back, slow, and her hand slides up from your waist into your hair, and for a long time there's nothing but that, and the fairy lights, and the snoring.\n\n\"This isn't fair,\" she breathes eventually, against your mouth. \"I can't do anything. They'll all wake up.\"\n\n\"I know.\"\n\n\"You planned this.\"\n\n\"Maybe.\"\n\nShe makes a tiny, frustrated sound, and buries her face in your neck, and holds on to you all night like you might run away. You don't.",
+      "options": [
+        {
+          "text": "Sleep",
+          "goto": "w4_d5_wake",
+          "effects": {
+            "next_day": "09:00",
+            "stamina": 100,
+            "health": 40,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "tired",
+              "bruised"
+            ],
+            "add_condition": [
+              "cozy"
+            ],
+            "relationship": {
+              "mara": 3
+            }
+          }
+        }
+      ]
+    },
+    "w4_wheel_mara_ate": {
+      "title": "The Big Wheel – the top",
+      "text": "You throw your weight to one side, and the gondola swings wildly, and Mara grabs the rail with both hands and a yelp, and you're on her before she lets go.\n\nShe can't fight properly without letting go of the rail. She can't let go of the rail. \"Unfair,\" she gasps, \"UNFAIR,\" and then she's going, headfirst, rail and all, until she has to let go, and then the rest of her follows in a rush.\n\nThe gondola swings slowly back to level. You sit there at the top of the world with your arms round your huge middle and the lanterns glowing far below.\n\n\"I'm scared of heights,\" says Mara, muffled. \"Did I mention? I'm a little bit scared of heights.\"\n\n\"You're not high up anymore. You're inside me.\"\n\nA long pause. \"...Okay. That's actually better.\"\n\nThe wheel starts again, ten minutes later. She doesn't ask to come out until the bottom.",
+      "options": [
+        {
+          "text": "Ride the whole way round",
+          "goto": "w4_fest_float",
+          "effects": {
+            "time": 20,
+            "set_flag": [
+              "ate_mara_wheel"
+            ],
+            "relationship": {
+              "mara": 3
+            },
+            "condition_minutes": {
+              "full": 180
+            }
+          }
+        }
+      ]
+    },
+    "w4_wheel_mara_kept": {
+      "title": "The Big Wheel – the top",
+      "character": "mara",
+      "text": "Mara takes you at the top of the world, slow and warm, with the whole city glowing beneath you. Then she settles back against the creaking gondola and rumbles, contented, and the whole wheel sways a little with the sound.\n\nThrough her you can feel the breeze, and the slow sway of the gondola, and the warmth of a thousand lanterns rising up from below.\n\n\"Best view in Terrarium,\" she says, patting her middle. \"And it's all mine.\"\n\nThe wheel starts again, ten minutes later. She doesn't let you out until the bottom. Then she lets you out on the platform in front of the whole queue, and kisses the top of your head, and walks off without a word, tail swaying.",
+      "options": [
+        {
+          "text": "Stagger after her",
+          "goto": "w4_fest_float",
+          "effects": {
+            "time": 20,
+            "set_flag": [
+              "mara_kept_wheel"
+            ],
+            "relationship": {
+              "mara": 3
+            },
+            "add_condition": [
+              "slimy"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_wheel_mara_kiss": {
+      "title": "The Big Wheel",
+      "character": "mara",
+      "text": "You cross the swaying gondola in one step and kiss her, at the very top of the Big Wheel, with the whole city glowing below you.\n\nThe gondola rocks wildly. Mara grabs you with one arm and the rail with the other and kisses you back anyway, and doesn't stop when the wheel starts moving again, and doesn't stop when you reach the bottom, and the twin opens the gondola door and closes it again and sends you round a second time without being asked.",
+      "options": [
+        {
+          "text": "Go round again",
+          "goto": "w4_fest_float",
+          "effects": {
+            "time": 30,
+            "relationship": {
+              "mara": 3
+            }
           }
         }
       ]
