@@ -260,6 +260,12 @@
       "description": "Delivery runner, gallimimus",
       "color": "#d9a441",
       "height": 170
+    },
+    "margo": {
+      "name": "Margo",
+      "description": "Visitor, bride-to-be, human",
+      "color": "#e7b9c8",
+      "height": 166
     }
   },
   "enemies": {
@@ -16046,7 +16052,8 @@
             },
             "add_condition": [
               "cozy"
-            ]
+            ],
+            "next_day": "07:00"
           }
         }
       ]
@@ -16083,7 +16090,8 @@
             },
             "add_condition": [
               "cozy"
-            ]
+            ],
+            "next_day": "07:00"
           }
         }
       ]
@@ -16179,7 +16187,8 @@
             },
             "add_condition": [
               "cozy"
-            ]
+            ],
+            "next_day": "07:00"
           }
         }
       ]
@@ -16269,7 +16278,8 @@
             "add_condition": [
               "cozy",
               "slimy"
-            ]
+            ],
+            "next_day": "07:00"
           }
         }
       ],
@@ -16400,7 +16410,8 @@
             },
             "add_condition": [
               "cozy"
-            ]
+            ],
+            "next_day": "07:00"
           }
         }
       ]
@@ -16624,14 +16635,34 @@
       "options": [
         {
           "text": "Get up and stretch",
-          "goto": "w2_final"
+          "goto": "w2_final",
+          "effects": {
+            "next_day": "07:00"
+          }
         }
       ]
     },
     "w2_final": {
       "title": "The Lodge – back porch",
-      "text": "Saturday morning. The gates open again on Monday. Quiet Week is over.\n\nYou stand on the Lodge's back porch with a cup of coffee and look out at Terrarium, washed clean by the storm. The canopy is dripping. The lake is shining. Somewhere in the garden, someone is lying in the grass, pretending to sunbathe, and you know exactly who.\n\nTwo weeks. You've been a crew member for two weeks. You've been swallowed by more people than you can count on both hands, and this week, for the first time, almost every time was because somebody wanted you close.\n\nEnd of Week Two. To be continued...",
-      "options": [],
+      "text": "Saturday morning. The gates open again on Monday. Quiet Week is over.\n\nYou stand on the Lodge's back porch with a cup of coffee and look out at Terrarium, washed clean by the storm. The canopy is dripping. The lake is shining. Somewhere in the garden, someone is lying in the grass, pretending to sunbathe, and you know exactly who.\n\nTwo weeks. You've been a crew member for two weeks. You've been swallowed by more people than you can count on both hands, and this week, for the first time, almost every time was because somebody wanted you close.\n\nEnd of Week Two.",
+      "options": [
+        {
+          "text": "Begin Week Three",
+          "goto": "w3_wake",
+          "effects": {
+            "next_day": "07:00",
+            "stamina": 100,
+            "health": 40,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "cozy",
+              "tired",
+              "bruised"
+            ]
+          }
+        }
+      ],
       "clock": "07:00",
       "extra": [
         {
@@ -16704,6 +16735,742 @@
           "if": {
             "flags": [
               "rpg_regular"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_d2_wake": {
+      "title": "To be continued",
+      "text": "Tuesday is coming. (Week Three continues in the next update.)",
+      "options": []
+    },
+    "w3_wake": {
+      "title": "The Lodge – morning briefing",
+      "character": "rex",
+      "text": "Sunday passes in a lazy blur of laundry, naps and leftover cake. Then it's Monday, and the gates are open again.\n\nYou can feel it before you see it: the city waking up differently, busier, a hum in the air like a hive. From the window of Room 3 you watch the first bus of the week grind up the road to the gates, packed with faces pressed against the glass.\n\nAt the morning briefing, Ms. Rex stands at the front of the cafeteria with a clipboard. Admiral Pemberton is not in her hat. It's a working week.\n\n\"Special booking,\" she says. \"Six visitors. A wedding party.\" She reads from the clipboard without inflection. \"The bride requested, and I quote, 'the full Terrarium nightlife experience.'\" She lowers the clipboard. \"That means the Tar Pit. On trivia night. With residents.\" A long pause. \"Six visitors in, six visitors out. Not five. Not five and a half. Six.\"\n\nShe looks at you.\n\n\"You're on it. You've earned a bad assignment.\" Her eyes flick to Lia and Vera. \"Take help.\"",
+      "options": [
+        {
+          "text": "\"I'll take Lia.\"",
+          "goto": "w3_meet",
+          "effects": {
+            "set_flag": [
+              "w3_with_lia"
+            ],
+            "relationship": {
+              "lia": 1
+            }
+          }
+        },
+        {
+          "text": "\"I'll take Vera.\"",
+          "goto": "w3_meet",
+          "effects": {
+            "set_flag": [
+              "w3_with_vera"
+            ],
+            "relationship": {
+              "vera": 1
+            }
+          }
+        },
+        {
+          "text": "\"I'll take both.\"",
+          "goto": "w3_meet",
+          "effects": {
+            "set_flag": [
+              "w3_with_lia",
+              "w3_with_vera"
+            ]
+          }
+        }
+      ],
+      "clock": "07:30",
+      "effects": {
+        "set_flag": [
+          "week3"
+        ]
+      }
+    },
+    "w3_meet": {
+      "title": "Terrarium gates",
+      "character": "margo",
+      "text": "The wedding party is waiting by the gates in matching pink T-shirts that say MARGO'S LAST ROAR. There are six of them, all human, all slightly sunburnt already, all very excited.\n\nThe bride is easy to spot: she's wearing a little plastic tiara with a toy dinosaur glued on top. She's {size:margo}, round-faced and freckled, with a big laugh and a clipboard of her own, which she's clutching like a holy text.\n\n\"Hi! Hi! Are you our guide? You're our guide!\" She shakes your hand with both of hers. \"I'm Margo. This is my bucket list.\" She shows you the clipboard. \"I'm getting married on Saturday, and before that I'm doing all of it. Everything. Number one, see a real Terrarium resident. Number two, ride the monorail. Number three, eat something weird at the market.\" She flips the page. \"Number seven...\"\n\nOne of her friends, a tall, skeptical woman with sunglasses pushed up in her hair, puts her hand over the clipboard. \"We don't talk about number seven, Margo.\"\n\n\"We absolutely talk about number seven, Priya.\"\n\nYou look at the clipboard. Number seven, in big pink letters, with three underlines, says: GET EATEN BY A DINOSAUR GIRL (AND COME BACK OUT).",
+      "options": [
+        {
+          "text": "\"Let's start with number one.\"",
+          "goto": "w3_tour",
+          "effects": {
+            "time": 30
+          }
+        },
+        {
+          "text": "\"Number seven is... very possible here. But we'll see.\"",
+          "goto": "w3_tour",
+          "effects": {
+            "time": 30,
+            "relationship": {
+              "margo": 2
+            },
+            "set_flag": [
+              "margo_seven_maybe"
+            ]
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "Lia is already wearing a matching pink T-shirt. You have no idea where she got it.",
+          "if": {
+            "flags": [
+              "w3_with_lia"
+            ]
+          }
+        },
+        {
+          "text": "Vera, beside you, reads number seven, and closes her eyes, and breathes out through her nose very slowly.",
+          "if": {
+            "flags": [
+              "w3_with_vera"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_tour": {
+      "append": true,
+      "text": "The day is a blur. You take them on the monorail, and Margo screams with joy the entire way around. You take them to the market, where she eats something called a \"swamp dumpling\" that she describes as \"spicy and alive.\" You take them past the garden, where a long shape is sunbathing in the grass, and you keep everyone moving very fast.\n\nAt every stop, someone tries to wander off. And at every stop, a resident notices.",
+      "options": [
+        {
+          "text": "At the market, a rust-colored blur is circling the group",
+          "goto": "w3_tour_kiki"
+        },
+        {
+          "text": "At the garden, one of the friends has stopped to take a selfie with the sunbather",
+          "goto": "w3_tour_mara"
+        }
+      ]
+    },
+    "w3_tour_kiki": {
+      "character": "kiki",
+      "append": true,
+      "text": "Kiki slides up beside the group like a shadow, all smiles. \"Hi! Welcome to Terrarium! Lovely shirts! Lovely wallets!\"\n\nPriya, the skeptical friend, already has her hand on her bag. \"Don't even think about it.\"\n\n\"I'm not thinking,\" says Kiki. \"I'm a local guide. Free tour. Very cheap. I mean free.\"",
+      "options": [
+        {
+          "text": "\"Kiki. These are my visitors. Hands off.\"",
+          "goto": "w3_tour_kiki2",
+          "effects": {
+            "set_flag": [
+              "w3_kiki_off"
+            ]
+          }
+        },
+        {
+          "text": "\"Actually, Kiki, want to help? You know every shortcut in the market.\"",
+          "goto": "w3_tour_kiki2",
+          "effects": {
+            "set_flag": [
+              "w3_kiki_help"
+            ],
+            "relationship": {
+              "kiki": 2
+            }
+          }
+        }
+      ]
+    },
+    "w3_tour_kiki2": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Head to the Tar Pit for trivia night",
+          "goto": "w3_bar",
+          "effects": {
+            "time": 360
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "Kiki sighs theatrically. \"Fine. Fine! Professional courtesy.\" She melts back into the crowd. Ten minutes later, you realize she's taken nothing from the visitors, and everything from you, including your lunch.",
+          "if": {
+            "flags": [
+              "w3_kiki_off"
+            ]
+          }
+        },
+        {
+          "text": "Kiki blinks at you like nobody's ever asked her for help in her life. Then she takes the job extremely seriously. She leads the group through back alleys and secret stairways, points out the best snack stalls, warns them about which residents are hungry, and when a pickpocket who isn't her goes near Margo's bag, Kiki hisses at him so ferociously that he runs into a fruit cart.\n\n\"Amateurs,\" she says, with contempt. Margo adds KIKI to her bucket list, under 'make a weird friend,' and ticks it.",
+          "if": {
+            "flags": [
+              "w3_kiki_help"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_tour_mara": {
+      "character": "mara",
+      "append": true,
+      "text": "The friend with the selfie stick is backing toward the sunbather, angling her phone. \"Just one more! Smile! Can you do, like, a scary face?\"\n\nThe sunbather opens one yellow eye. It's Mara. Of course it's Mara.\n\nMara looks at the friend. Then at the phone. Then at you, standing frozen on the path with five more visitors in pink T-shirts behind you.\n\n\"Crew star,\" she says lazily. \"Is this one yours?\"",
+      "options": [
+        {
+          "text": "\"All six of them are mine. Please.\"",
+          "goto": "w3_tour_mara2",
+          "effects": {
+            "relationship": {
+              "mara": 1
+            }
+          }
+        },
+        {
+          "text": "\"Give her a scary face. A small one.\"",
+          "goto": "w3_tour_mara2",
+          "effects": {
+            "set_flag": [
+              "w3_mara_face"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_tour_mara2": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Head to the Tar Pit for trivia night",
+          "goto": "w3_bar",
+          "effects": {
+            "time": 360
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "Mara sighs, the long-suffering sigh of a predator being asked to behave. \"Fine. For you.\" She closes her eye again. \"But she owes me a copy of that picture.\"\n\nThe friend, who has no idea how close she came, squeals \"she TALKED to me\" all the way back to the path.",
+          "if": {
+            "no_flags": [
+              "w3_mara_face"
+            ]
+          }
+        },
+        {
+          "text": "Mara grins. Slowly. All teeth. And lifts her head just a little, and lets out a low, rumbling growl that rolls across the whole garden.\n\nThe friend drops her phone, screams, and runs straight back to the group, where she hides behind Margo. Margo is ecstatic. \"That's number one! That's number one AND a bonus!\" Mara, behind you, is laughing silently into the grass.",
+          "if": {
+            "flags": [
+              "w3_mara_face"
+            ]
+          }
+        },
+        {
+          "text": "As you leave, Mara calls after you: \"Trivia night, right? I might come by.\" A pause. \"To watch you sweat.\"",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_bar": {
+      "title": "The Tar Pit – trivia night",
+      "character": "juno",
+      "text": "Trivia night at the Tar Pit is a serious affair. There's a little stage. There's a microphone. There's a scoreboard. And there's Juno, in a waistcoat, holding a stack of cards like they're state secrets.\n\n\"Teams of six,\" she announces. \"No phones. No cheating. And if anyone in this bar eats a member of another team to stop them answering,\" she points at the long table of triceratops builders, \"they will be disqualified. Again.\"\n\nThe bar is packed. The ankylosaurus sisters are a team called The Fossils, with Gwen as their sixth, and they look terrifyingly prepared. The builders are a team called The Builders. Rook is sitting alone at a corner table with a pencil, a team of one, called ROOK.\n\nAnd your team, six visitors in pink T-shirts and you, is called, by Margo's insistence, Margo's Last Roar.\n\n\"Round one,\" says Juno, and her eyes find yours, and her frill gives a tiny flick. \"Local knowledge.\"",
+      "options": [
+        {
+          "text": "Get ready",
+          "goto": "w3_q1"
+        }
+      ],
+      "clock": "20:00",
+      "extra": [
+        {
+          "text": "Lia is perched on the back of Margo's chair, vibrating. \"I love trivia,\" she whispers. \"I am so bad at it.\"",
+          "if": {
+            "flags": [
+              "w3_with_lia"
+            ]
+          }
+        },
+        {
+          "text": "Vera sits at the end of the table with her arms crossed, scanning the bar for threats to the visitors like a bodyguard. Every time a resident looks at your table, Vera looks back.",
+          "if": {
+            "flags": [
+              "w3_with_vera"
+            ]
+          }
+        },
+        {
+          "text": "Juno catches your eye from the stage, taps the chalkboard behind her, where your drink is still listed, and winks.",
+          "if": {
+            "flags": [
+              "dating_juno"
+            ]
+          }
+        },
+        {
+          "text": "Mara is in the back booth, as promised, with a goldfish bowl of something, watching you with deep amusement.",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_q1": {
+      "append": true,
+      "text": "\"Question one,\" says Juno. \"What is the name of Ms. Rex's cat?\"\n\nThe bar erupts. Half the room knows. Half the room has no idea Ms. Rex has a cat. Several people look genuinely frightened by the question.\n\nMargo's team looks at you.",
+      "options": [
+        {
+          "text": "\"Admiral Pemberton.\"",
+          "goto": "w3_q2",
+          "effects": {
+            "set_flag": [
+              "w3_q1"
+            ]
+          }
+        },
+        {
+          "text": "\"Admiral Fluffington.\"",
+          "goto": "w3_q2"
+        },
+        {
+          "text": "\"Gerald.\"",
+          "goto": "w3_q2"
+        }
+      ]
+    },
+    "w3_q2": {
+      "append": true,
+      "text": "\"Question two,\" says Juno. \"Four years ago, someone at this bar became undefeated at darts. Who?\"",
+      "options": [
+        {
+          "text": "\"Vera.\"",
+          "goto": "w3_q3",
+          "effects": {
+            "set_flag": [
+              "w3_q2"
+            ]
+          }
+        },
+        {
+          "text": "\"Juno.\"",
+          "goto": "w3_q3"
+        },
+        {
+          "text": "\"Ms. Rex.\"",
+          "goto": "w3_q3"
+        }
+      ],
+      "extra": [
+        {
+          "text": "You can't help it. You look at Vera. Vera is very carefully not looking at you. \"Was undefeated,\" she mutters. \"WAS.\"",
+          "if": {
+            "flags": [
+              "beat_vera_darts",
+              "w3_with_vera"
+            ]
+          }
+        },
+        {
+          "text": "From the corner, Rook mutters, \"Easy,\" and writes something down."
+        }
+      ]
+    },
+    "w3_q3": {
+      "append": true,
+      "text": "\"Question three, last of the round,\" says Juno. She looks at you as she reads it, and you could swear she wrote this one herself. \"What is the name of the newest drink on the Tar Pit board?\"\n\nThe whole bar turns to look at the chalkboard.",
+      "options": [
+        {
+          "text": "Say your own name, blushing",
+          "goto": "w3_q3_ans",
+          "if": {
+            "flags": [
+              "kept_by_juno"
+            ]
+          },
+          "effects": {
+            "set_flag": [
+              "w3_q3"
+            ]
+          }
+        },
+        {
+          "text": "\"The Lake Monster.\"",
+          "goto": "w3_q3_ans",
+          "if": {
+            "no_flags": [
+              "kept_by_juno"
+            ]
+          },
+          "effects": {
+            "set_flag": [
+              "w3_q3"
+            ]
+          }
+        },
+        {
+          "text": "\"The House Special.\"",
+          "goto": "w3_q3_ans"
+        }
+      ],
+      "extra": [
+        {
+          "text": "You don't need to look. You know exactly what's written there. So does Juno. So, judging by the grins, does half the bar.",
+          "if": {
+            "flags": [
+              "kept_by_juno"
+            ]
+          }
+        },
+        {
+          "text": "The newest drink on the board is blue and was invented for Dot's birthday. You were there.",
+          "if": {
+            "no_flags": [
+              "kept_by_juno"
+            ],
+            "visited": [
+              "w2_party_juno"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_q3_ans": {
+      "character": "margo",
+      "append": true,
+      "text": "Juno collects the answer sheets. While she scores them, the bar takes a break, and things start to happen.\n\nMargo, flushed and giddy and a little tipsy on a Lake Monster, leans across the table and grabs your hands.\n\n\"Okay,\" she says. \"Okay. Number seven.\"\n\n\"Margo,\" says Priya.\n\n\"No! I'm getting married on Saturday. I'm going to be a boring married lady with a mortgage and a minivan. This is my last chance.\" She looks at you with enormous, shining eyes. \"I trust you. Please. You know who's safe. Pick someone nice.\"",
+      "options": [
+        {
+          "text": "\"I'll do it myself. Gently. You'll be fine.\"",
+          "goto": "w3_seven_you",
+          "effects": {
+            "relationship": {
+              "margo": 3
+            }
+          }
+        },
+        {
+          "text": "\"Juno does the best house special in the city.\"",
+          "goto": "w3_seven_juno",
+          "if": {
+            "any_flags": [
+              "juno_special",
+              "kept_by_juno"
+            ]
+          }
+        },
+        {
+          "text": "\"Lia's the friendliest person here.\"",
+          "goto": "w3_seven_lia",
+          "if": {
+            "flags": [
+              "w3_with_lia"
+            ]
+          }
+        },
+        {
+          "text": "\"Margo, I'm sorry. Not on my watch.\"",
+          "goto": "w3_seven_no",
+          "effects": {
+            "relationship": {
+              "margo": -1,
+              "rex": 1
+            }
+          }
+        }
+      ]
+    },
+    "w3_seven_you": {
+      "append": true,
+      "text": "Margo squeals. Priya puts her head in her hands. The rest of the wedding party starts chanting \"SEV-EN, SEV-EN,\" and the whole Tar Pit turns around to watch.\n\nYou stand. Margo stands. She's {size:margo} and trembling with excitement, tiara askew.\n\n\"Tap twice if you want out,\" you tell her, quietly, just for her. \"I'll feel it. Promise.\"\n\n\"Okay,\" she whispers. \"Okay. Okay okay okay.\"\n\nYou're gentle. You're slow. You think about Juno on Monday night, and Lia in the storm, and every time someone took you in like you were made of glass, and you do it the same way. Margo giggles nervously the whole way down, and then gasps, and then she's inside, curled up warm, and the Tar Pit erupts in applause.\n\nYou sit back down. You put your hand over your stomach. There's a long silence from inside.\n\nThen: \"Oh my GOD,\" says Margo, muffled and ecstatic. \"Oh my god, it's so WARM. Priya! PRIYA! I can hear her HEART!\"\n\n\"I'm so happy for you,\" says Priya, flatly, and orders a drink.",
+      "options": [
+        {
+          "text": "Hear the scores",
+          "goto": "w3_scores"
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "w3_margo_in_you"
+        ],
+        "add_condition": [
+          "cozy"
+        ]
+      }
+    },
+    "w3_seven_juno": {
+      "character": "juno",
+      "append": true,
+      "text": "You wave Juno over. She listens to Margo's breathless request with a completely straight face, then looks at you.\n\n\"You vouched for me?\"\n\n\"Best room in the house.\"\n\nJuno's frill flicks open. \"Okay, bride. On the house. Tap twice and I'll let you right out. Ready?\"\n\nMargo is very ready. Juno takes her in right there by the stage, smooth and slow and professional, like pouring the perfect pint. Then she steps back up to the microphone, one hand resting on her rounded waistcoat, and says, without missing a beat, \"Scores in a minute, folks.\"\n\nFrom inside her comes a muffled, rapturous voice: \"THIS IS THE BEST DAY OF MY LIFE.\"\n\n\"Hear that?\" says Juno, to the bar. \"Five stars.\" She glances at you. \"Second time this month.\"",
+      "options": [
+        {
+          "text": "Hear the scores",
+          "goto": "w3_scores",
+          "effects": {
+            "relationship": {
+              "juno": 2
+            }
+          }
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "w3_margo_in_juno"
+        ]
+      }
+    },
+    "w3_seven_lia": {
+      "character": "lia",
+      "append": true,
+      "text": "Lia, perched on Margo's chair, perks up like a dog hearing its name. \"Me? Really? Me?\"\n\n\"You're the friendliest person here.\"\n\n\"I AM the friendliest person here.\" Lia hops down and offers Margo both hands like she's asking her to dance. \"Hi! Okay! I'm going to be so nice about this. You're going to love it. I've had lots of practice lately.\" She shoots you a quick, pink look.\n\nIt's very Lia: lots of giggling, a little bit of flapping, a moment where they both nearly fall over, and then Margo is gone and Lia is sitting on the edge of the stage, round and beaming, with both wings wrapped around her middle, talking to her stomach like it's a new best friend.\n\n\"So, tell me about the groom. Is he nice? Is he tall? Does he like dinosaurs? He's going to have to like dinosaurs.\"",
+      "options": [
+        {
+          "text": "Hear the scores",
+          "goto": "w3_scores",
+          "effects": {
+            "relationship": {
+              "lia": 1
+            }
+          }
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "w3_margo_in_lia"
+        ]
+      }
+    },
+    "w3_seven_no": {
+      "append": true,
+      "text": "Margo's face falls. \"Not even a little bit?\"\n\n\"Not tonight. Six in, six out. Ms. Rex's orders.\"\n\nMargo sighs. She crosses number seven off her clipboard with a sad little pen stroke. Priya pats her shoulder. \"There, there. You'll have the minivan.\"\n\nBut later, as the scores are announced, you notice Margo watching the residents around the bar with a wistful expression, and you feel a little bit like you've cancelled Christmas.",
+      "options": [
+        {
+          "text": "Hear the scores",
+          "goto": "w3_scores"
+        }
+      ]
+    },
+    "w3_scores": {
+      "character": "juno",
+      "append": true,
+      "text": "Juno taps the microphone. \"Scores after round one.\"",
+      "options": [
+        {
+          "text": "Hear the final result",
+          "goto": "w3_win",
+          "if": {
+            "flags": [
+              "w3_q1",
+              "w3_q2"
+            ]
+          }
+        },
+        {
+          "text": "Hear the final result",
+          "goto": "w3_win",
+          "if": {
+            "flags": [
+              "w3_q1",
+              "w3_q3"
+            ],
+            "no_flags": [
+              "w3_q2"
+            ]
+          }
+        },
+        {
+          "text": "Hear the final result",
+          "goto": "w3_win",
+          "if": {
+            "flags": [
+              "w3_q2",
+              "w3_q3"
+            ],
+            "no_flags": [
+              "w3_q1"
+            ]
+          }
+        },
+        {
+          "text": "Hear the final result",
+          "goto": "w3_lose",
+          "if": {
+            "no_flags": [
+              "w3_q2",
+              "w3_q3"
+            ]
+          }
+        },
+        {
+          "text": "Hear the final result",
+          "goto": "w3_lose",
+          "if": {
+            "flags": [
+              "w3_q2"
+            ],
+            "no_flags": [
+              "w3_q1",
+              "w3_q3"
+            ]
+          }
+        },
+        {
+          "text": "Hear the final result",
+          "goto": "w3_lose",
+          "if": {
+            "flags": [
+              "w3_q3"
+            ],
+            "no_flags": [
+              "w3_q1",
+              "w3_q2"
+            ]
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "You hear the results with a bride in your stomach, who is whispering \"did we win? did we win?\" into your ribs.",
+          "if": {
+            "flags": [
+              "w3_margo_in_you"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_win": {
+      "append": true,
+      "text": "\"In third place, The Builders.\" Polite applause. \"In second place, The Fossils.\" Gwen shakes her fist at the ceiling. \"And in first place, with a score that frankly surprised me...\" Juno pauses. \"Margo's Last Roar!\"\n\nYour table explodes. Priya stands on her chair. The wedding party screams. Margo, wherever she currently is, screams loudest of all.\n\nOver in the corner, Rook, team of one, crumples her answer sheet into a ball, stares at you, and then, slowly, uncrumples it and smooths it flat again, and gives you a single, grudging nod. Respect.\n\nThe prize is a bottle of something Juno calls \"the good stuff,\" a Tar Pit T-shirt, and a little brass trophy shaped like a skull. Margo, when she's back in the open air, holds it over her head like she's won a war.",
+      "options": [
+        {
+          "text": "Get the visitors home",
+          "goto": "w3_home"
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "w3_trivia_won"
+        ],
+        "relationship": {
+          "margo": 2
+        }
+      }
+    },
+    "w3_lose": {
+      "append": true,
+      "text": "\"In third place, Margo's Last Roar.\" A sympathetic groan. \"In second place, The Builders. And in first place...\" Juno looks at the sheet. Looks again. \"...ROOK.\"\n\nThe bar goes silent. Rook, alone at her corner table, slowly raises one fist.\n\nNobody claps. Then everybody claps, because nobody wants Rook to think they didn't.\n\nMargo doesn't care at all. \"We came THIRD,\" she shouts, delighted, as if it's a medal. \"Third in a dinosaur bar! I'm putting it on the wedding cake!\"",
+      "options": [
+        {
+          "text": "Get the visitors home",
+          "goto": "w3_home"
+        }
+      ],
+      "effects": {
+        "relationship": {
+          "rook": 1
+        }
+      }
+    },
+    "w3_home": {
+      "title": "The guest house – midnight",
+      "character": "margo",
+      "text": "By midnight, you've walked six visitors in pink T-shirts back up the hill to the guest house by the gates. Six in. Six out. You count them twice. Vera, if she's here, counts them three times.\n\nMargo hugs you at the door, long and tight.\n\n\"Best day ever,\" she says into your shoulder. \"I mean it. When I'm old and boring, I'm going to tell everyone about you.\" She pulls back and looks at her clipboard. Almost every line has a big pink tick.",
+      "options": [
+        {
+          "text": "Head home to the Lodge",
+          "goto": "w3_night"
+        }
+      ],
+      "clock": "23:45",
+      "extra": [
+        {
+          "text": "Number seven has the biggest tick of all, and next to it, in pink pen, she's drawn a little heart and written your name.",
+          "if": {
+            "flags": [
+              "w3_margo_in_you"
+            ]
+          }
+        },
+        {
+          "text": "Number seven has the biggest tick of all, and next to it, she's written THE TAR PIT, ASK FOR JUNO, 5 STARS.",
+          "if": {
+            "flags": [
+              "w3_margo_in_juno"
+            ]
+          }
+        },
+        {
+          "text": "Number seven has the biggest tick of all, and next to it, she's drawn a little bird with very big wings.",
+          "if": {
+            "flags": [
+              "w3_margo_in_lia"
+            ]
+          }
+        },
+        {
+          "text": "Number seven is crossed out. Next to it, in small pink letters, she's written: next time.",
+          "if": {
+            "no_flags": [
+              "w3_margo_in_you",
+              "w3_margo_in_juno",
+              "w3_margo_in_lia"
+            ]
+          }
+        },
+        {
+          "text": "\"Oh,\" Margo adds, \"and this is for you.\" She presses an envelope into your hand. It's a wedding invitation. Saturday. At the gates, under the big fig tree. \"Bring everyone. Bring the dinosaur ladies. Especially the dinosaur ladies.\""
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "w3_wedding_invite"
+        ]
+      }
+    },
+    "w3_night": {
+      "title": "The canal path – night",
+      "text": "You walk home alone through the quiet city, with a wedding invitation in your pocket. Six in, six out. Ms. Rex will want a report. You think it'll be a short one: they had fun.\n\nTomorrow, there's a rematch to deal with. Vera's been looking at the dartboard all night.",
+      "options": [
+        {
+          "text": "Sleep",
+          "goto": "w3_d2_wake",
+          "effects": {
+            "next_day": "07:00",
+            "stamina": 100,
+            "health": 30,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "cozy",
+              "tired",
+              "bruised"
+            ]
+          }
+        }
+      ],
+      "clock": "23:59",
+      "extra": [
+        {
+          "text": "Someone falls into step beside you at the bottom of the Lodge steps. Juno, coat over her waistcoat, hands in her pockets. \"Closed early,\" she says. \"Walk you home?\" She does. At the door, she kisses you goodnight, and her frill is wide open under the porch light.",
+          "if": {
+            "flags": [
+              "dating_juno"
+            ]
+          }
+        },
+        {
+          "text": "A big shape detaches itself from the shadows at the garden gate. Mara falls into step beside you, says nothing, and walks you all the way to the Lodge door, one arm around your shoulders.",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ],
+            "no_flags": [
+              "dating_juno"
             ]
           }
         }
