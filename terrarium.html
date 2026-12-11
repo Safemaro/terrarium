@@ -14361,9 +14361,18 @@
       ]
     },
     "w2_d12_wake": {
-      "title": "To be continued",
-      "text": "Free night is coming. (Week Two continues in the next update.)",
-      "options": []
+      "title": "The Lodge – cafeteria",
+      "text": "Friday. Day twelve. The last day of Quiet Week.\n\nThe Lodge is strange this morning: hushed, a little giddy, like the morning of a school dance. In the hallway, you pass one of the triceratops twins ironing a shirt. In the bathroom, Tess is practicing a smile in the mirror and stops, mortified, when you come in. At the reception desk, Anna's cardigan has little hearts on it, and when you look at them, she looks back at you over her glasses and says nothing at all, very meaningfully.\n\n\"Free night,\" Lia says, at breakfast, stirring her oatmeal around and around. \"Tonight's free night.\" She glances at you. Glances away. \"Just saying it out loud. As a fact.\"\n\nThrough the cafeteria windows, the sky above the glass roof is going dark and heavy. The weather crew has scheduled rain for this evening. Big rain. \"Thunder, even,\" says Anna, passing behind you. \"Very atmospheric. Very romantic. I put in the request myself.\"",
+      "options": [
+        {
+          "text": "Spend the day helping clean up the lake",
+          "goto": "w2_d12_cleanup",
+          "effects": {
+            "time": 240
+          }
+        }
+      ],
+      "clock": "08:00"
     },
     "w2_d11_market": {
       "title": "The market",
@@ -15853,6 +15862,848 @@
           "if": {
             "flags": [
               "nell_carried"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_d12_cleanup": {
+      "title": "The lake – cleanup",
+      "text": "The whole crew spends the day at the lake, fishing burnt-out candles out of the water, untangling lanterns from the trees, and finding things that people lost at the party: a shoe, a fiddle bow, a set of dentures nobody will claim, and, wedged in the reeds, an entire uneaten cake, which Nell claims \"fell in by itself.\"\n\nIt's easy work, and everybody's distracted. Lia keeps flying off mid-task and coming back with nothing. Vera rakes the same patch of sand for an hour. Dot keeps bursting into song and then stopping, embarrassed, and then starting again.\n\nBy four o'clock the lake is clean and the sky is the color of a bruise. The first drops of rain start to tap on the glass roof high above.\n\n\"Okay!\" says Lia, too loudly. \"Okay. So. Free night. Everybody go do your free night things. Bye!\" And she flies off so fast she leaves a little whirlwind of leaves behind her.\n\nVera watches her go. Then she looks at you. Then she looks at her rake.\n\n\"Well,\" she says. \"See you.\" She doesn't move.",
+      "options": [
+        {
+          "text": "Decide how to spend free night",
+          "goto": "w2_free_choose"
+        }
+      ],
+      "clock": "12:30",
+      "extra": [
+        {
+          "text": "Mara drops by the shore at some point in the afternoon, says nothing, tucks a fig into your pocket, and leaves. It's very Mara. You know exactly what it means.",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ]
+          }
+        },
+        {
+          "text": "A runner comes by the lake at lunch with a note for you. It's from Juno, written on the back of a bar receipt: Doors at eight. Knock twice. Don't eat dinner first.",
+          "if": {
+            "flags": [
+              "juno_date"
+            ]
+          }
+        },
+        {
+          "text": "Dot spends the afternoon sitting on the dock with the seashell held to her ear, smiling.",
+          "if": {
+            "flags": [
+              "gift_shell"
+            ]
+          }
+        },
+        {
+          "text": "Kiki spends the afternoon \"helping,\" which mostly consists of finding things in the reeds and pocketing them. Rook sits on the end of the dock all day, scowling at the water, and doesn't leave until the very end. When she does, she nods at you. Just once.",
+          "if": {
+            "flags": [
+              "rook_party",
+              "kiki_gift"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_free_choose": {
+      "title": "The Lodge – evening",
+      "text": "The rain comes down harder as you walk back to the Lodge, drumming on the glass roof so loud it sounds like applause. Lightning flickers somewhere far above, faint through the glass. Thunder rolls across the whole city like a great slow sigh.\n\nFree night. Everyone's going somewhere. Everyone's going to someone.",
+      "options": [
+        {
+          "text": "Find Lia. She'll be somewhere high.",
+          "goto": "w2_free_lia",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "Find Vera in the old gym",
+          "goto": "w2_free_vera",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ]
+          }
+        },
+        {
+          "text": "Go to Mara's nest in the garden",
+          "goto": "w2_free_mara",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ]
+          }
+        },
+        {
+          "text": "Knock twice at the Tar Pit",
+          "goto": "w2_free_juno",
+          "if": {
+            "flags": [
+              "juno_date"
+            ]
+          }
+        },
+        {
+          "text": "Join the crew's blanket fort in the cafeteria",
+          "goto": "w2_free_fort"
+        }
+      ],
+      "clock": "19:00"
+    },
+    "w2_free_lia": {
+      "title": "The sky room – rain",
+      "character": "lia",
+      "text": "You find her exactly where you thought you would: on the highest monorail platform, the secret room in the sky. Except tonight it isn't a good place to be. The rain is sheeting down the glass roof just above, and the whole platform hums with every roll of thunder.\n\nLia is huddled in the little maintenance shelter at the end, wings wrapped all the way around herself like a cocoon. Only her eyes show.\n\n\"Hi,\" she says, very small. \"I'm fine.\"\n\nThe thunder rolls. She flinches so hard that her whole cocoon jumps.\n\n\"I'm not fine,\" she admits. \"I hate thunder. Flyers hate thunder. It's like the whole sky is yelling at you.\" She tries to laugh. \"I come up here every free night and hide. It's stupid. I thought, this year, I'd ask you to come. And then I chickened out and flew away. And now you're here anyway.\"",
+      "options": [
+        {
+          "text": "Sit down and wrap your arms around her cocoon",
+          "goto": "w2_free_lia2",
+          "effects": {
+            "relationship": {
+              "lia": 1
+            }
+          }
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "free_lia"
+        ]
+      },
+      "extra": [
+        {
+          "text": "You came up the ladder, the way she showed you. \"Both of ours,\" she said. She looks so relieved to see you that it hurts.",
+          "if": {
+            "flags": [
+              "lia_sky_room"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_free_lia2": {
+      "append": true,
+      "text": "You sit down and pull her into your arms, cocoon and all. She's shaking. Slowly, she unwraps one wing and puts it around you too, so you're both inside it, a warm, feathery tent with the rain hammering outside.\n\nThunder. She flinches. You hold on.\n\n\"Can I ask you something weird?\" she whispers.\n\n\"Always.\"\n\n\"When I was little, during storms, my sister used to...\" She stops. Her face is burning. \"She used to keep me. Inside. Where it was quiet and you couldn't hear the sky. And I'd fall asleep.\" Another roll of thunder. Her voice wobbles. \"I was going to ask if you'd... but also, I've been thinking, if you wanted, I could keep you, and then I'd have something to hold onto, and I wouldn't be so... I don't know. Either. Both. Neither. I'm babbling. I'm going to stop talking now.\"",
+      "options": [
+        {
+          "text": "\"Let me keep you. Somewhere the sky can't yell.\"",
+          "goto": "w2_free_lia_eat",
+          "effects": {
+            "relationship": {
+              "lia": 3
+            }
+          }
+        },
+        {
+          "text": "\"Keep me. Hold on to me as tight as you want.\"",
+          "goto": "w2_free_lia_kept",
+          "effects": {
+            "relationship": {
+              "lia": 3
+            }
+          }
+        }
+      ]
+    },
+    "w2_free_lia_eat": {
+      "append": true,
+      "text": "Lia looks at you, eyes huge and wet. Then she nods, fast, and burrows closer.\n\nYou take her face in your hands and kiss her forehead. Then, slowly, carefully, you swallow her: her messy hair, her shoulders, her shaking wings folding tight as she goes, the last of her slipping down warm and light and trusting. And then she's inside, curled up small, and you feel her let out one long, shuddering breath.\n\nThe thunder rolls overhead. You feel her flinch, just a little, and then, as the sound comes to her muffled and soft through you, settle.\n\n\"Oh,\" she says, and her voice is everywhere, small and amazed. \"Oh, it's quiet. It's so quiet.\"\n\nYou lean back against the wall of the shelter and wrap both arms around your middle, around her, and hold on. The rain drums on the roof. The lightning flickers. And none of it reaches her.\n\n\"I can hear your heart,\" she murmurs, after a while. \"It's going really fast.\"\n\n\"That's your fault.\"\n\nA muffled giggle. Then, softer: \"Mine's going fast too. But not because of the thunder anymore.\"",
+      "options": [
+        {
+          "text": "Talk to her until the storm passes",
+          "goto": "w2_free_lia_eat2",
+          "effects": {
+            "time": 60
+          }
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "kept_lia"
+        ]
+      }
+    },
+    "w2_free_lia_eat2": {
+      "append": true,
+      "text": "So you talk. You tell her about the bus, and the fogged window, and the person you were when you got on it. She tells you about the first time she flew, and crashed into a fruit stall, and the vendor made her pay for every single mango. You tell her about the notebook, and she makes you promise to give her full marks. She tells you she's been in love with you since day three, when you came back from the lake soaked and furious and climbed into bed with your boots on.\n\n\"That's not romantic,\" you say.\n\n\"It was to me,\" says your stomach.\n\nSomewhere in the middle of it, her voice gets slower, and softer. The pauses get longer. And then you feel it: the slow, even rise and fall of her breathing as she falls asleep inside you, safe and warm and out of the storm.\n\nYou don't move. You sit with your arms around your sleeping girlfriend and watch the lightning crawl across the glass roof, and every time the thunder rolls, you press your hand a little tighter over her, just in case.\n\nYou fall asleep too, eventually. Right there, on the floor of the sky room.\n\nWhen you wake, it's early morning, the storm is over, and the sky above the glass is washed clean and pink. Lia is awake and curled up in your lap, outside again, wrapped in her own wings. She must have slipped out sometime in the night. She's looking at you like you hung the sun.\n\n\"Best free night,\" she whispers. \"Every year from now on. Okay? Every storm.\"",
+      "options": [
+        {
+          "text": "\"Every storm.\"",
+          "goto": "w2_final",
+          "effects": {
+            "relationship": {
+              "lia": 3
+            },
+            "add_condition": [
+              "cozy"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_free_lia_kept": {
+      "character": "lia",
+      "append": true,
+      "text": "Lia stares at you. Then she sniffs, hard, and laughs, a little wet. \"Okay,\" she says. \"Okay. Come here.\"\n\nShe unwraps her wings, and wraps them around you instead, and pulls you close. She's shaking still. But her hands are gentle, and she takes it so, so slowly, murmuring \"is this okay, is this okay\" the whole time, until you're curled up warm and snug inside her, and her wings fold over her middle like a blanket over you both.\n\nThe thunder rolls. You feel her flinch. Then both her arms wrap tight around her stomach, around you, and she holds on.\n\n\"Okay,\" she breathes. \"Okay. That's better. That's so much better.\"\n\nIt's dark in here, and warm, and you can hear her heart going a mile a minute. You can hear the storm too, but far away, softened, like rain on a tent when you're a kid. You put both your palms flat against the wall, where her arms are. She squeezes back.\n\n\"I've got you,\" she whispers. \"I've got you, and you've got me, and the sky can yell all it wants.\"\n\nAnother roll of thunder. This time she barely flinches at all.",
+      "options": [
+        {
+          "text": "Stay with her through the storm",
+          "goto": "w2_free_lia_kept2",
+          "effects": {
+            "time": 60
+          }
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "kept_by_lia"
+        ]
+      }
+    },
+    "w2_free_lia_kept2": {
+      "append": true,
+      "text": "She talks to you. All night. About everything. About the first time she flew and crashed into a fruit stall. About how she was scared you'd quit on the first day like all the others, and how she lay awake that night hoping you wouldn't. About how she's never had anyone to hold onto during a storm since her sister moved away.\n\nYou can't say much back from in here. So you answer with little nudges and pats, and she seems to understand all of them. When she says \"I love you\" for the first time, so quietly that it's almost lost under the rain, you curl up as close as you possibly can to her heartbeat, and she makes a little sound like a sob and a laugh at once, and says, \"Yeah. Yeah, I know. I can tell.\"\n\nSome time after midnight, the storm wears itself out.\n\nLia lets you out, slow and careful, into the clean, cool air. You end up curled in her arms on the floor of the shelter, both of you wrapped in her wings, and you fall asleep like that, tangled up together, while the last of the rain drips off the glass roof above you.\n\nIn the morning she wakes you with a kiss on the nose. \"Every storm,\" she says. \"From now on. Promise?\"",
+      "options": [
+        {
+          "text": "\"Promise.\"",
+          "goto": "w2_final",
+          "effects": {
+            "relationship": {
+              "lia": 3
+            },
+            "add_condition": [
+              "cozy"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_free_vera": {
+      "title": "The old gym – rain",
+      "character": "vera",
+      "text": "The old gym is dark except for one lamp, and the rain is loud on its tin roof. Vera is sitting cross-legged in the middle of the mats with a box on her lap.\n\n\"You found me,\" she says. \"Of course you did.\" She pats the mat next to her. \"Sit.\"\n\nYou sit. She opens the box. Inside, wrapped in old cloth, is an army: hundreds of tiny painted figures, knights and dragons and wizards and castles, every one of them painted with that impossible, steady care.\n\n\"My mom's,\" she says. \"I don't show anyone.\" She picks up a tiny knight and turns it over in her fingers. \"She'd paint at night, after work, and I'd sit on the floor and watch her and make up stories about them. That's where the Hollow came from. That's where all of it came from.\"\n\nThe thunder rolls. Vera doesn't flinch. Thunder doesn't scare her. Very little does.\n\n\"I wanted to show you,\" she says. \"Because I don't let people close. You know that. I'm bad at it.\" She puts the knight down. \"But you're close. You got close without asking. And I want to be better at it. For you.\"",
+      "options": [
+        {
+          "text": "Take her hand",
+          "goto": "w2_free_vera2",
+          "effects": {
+            "relationship": {
+              "vera": 2
+            }
+          }
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "free_vera"
+        ]
+      }
+    },
+    "w2_free_vera2": {
+      "append": true,
+      "text": "Vera looks down at your hand in hers like it's something she's never seen before.\n\n\"I've been thinking,\" she says, slowly. \"Every time it's been us, in there, it's been you inside me. The darts. The sardines. The dragon.\" She swallows. \"I'm always the one in control. Always. On the crew, in the game, everywhere. I've never let anyone...\"\n\nShe stops. Starts again.\n\n\"I want to know what it's like,\" she says. \"To not be in control. To just be held. And I don't trust anyone else to do it.\" She meets your eyes, jaw set, the way she looked before a dart throw. \"So. Will you?\"",
+      "options": [
+        {
+          "text": "\"Come here.\"",
+          "goto": "w2_free_vera_eat",
+          "effects": {
+            "relationship": {
+              "vera": 3
+            }
+          }
+        },
+        {
+          "text": "\"Are you sure? We can go slow.\"",
+          "goto": "w2_free_vera_slow",
+          "effects": {
+            "relationship": {
+              "vera": 2
+            }
+          }
+        }
+      ]
+    },
+    "w2_free_vera_slow": {
+      "append": true,
+      "text": "Vera huffs a laugh. \"I'm sure. I've been sure since Wednesday. I've been sure since the darts, probably.\" She bumps her forehead against yours. \"But thanks for asking. Nobody asks.\"\n\nYou sit together for a while longer, just holding hands, listening to the rain. Then she squeezes your fingers and says, very quietly, \"Okay. I'm ready.\"",
+      "options": [
+        {
+          "text": "\"Come here.\"",
+          "goto": "w2_free_vera_eat",
+          "effects": {
+            "relationship": {
+              "vera": 1
+            }
+          }
+        }
+      ]
+    },
+    "w2_free_vera_eat": {
+      "append": true,
+      "text": "She moves into your arms stiffly, all elbows and tension, like a soldier at attention. You can feel her trying not to grab anything, trying not to brace. Her heart is pounding so hard you can feel it through her shirt.\n\n\"Breathe,\" you say.\n\n\"I am breathing.\"\n\n\"Breathe like you're not about to get punched.\"\n\nShe laughs, a short surprised bark, and some of the tension goes out of her shoulders. You kiss her temple. And then you take her, slowly, slowly, and she makes one small, startled sound halfway down, and then she's gone, and she's inside you, and you feel her curl up tight and rigid, like a fist.\n\nYou lie back on the mats and put both hands over her.\n\n\"Vera?\"\n\nA long pause. \"...It's dark,\" she says, muffled. \"And warm. And I can't...\" Another pause. \"I can't do anything. At all.\"\n\n\"Is that okay?\"\n\nA very long pause. The rain drums on the tin roof. Then, very slowly, you feel her uncurl. One limb at a time. Her fist opens. She stretches out, as much as she can, and settles against you, heavy and warm.\n\n\"...Yeah,\" says Vera. And her voice is different. Softer than you've ever heard it. \"Yeah. It's okay.\"",
+      "options": [
+        {
+          "text": "Hold her until she falls asleep",
+          "goto": "w2_free_vera_eat2",
+          "effects": {
+            "time": 90
+          }
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "kept_vera"
+        ]
+      }
+    },
+    "w2_free_vera_eat2": {
+      "append": true,
+      "text": "For a long time, neither of you says anything. You just lie on the mats in the lamplight, listening to the rain, your hands over her, her heartbeat slowly coming down from a sprint to a walk to something slow and easy you've never heard from Vera before.\n\nThen, out of nowhere, she starts to talk. Not about anything big. About the gym, which she found on her first week, when she was so homesick she couldn't sleep. About her mom's handwriting. About a stray cat she fed for a year before Ms. Rex adopted it and named it Admiral Pemberton, which, it turns out, was Vera's idea. About you. About how you smelled like paint thinner on the day of the signs and she thought about it for three days.\n\n\"I've never said this much in a row in my life,\" she mumbles. \"It's your fault. It's warm in here. It makes my mouth stupid.\"\n\n\"I like your stupid mouth.\"\n\n\"Shut up.\" A pause. \"...Thanks.\"\n\nHer voice gets slower and slower. And then, for the first time since you've known her, Vera falls asleep without fighting it.\n\nYou stay awake a long time, keeping watch, with your hands over her and the rain on the roof, and the whole army of tiny painted knights standing guard around you in the lamplight.\n\nWhen she wakes up, early, you let her out. She lies on the mat next to you, rumpled and damp and blinking, and then she rolls over and buries her face in your shoulder.\n\n\"Again sometime,\" she says, muffled. \"Not every week. Maybe every week. Don't tell anyone.\"",
+      "options": [
+        {
+          "text": "\"I won't tell a soul.\"",
+          "goto": "w2_final",
+          "effects": {
+            "relationship": {
+              "vera": 3
+            },
+            "add_condition": [
+              "cozy"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_free_mara": {
+      "title": "The garden – Mara's nest, rain",
+      "character": "mara",
+      "text": "Mara's nest is under the old fig tree at the heart of the garden, and on a night like this you'd think she'd be soaked. But she's rigged up a tarp in the branches, and underneath it is dry and warm and full of blankets, and Mara is sprawled across all of them like a queen in a pile of cushions.\n\n\"There she is,\" she rumbles, lifting the edge of the blanket. \"Get in, you're dripping.\"\n\nYou get in. She wraps around you immediately, big and warm, and the rain thunders on the tarp above, and the garden beyond is a blur of silver and green.\n\n\"You know,\" says Mara, after a while, playing with your hair. \"That first night. Up on the observatory. I told you I'd never eat you again.\" She pauses. \"Unless you asked.\"\n\n\"I remember.\"\n\n\"You never asked.\" She says it lightly. She isn't looking at you. \"Not at the Tar Pit, that was me offering. Not the sardines thing. You never actually asked.\" She shrugs, and the whole blanket pile moves. \"Which is fine. Just noticing.\"",
+      "options": [
+        {
+          "text": "\"Mara. I'm asking. Keep me tonight.\"",
+          "goto": "w2_free_mara_ask",
+          "effects": {
+            "relationship": {
+              "mara": 3
+            }
+          }
+        },
+        {
+          "text": "\"I'm asking. But only if you promise to wake me at sunrise.\"",
+          "goto": "w2_free_mara_ask",
+          "effects": {
+            "relationship": {
+              "mara": 3
+            },
+            "set_flag": [
+              "mara_sunrise"
+            ]
+          }
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "free_mara"
+        ]
+      },
+      "extra": [
+        {
+          "text": "You still have the fig in your pocket. You take it out and hold it up. Mara grins.",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_free_mara_ask": {
+      "append": true,
+      "text": "Mara goes completely still.\n\nThen she turns her head and looks at you, and for once there's no grin, no tease, nothing sly at all. Just her yellow eyes, wide, and something in them you've never seen before. It takes you a moment to recognize it. She looks shy.\n\n\"Yeah?\" she says.\n\n\"Yeah. All night.\"\n\nShe lets out a long breath. \"Okay,\" she says. \"Okay.\" She cups the back of your head in one big hand, like she did at the Tar Pit, and brings her forehead down against yours. \"Tap twice if you want out. I'll feel it. I'll always feel it.\"\n\nAnd then she takes you, and it's nothing like the first time. Nothing like the garden on day one, the panic and the dark. It's slow. So slow. Her arms around you, her heartbeat everywhere, the warm dark folding over you like the blankets folded over you a moment ago. And then you're curled up inside her, and she settles back into her nest with a deep, rumbling, shuddering sigh, and wraps every limb she has around her middle, around you.\n\n\"Mine,\" she says, very quietly. Not a threat. Not a joke. Something like a prayer.",
+      "options": [
+        {
+          "text": "Curl up and listen to the rain",
+          "goto": "w2_free_mara2",
+          "effects": {
+            "time": 120
+          }
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "kept_by_mara"
+        ]
+      }
+    },
+    "w2_free_mara2": {
+      "append": true,
+      "text": "It's the warmest place you've ever been. Warmer than a bath, warmer than a summer afternoon, warmer than the inside of a blanket on the coldest morning of the year. You can hear the rain, very faintly, drumming on the tarp. You can hear Mara's heart, huge and slow, like a drum in a cathedral. And under it, constantly, a low, deep rumble, the sound she makes when she's content, which you can feel in every single one of your bones.\n\nShe talks to you. Not much. Mara isn't a talker. But every so often, her voice rolls down through the dark: \"Comfy?\" and \"You're so small in there,\" and \"I can feel you breathing. It's nice. Don't stop.\" Once, after a long silence, she says: \"I used to be so lonely, you know. Before. Everyone scared. Nobody staying.\" And then nothing else for a long time, and her hand presses gently over you, and stays.\n\nYou fall asleep in there. You don't mean to. It just happens, the way it happens in a warm car on a long drive at night.",
+      "options": [
+        {
+          "text": "Sleep",
+          "goto": "w2_free_mara3"
+        }
+      ]
+    },
+    "w2_free_mara3": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Wake up properly",
+          "goto": "w2_final",
+          "effects": {
+            "relationship": {
+              "mara": 3
+            },
+            "add_condition": [
+              "cozy",
+              "slimy"
+            ]
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "You wake to a nudge, and a voice. \"Hey. Little crew star. Sunrise.\" Mara lets you out, slow and careful, into a world washed clean by rain, and you lie in her nest in a tangle of blankets and watch the sun come up gold and pink through the glass roof, every drop of water on every leaf in the garden catching fire.\n\n\"I kept my promise,\" Mara says, smug and sleepy, her chin on top of your head. \"Woke you up. Didn't digest you. Didn't even think about it.\" A pause. \"Much.\"",
+          "if": {
+            "flags": [
+              "mara_sunrise"
+            ]
+          }
+        },
+        {
+          "text": "You wake slowly, still inside, still warm, to the feeling of Mara stretching like a big cat in the morning sun. \"Morning,\" she rumbles. \"You snore. Did you know you snore? It tickles.\" She lets you out into a garden washed clean by rain, the sun coming up gold through the glass roof, and pulls you back into the blankets before you can even sit up.\n\n\"Five more minutes,\" she says. \"Maybe fifty.\"",
+          "if": {
+            "no_flags": [
+              "mara_sunrise"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_free_juno": {
+      "title": "The Tar Pit – free night",
+      "character": "juno",
+      "text": "You knock twice. The heavy black door opens before your hand drops.\n\nJuno has changed. Not much; she's still in rolled sleeves and boots. But the shirt is a nicer one, deep green, and her hair is combed, and she's put on a little silver earring that catches the lamplight. She looks like someone who spent an hour getting ready and then tried very hard to look like she didn't.\n\n\"Hey,\" she says. \"You came.\"\n\n\"I said I would.\"\n\n\"People say a lot of things in my bar.\" She steps back to let you in. \"Come in. You're soaked.\"\n\nThe Tar Pit is empty. Completely, totally empty, for maybe the first time in six years. Every chair is up on the tables except two, at the quiet end of the bar. The lamps are turned down low. The jukebox is playing something soft. And on the bar, under a cloth, is a single glass.\n\n\"I made you something,\" Juno says, not looking at you. \"It's new. Nobody's had it. I've been working on it all week.\"",
+      "options": [
+        {
+          "text": "Lift the cloth",
+          "goto": "w2_free_juno2",
+          "effects": {
+            "relationship": {
+              "juno": 1
+            }
+          }
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "free_juno"
+        ]
+      }
+    },
+    "w2_free_juno2": {
+      "append": true,
+      "text": "The drink is pale gold at the bottom and deep blue at the top, with a slow swirl of silver through the middle, like a galaxy in a glass. On top, in foam, she's drawn a tiny crew badge.\n\n\"It's called the {name},\" Juno says. Her frill is wide open and she isn't even trying to hide it. \"Gold for the badge. Blue for the lake. And the silver bit is...\" She stops. \"The silver bit is just because. Because I wanted something in there that was a bit of a surprise. Like you.\"\n\nYou taste it. It's sweet and bright and strange, and it tastes like nothing you've ever had before and like something you've known your whole life.\n\n\"Well?\"\n\n\"It's perfect.\"\n\nJuno lets out a breath like she's been holding it for a week. \"Good,\" she says. \"Good. Because I already painted it on the board.\" She points. On the chalkboard behind the bar, under the specials, in careful lettering, it says it: your name.",
+      "options": [
+        {
+          "text": "Ask her to dance",
+          "goto": "w2_free_juno3",
+          "effects": {
+            "relationship": {
+              "juno": 2
+            }
+          }
+        }
+      ]
+    },
+    "w2_free_juno3": {
+      "append": true,
+      "text": "You dance in the empty bar, slow and close, to the jukebox and the rain. Juno is a good dancer, unhurried and steady, the way she pours a drink. She hums along under her breath. Her cheek rests against your hair.\n\n\"Can I tell you something?\" she murmurs.\n\n\"Mm.\"\n\n\"Monday night. The house special.\" Her arms tighten around you. \"I haven't stopped thinking about it. How you just... let me. How you trusted me straight away, like it was nothing.\" She laughs, low and embarrassed. \"I'm a bartender. People don't trust bartenders. They tell us everything, but they don't trust us.\"\n\nThe song ends. Another one starts. Neither of you moves.\n\n\"I want to keep you tonight,\" she says quietly. \"Not for a few minutes. All night. Here. With the rain.\" She pulls back enough to look at you, and her eyes are bright and nervous. \"If that's... if you'd want...\"",
+      "options": [
+        {
+          "text": "\"I'd want that more than anything.\"",
+          "goto": "w2_free_juno_keep",
+          "effects": {
+            "relationship": {
+              "juno": 3
+            }
+          }
+        },
+        {
+          "text": "Kiss her first. Then say yes.",
+          "goto": "w2_free_juno_keep",
+          "effects": {
+            "relationship": {
+              "juno": 3
+            },
+            "set_flag": [
+              "juno_kiss_first"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_free_juno_keep": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Settle in for the night",
+          "goto": "w2_free_juno4",
+          "effects": {
+            "time": 120
+          }
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "kept_by_juno",
+          "dating_juno"
+        ]
+      },
+      "extra": [
+        {
+          "text": "You kiss her. She makes a small, surprised sound into it, and then kisses you back, slow and sure, one hand cupping your jaw. When you finally pull apart, her frill is trembling. \"That's a yes?\" she says, a little breathless. \"Tell me that's a yes.\"\n\n\"That's a yes.\"",
+          "if": {
+            "flags": [
+              "juno_kiss_first"
+            ]
+          }
+        },
+        {
+          "text": "Juno laughs, a soft, astonished laugh, and leans her forehead against yours.\n\nShe leads you to the old leather couch in the back booth, the one where Mara likes to sprawl, and she sits, and pulls you down into her lap. \"Tap twice,\" she murmurs. \"Any time. You know the rules.\" She kisses your forehead. Then your nose. Then, gently, your mouth.\n\nAnd then she takes you, slow and careful and so, so gentle, the way she did on Monday, like you're the most precious glass in the bar, and the dark closes around you warm and soft and smelling faintly of lime and rain.\n\nShe leans back into the couch with a long, contented sigh, and pulls a blanket over herself, over you both. Her hand settles over you. Her thumb starts to move in that slow, absent arc.\n\n\"There,\" she says. \"Best room in the house.\""
+        }
+      ]
+    },
+    "w2_free_juno4": {
+      "append": true,
+      "text": "She talks to you for hours. Her voice is low and warm and rolls through you like the bass from the jukebox. She tells you about the outside: about the time she got as far as the gates and turned around, and how this week she finally understood why. She tells you the names of the bones on the walls. She tells you that she's going to teach you to pour a drink, and to throw a punch, and to never let a customer see you cry.\n\n\"Not that you'll need the last one,\" she says. \"You can cry in front of me. Any time. That's allowed now.\"\n\nAt some point the jukebox stops. At some point the rain softens to a patter. At some point she stops talking and just hums, the song in the language you don't know, and you curl up tighter in the warm dark and let it wash over you.\n\nYou fall asleep inside her, listening to her heartbeat and the last of the rain.\n\nIn the morning, you wake on the couch, outside again, wrapped in the blanket with your head in her lap. She's asleep sitting up, one hand still resting on your shoulder, the silver earring askew. The lamps are still on. The chalkboard still says your name.\n\nWhen she wakes up and sees you watching her, she smiles, slow and sleepy and completely unguarded.\n\n\"Morning,\" she says. \"So. Are we a thing now?\"\n\n\"We're a thing.\"\n\n\"Good.\" She closes her eyes again. \"I'm opening late today.\"",
+      "options": [
+        {
+          "text": "Stay a little longer",
+          "goto": "w2_final",
+          "effects": {
+            "relationship": {
+              "juno": 3
+            },
+            "add_condition": [
+              "cozy"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_free_fort": {
+      "title": "The Lodge – the blanket fort",
+      "character": "tess",
+      "text": "The cafeteria has been taken over. Every blanket in the Lodge has been dragged in and draped over the long tables, and the result is a sprawling, lumpy fort that fills half the room, lit from inside by fairy lights and smelling of popcorn. A projector is throwing an old movie onto a bedsheet hung from the herb racks.\n\n\"Free night,\" says Tess, poking her head out of a blanket doorway, \"for everyone who doesn't have a free night.\" She smiles, shy. \"It's a new tradition. I started it. Just now.\"\n\nInside, it's a nest of pillows and people. Dot is here, still glowing from her birthday, the seashell or the record or the songbook hugged to her chest. Zip is here, eating popcorn at an alarming speed. Dr. Ilsa is here, with Gerald. Anna is here, knitting. Even Ms. Rex is here, sitting at the very back with Admiral Pemberton in her lap, pretending to read.\n\nThe rain hammers on the roof. Thunder rolls. Everyone shuffles closer together.",
+      "options": [
+        {
+          "text": "Find a spot next to Dot",
+          "goto": "w2_fort_dot",
+          "effects": {
+            "relationship": {
+              "dot": 1
+            }
+          }
+        },
+        {
+          "text": "Find a spot next to Tess",
+          "goto": "w2_fort_tess",
+          "effects": {
+            "relationship": {
+              "tess": 1
+            }
+          }
+        },
+        {
+          "text": "Find a spot next to Lia, who's here too",
+          "goto": "w2_fort_lia",
+          "if": {
+            "no_flags": [
+              "dating_lia"
+            ]
+          },
+          "effects": {
+            "relationship": {
+              "lia": 1
+            }
+          }
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "free_fort"
+        ]
+      }
+    },
+    "w2_fort_dot": {
+      "character": "dot",
+      "append": true,
+      "text": "Dot scoots over to make room, and you sink into the pillows next to her. The movie is about a lighthouse keeper. Dot has seen it eleven times and mouths every line.\n\nHalfway through, the thunder cracks so loud that the whole fort shakes, and Dot grabs your arm so hard it goes numb.",
+      "options": [
+        {
+          "text": "\"Want to keep me again? Like the fireworks?\"",
+          "goto": "w2_fort_dot_keep",
+          "if": {
+            "flags": [
+              "dot_kept"
+            ]
+          },
+          "effects": {
+            "relationship": {
+              "dot": 2
+            }
+          }
+        },
+        {
+          "text": "Hold her hand until the storm calms down",
+          "goto": "w2_fort_end",
+          "effects": {
+            "time": 90,
+            "relationship": {
+              "dot": 2
+            }
+          }
+        }
+      ]
+    },
+    "w2_fort_dot_keep": {
+      "append": true,
+      "text": "Dot's face lights up like a lantern. \"Can I? Really?\"\n\nShe's even more careful this time, and much less scared. She takes you in slowly, humming, and then she curls up in the pillows with her arms around her middle and her crest humming a low, soothing note that you can feel all the way through you.\n\n\"There,\" she whispers. \"Now the storm can do whatever it wants.\"\n\nYou fall asleep halfway through the movie, cradled in warm dark and humming, and the last thing you hear is Dot whispering along to the lighthouse keeper's final line, and then, very quietly, to you: \"Thank you for coming to my party.\"",
+      "options": [
+        {
+          "text": "Sleep",
+          "goto": "w2_fort_end",
+          "effects": {
+            "time": 90,
+            "relationship": {
+              "dot": 3
+            },
+            "add_condition": [
+              "cozy"
+            ],
+            "set_flag": [
+              "kept_by_dot"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_fort_tess": {
+      "character": "tess",
+      "append": true,
+      "text": "Tess makes room for you in her corner of the fort, which she's lined with every pillow she could find, as if she's building a nest. She hands you a bowl of popcorn without a word.\n\nThe movie plays. The rain hammers. Tess watches the screen with her knees pulled up, and every time the thunder rolls, she flinches, just a little, and pretends she didn't.\n\n\"Can I tell you something?\" she says, halfway through, very quietly, so nobody else hears. \"When I was helping Ms. Quill. Before. I used to lie awake every night, scared. Scared of getting caught. Scared of being caught by somebody hungry, too.\" She hugs her knees. \"And now I'm not scared. Not really. Not since the bar, and the tower, and the bonfire.\" She looks at you. \"You keep letting me keep you. It's the only time I feel like I'm not the bad guy.\"",
+      "options": [
+        {
+          "text": "\"Then keep me tonight.\"",
+          "goto": "w2_fort_tess_keep",
+          "effects": {
+            "relationship": {
+              "tess": 3
+            }
+          }
+        },
+        {
+          "text": "\"Tess. You were never the bad guy.\"",
+          "goto": "w2_fort_end",
+          "effects": {
+            "time": 90,
+            "relationship": {
+              "tess": 3
+            }
+          }
+        }
+      ]
+    },
+    "w2_fort_tess_keep": {
+      "append": true,
+      "text": "Tess doesn't apologize this time. Not once. She just smiles, a little watery, and opens her arms.\n\nIt's easy now, between you. She takes you in smooth and warm, and settles back into her nest of pillows with a long, deep sigh, one hand resting over you. Through the warm walls, you hear the movie, muffled, and the rain, softer, and Tess's heartbeat, which is slow and steady and calm.\n\nAfter a while, she starts to whisper the movie to you, scene by scene, so you won't miss anything.\n\n\"Okay, now the lighthouse keeper is going up the stairs. She looks sad. Oh, there's a ship. There's a ship! She's lighting the lamp. Oh, it's so pretty, I wish you could see it. I'll describe it. It's gold. It's all gold...\"\n\nYou fall asleep somewhere around the part with the whale.",
+      "options": [
+        {
+          "text": "Sleep",
+          "goto": "w2_fort_end",
+          "effects": {
+            "time": 90,
+            "relationship": {
+              "tess": 3
+            },
+            "add_condition": [
+              "cozy"
+            ],
+            "set_flag": [
+              "kept_by_tess"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_fort_lia": {
+      "character": "lia",
+      "append": true,
+      "text": "Lia is lying on her back in the middle of the fort with her wings spread out under her like a picnic blanket. When she sees you, she pats the space next to her.\n\n\"No free night for me either,\" she says. \"Everyone keeps asking who I'm going to spend it with.\" She shrugs, which is a big gesture with wings. \"I came here.\"\n\nYou lie down next to her. The movie plays. The thunder rolls, and she flinches, hard, and then laughs at herself.\n\n\"I hate thunder,\" she says. \"Flyers hate thunder.\" She glances at you, sideways, in the light from the projector. \"Can I hold your hand?\"",
+      "options": [
+        {
+          "text": "Hold her hand",
+          "goto": "w2_fort_lia2",
+          "effects": {
+            "relationship": {
+              "lia": 2
+            }
+          }
+        }
+      ]
+    },
+    "w2_fort_lia2": {
+      "append": true,
+      "text": "Her hand is warm and a little shaky. She holds on tight through every roll of thunder, and gradually, the shaking stops.\n\nHalfway through the movie, she whispers: \"Hey. Roomie.\"\n\n\"Mm?\"\n\n\"I'm glad it was you. Who came here. Instead of anyone else.\" A pause. \"That's all. That's the whole thing.\"\n\nShe doesn't let go of your hand for the rest of the night.",
+      "options": [
+        {
+          "text": "Kiss her",
+          "goto": "w2_fort_lia_kiss",
+          "if": {
+            "relationship": {
+              "lia": 7
+            },
+            "no_flags": [
+              "dating_vera",
+              "dating_mara",
+              "dating_juno"
+            ]
+          }
+        },
+        {
+          "text": "Squeeze her hand back",
+          "goto": "w2_fort_end",
+          "effects": {
+            "time": 90,
+            "relationship": {
+              "lia": 2
+            }
+          }
+        }
+      ]
+    },
+    "w2_fort_lia_kiss": {
+      "append": true,
+      "text": "You turn your head, and she's already looking at you, and you kiss her, right there on the floor of the blanket fort, in the flickering light of the lighthouse movie.\n\nLia makes a noise like a kettle. Then she kisses you back, and her wings fold up around both of you like a tent within a tent, and for a while there is no fort and no movie and no storm.\n\n\"Finally,\" says Zip, from somewhere in the popcorn. \"Oh my gosh. Finally.\"\n\n\"Shut UP, Zip,\" says Lia, through her wings, and doesn't let go.",
+      "options": [
+        {
+          "text": "Stay wrapped in her wings",
+          "goto": "w2_fort_end",
+          "effects": {
+            "time": 90,
+            "relationship": {
+              "lia": 3
+            },
+            "set_flag": [
+              "dating_lia"
+            ],
+            "add_condition": [
+              "cozy"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_fort_end": {
+      "title": "The Lodge – the blanket fort, morning",
+      "text": "Morning finds the whole fort asleep in a heap. Anna is snoring, softly, still holding her knitting. Dr. Ilsa is curled around Gerald. Ms. Rex is asleep sitting up, with her hat over her eyes and Admiral Pemberton asleep on her hat. The projector is still running, the last frame of the movie stuck on the screen: the lighthouse, gold against the dark.\n\nYou lie in the pillows and listen to everyone breathing and think: this is it. This is the thing you were looking for when you got on that bus.",
+      "options": [
+        {
+          "text": "Get up and stretch",
+          "goto": "w2_final"
+        }
+      ]
+    },
+    "w2_final": {
+      "title": "The Lodge – back porch",
+      "text": "Saturday morning. The gates open again on Monday. Quiet Week is over.\n\nYou stand on the Lodge's back porch with a cup of coffee and look out at Terrarium, washed clean by the storm. The canopy is dripping. The lake is shining. Somewhere in the garden, someone is lying in the grass, pretending to sunbathe, and you know exactly who.\n\nTwo weeks. You've been a crew member for two weeks. You've been swallowed by more people than you can count on both hands, and this week, for the first time, almost every time was because somebody wanted you close.\n\nEnd of Week Two. To be continued...",
+      "options": [],
+      "clock": "07:00",
+      "extra": [
+        {
+          "text": "Behind you, the porch door creaks. Lia comes out in her pajamas, steals your coffee, and leans against you with her wings around you both.",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "Vera jogs past the porch on her morning run. She doesn't stop. But she slows down, and she looks up at you, and she smiles, and that's more than enough.",
+          "if": {
+            "flags": [
+              "kept_vera"
+            ]
+          }
+        },
+        {
+          "text": "You still feel warm all the way through, the way you only ever feel after a night in Mara's nest. You think you'll feel it for days.",
+          "if": {
+            "flags": [
+              "kept_by_mara"
+            ]
+          }
+        },
+        {
+          "text": "In your pocket is a cocktail napkin from the Tar Pit, with a note in Juno's handwriting: Opening late. Come by. Your drink's on the board.",
+          "if": {
+            "flags": [
+              "kept_by_juno"
+            ]
+          }
+        },
+        {
+          "text": "Dot's voice rolls across the city, warming up. Today it's not scales. It's a song about a lighthouse.",
+          "if": {
+            "any_flags": [
+              "kept_by_dot",
+              "gift_song"
+            ]
+          }
+        },
+        {
+          "text": "Tess waves at you from the dish room window. She isn't on probation anymore, as of yesterday. She's still washing dishes, by choice. \"I like the view,\" she says.",
+          "if": {
+            "flags": [
+              "kept_by_tess"
+            ]
+          }
+        },
+        {
+          "text": "On the wall by the door is a new framed list. GAME NIGHT CHAMPIONS. Eleven lines say ANNA. The twelfth line says your name.",
+          "if": {
+            "flags": [
+              "beat_anna"
+            ]
+          }
+        },
+        {
+          "text": "Somewhere downtown, the Tar Pit's chalkboard still has a dart score on it, circled three times. Vera hasn't let anyone erase it.",
+          "if": {
+            "flags": [
+              "beat_vera_darts"
+            ]
+          }
+        },
+        {
+          "text": "Next Wednesday, the dragon is coming back. Old Mother Moss misses you. Vera told you so, in the dragon voice, which you're fairly sure means Vera misses you too.",
+          "if": {
+            "flags": [
+              "rpg_regular"
             ]
           }
         }
