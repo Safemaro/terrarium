@@ -278,6 +278,18 @@
       "description": "Touring singer, pachycephalosaurus",
       "color": "#6b5b95",
       "height": 171
+    },
+    "celeste": {
+      "name": "Celeste",
+      "description": "Owner of the Glasshouse lounge, quetzalcoatlus",
+      "color": "#9fb8d9",
+      "height": 191
+    },
+    "bea": {
+      "name": "Big Bea",
+      "description": "Owner of the Bilge, ankylosaurus",
+      "color": "#8a6d4b",
+      "height": 160
     }
   },
   "enemies": {
@@ -1854,6 +1866,93 @@
         ],
         "stage": [
           "\"Hold on, hold ON—\""
+        ]
+      }
+    },
+    "celeste": {
+      "name": "Celeste",
+      "character": "celeste",
+      "intent": "play",
+      "grip": 85,
+      "power": 7,
+      "rest_heal": 9,
+      "arrows": 6,
+      "bored_after": 9,
+      "moves": {
+        "crush": 1,
+        "squeeze": 3,
+        "shake": 1,
+        "rest": 3,
+        "massage": 3,
+        "blame": 1,
+        "distracted": 2
+      },
+      "lines": {
+        "crush": [
+          "Celeste folds her long wings around her middle and squeezes, elegant as a swan.",
+          "Celeste crosses her legs and leans back. The walls press in, unhurried."
+        ],
+        "squeeze": [
+          "A slow, smooth squeeze, like a handshake in a velvet glove.",
+          "Celeste rests a long-fingered hand over you and presses, gently, firmly."
+        ],
+        "shake": [
+          "Celeste stands to greet a guest, and you sway inside her like a pendulum."
+        ],
+        "rest": [
+          "Celeste swallows, silent and graceful. \"Do stay.\"",
+          "Celeste sips her drink, and the sip takes you down with it."
+        ],
+        "massage": [
+          "Celeste strokes her stomach in slow circles, chatting to a guest about wine.",
+          "Celeste hums a jazz standard. It's very smooth. You're getting very sleepy."
+        ],
+        "blame": [
+          "\"Darling, you're creasing my dress.\""
+        ],
+        "distracted": [
+          "A guest asks Celeste about the art on the walls, and she launches into a lecture.",
+          "Celeste notices a smudge on a glass, and can't stop thinking about it."
+        ]
+      },
+      "taunts": {
+        "start": [
+          "\"Welcome to the VIP room, darling. It's very exclusive. Capacity: one.\""
+        ],
+        "tease": [
+          "\"Kicking is so gauche, sweetheart.\"",
+          "\"Mm. You're warmer than the last one. Better manners, too.\""
+        ],
+        "winning": [
+          "\"There. Relax. Isn't this nicer than that grubby little bar?\""
+        ],
+        "losing": [
+          "\"Oh, you're persistent. How charming. How very annoying.\""
+        ]
+      },
+      "talk": {
+        "success": [
+          "\"Fine, fine. You've made your case. Out you go, and do mention us to your friends.\""
+        ],
+        "fail": [
+          "\"How sweet. No.\""
+        ]
+      },
+      "interludes": [
+        {
+          "text": "Celeste gives a tour of the Glasshouse to a group of visitors with you inside. \"And this,\" she says, patting her middle, \"is our premium membership.\"",
+          "minutes": 8
+        }
+      ],
+      "reactions": {
+        "hurt": [
+          "\"Oh! Rude.\""
+        ],
+        "slip": [
+          "\"Darling, please.\""
+        ],
+        "stage": [
+          "\"Don't you dare, this is silk.\""
         ]
       }
     }
@@ -22002,8 +22101,25 @@
     },
     "w4_final": {
       "title": "The canal – Lantern Night",
-      "text": "You stand on the canal bank with your crew and watch the lanterns drift out onto the lake until they're just tiny points of light, until you can't tell them from the reflections of the stars.\n\nFour weeks.\n\nYou've been swallowed in gardens and lakes and bars and ballrooms and dragons and Ferris wheels. You've been hunted, and rescued, and held. You've held other people: in thunderstorms, at the top of the world, under tables while the house was hungry. You came to a city where everyone wanted to eat you, and you found out that, sometimes, that's just how they say they want you close.\n\nA month in Terrarium. You can't imagine leaving.\n\nEnd of Week Four. To be continued...",
-      "options": [],
+      "text": "You stand on the canal bank with your crew and watch the lanterns drift out onto the lake until they're just tiny points of light, until you can't tell them from the reflections of the stars.\n\nFour weeks.\n\nYou've been swallowed in gardens and lakes and bars and ballrooms and dragons and Ferris wheels. You've been hunted, and rescued, and held. You've held other people: in thunderstorms, at the top of the world, under tables while the house was hungry. You came to a city where everyone wanted to eat you, and you found out that, sometimes, that's just how they say they want you close.\n\nA month in Terrarium. You can't imagine leaving.\n\nEnd of Week Four.",
+      "options": [
+        {
+          "text": "Begin Week Five",
+          "goto": "w5_wake",
+          "effects": {
+            "next_day": "07:00",
+            "stamina": 100,
+            "health": 40,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "cozy",
+              "tired",
+              "bruised"
+            ]
+          }
+        }
+      ],
       "clock": "23:00",
       "extra": [
         {
@@ -22048,6 +22164,880 @@
         },
         {
           "text": "Tess's lopsided lantern, with the little drawings of the crew, is the last one to leave the canal. She watches it the whole way, and you see her lips move: thank you."
+        }
+      ]
+    },
+    "w5_d3_wake": {
+      "title": "To be continued",
+      "text": "Wednesday is coming. (Week Five continues in the next update.)",
+      "options": []
+    },
+    "w5_wake": {
+      "title": "The Lodge – cafeteria",
+      "text": "Another weekend slips by, lazy and sunny. On Monday morning, there's gossip at breakfast, and it's the loudest gossip you've heard since the audit.\n\n\"A new bar,\" says one of the twins, leaning over the table. \"Downtown. By the fountain. It opened Saturday. It's called the Glasshouse.\"\n\n\"It's fancy,\" says the other twin, darkly. \"Velvet chairs. Cocktails with flowers in them. A dress code.\"\n\n\"Juno,\" says Lia, with deep concern, \"is going to lose her mind.\"\n\nAt the head of the table, Ms. Rex puts down her coffee. \"Tonight,\" she says, \"the crew is doing a bar crawl. All three bars in the city. The Tar Pit, the Glasshouse, and the Bilge.\" She stands. \"For morale. And to find out if this new place is going to be a problem.\"\n\n\"Is the Bilge the one by the canal?\" you ask. \"The one that smells like...\"\n\n\"Yes,\" says everyone.",
+      "options": [
+        {
+          "text": "Get through the day",
+          "goto": "w5_crawl",
+          "effects": {
+            "time": 660
+          }
+        }
+      ],
+      "clock": "07:00",
+      "effects": {
+        "set_flag": [
+          "week5"
+        ]
+      },
+      "extra": [
+        {
+          "text": "Lia gives you a pointed look across the table. \"Your girlfriend,\" she whispers, \"is going to be so mad.\"",
+          "if": {
+            "flags": [
+              "dating_juno"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_crawl": {
+      "title": "The Bilge",
+      "character": "bea",
+      "text": "The crew sets out at seven, all of you dressed up a bit, because the Glasshouse has a dress code and Ms. Rex says \"we will not give them the satisfaction of turning us away.\"\n\nFirst stop: the Bilge.\n\nIt's down a flight of slimy steps right on the edge of the canal, in what used to be a boathouse. Inside it's dark and low and smells, as promised, like old rope and river water and something fried. The walls are covered in fishing nets. The floor slopes. There's a piano in the corner with three keys missing. And behind the bar, polishing a glass with a rag that has seen better days, is a short, broad woman with a silver buzz cut, a thick armored tail, and forearms like hams.\n\n\"Crew,\" she says, in a voice like a gravel road. \"Haven't seen you lot down here in a year.\" She sets down the glass. \"Big Bea. You're new.\" It isn't a question. She's {size:bea}, and looks like she could lift the piano.",
+      "options": [
+        {
+          "text": "\"Nice place.\"",
+          "goto": "w5_bilge",
+          "effects": {
+            "relationship": {
+              "bea": 1
+            }
+          }
+        },
+        {
+          "text": "\"What's good here?\"",
+          "goto": "w5_bilge",
+          "effects": {
+            "relationship": {
+              "bea": 2
+            },
+            "set_flag": [
+              "w5_bea_asked"
+            ]
+          }
+        }
+      ],
+      "clock": "19:00"
+    },
+    "w5_bilge": {
+      "append": true,
+      "text": "Big Bea snorts. \"Nothing's good here. Everything's honest.\" She pours you something dark brown in a chipped mug. It tastes like coffee, burnt sugar, and a punch in the face. \"Bilgewater. House drink. You'll either love it or you'll leave.\"\n\nYou drink it. You don't leave. Bea nods, very slightly, like you've passed a test.\n\nThe Bilge is full of residents who don't go anywhere else: lake hunters, canal workers, old dockhands with scarred hands and long memories. In the corner, at a table by herself, is Rook, who sees the crew come in and slowly lowers her face into her mug.\n\n\"That's my niece,\" says Bea. \"Don't tell her I said hi. She hates it when I say hi.\"",
+      "options": [
+        {
+          "text": "Arm-wrestle Big Bea",
+          "goto": "w5_bilge_arm"
+        },
+        {
+          "text": "Go say hi to Rook anyway",
+          "goto": "w5_bilge_rook",
+          "effects": {
+            "relationship": {
+              "rook": 1
+            }
+          }
+        },
+        {
+          "text": "Play the broken piano",
+          "goto": "w5_bilge_piano"
+        }
+      ],
+      "effects": {
+        "add_condition": [
+          "tipsy"
+        ]
+      },
+      "extra": [
+        {
+          "text": "\"What's good,\" Bea adds, as an afterthought, \"is the fried fish. And the fight on Thursdays. And me.\" She almost smiles.",
+          "if": {
+            "flags": [
+              "w5_bea_asked"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_bilge_arm": {
+      "title": "The Bilge – the barrel table",
+      "character": "bea",
+      "text": "The whole Bilge goes quiet when you sit down across from Big Bea at the arm-wrestling table, which is an old barrel with an elbow-shaped dent worn into the top.\n\nBea looks at you. She cracks her knuckles. It sounds like a tree falling.\n\n\"Winner picks the next round,\" she says. \"Loser...\" She grins, a gap-toothed, terrifying grin. \"Loser goes in the barrel.\"\n\n\"The barrel?\"\n\nBea pats her stomach, which is roughly the shape of a barrel. \"The barrel.\"",
+      "options": [
+        {
+          "text": "Wrestle with everything you've got",
+          "check": {
+            "stat": "strength",
+            "target": 8,
+            "pass": "w5_arm_win",
+            "fail": "w5_arm_lose"
+          }
+        }
+      ]
+    },
+    "w5_arm_win": {
+      "append": true,
+      "text": "It takes forever. Bea's arm is like a steel girder. But you dig in, and grit your teeth, and the whole Bilge starts chanting, and inch by inch, impossibly, you push her hand down onto the barrel.\n\nSilence.\n\nThen Big Bea laughs, a huge rolling laugh like a boulder going down a hill, and slaps the barrel so hard it splits. \"Ha! HA! First one in ten years!\" She grabs your hand and shakes it, painfully. \"Drinks are on me. One. Don't push it.\"\n\nIn the corner, Rook has lifted her face out of her mug and is staring at you with something like awe.",
+      "options": [
+        {
+          "text": "On to the Glasshouse",
+          "goto": "w5_glass",
+          "effects": {
+            "time": 30,
+            "relationship": {
+              "bea": 3,
+              "rook": 2
+            },
+            "set_flag": [
+              "w5_beat_bea"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_arm_lose": {
+      "append": true,
+      "text": "It takes about four seconds. Bea's arm doesn't so much push yours down as simply decide it's going to be on the table now.\n\n\"Good try,\" she says, not unkindly, and stands up, and picks you up like a sack of potatoes. \"In the barrel.\"\n\nThe Bilge cheers. It's quick and practical and not at all gentle, but not rough either, the way a dockhand might sling a sack of flour onto a cart. Then you're in the dark, in the warm, snug, solid dark, and you can hear Bea go back behind the bar and start pouring drinks.\n\n\"Ten minutes,\" she tells the room. \"Then she can have a fish.\"\n\nIt's surprisingly cozy in the barrel. Bea's heartbeat is slow and steady as a ship's engine, and the low noise of the Bilge comes through her like a radio in another room. When she lets you out, she sits you on a stool and gives you a plate of fried fish, and it's the best thing you've ever eaten.",
+      "options": [
+        {
+          "text": "On to the Glasshouse",
+          "goto": "w5_glass",
+          "effects": {
+            "time": 30,
+            "relationship": {
+              "bea": 2
+            },
+            "add_condition": [
+              "slimy"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_bilge_rook": {
+      "title": "The Bilge – Rook's table",
+      "character": "rook",
+      "text": "Rook watches you approach her table with the expression of someone watching a slow-motion car crash.\n\n\"Don't,\" she says.\n\n\"Your aunt says hi.\"\n\nRook puts her face back into her mug. \"I told her not to tell anyone.\" She lifts her head. \"This is my bar. Nobody comes to my bar. You're in my bar.\"\n\n\"Want to come on the crawl?\"\n\nA long pause. Rook looks at the crew, crowding around the bar, laughing at something Lia said. She looks at her aunt, who is pretending not to watch. She looks at you.\n\n\"...One bar,\" she says. \"One. And if anyone at the fancy place says anything about my boots, I'm eating them.\"",
+      "options": [
+        {
+          "text": "On to the Glasshouse, with Rook",
+          "goto": "w5_glass",
+          "effects": {
+            "time": 30,
+            "relationship": {
+              "rook": 2
+            },
+            "set_flag": [
+              "w5_rook_crawl"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_bilge_piano": {
+      "title": "The Bilge – the piano",
+      "text": "The piano is out of tune, missing three keys, and has a fish skeleton inside it. You sit down and start to play anyway: the lighthouse song, because it's the only one you know by heart now.\n\nThe Bilge goes quiet. And then, in the corner, a rough voice starts to sing along. Rook. Low and gravelly and sad, the same voice from the Sing-off. Then Bea joins in, behind the bar. Then the dockhands. Then the whole crew. By the end, the entire Bilge is singing the lighthouse song, badly, beautifully, around a broken piano.\n\nBea wipes her eyes on her rag when it's over. \"Haven't had singing in here in years,\" she says gruffly. \"Come back anytime.\"",
+      "options": [
+        {
+          "text": "On to the Glasshouse",
+          "goto": "w5_glass",
+          "effects": {
+            "time": 30,
+            "relationship": {
+              "bea": 2,
+              "rook": 1
+            }
+          }
+        }
+      ]
+    },
+    "w5_glass": {
+      "title": "The Glasshouse",
+      "character": "celeste",
+      "text": "The Glasshouse is everything the Bilge isn't.\n\nIt's built inside an old greenhouse by the fountain, all glass walls and brass frames and hanging plants, lit by a hundred tiny bulbs like stars. There are velvet chairs. There's a jazz trio. The cocktails have flowers in them. There's a doorman in a tuxedo who looks at the crew's best clothes, and then at Rook's boots, if she's here, and then decides not to say anything.\n\nAnd sweeping across the floor to meet you is the owner.\n\nShe's {size:celeste}, willowy and elegant, in a long midnight-blue dress, with silver hair in an elaborate twist and a pair of long, folded wings that drape down her back like a silk cape. Her eyes are pale gray, and her smile is very white.\n\n\"The famous Maintenance Crew,\" she says, in a voice like warm honey poured over ice. \"Celeste. Welcome to the Glasshouse. I've heard so much about you all.\" Her eyes land on you, and linger. \"Especially you.\"",
+      "options": [
+        {
+          "text": "\"Nice place. Very... shiny.\"",
+          "goto": "w5_glass2"
+        },
+        {
+          "text": "\"Juno's not going to like this.\"",
+          "goto": "w5_glass2",
+          "effects": {
+            "set_flag": [
+              "w5_mention_juno"
+            ]
+          }
+        },
+        {
+          "text": "\"What have you heard?\"",
+          "goto": "w5_glass2",
+          "effects": {
+            "relationship": {
+              "celeste": 1
+            },
+            "set_flag": [
+              "w5_heard"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_glass2": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Have a drink and look around",
+          "goto": "w5_glass3"
+        }
+      ],
+      "extra": [
+        {
+          "text": "Celeste's smile doesn't move. \"Juno.\" She says it like it's a wine she's tasted once and didn't care for. \"Lovely girl. Lovely bar. Very... authentic.\" She waves a long hand. \"There's room in this city for more than one kind of evening, darling. Some people like tar. Some people like glass.\"",
+          "if": {
+            "flags": [
+              "w5_mention_juno"
+            ]
+          }
+        },
+        {
+          "text": "Celeste leans down, very close. \"That you climbed out of a troodon auditor with your bare hands. That a dragon gave you a bell. That half the city has had you inside them, and the other half wants to.\" She straightens, smiling. \"Word gets around. I keep my ears open. It's good for business.\"",
+          "if": {
+            "flags": [
+              "w5_heard"
+            ]
+          }
+        },
+        {
+          "text": "Celeste laughs, light and silvery. \"Shiny is the point, darling. Come. Let me get you something with a flower in it.\"",
+          "if": {
+            "no_flags": [
+              "w5_mention_juno",
+              "w5_heard"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_glass3": {
+      "append": true,
+      "text": "The drinks are beautiful and cost more than a week of Lodge lunch. The crew spreads out: Lia admiring the hanging plants, Vera glaring at the jazz trio for no reason, Dot asking if she can sing with them. Ms. Rex sits in a velvet chair and somehow makes it look like a throne.\n\nYou notice something, as you sip your flower drink. Celeste moves through the room like a hostess at a royal party, and every so often, she stops by a guest, leans down, and whispers something. And then, quite often, that guest goes with her through a beaded curtain at the back marked VIP, and comes out ten minutes later looking very relaxed, and very damp, and buys another drink.\n\n\"Oh,\" says Lia, watching. \"Oh, she's doing a house special. She's stealing Juno's house special.\"\n\nCeleste glides over to you. She leans down, wings rustling.\n\n\"Darling,\" she murmurs. \"Would you like to see the VIP room?\"",
+      "options": [
+        {
+          "text": "\"I'll pass.\"",
+          "goto": "w5_glass_pass",
+          "effects": {
+            "relationship": {
+              "juno": 1
+            }
+          }
+        },
+        {
+          "text": "\"Sure. Let's see what all the fuss is about.\"",
+          "goto": "w5_glass_vip"
+        },
+        {
+          "text": "\"Only if you can catch me.\"",
+          "goto": "w5_glass_fight"
+        }
+      ]
+    },
+    "w5_glass_pass": {
+      "append": true,
+      "text": "Celeste's smile doesn't falter, but something behind it cools, very slightly. \"Of course. Another time.\" She glides away.\n\nLia leans over. \"Good call. Juno would have known. Juno always knows.\"",
+      "options": [
+        {
+          "text": "On to the Tar Pit",
+          "goto": "w5_tarpit"
+        }
+      ]
+    },
+    "w5_glass_vip": {
+      "title": "The Glasshouse – VIP room",
+      "character": "celeste",
+      "text": "The VIP room is small and dim and lined with velvet, lit by a single chandelier. Celeste sits on a chaise longue, crosses her long legs, and holds out her hand.\n\n\"Don't worry, darling,\" she says. \"I'm very good at this.\"\n\nShe is. She takes you in smooth and slow, with practiced, elegant grace, and then you're in the dark, in a space that's warm and soft and smells faintly of expensive perfume. She leans back on the chaise and strokes you with one long-fingered hand, and hums a jazz standard, and it's very nice.\n\nIt's very nice. It's also, you realize, completely different from Juno. It's skilled, and smooth, and pleasant. But it's a performance. You can feel it. Her heartbeat never changes. She's not here with you; she's here with her business.\n\nAfter ten minutes, she lets you out, dabs you with a silk towel, and says, \"Do tell your friends.\"\n\nYou think about the end of the bar at the Tar Pit, and the stool, and a woman with freckles who asked if you were okay in there before she even sat down.",
+      "options": [
+        {
+          "text": "On to the Tar Pit",
+          "goto": "w5_tarpit",
+          "effects": {
+            "time": 15,
+            "add_condition": [
+              "slimy"
+            ],
+            "set_flag": [
+              "w5_tried_vip"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_glass_fight": {
+      "character": "celeste",
+      "append": true,
+      "text": "Celeste's pale eyes light up. \"Oh, a game. How refreshing.\" And before you can move she's swept you up in her long arms and wings, and swallowed you in one graceful motion, right there in the middle of her bar, to scattered applause.\n\n\"Escape before the trio finishes their set, darling,\" she says, patting herself, \"and drinks are on the house. Fail, and you're my next advertisement.\"",
+      "struggle": {
+        "enemy": "celeste",
+        "intent": "play",
+        "win": "w5_glass_win",
+        "lose": "w5_glass_lose",
+        "restart": false
+      }
+    },
+    "w5_glass_win": {
+      "title": "The Glasshouse",
+      "character": "celeste",
+      "text": "You wriggle free just as the trio plays their last note, tumbling out onto the polished floor in front of the whole Glasshouse. There's a stunned silence. Then the crew cheers, loudly, obnoxiously, the way only a crew can.\n\nCeleste looks down at you, adjusting her dress. For the first time, her smile looks genuine. \"Well,\" she says. \"You're more fun than you look.\" She snaps her fingers. \"Drinks on the house. For the crew. Just this once.\"",
+      "options": [
+        {
+          "text": "On to the Tar Pit",
+          "goto": "w5_tarpit",
+          "effects": {
+            "time": 15,
+            "add_condition": [
+              "slimy"
+            ],
+            "relationship": {
+              "celeste": 3
+            },
+            "set_flag": [
+              "w5_beat_celeste"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_glass_lose": {
+      "title": "The Glasshouse",
+      "character": "celeste",
+      "text": "The trio finishes. Celeste does a slow, elegant lap of the Glasshouse with you inside, stopping at every table. \"Our special guest,\" she announces. \"The crew's finest. Ask about our VIP experience.\" Then she lets you out by the door, dabs you with a silk towel, and kisses the air next to your cheek.\n\n\"Thank you for your service, darling.\"\n\nBehind you, Vera says, very quietly, \"I want to fight her.\"",
+      "options": [
+        {
+          "text": "On to the Tar Pit",
+          "goto": "w5_tarpit",
+          "effects": {
+            "time": 15,
+            "add_condition": [
+              "slimy"
+            ],
+            "relationship": {
+              "celeste": 1
+            }
+          }
+        }
+      ]
+    },
+    "w5_tarpit": {
+      "title": "The Tar Pit",
+      "character": "juno",
+      "text": "The last stop is home: the Tar Pit, under the bakery, with its amber lamps and its bones on the walls and its jukebox playing whatever it wants.\n\nIt's quieter than usual. Half the regulars are, apparently, at the Glasshouse tonight. Juno is behind the bar, polishing a glass that's already clean, with her frill pressed flat against her neck.\n\n\"Crew,\" she says. \"You've been to the fancy place.\" It isn't a question. She can smell the flower drinks.",
+      "options": [
+        {
+          "text": "\"It was fine. It's not the Tar Pit.\"",
+          "goto": "w5_tarpit2",
+          "effects": {
+            "relationship": {
+              "juno": 2
+            }
+          }
+        },
+        {
+          "text": "Tell her everything about Celeste's VIP room",
+          "goto": "w5_tarpit2",
+          "effects": {
+            "set_flag": [
+              "w5_told_juno"
+            ]
+          }
+        }
+      ],
+      "clock": "22:30",
+      "extra": [
+        {
+          "text": "Her eyes go to you, and the damp, and the faint smell of expensive perfume. Her frill goes even flatter. She doesn't say anything. She doesn't have to.",
+          "if": {
+            "flags": [
+              "w5_tried_vip"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_tarpit2": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Stay after closing",
+          "goto": "w5_juno_after",
+          "if": {
+            "flags": [
+              "dating_juno"
+            ]
+          }
+        },
+        {
+          "text": "Help Juno win her customers back",
+          "goto": "w5_juno_plan",
+          "if": {
+            "no_flags": [
+              "dating_juno"
+            ]
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "Juno listens to the whole story without a word, polishing that same glass. When you're done, she sets it down very carefully.\n\n\"So she's doing house specials,\" she says. \"For money. For everyone. With a velvet couch.\" Her voice is very flat. \"That's not a house special. That's a vending machine.\"",
+          "if": {
+            "flags": [
+              "w5_told_juno"
+            ]
+          }
+        },
+        {
+          "text": "Juno's frill lifts, just a fraction. \"It's not?\" She looks around her half-empty bar. \"People seem to think it is. Flowers in drinks. Velvet. I don't have velvet. I have bones.\"",
+          "if": {
+            "no_flags": [
+              "w5_told_juno"
+            ]
+          }
+        },
+        {
+          "text": "The crew settles in, and orders, and the jukebox, as if it knows, starts playing something with a lot of saxophone. It helps. A bit."
+        }
+      ]
+    },
+    "w5_juno_plan": {
+      "append": true,
+      "text": "\"Here's the thing,\" you say. \"The Glasshouse is fancy. But nobody's ever going to feel at home there.\"\n\nJuno looks at you.\n\n\"You remember everyone's drink. You know their stories. You put a dart on the ceiling because Vera threw it there four years ago. Nobody's going to put Vera's dart on a ceiling at the Glasshouse.\"\n\nJuno is quiet for a long moment. Then her frill opens, slowly, all the way.\n\n\"Tuesday,\" she says. \"Tomorrow. The Snapjaw championship. Anna's thing, the city tournament. They've always held it at the Lodge.\" She looks around her bar. \"What if they held it here?\"",
+      "options": [
+        {
+          "text": "\"I'll talk to Anna.\"",
+          "goto": "w5_night",
+          "effects": {
+            "relationship": {
+              "juno": 3
+            },
+            "set_flag": [
+              "w5_tournament_tarpit"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_juno_after": {
+      "append": true,
+      "text": "After the crew goes home, you stay. You help Juno stack chairs. She's quiet. Too quiet.\n\n\"Hey,\" you say.\n\n\"I'm fine.\"\n\n\"Juno.\"\n\nShe puts down a chair. \"She's got velvet. She's got a jazz trio. She's got wings, for god's sake, who's going to compete with wings?\" She laughs, but it's not a real laugh. \"What if people stop coming? What if this place just... ends? Grandma's bar. On my watch.\"\n\nYou take her hands.",
+      "options": [
+        {
+          "text": "\"Then let me keep you for a while. Your turn to be held.\"",
+          "goto": "w5_juno_kept",
+          "effects": {
+            "relationship": {
+              "juno": 3
+            }
+          }
+        },
+        {
+          "text": "\"Then we'll fight for it. Tomorrow. Together.\"",
+          "goto": "w5_juno_plan2",
+          "effects": {
+            "relationship": {
+              "juno": 2
+            }
+          }
+        }
+      ]
+    },
+    "w5_juno_kept": {
+      "character": "juno",
+      "append": true,
+      "text": "Juno blinks at you. \"My turn?\"\n\n\"You're always the one doing the holding. Your turn.\"\n\nFor a long moment, she doesn't move. Then her frill trembles, and she lets out a breath, and nods, very small.\n\nShe's {size:juno}, and you have to be careful, and slow, and she's stiff with nerves, a bartender who's never once in six years been on this side of the counter. But you're gentle, the way she taught you to be, and then she's inside, curled up in the warm dark, and you sit down on her stool, on the quiet end of the bar, and put both hands over her.\n\n\"Oh,\" says Juno, muffled. \"Oh. That's... huh.\" A long pause. \"You're very warm.\"\n\n\"Tap twice if you want out.\"\n\n\"Don't you dare let me out.\" Another pause, smaller. \"...This is what it's like. For everyone who asks me. I never knew.\"\n\nYou sit with her in the empty bar for a long time, under the amber lamps, with the jukebox playing something slow. You tell her stories, the way she always tells you. You tell her about the Bilge, and the piano, and Big Bea. You tell her about the first night you came down those steps with a crate of glasses. You tell her that the Glasshouse will never, ever have what the Tar Pit has.\n\n\"What's that?\" she mumbles. She's almost asleep.\n\n\"You.\"",
+      "options": [
+        {
+          "text": "Stay until she falls asleep",
+          "goto": "w5_juno_plan2",
+          "effects": {
+            "time": 60,
+            "add_condition": [
+              "cozy"
+            ],
+            "set_flag": [
+              "w5_kept_juno"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_juno_plan2": {
+      "append": true,
+      "text": "Later, when the lamps are low and she's leaning against you on the stool, Juno says, half to herself: \"Tuesday. The Snapjaw championship. Anna's tournament. They always hold it at the Lodge.\" Her frill opens, slowly. \"What if they held it here?\"",
+      "options": [
+        {
+          "text": "\"I'll talk to Anna.\"",
+          "goto": "w5_night",
+          "effects": {
+            "set_flag": [
+              "w5_tournament_tarpit"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_night": {
+      "title": "The canal path – night",
+      "text": "You walk home through the sleeping city. Behind you, the Glasshouse is still glittering by the fountain, jazz drifting out over the water. Ahead, the Lodge's porch light is on.\n\nIt's late. Tomorrow is the Snapjaw championship. You have a feeling it's going to be a big one.",
+      "options": [
+        {
+          "text": "Sleep",
+          "goto": "w5_d2_wake",
+          "effects": {
+            "next_day": "07:00",
+            "stamina": 100,
+            "health": 30,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "cozy",
+              "tired",
+              "bruised"
+            ]
+          }
+        }
+      ],
+      "clock": "23:59"
+    },
+    "w5_d2_wake": {
+      "title": "The Lodge – reception",
+      "character": "anna",
+      "text": "You find Anna at the reception desk first thing. Today's cardigan has little playing cards on it. When you explain Juno's idea, she listens to the whole thing, sipping her tea, without a word.\n\nThen she puts down the cup.\n\n\"Thirty-one years,\" she says, \"the Snapjaw championship has been held in this Lodge.\" She looks at you over her glasses. \"And thirty-one years, I've won it.\"\n\n\"I know.\"\n\n\"The Tar Pit,\" Anna muses. \"Under the bakery. Dark. Cramped. Full of bones.\" Her eyes twinkle. \"Excellent atmosphere for card sharks.\"",
+      "options": [
+        {
+          "text": "Wait for her answer",
+          "goto": "w5_d2_anna"
+        }
+      ],
+      "clock": "07:30"
+    },
+    "w5_d2_anna": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Spread the word all day",
+          "goto": "w5_snap",
+          "effects": {
+            "time": 600
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "\"Tell Juno yes,\" says Anna. \"And tell her to stock the good tea.\" She picks up the deck on her desk and starts shuffling one-handed. \"Oh, and dear? Tell that winged woman at the Glasshouse she's invited too. I'd love to take her money.\"",
+          "if": {
+            "flags": [
+              "w5_tournament_tarpit"
+            ]
+          }
+        },
+        {
+          "text": "Anna's eyebrows go up. \"Ah. You haven't actually asked me anything, have you.\" She smiles. \"Never mind. I've been reading the city gossip. I'll ask Juno myself.\" She shuffles. \"And I'll invite that winged woman from the Glasshouse. I'd love to take her money.\"",
+          "if": {
+            "no_flags": [
+              "w5_tournament_tarpit"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_snap": {
+      "title": "The Tar Pit – Snapjaw Championship",
+      "character": "juno",
+      "text": "By eight o'clock, the Tar Pit is the most crowded it has ever been. People are on the stairs. People are in the bakery upstairs, listening through the floor. There are thirty-two players, sixteen tables, and a bracket drawn on the chalkboard behind the bar, right next to the drink with your name on it.\n\nThe whole city has come. Residents, crew, dockhands from the Bilge with Big Bea at their head, glamorous regulars from the Glasshouse in silk and velvet, looking around at the bones on the walls with expressions of deep alarm. And Celeste, in midnight blue, wings folded, sweeping in to scattered applause.\n\n\"Darling,\" she says, to Juno, across the bar. \"What a quaint little place.\"\n\n\"Thanks,\" says Juno. \"Drink?\"\n\n\"Do you have anything with a flower in it?\"\n\nJuno looks at her for a long moment. Then she reaches under the bar, pulls out a single wilted dandelion from the bakery's back step, and drops it into a pint of Bilgewater.\n\nThe Tar Pit erupts.",
+      "options": [
+        {
+          "text": "Play your first-round match against Kiki",
+          "goto": "w5_snap_kiki",
+          "if": {
+            "not_visited": [
+              "w5_snap_kiki"
+            ]
+          },
+          "effects": {
+            "time": 25
+          }
+        },
+        {
+          "text": "Watch Anna play Celeste",
+          "goto": "w5_snap_watch",
+          "if": {
+            "not_visited": [
+              "w5_snap_watch"
+            ]
+          },
+          "effects": {
+            "time": 25
+          }
+        },
+        {
+          "text": "Help Juno behind the bar",
+          "goto": "w5_snap_bar",
+          "if": {
+            "not_visited": [
+              "w5_snap_bar"
+            ]
+          },
+          "effects": {
+            "time": 20
+          }
+        },
+        {
+          "text": "The final is starting",
+          "goto": "w5_snap_final",
+          "if": {
+            "visited": [
+              "w5_snap_watch"
+            ]
+          }
+        }
+      ],
+      "clock": "20:00"
+    },
+    "w5_snap_hub": {
+      "title": "The Tar Pit – Snapjaw Championship",
+      "text": "Cards slap down at sixteen tables. Somebody groans. Somebody cheers. The bracket on the chalkboard fills in, name by name.",
+      "options": [
+        {
+          "text": "Play your first-round match against Kiki",
+          "goto": "w5_snap_kiki",
+          "if": {
+            "not_visited": [
+              "w5_snap_kiki"
+            ]
+          },
+          "effects": {
+            "time": 25
+          }
+        },
+        {
+          "text": "Watch Anna play Celeste",
+          "goto": "w5_snap_watch",
+          "if": {
+            "not_visited": [
+              "w5_snap_watch"
+            ]
+          },
+          "effects": {
+            "time": 25
+          }
+        },
+        {
+          "text": "Help Juno behind the bar",
+          "goto": "w5_snap_bar",
+          "if": {
+            "not_visited": [
+              "w5_snap_bar"
+            ]
+          },
+          "effects": {
+            "time": 20
+          }
+        },
+        {
+          "text": "The final is starting",
+          "goto": "w5_snap_final",
+          "if": {
+            "visited": [
+              "w5_snap_watch"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_snap_kiki": {
+      "title": "The Tar Pit – table nine",
+      "character": "kiki",
+      "text": "Your first-round opponent is Kiki, who sits down across from you, cracks her knuckles, and smiles a smile so innocent it should be illegal.\n\n\"Good luck,\" she says. \"You'll need it. I've been practicing.\" She shuffles. Four cards fall out of her sleeve. She picks them up and puts them back in her sleeve.\n\n\"Kiki.\"\n\n\"What?\"",
+      "options": [
+        {
+          "text": "Call her out",
+          "goto": "w5_kiki_out",
+          "effects": {
+            "relationship": {
+              "kiki": 1
+            }
+          }
+        },
+        {
+          "text": "Cheat right back",
+          "check": {
+            "stat": "agility",
+            "target": 7,
+            "pass": "w5_kiki_cheat_win",
+            "fail": "w5_kiki_cheat_lose"
+          }
+        }
+      ]
+    },
+    "w5_kiki_out": {
+      "append": true,
+      "text": "You point at her sleeve. Kiki looks at it, with great surprise, like she's never seen a sleeve before.\n\n\"How did those get there?\" she says.\n\nAnna, passing by with a cup of tea, stops, reaches into Kiki's sleeve without a word, pulls out eleven cards, a watch, and a small fork, and keeps walking.\n\nKiki is disqualified. She doesn't mind at all. She spends the rest of the night working the crowd, and when she leaves, the Glasshouse regulars are noticeably lighter in the jewelry department.",
+      "options": [
+        {
+          "text": "Advance to the next round",
+          "goto": "w5_snap_hub",
+          "effects": {
+            "set_flag": [
+              "w5_round2"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_kiki_cheat_win": {
+      "append": true,
+      "text": "You cheat back. You slip a card into your boot, palm another, and when Kiki plays a rex from her sleeve, you play a rex from your boot. She stares at you with dawning, profound respect.\n\n\"You,\" she whispers. \"You're one of us.\"\n\nIt turns into a cheating contest. Cards fly. Sleeves bulge. By the end, there are nine rexes on the table and the deck only has four. Anna, passing by, looks at the table, sighs, and disqualifies both of you, and then, very quietly, as she walks away, says, \"Beautifully done, dear.\"",
+      "options": [
+        {
+          "text": "Get disqualified with pride",
+          "goto": "w5_snap_hub",
+          "effects": {
+            "relationship": {
+              "kiki": 3,
+              "anna": 1
+            }
+          }
+        }
+      ]
+    },
+    "w5_kiki_cheat_lose": {
+      "append": true,
+      "text": "You try to slip a card into your boot. It falls out onto the floor. Kiki looks at it, then at you, with the deep pity of a professional watching an amateur.\n\n\"Oh, honey,\" she says. \"No.\"\n\nShe wins. Easily. With what you're fairly sure are five cards from a different deck. As her prize, she gets to pick a punishment, and she picks, very sweetly, \"keep me in your pocket.\" Which, it turns out, means keeping her inside you for the rest of the round so she can listen to everyone's strategies through you.\n\nIt's ten very strange minutes.",
+      "options": [
+        {
+          "text": "Let her out and get back to the tournament",
+          "goto": "w5_snap_hub",
+          "effects": {
+            "time": 10,
+            "add_condition": [
+              "slimy"
+            ],
+            "relationship": {
+              "kiki": 2
+            }
+          }
+        }
+      ]
+    },
+    "w5_snap_watch": {
+      "title": "The Tar Pit – the semifinal",
+      "character": "anna",
+      "text": "The semifinal. Anna versus Celeste. The whole Tar Pit crowds around one small table.\n\nAnna sits with her tea, her trilobite cardigan, her glasses on the end of her nose, her small armored tail tapping the floor, very gently. Celeste sits across from her, tall and elegant and smiling, wings folded behind her chair.\n\n\"I've heard so much about you, Anna,\" says Celeste.\n\n\"Likewise, dear,\" says Anna. \"Shall we?\"\n\nIt's the best card game you've ever seen. Celeste is good. Very good. She bluffs like a professional; her face never moves. But Anna is something else. Anna plays like she's reading a book she's read a hundred times, gently turning the pages, smiling at the parts she likes.\n\nLast hand. Celeste pushes her card forward. \"Rex,\" she says, smoothly.\n\nAnna looks at her for a long time. Then she looks at Celeste's wings. They've shifted. Just slightly. Just once.\n\n\"Fern,\" says Anna, and flips.\n\nCeleste's card is a fern.\n\nThere's a silence. Then the Tar Pit explodes so loudly that the bakery upstairs drops a tray.",
+      "options": [
+        {
+          "text": "Watch what happens next",
+          "goto": "w5_snap_watch2"
+        }
+      ]
+    },
+    "w5_snap_watch2": {
+      "append": true,
+      "text": "Celeste stares at the fern for a long moment. Then, unexpectedly, she laughs, a real laugh, high and startled. \"Your tail,\" she says. \"You were watching my wings, and I was watching your tail. And your tail never moved once.\"\n\n\"Thirty-one years, dear,\" says Anna. \"I had it trained.\"\n\nCeleste stands, bows deeply, wings spread, and kisses Anna's hand. \"Madame,\" she says. \"It's been an honor.\"\n\nThen she turns to Juno, across the bar, and says, \"Pint of Bilgewater, please. With the dandelion.\" Juno pours it, and Celeste drinks it in one go, and pulls a face, and says, \"Oh, that's horrible,\" and orders another one.",
+      "options": [
+        {
+          "text": "Back to the tournament",
+          "goto": "w5_snap_hub",
+          "effects": {
+            "relationship": {
+              "celeste": 1,
+              "anna": 1
+            },
+            "set_flag": [
+              "w5_celeste_humbled"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_snap_bar": {
+      "title": "The Tar Pit – behind the bar",
+      "character": "juno",
+      "text": "Juno is drowning. Two hundred people, one bar, and three Glasshouse regulars all demanding cocktails with flowers in them. You duck under the counter and start pouring.\n\nIt's chaos, and it's wonderful. You learn how to pull a pint, badly. You learn how to make a Lake Monster, worse. You learn that Big Bea tips in fish. Juno moves around you like a dancer, never once bumping you, calling orders, laughing.\n\nIn a rare lull, she leans against you for a second, sweaty and breathless. \"Best night we've had in years,\" she says. \"Years. Look at this place.\"\n\nYou look. Every table is full. The jukebox is playing something with a lot of brass. Dockhands from the Bilge are arguing with Glasshouse regulars about card strategy, and nobody is eating anybody, yet. Over the bar, the bracket on the chalkboard is full of names.\n\n\"Your grandma would've loved this,\" you say.\n\nJuno's frill opens wide. She doesn't say anything. She just squeezes your hand, once, and goes back to pouring.",
+      "options": [
+        {
+          "text": "Back to the tournament",
+          "goto": "w5_snap_hub",
+          "effects": {
+            "relationship": {
+              "juno": 3
+            }
+          }
+        }
+      ]
+    },
+    "w5_snap_final": {
+      "title": "The Tar Pit – the final",
+      "character": "anna",
+      "text": "The final is Anna versus Big Bea.\n\nIt's the strangest match the city has ever seen. Big Bea plays Snapjaw like she arm-wrestles: every card slammed down so hard the table jumps. Anna plays like she's knitting. The crowd goes silent for every hand, and roars for every flip.\n\nIt comes down to the last card. Bea slams it down. Anna places hers, gently, beside it.\n\nThey flip.\n\nAnna's rex. Bea's rex.\n\n\"A tie,\" says Anna. \"In a tie, the smaller creature wins.\"\n\n\"That's not a real rule,\" says Bea.\n\n\"It's my tournament, dear.\"\n\nBea looks at her for a long moment. Then she starts to laugh, a huge rolling laugh, and reaches across the table, and shakes Anna's tiny hand, and then, without warning, picks Anna up, chair and all, and puts her on her shoulders, and carries her around the Tar Pit, while the whole city cheers.\n\nThirty-two years.",
+      "options": [
+        {
+          "text": "Celebrate",
+          "goto": "w5_snap_end"
+        }
+      ],
+      "clock": "23:00"
+    },
+    "w5_snap_end": {
+      "title": "The Tar Pit – after the championship",
+      "text": "Nobody wants to go home. The Tar Pit stays open until two. Celeste and Juno end up at the end of the bar together, arguing about whether flowers belong in drinks, and slowly, grudgingly, start to agree about other things. Big Bea teaches the Glasshouse regulars a dockhand song. Anna sits on the bar itself, like a queen, holding the trophy, which is an old teapot that someone spray-painted gold.\n\nAt the end of the night, Celeste finds you.\n\n\"I came here tonight to take this woman's customers,\" she says, nodding at Juno. \"And instead she poured me a pint of swamp water with a weed in it, and it was the best night I've had since I opened.\" She sighs. \"There's room in this city for both of us, I think. I'll do glass. She can do tar.\" She smiles. \"And darling, if you ever want to try the VIP room again, for free, as a friend...\"\n\n\"She doesn't,\" says Juno, from behind the bar, without looking up.\n\nCeleste laughs and sweeps out into the night.",
+      "options": [
+        {
+          "text": "Go home, finally",
+          "goto": "w5_d2_night"
+        }
+      ],
+      "clock": "23:59",
+      "extra": [
+        {
+          "text": "You won't forget the end of the night, when Juno finally locks the door and turns around and grabs you, and kisses you, right there under the bones, and says, \"We did it. We did it,\" over and over.",
+          "if": {
+            "flags": [
+              "dating_juno"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_d2_night": {
+      "title": "Room 3 – night",
+      "text": "You fall into bed at two in the morning, smelling of Bilgewater and chalk. Tomorrow is Wednesday. Vera's new campaign. \"The Glass Kingdoms,\" she's been calling it, and she won't say anything else.\n\nYou're asleep before your head hits the pillow.",
+      "options": [
+        {
+          "text": "Sleep",
+          "goto": "w5_d3_wake",
+          "effects": {
+            "next_day": "08:00",
+            "stamina": 100,
+            "health": 30,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "cozy",
+              "tired",
+              "bruised"
+            ]
+          }
         }
       ]
     }
@@ -22415,6 +23405,57 @@
         "tess": 6,
         "anna": 3,
         "rex": 4
+      }
+    },
+    {
+      "id": "w5",
+      "name": "Week Five (single)",
+      "scene": "w5_wake",
+      "day": 28,
+      "time": "07:00",
+      "flags": [
+        "why_curious",
+        "tess_ally",
+        "met_kiki",
+        "met_juno",
+        "zip_stayed",
+        "rook_party",
+        "w3_phantom_solved",
+        "w4_dot_won"
+      ],
+      "relationship": {
+        "lia": 6,
+        "vera": 6,
+        "mara": 3,
+        "juno": 5,
+        "dot": 6,
+        "tess": 7,
+        "anna": 4,
+        "rex": 5,
+        "rook": 3
+      }
+    },
+    {
+      "id": "w5_vera",
+      "name": "Week Five (dating Vera)",
+      "scene": "w5_wake",
+      "day": 28,
+      "time": "07:00",
+      "flags": [
+        "why_curious",
+        "tess_ally",
+        "met_juno",
+        "zip_stayed",
+        "dating_vera",
+        "kept_vera",
+        "rpg_regular"
+      ],
+      "relationship": {
+        "lia": 6,
+        "vera": 10,
+        "dot": 6,
+        "tess": 6,
+        "juno": 3
       }
     }
   ]
