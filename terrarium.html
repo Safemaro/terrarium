@@ -19597,7 +19597,7 @@
       "options": [
         {
           "text": "Begin Week Three",
-          "goto": "w3_wake",
+          "goto": "w3_mara_dawn",
           "effects": {
             "next_day": "07:00",
             "stamina": 100,
@@ -20532,6 +20532,22 @@
         },
         {
           "text": "Juno looks up from the crossword, sees the two of you, and puts a stopwatch on the bar without a word."
+        },
+        {
+          "text": "\"And you still owe me from last week,\" Vera adds. \"Welsher. So if you lose, it's TEN minutes.\"",
+          "if": {
+            "flags": [
+              "vera_owed"
+            ]
+          }
+        },
+        {
+          "text": "\"And you still owe me from last week,\" Vera adds. \"Welsher. So if you lose, it's TEN minutes.\"",
+          "if": {
+            "flags": [
+              "vera_owed"
+            ]
+          }
         }
       ]
     },
@@ -20541,7 +20557,7 @@
       "options": [
         {
           "text": "Collect your winnings",
-          "goto": "w3_darts_eat"
+          "goto": "w3_darts_devour"
         },
         {
           "text": "\"Let's call it even. Buy me lunch.\"",
@@ -20570,19 +20586,53 @@
       ]
     },
     "w3_darts_eat": {
-      "character": "vera",
-      "append": true,
-      "text": "This time Vera doesn't stand like a soldier. She steps right up to you, close, and leans her forehead against yours for a second before she goes.\n\n\"Two minutes,\" she murmurs. \"Count them out loud. I like your voice.\"\n\nYou take her in, slow and easy, the way you've learned. She tucks her arms in and goes without a single grumble, and settles inside you with a long, deep breath, like she's lowering herself into a hot bath.\n\nThe builders applaud politely. Juno clicks the stopwatch.\n\nYou count out loud. You don't hurry. Somewhere around ninety seconds, a muffled voice says, \"You're counting slow on purpose.\"\n\n\"Am not.\"\n\n\"You are. ...Don't stop.\"",
+      "title": "The Tar Pit – lunchtime",
+      "text": "At one minute fifty-eight, Vera stops.\n\n\"Two minutes,\" says Juno, and clicks the stopwatch, and goes back to her crossword. The four builders applaud. One of them holds up a napkin with 9 written on it.\n\nFrom inside you comes a long, defeated breath. Then, muffled, grudging, almost fond: \"...Okay. You're good at this. I hate that you're good at this.\"\n\n\"You practised.\"\n\n\"I practised getting OUT.\" A pause. \"Didn't practise for how warm it'd be. That's on me.\"",
       "options": [
         {
-          "text": "Let her out at exactly two minutes. Probably.",
+          "text": "Let her out at exactly two minutes",
           "goto": "w3_darts_after",
           "effects": {
             "time": 30,
             "relationship": {
               "vera": 2
-            }
-          }
+            },
+            "set_flag": [
+              "beat_vera_twice"
+            ]
+          },
+          "reply": "You let her out at exactly two minutes, and she sits on the floor next to you for a while, damp, not saying anything, shoulder against yours."
+        },
+        {
+          "text": "Count slow. Very slow.",
+          "goto": "w3_darts_after",
+          "effects": {
+            "time": 40,
+            "relationship": {
+              "vera": 3
+            },
+            "set_flag": [
+              "beat_vera_twice",
+              "vera_slow_count"
+            ]
+          },
+          "reply": "You count out loud, and you count slow, and somewhere around ninety, a muffled voice says, \"You're counting slow on purpose.\" \"Am not.\" A long pause. \"...Don't stop.\""
+        },
+        {
+          "text": "Order lunch and eat it in front of her. Slowly.",
+          "goto": "w3_darts_after",
+          "effects": {
+            "time": 40,
+            "relationship": {
+              "vera": -1,
+              "juno": 1
+            },
+            "set_flag": [
+              "beat_vera_twice",
+              "vera_rematch"
+            ]
+          },
+          "reply": "You order soup. You eat it, slowly, with Vera inside you, describing every spoonful. When you finally let her out, she stands, dripping, looks you dead in the eye, and says, \"Week four. You're dead.\""
         }
       ]
     },
@@ -20883,37 +20933,8 @@
       "text": "The Steam Caves are under the city. You go down a long spiral staircase behind the research center, through a door marked AUTHORIZED STAFF ONLY (CREW: YES, DR. ILSA: NO), and into a cavern full of warm, glowing water.\n\nIt's beautiful. The rock is smooth and pale, and the pools are lit from underneath by some kind of glowing moss, so they shine blue and green like jewels. Steam curls up toward a ceiling hung with little lanterns. Somewhere, water is trickling. Everything smells like minerals and warm stone and eucalyptus.\n\nThe whole crew is here, in towels and old swimsuits, sprawled across the rocks like lizards in the sun. Somebody has brought snacks. Somebody always brings snacks.\n\n\"Second Tuesday,\" says Lia, floating past on her back with her wings spread out on the water like a raft. \"Best tradition. Don't tell the residents. If they knew about this place, they'd never leave.\"",
       "options": [
         {
-          "text": "Soak in the big pool with the crew",
-          "goto": "w3_spring_pool",
-          "if": {
-            "not_visited": [
-              "w3_spring_pool"
-            ]
-          },
-          "effects": {
-            "time": 30
-          }
-        },
-        {
           "text": "Try the sauna challenge",
           "goto": "w3_spring_sauna",
-          "if": {
-            "not_visited": [
-              "w3_spring_sauna"
-            ]
-          },
-          "effects": {
-            "time": 25
-          }
-        },
-        {
-          "text": "Visit Gwen's mud bath",
-          "goto": "w3_spring_mud",
-          "if": {
-            "not_visited": [
-              "w3_spring_mud"
-            ]
-          },
           "effects": {
             "time": 25
           }
@@ -20921,181 +20942,16 @@
         {
           "text": "Sit with Ms. Rex in the quiet pool",
           "goto": "w3_spring_rex",
-          "if": {
-            "not_visited": [
-              "w3_spring_rex"
-            ]
-          },
           "effects": {
             "time": 25
           }
         },
         {
           "text": "Slip away to a private pool",
-          "goto": "w3_spring_private",
-          "if": {
-            "not_visited": [
-              "w3_spring_private"
-            ],
-            "any_flags": [
-              "dating_lia",
-              "dating_vera",
-              "dating_mara",
-              "dating_juno"
-            ]
-          }
-        },
-        {
-          "text": "Dry off and head home",
-          "goto": "w3_spring_end",
-          "if": {
-            "any_visited": [
-              "w3_spring_pool",
-              "w3_spring_sauna",
-              "w3_spring_mud",
-              "w3_spring_rex"
-            ]
-          }
+          "goto": "w3_spring_private"
         }
       ],
       "clock": "19:00"
-    },
-    "w3_spring_hub": {
-      "title": "The Steam Caves",
-      "text": "Steam drifts across the glowing pools. Somebody laughs, and the sound echoes off the rock. You stretch, warm and loose, and look around for what to do next.",
-      "options": [
-        {
-          "text": "Soak in the big pool with the crew",
-          "goto": "w3_spring_pool",
-          "if": {
-            "not_visited": [
-              "w3_spring_pool"
-            ]
-          },
-          "effects": {
-            "time": 30
-          }
-        },
-        {
-          "text": "Try the sauna challenge",
-          "goto": "w3_spring_sauna",
-          "if": {
-            "not_visited": [
-              "w3_spring_sauna"
-            ]
-          },
-          "effects": {
-            "time": 25
-          }
-        },
-        {
-          "text": "Visit Gwen's mud bath",
-          "goto": "w3_spring_mud",
-          "if": {
-            "not_visited": [
-              "w3_spring_mud"
-            ]
-          },
-          "effects": {
-            "time": 25
-          }
-        },
-        {
-          "text": "Sit with Ms. Rex in the quiet pool",
-          "goto": "w3_spring_rex",
-          "if": {
-            "not_visited": [
-              "w3_spring_rex"
-            ]
-          },
-          "effects": {
-            "time": 25
-          }
-        },
-        {
-          "text": "Slip away to a private pool",
-          "goto": "w3_spring_private",
-          "if": {
-            "not_visited": [
-              "w3_spring_private"
-            ],
-            "any_flags": [
-              "dating_lia",
-              "dating_vera",
-              "dating_mara",
-              "dating_juno"
-            ]
-          }
-        },
-        {
-          "text": "Dry off and head home",
-          "goto": "w3_spring_end",
-          "if": {
-            "any_visited": [
-              "w3_spring_pool",
-              "w3_spring_sauna",
-              "w3_spring_mud",
-              "w3_spring_rex"
-            ]
-          }
-        }
-      ]
-    },
-    "w3_spring_pool": {
-      "title": "The Steam Caves – the big pool",
-      "text": "You sink into the big pool up to your chin, and every ache in your body melts at once. You actually groan. Out loud. The crew laughs at you, but in a sympathetic way.\n\nThe big pool is where the gossip happens. In the first ten minutes, you learn that one of the twins has a crush on a builder; that Anna once arm-wrestled a sauropod and won; that Dr. Ilsa has been banned from the caves since an incident involving a thermometer, a rubber duck, and \"an unauthorized experiment in buoyancy.\"\n\nThen the conversation turns to you.\n\n\"So,\" says one of the twins, drifting closer. \"How many people have eaten you this month? Real number. No lying.\"",
-      "options": [
-        {
-          "text": "Count honestly, on your fingers",
-          "goto": "w3_spring_pool2",
-          "effects": {
-            "set_flag": [
-              "w3_count"
-            ]
-          }
-        },
-        {
-          "text": "\"A lady never tells.\"",
-          "goto": "w3_spring_pool2",
-          "effects": {
-            "set_flag": [
-              "w3_lady"
-            ]
-          }
-        }
-      ]
-    },
-    "w3_spring_pool2": {
-      "append": true,
-      "text": "",
-      "options": [
-        {
-          "text": "Float back to the rocks",
-          "goto": "w3_spring_hub",
-          "effects": {
-            "time": 10,
-            "stamina": 30
-          }
-        }
-      ],
-      "extra": [
-        {
-          "text": "You start counting. Mara. Nell. Ms. Quill. You run out of fingers on one hand. Then the other. Lia starts helping. \"Don't forget me! Twice! And Tess! Three times! And...\" The crew watches, fascinated, as you borrow a twin's hands too.\n\n\"Okay, but,\" says the twin, \"how many of them were because they wanted to eat you, and how many were because they wanted to hug you?\"\n\nYou open your mouth. You close it. You realize you don't know the answer, and that it's changed, somewhere along the way, and that you like the way it's changed.",
-          "if": {
-            "flags": [
-              "w3_count"
-            ]
-          }
-        },
-        {
-          "text": "The twin groans. \"Boo.\" But Lia, floating past, leans in and stage-whispers to the whole pool, \"It's a lot. It's so many. She has a notebook,\" and you splash her so hard she goes under.",
-          "if": {
-            "flags": [
-              "w3_lady"
-            ]
-          }
-        }
-      ]
     },
     "w3_spring_sauna": {
       "title": "The Steam Caves – sauna",
@@ -21133,7 +20989,7 @@
       "options": [
         {
           "text": "Collapse into the cold pool",
-          "goto": "w3_spring_hub",
+          "goto": "w3_spring_end",
           "effects": {
             "time": 10,
             "relationship": {
@@ -21164,73 +21020,13 @@
       "options": [
         {
           "text": "Lie there a bit longer",
-          "goto": "w3_spring_hub",
+          "goto": "w3_spring_end",
           "effects": {
             "time": 15,
             "relationship": {
               "vera": 1,
               "rook": 1
             }
-          }
-        }
-      ]
-    },
-    "w3_spring_mud": {
-      "title": "The Steam Caves – mud bath",
-      "character": "gwen",
-      "text": "In a side cave, in a big round pool of warm gray mud, sits Gwen, up to her shoulders, with cucumber slices on her eyes and a flowered shower cap on her head. She has, apparently, a standing invitation, \"from before the current crew were born, sweetie.\"\n\n\"Come in, come in,\" she says, patting the mud. \"Good for the skin. Good for the joints. Good for the soul.\"\n\nYou climb in. It's warm and thick and heavenly, and you sink down next to her until only your face is showing.\n\n\"Now,\" says Gwen, removing one cucumber slice to look at you. \"You look tense. Are you eating properly? You look like you're not eating properly.\"",
-      "options": [
-        {
-          "text": "\"I'm eating fine, Gwen.\"",
-          "goto": "w3_spring_mud2",
-          "reply": "Gwen gives you a long, motherly look over her cucumber slice and puts it back on."
-        },
-        {
-          "text": "\"Honestly? I've been eaten more than I've been eating.\"",
-          "goto": "w3_spring_mud2",
-          "effects": {
-            "relationship": {
-              "gwen": 1
-            },
-            "set_flag": [
-              "w3_gwen_honest"
-            ]
-          },
-          "reply": "Gwen bursts out laughing, and the mud ripples all the way to the edge. \"Oh, sweetie. Come here.\" She pats the mud beside her."
-        }
-      ]
-    },
-    "w3_spring_mud2": {
-      "append": true,
-      "text": "",
-      "options": [
-        {
-          "text": "Climb out, very clean and very relaxed",
-          "goto": "w3_spring_hub",
-          "effects": {
-            "time": 10,
-            "relationship": {
-              "gwen": 1
-            },
-            "stamina": 20
-          }
-        }
-      ],
-      "extra": [
-        {
-          "text": "Gwen laughs so hard the mud ripples. \"Oh, sweetie. That's just how it is around here. It means people like you.\" She puts the cucumber back. \"When I was a girl, I got eaten so often my mother started packing me a lunch for the inside. Little sandwich. Little apple.\" She sighs, fond. \"Good times.\"",
-          "if": {
-            "flags": [
-              "w3_gwen_honest"
-            ]
-          }
-        },
-        {
-          "text": "Gwen hums, unconvinced. Then she reaches under the mud and produces, from somewhere, a paper bag containing a slice of pie, entirely clean. You have no idea how. You decide not to ask.",
-          "if": {
-            "no_flags": [
-              "w3_gwen_honest"
-            ]
           }
         }
       ]
@@ -21252,7 +21048,7 @@
       "options": [
         {
           "text": "\"Your secret's safe, Rebecca.\"",
-          "goto": "w3_spring_hub",
+          "goto": "w3_spring_end",
           "if": {
             "flags": [
               "knows_rebecca"
@@ -21271,7 +21067,7 @@
         },
         {
           "text": "\"Thank you, Ms. Rex.\"",
-          "goto": "w3_spring_hub",
+          "goto": "w3_spring_end",
           "effects": {
             "time": 10,
             "relationship": {
@@ -21286,9 +21082,20 @@
       ]
     },
     "w3_spring_private": {
-      "title": "The Steam Caves – the hidden pool",
-      "text": "At the far end of the cave, behind a curtain of hanging moss, there's a little pool just big enough for two. The water is warmer here, almost hot, and glowing a soft, deep blue. Nobody else is around. The noise of the crew is muffled to a pleasant murmur.\n\nYou're not alone for long.",
+      "title": "The Steam Caves – private pool",
+      "text": "At the far end of the cave, behind a curtain of hanging moss, there's a little pool just big enough for two. The water is almost hot here, and glowing a soft, deep blue. Nobody else is around.\n\nYou're not alone for long.",
       "options": [
+        {
+          "text": "Mara",
+          "goto": "w3_private_mara",
+          "if": {
+            "any_flags": [
+              "mara_game2",
+              "dating_mara",
+              "mara_hunt"
+            ]
+          }
+        },
         {
           "text": "Lia",
           "goto": "w3_private_lia",
@@ -21308,21 +21115,20 @@
           }
         },
         {
-          "text": "Mara",
-          "goto": "w3_private_mara",
-          "if": {
-            "flags": [
-              "dating_mara"
-            ]
-          }
-        },
-        {
           "text": "Juno",
           "goto": "w3_private_juno",
           "if": {
             "flags": [
               "dating_juno"
             ]
+          }
+        },
+        {
+          "text": "Nobody. Enjoy the quiet.",
+          "goto": "w3_spring_end",
+          "reply": "Nobody comes. You float in the blue water for an hour, alone, perfectly happy, until your fingers wrinkle.",
+          "effects": {
+            "time": 60
           }
         }
       ]
@@ -21334,7 +21140,7 @@
       "options": [
         {
           "text": "Stay until you're both pruny",
-          "goto": "w3_spring_hub",
+          "goto": "w3_spring_end",
           "effects": {
             "time": 40,
             "relationship": {
@@ -21354,7 +21160,7 @@
       "options": [
         {
           "text": "Stay until the moss dims",
-          "goto": "w3_spring_hub",
+          "goto": "w3_spring_end",
           "effects": {
             "time": 40,
             "relationship": {
@@ -21368,21 +21174,35 @@
       ]
     },
     "w3_private_mara": {
+      "title": "The Steam Caves – private pool",
       "character": "mara",
-      "append": true,
-      "text": "The moss curtain parts, and Mara ducks through it, dripping, wearing nothing but a towel around her shoulders and a very pleased expression.\n\n\"Crew-only caves,\" she says. \"I know. Lia told me about them. Lia tells me everything if I look at her long enough.\" She sinks into the water with a groan of pure pleasure. \"Oh, this is unfair. Why does the crew get this? I should have joined the crew.\"\n\n\"You'd hate the paperwork.\"\n\n\"I'd eat the paperwork.\" She reaches for you lazily. \"C'mere. I want to try something.\"\n\nShe takes you in, slow and heavy, and then sinks down into the hot water until only her head is showing. The heat soaks through everything. Her heartbeat slows. The low, contented rumble starts up in her chest, and under the water, it's even deeper, everywhere at once, like being inside a warm bell.\n\n\"Yeah,\" Mara mumbles. \"Yeah. That's what I wanted. I'm never leaving.\"\n\nShe doesn't, for a long time.",
+      "text": "The moss curtain parts, and Mara ducks through it, dripping, with nothing but a towel round her shoulders and a very pleased expression.\n\n\"Crew-only caves,\" she says. \"Lia told me. Lia tells me everything if I look at her long enough.\" She drops the towel on a rock and slides into the water across from you with a groan of pure pleasure, and the pool rises almost to the brim. \"Oh, this is unfair. I should have joined the crew.\"\n\nThe pool is very small. Her knees bump yours under the water. She doesn't move them.\n\n\"Open season,\" she says softly. Steam curls between you. Her eyes are half-closed, gold, watching your mouth. \"Remember?\"\n\nUnder the water, her foot slides slowly up the back of your calf.",
       "options": [
         {
-          "text": "Stay as long as she wants",
-          "goto": "w3_spring_hub",
+          "text": "Pull her under and go for her",
+          "check": {
+            "stat": "strength",
+            "target": 7,
+            "pass": "w3_pool_ate",
+            "fail": "w3_pool_caught"
+          }
+        },
+        {
+          "text": "Splash her in the face and swim for the curtain",
+          "check": {
+            "stat": "agility",
+            "target": 6,
+            "pass": "w3_pool_escape",
+            "fail": "w3_pool_caught"
+          }
+        },
+        {
+          "text": "\"Go on, then. Try something.\"",
+          "goto": "w3_pool_let",
           "effects": {
-            "time": 50,
             "relationship": {
-              "mara": 3
-            },
-            "add_condition": [
-              "cozy"
-            ]
+              "mara": 2
+            }
           }
         }
       ]
@@ -21394,7 +21214,7 @@
       "options": [
         {
           "text": "Stay until the lanterns dim",
-          "goto": "w3_spring_hub",
+          "goto": "w3_spring_end",
           "effects": {
             "time": 40,
             "relationship": {
@@ -21735,74 +21555,24 @@
       "text": "The great hall of the Lodge has been transformed. Usually it's where the crew stacks spare furniture. Tonight, the furniture is gone, the floor has been polished until it shines, and the ceiling is hung with hundreds of paper moths that turn slowly in the warm air from the candles. The stegosaurus cook has built a tower of cakes. The triceratops twins are the band, one on a fiddle, one on an accordion, both in matching bull masks.\n\nAnd everyone is masked. Everyone. Crew and residents, Lodge and city. You spot Lia's owl instantly, because she's hooting. You spot Vera's raven, because she's standing in a corner with her arms crossed. But most of the guests are strangers in feathers and paint, and it's thrilling and a little eerie, not knowing who anyone is.\n\nMs. Rex, in a mask shaped like a crown, raps on the floor with a cane. The music stops.\n\n\"Before the dancing,\" she says, \"a warning.\" She pauses. \"There is a Phantom at the ball.\"\n\nA murmur goes through the room.\n\n\"Every year,\" says Ms. Rex, \"somebody masked goes around the ball and... hugs people.\" She chooses the word carefully. \"Swallows them, briefly, without warning, and lets them out a few minutes later. Unharmed. Happy. Sleepy. Nobody has ever caught her.\" Her eyes, behind the crown mask, sweep the room. \"If you find out who it is before midnight, you win a prize.\"\n\nShe raps the cane again. The music starts.",
       "options": [
         {
-          "text": "Dance with a masked stranger",
-          "goto": "w3_ball_dance",
-          "if": {
-            "not_visited": [
-              "w3_ball_dance"
-            ]
-          },
-          "effects": {
-            "time": 25
-          }
-        },
-        {
-          "text": "Get a drink at the punch bowl",
-          "goto": "w3_ball_punch",
-          "if": {
-            "not_visited": [
-              "w3_ball_punch"
-            ]
-          },
-          "effects": {
-            "time": 15
-          }
-        },
-        {
-          "text": "Talk to Dr. Ilsa, who was hugged",
-          "goto": "w3_ball_ilsa",
-          "if": {
-            "not_visited": [
-              "w3_ball_ilsa"
-            ]
-          },
-          "effects": {
-            "time": 15
-          }
-        },
-        {
-          "text": "Talk to Zip, who was hugged",
-          "goto": "w3_ball_zip",
-          "if": {
-            "not_visited": [
-              "w3_ball_zip"
-            ]
-          },
-          "effects": {
-            "time": 15
-          }
-        },
-        {
-          "text": "Wander the dark balcony alone",
-          "goto": "w3_ball_balcony",
-          "if": {
-            "not_visited": [
-              "w3_ball_balcony"
-            ]
-          },
+          "text": "A wolf mask is watching you from the stairs",
+          "goto": "w3_ball_wolf",
           "effects": {
             "time": 20
           }
         },
         {
-          "text": "The clock is striking midnight",
-          "goto": "w3_ball_midnight",
-          "if": {
-            "any_visited": [
-              "w3_ball_ilsa",
-              "w3_ball_zip",
-              "w3_ball_balcony"
-            ]
+          "text": "Dance with a masked stranger",
+          "goto": "w3_ball_dance",
+          "effects": {
+            "time": 25
+          }
+        },
+        {
+          "text": "Wander the dark balcony alone",
+          "goto": "w3_ball_balcony",
+          "effects": {
+            "time": 20
           }
         }
       ],
@@ -21813,75 +21583,8 @@
       "text": "The ball swirls on around you: masks and candlelight, the fiddle and the accordion, paper moths turning overhead. Somewhere in the crowd, the Phantom is moving.",
       "options": [
         {
-          "text": "Dance with a masked stranger",
-          "goto": "w3_ball_dance",
-          "if": {
-            "not_visited": [
-              "w3_ball_dance"
-            ]
-          },
-          "effects": {
-            "time": 25
-          }
-        },
-        {
-          "text": "Get a drink at the punch bowl",
-          "goto": "w3_ball_punch",
-          "if": {
-            "not_visited": [
-              "w3_ball_punch"
-            ]
-          },
-          "effects": {
-            "time": 15
-          }
-        },
-        {
-          "text": "Talk to Dr. Ilsa, who was hugged",
-          "goto": "w3_ball_ilsa",
-          "if": {
-            "not_visited": [
-              "w3_ball_ilsa"
-            ]
-          },
-          "effects": {
-            "time": 15
-          }
-        },
-        {
-          "text": "Talk to Zip, who was hugged",
-          "goto": "w3_ball_zip",
-          "if": {
-            "not_visited": [
-              "w3_ball_zip"
-            ]
-          },
-          "effects": {
-            "time": 15
-          }
-        },
-        {
-          "text": "Wander the dark balcony alone",
-          "goto": "w3_ball_balcony",
-          "if": {
-            "not_visited": [
-              "w3_ball_balcony"
-            ]
-          },
-          "effects": {
-            "time": 20
-          }
-        },
-        {
           "text": "The clock is striking midnight",
-          "goto": "w3_ball_midnight",
-          "if": {
-            "any_visited": [
-              "w3_ball_ilsa",
-              "w3_ball_zip",
-              "w3_ball_balcony"
-            ]
-          }
+          "goto": "w3_ball_midnight"
         }
       ]
     },
@@ -21960,101 +21663,6 @@
               "dating_vera",
               "dating_mara",
               "dating_juno"
-            ]
-          }
-        }
-      ]
-    },
-    "w3_ball_punch": {
-      "title": "The Lodge – the punch bowl",
-      "character": "juno",
-      "text": "The punch bowl is a huge cut-glass thing, glowing pink in the candlelight, and behind it stands a figure in a cat mask, ladling. You'd know those rolled-up sleeves anywhere.\n\n\"Evening, moth,\" says Juno. \"Punch? It's mostly fruit. Mostly.\"",
-      "options": [
-        {
-          "text": "\"Seen anything suspicious tonight?\"",
-          "goto": "w3_ball_punch2",
-          "effects": {
-            "set_flag": [
-              "w3_clue_soap"
-            ]
-          }
-        },
-        {
-          "text": "\"Are you the Phantom?\"",
-          "goto": "w3_ball_punch2",
-          "effects": {
-            "set_flag": [
-              "w3_asked_juno"
-            ]
-          }
-        }
-      ],
-      "effects": {
-        "add_condition": [
-          "tipsy"
-        ]
-      }
-    },
-    "w3_ball_punch2": {
-      "append": true,
-      "text": "",
-      "options": [
-        {
-          "text": "Back into the ball",
-          "goto": "w3_ball_hub",
-          "effects": {
-            "time": 5
-          }
-        }
-      ],
-      "extra": [
-        {
-          "text": "Juno thinks about it. \"Someone came by about half an hour ago. Small mask. Mouse, maybe. Asked for two cups of punch, drank both, very fast, and then said sorry. Twice. Then she went straight into the crowd and five minutes later, Dr. Ilsa was missing.\" She sniffs. \"Smelled like dish soap. Which is weird, at a ball.\"",
-          "if": {
-            "flags": [
-              "w3_clue_soap"
-            ]
-          }
-        },
-        {
-          "text": "Juno laughs, delighted. \"Me? I'm behind a punch bowl all night. Where would I put anyone?\" She pats her flat waistcoat. Then she leans in. \"But I'll tell you something. Whoever it is says sorry. Every time. Ilsa told me. 'Sorry, sorry, this'll only take a minute.' Real polite phantom.\"",
-          "if": {
-            "flags": [
-              "w3_asked_juno"
-            ]
-          }
-        }
-      ]
-    },
-    "w3_ball_ilsa": {
-      "title": "The Lodge – the Molting Ball",
-      "character": "ilsa",
-      "text": "Dr. Ilsa is sitting on a bench by the wall in a peacock mask, looking extremely relaxed, slightly damp, and furiously writing in a notebook.\n\n\"I was hugged,\" she announces, before you can ask. \"Phantom. Ten minutes ago. Fascinating.\" She flips a page. \"Short duration. Very gentle technique. Excellent temperature regulation. I've been swallowed by a lot of people, for science, and this was a nine out of ten.\"\n\n\"Did you see who it was?\"\n\n\"No. Mask. Mouse, I think. Smaller than me.\" She taps her pencil. \"But I did notice something. Inside, there was a... a tune. She was humming the whole time.\" Ilsa hums it, off-key. It takes you a moment to recognize it.\n\nIt's the lighthouse song. From the Tar Pit.",
-      "options": [
-        {
-          "text": "Back into the ball",
-          "goto": "w3_ball_hub",
-          "effects": {
-            "time": 5,
-            "set_flag": [
-              "w3_clue_song"
-            ]
-          }
-        }
-      ]
-    },
-    "w3_ball_zip": {
-      "title": "The Lodge – under the cake table",
-      "character": "zip",
-      "text": "Zip is lying flat on her back under the cake table, in a rabbit mask, staring at the ceiling with a dreamy smile.\n\n\"Zip? Were you hugged?\"\n\n\"Hugged,\" Zip confirms, blissfully. \"So hugged. Best four minutes of my life. I've been running since I was born. I've never stopped. And for four minutes, I stopped.\" She sighs. \"I'm gonna take a nap now. Here. Under the cake.\"\n\n\"Did you see who it was?\"\n\nZip thinks about it. \"Small. Mouse mask. Kind of a choppy haircut sticking out the back.\" She yawns. \"And she had a tail that wouldn't stop twitching. Like, nervous. Even when she was doing the hugging, it was going like a metronome.\"",
-      "options": [
-        {
-          "text": "Back into the ball",
-          "goto": "w3_ball_hub",
-          "effects": {
-            "time": 5,
-            "set_flag": [
-              "w3_clue_tail"
             ]
           }
         }
@@ -22643,6 +22251,44 @@
       ],
       "clock": "23:30",
       "extra": [
+        {
+          "text": "Mara came to the wedding. In the green dress. She sat in the back row next to Ms. Rex, and when the vows were read she reached over without looking and took your hand, and held it, in front of everyone.",
+          "if": {
+            "flags": [
+              "mara_public"
+            ]
+          }
+        },
+        {
+          "text": "Mara watched the whole wedding from high up in the fig tree, chin on her arms, and when the bouquet flew she caught your eye and mouthed: open season.",
+          "if": {
+            "any_flags": [
+              "mara_game2"
+            ],
+            "no_flags": [
+              "mara_public"
+            ]
+          }
+        },
+        {
+          "text": "Mara came to the wedding. In the green dress. She sat in the back row next to Ms. Rex, and when the vows were read she reached over without looking and took your hand, and held it, in front of everyone.",
+          "if": {
+            "flags": [
+              "mara_public"
+            ]
+          }
+        },
+        {
+          "text": "Mara watched the whole wedding from high up in the fig tree, chin on her arms, and when the bouquet flew she caught your eye and mouthed: open season.",
+          "if": {
+            "any_flags": [
+              "mara_game2"
+            ],
+            "no_flags": [
+              "mara_public"
+            ]
+          }
+        },
         {
           "text": "Lia slips her hand into yours on the walk home and doesn't say anything at all, which for Lia is the loudest thing in the world.",
           "if": {
@@ -30890,6 +30536,927 @@
             "relationship": {
               "mara": 3
             }
+          }
+        }
+      ]
+    },
+    "w3_mara_dawn": {
+      "title": "Room 3 – dawn",
+      "character": "mara",
+      "text": "Sunday, very early. Something taps on the window of Room 3.\n\nYou roll over. Lia is asleep with a wing over her face. The tapping comes again, patient, and you get up and pull the curtain.\n\nMara is outside. Two storeys up. Lying along the narrow ledge like it's a sofa, chin on her folded arms, tail hanging down into the ivy, watching you through the glass with half-closed gold eyes.\n\nYou open the window. \"How did you even—\"\n\n\"Climbed.\" She doesn't move. Morning light catches in her hair. \"Couldn't sleep. Kept thinking.\" Her eyes travel over you, slowly, from your sleep-wild hair down to your bare feet and back up again. \"The hunt's over. So why am I still hungry?\"",
+      "options": [
+        {
+          "text": "Lean on the sill, close to her face. \"Then don't stop.\"",
+          "goto": "w3_mara_dawn2",
+          "effects": {
+            "set_flag": [
+              "mara_game2"
+            ],
+            "relationship": {
+              "mara": 2
+            }
+          }
+        },
+        {
+          "text": "Reach out and tug her hair, hard",
+          "goto": "w3_mara_dawn2",
+          "effects": {
+            "set_flag": [
+              "mara_game2",
+              "mara_tugged"
+            ],
+            "relationship": {
+              "mara": 1
+            }
+          }
+        },
+        {
+          "text": "Close the window, slowly, smiling",
+          "goto": "w3_mara_dawn2",
+          "effects": {
+            "set_flag": [
+              "mara_game2",
+              "mara_shut_out"
+            ]
+          }
+        }
+      ],
+      "clock": "06:10",
+      "extra": [
+        {
+          "text": "\"You beat me,\" she adds, very low. \"In my own nest. I can't stop thinking about it. Being kept. Being small.\" She breathes out slowly. \"I hate it. I want it again.\"",
+          "if": {
+            "any_flags": [
+              "won_hunt"
+            ]
+          }
+        },
+        {
+          "text": "\"I had you all night,\" she adds, very low. \"All night, and it wasn't enough. I keep waking up with my arms round my middle, and you're not there.\"",
+          "if": {
+            "flags": [
+              "mara_won_hunt"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_mara_dawn2": {
+      "title": "Room 3 – dawn",
+      "text": "\"New game,\" says Mara. \"No week. No end. Every time we run into each other, one of us tries.\" She smiles, slow and wicked. \"Tap twice if you mean stop. Otherwise, it's open season. Forever.\"\n\nShe rolls off the ledge without warning. You lunge to the window, heart in your mouth, and see her drop two storeys into the ivy, land on all fours on the lawn, and stroll away across the garden without looking back.\n\nBehind you, Lia sits up in bed. \"Was that Mara? On our WINDOW?\"\n\n\"Go back to sleep.\"\n\n\"I'm going to remember this,\" says Lia, and does.",
+      "options": [
+        {
+          "text": "Go back to bed. Don't sleep.",
+          "goto": "w3_wake"
+        }
+      ],
+      "extra": [
+        {
+          "text": "\"Then don't stop,\" you'd said. Her pupils had gone wide as coins.",
+          "if": {
+            "flags": [
+              "mara_game2"
+            ],
+            "no_flags": [
+              "mara_tugged",
+              "mara_shut_out"
+            ]
+          }
+        },
+        {
+          "text": "You'd tugged her hair, and she'd made a sound you're going to think about all week.",
+          "if": {
+            "flags": [
+              "mara_tugged"
+            ]
+          }
+        },
+        {
+          "text": "You'd closed the window on her, slowly, smiling, and her laugh had come through the glass anyway.",
+          "if": {
+            "flags": [
+              "mara_shut_out"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_darts_devour": {
+      "title": "The Tar Pit – lunchtime",
+      "text": "This time Vera doesn't stand like a soldier. She steps right up to you, close, and smiles.\n\n\"I've been practising,\" she says. \"Not darts.\"\n\nThe moment you touch her she's moving: ducking, twisting, hooking your ankle with her tail. You go down together on the sticky Tar Pit floor in a tangle, and the lunch crowd scrambles their soup out of the way, and it takes everything you've got to pin her and get her head and shoulders in. Then the rest of her, kicking. Juno clicks the stopwatch without looking up from her crossword.\n\nAnd then you're sitting on the floor with your back against the bar and a velociraptor inside you, and she is absolutely not done.",
+      "devour": {
+        "prey": "vera",
+        "win": "w3_darts_eat",
+        "lose": "w3_darts_turn",
+        "intro": "You won the rematch. Vera has spent a week practising how to get out of you. Hold on for two minutes.",
+        "lines": {
+          "struggle": [
+            "Vera braces her back and drives upward with her legs, a full deadlift, grunting.",
+            "Vera climbs fast and methodical, like she's practised this. She has."
+          ],
+          "thrash": [
+            "Vera spins inside you like a cat in a bag, all elbows.",
+            "Vera kicks the bar rail through you. The lunch crowd ducks."
+          ],
+          "rest": [
+            "Vera stops dead. Counting. She's timing your breathing.",
+            "Vera goes still and silent, waiting for you to relax."
+          ],
+          "plead": [
+            "\"Best of five. BEST OF FIVE.\"",
+            "\"Juno, stop the clock, this is an illegal hold!\""
+          ],
+          "tickle": [
+            "Vera finds the spot under your ribs instantly. She's been planning this.",
+            "Vera digs two knuckles in, ruthless, exactly where you squeak."
+          ]
+        },
+        "taunted": [
+          "\"I practised every night,\" Vera snarls, muffled. \"Every NIGHT.\"",
+          "\"You're not lasting two minutes. Not this time.\""
+        ],
+        "you": {
+          "taunt": [
+            "\"Practice makes perfect, Vera.\"",
+            "You pat your belly at Juno. \"Start the clock.\""
+          ],
+          "burp": [
+            "You burp. One of the builders gives it a seven out of ten.",
+            "A loud burp. Vera, inside, says nothing at all, which is worse."
+          ]
+        },
+        "burps": [
+          "\"I will END you.\"",
+          "\"Every. Single. Time.\""
+        ],
+        "narration": {
+          "hold": [
+            "You lock both arms round her and lean on the bar.",
+            "You hook your feet round the stool and hold on."
+          ],
+          "squeeze": [
+            "You squeeze, and her elbows lose their grip.",
+            "You tense up, and her kicking stutters."
+          ],
+          "soothe": [
+            "You pat her. She HATES being patted.",
+            "You hum the jukebox song, flat."
+          ],
+          "rest": [
+            "You slump onto the bar. Juno slides you a glass of water without looking up from the crossword."
+          ]
+        },
+        "follow": {
+          "struggle": [
+            "She's stronger than last week."
+          ],
+          "thrash": [
+            "A soup bowl rattles."
+          ],
+          "rest": [
+            "She's thinking. You can feel her thinking."
+          ],
+          "plead": [
+            "Juno does not stop the clock."
+          ],
+          "tickle": [
+            "You yelp. A builder applauds."
+          ]
+        }
+      }
+    },
+    "w3_darts_turn": {
+      "title": "The Tar Pit – lunchtime",
+      "character": "vera",
+      "text": "Vera's week of practice pays off. She braces, twists, and comes out of you in one long furious rush, lands on her feet, and has you in a headlock before you've finished blinking.\n\n\"Practised,\" she pants in your ear. \"Told you.\"\n\n\"That's not how the bet—\"\n\n\"Bet's over,\" says Vera. \"This is personal.\"",
+      "struggle": {
+        "enemy": "vera_play",
+        "intent": "play",
+        "win": "w3_darts_fight_win",
+        "lose": "w3_darts_fight_lose",
+        "restart": false,
+        "intro": "Vera got out of you, and now she's got you. She practised all week for this. Get out before she's proved her point.",
+        "lines": {
+          "crush": [
+            "Vera clenches, hard, laughing. \"I've been practicing!\"",
+            "Vera squeezes with both arms. \"Revenge is a dish best served... inside.\""
+          ],
+          "squeeze": [
+            "Vera presses down, savoring it. \"Remember last week?\"",
+            "Vera holds you tight, like a trophy."
+          ],
+          "shake": [
+            "Vera jumps up and down, celebrating early.",
+            "Vera spins on her heel and throws a dart blind. Bullseye. You feel the cheer."
+          ],
+          "rest": [
+            "Vera swallows, and grins. \"Not this time, rookie.\"",
+            "Vera gulps and starts the countdown over. Out loud."
+          ],
+          "massage": [
+            "Vera rubs slow circles, humming, almost tender. It's very confusing.",
+            "Vera pats you, warm and fond. \"Comfy?\""
+          ],
+          "blame": [
+            "\"You beat me LAST time. I have a REPUTATION.\"",
+            "\"Lia's been teasing me for a WEEK because of you.\""
+          ],
+          "distracted": [
+            "Lia starts a chant of your name. Vera turns to glare at her.",
+            "Juno asks Vera if she wants a refill. Vera hesitates. Her grip loosens."
+          ]
+        },
+        "taunts": {
+          "start": [
+            "\"Practised. Told you.\""
+          ],
+          "tease": [
+            "\"Four builders and a crossword, rookie. Your audience.\"",
+            "\"Every night. Every NIGHT.\""
+          ],
+          "winning": [
+            "\"There. Now we're even.\""
+          ],
+          "losing": [
+            "\"NO. I practised!\""
+          ]
+        },
+        "burps": [
+          "Vera burps triumphantly. Lia boos.",
+          "A satisfied burp. \"That's for last week,\" Vera says."
+        ],
+        "win_burps": [
+          "Vera burps and throws both arms in the air. \"REDEMPTION!\""
+        ],
+        "escape_burps": [
+          "Vera burps in despair as you squirm free. \"NOT AGAIN!\""
+        ],
+        "flavor": [
+          "The Tar Pit is chanting. Half your name, half Vera's.",
+          "Vera's laughing. You can feel it all around you.",
+          "A dart thunks into the board. Then another. Vera's showing off."
+        ],
+        "reactions": {
+          "hurt": [
+            "\"Oof! Okay, okay!\"",
+            "\"Ha! There's my rookie!\""
+          ],
+          "slip": [
+            "\"Nope.\"",
+            "\"Too slow!\""
+          ],
+          "stage": [
+            "\"No no no no NO!\""
+          ]
+        },
+        "you": {
+          "struggle": [
+            "\"I beat you once, I'll beat you again!\" you shout, and push.",
+            "\"Double or nothing, Vera!\""
+          ],
+          "tease": [
+            "\"You missed me, didn't you, Vera?\""
+          ],
+          "win": [
+            "You burst out onto the floor. Vera buries her face in her hands. Lia collects her winnings."
+          ],
+          "rage": [
+            "\"DOUBLE OR NOTHING, VERA!\""
+          ],
+          "care": [
+            "\"Survive the two minutes.\""
+          ],
+          "rest": [
+            "\"Breathe. Rematch.\""
+          ],
+          "wait": [
+            "\"Throw, raptor.\""
+          ],
+          "insult": [
+            "\"Your bullseyes are luck, Vera!\"",
+            "\"Rematch, and I'm winning this time!\""
+          ]
+        },
+        "talk": {
+          "success": [
+            "Vera laughs. \"Fine. We're even.\" Out you come."
+          ],
+          "fail": [
+            "\"Nope. Not this time.\""
+          ],
+          "you": [
+            "\"Vera, call it a draw.\"",
+            "\"Let me out and I'll stop challenging you.\""
+          ]
+        },
+        "interludes": [
+          {
+            "text": "Vera throws three darts with you inside her. Two bullseyes. The third goes into the ceiling, because you kicked. The bar boos you.",
+            "minutes": 5
+          },
+          {
+            "text": "Vera leans on the bar and orders a lemonade, very slowly, making a point of how much time you're wasting.",
+            "minutes": 5
+          }
+        ],
+        "narration": {
+          "struggle": [
+            "You push toward the dartboard sounds, revenge on your mind.",
+            "You climb, racing the two-minute clock again.",
+            "You shove against Vera, double or nothing."
+          ],
+          "rage": [
+            "You thrash so hard Vera's dart hits the ceiling.",
+            "You kick, and the bar boos you, happily."
+          ],
+          "care": [
+            "You curl up and wait out her gloating.",
+            "You brace as she leans on the bar."
+          ],
+          "rest": [
+            "You rest. Vera orders another lemonade.",
+            "You lie still. The bar counts."
+          ],
+          "wait": [
+            "You listen. She always rolls her shoulders before she throws.",
+            "You feel her lean back, and you know."
+          ]
+        },
+        "teased": {
+          "success": [
+            "Vera's throw goes wild. Her grip slips.",
+            "Vera snorts with laughter despite herself."
+          ],
+          "fail": [
+            "\"Forty seconds,\" says Vera."
+          ],
+          "insult": [
+            "\"LUCK?\" Vera snarls and squeezes badly.",
+            "Vera throws a dart into the floor, furious."
+          ]
+        },
+        "follow": {
+          "crush": [
+            "The bar creaks as she leans."
+          ],
+          "squeeze": [
+            "A rematch-winner's squeeze."
+          ],
+          "shake": [
+            "She steps up to throw."
+          ],
+          "massage": [
+            "She pats you between throws."
+          ],
+          "rest": [
+            "The board thunks."
+          ]
+        }
+      }
+    },
+    "w3_pool_caught": {
+      "title": "The Steam Caves – private pool",
+      "character": "mara",
+      "text": "Mara's hand closes round your wrist under the water, unhurried, and she draws you across the little pool to her like she's reeling in a line.\n\n\"Open season,\" she murmurs, against your ear, and her other arm slides round your waist. \"And you're in hot water.\"\n\n\"That's a terrible joke.\"\n\n\"I know,\" says Mara, delighted, and opens her mouth.",
+      "struggle": {
+        "enemy": "mara",
+        "win": "w3_pool_out",
+        "lose": "w3_pool_kept",
+        "intent": "play",
+        "restart": false,
+        "intro": "Mara caught you in the hottest pool in the Steam Caves. The heat makes everything heavy. Get out before you melt.",
+        "lines": {
+          "crush": [
+            "Mara sinks down until she's sitting on the bottom of the pool, and the hot water and her weight press in from every side.",
+            "Mara leans back against the warm rock wall and folds both arms over her middle, eyes closed, smug."
+          ],
+          "squeeze": [
+            "Mara hugs herself under the water, slow, and sighs a stream of bubbles.",
+            "Mara clenches, long and deliberate, and hums. The water carries the hum all round you."
+          ],
+          "shake": [
+            "Mara rolls over in the pool like an otter, and you roll with her.",
+            "Mara pushes off the wall and glides the length of the pool and back, lazy and strong."
+          ],
+          "rest": [
+            "Mara swallows, slow, and the heat gets heavier.",
+            "\"Stay down there,\" Mara murmurs, and gulps."
+          ],
+          "massage": [
+            "Mara floats on her back and rubs slow circles over you, humming.",
+            "The hot water soaks through her into you, and her hand moves over you, unhurried."
+          ],
+          "blame": [
+            "\"You splashed me,\" Mara says. \"You started this.\"",
+            "\"Crew-only caves. Crew-only snacks.\""
+          ],
+          "distracted": [
+            "A drop falls from the cave ceiling onto Mara's nose. She goes cross-eyed watching the next one.",
+            "Somebody laughs beyond the moss curtain. Mara sinks lower, listening, and forgets to squeeze."
+          ]
+        },
+        "taunts": {
+          "start": [
+            "\"Told you. Open season.\""
+          ],
+          "tease": [
+            "\"Nobody's coming behind the moss. Nobody ever does.\"",
+            "\"You're even warmer when I'm in hot water. Did you know that?\""
+          ],
+          "winning": [
+            "\"Mm. Melting. Good.\"",
+            "\"Let go, crew star. Just float.\""
+          ],
+          "losing": [
+            "\"No. Not in the hot pool. Don't you dare.\""
+          ]
+        },
+        "reactions": {
+          "hurt": [
+            "\"Ah. Okay. You've got stronger.\"",
+            "\"Rude, in the nice pool.\""
+          ],
+          "slip": [
+            "\"Slippery. Not slippery enough.\"",
+            "\"Nope.\""
+          ],
+          "stage": [
+            "\"Stubborn little thing.\""
+          ]
+        },
+        "burps": [
+          "Mara burps, and it comes out as a big wobbling bubble that pops on the surface. She dissolves into giggles.",
+          "A low, rolling burp echoes off the cave walls. \"Acoustics,\" says Mara, pleased."
+        ],
+        "flavor": [
+          "It's so hot in there it's hard to think.",
+          "The water glows blue through her skin.",
+          "Her purr and the hot water make everything slow and heavy and very, very soft."
+        ],
+        "you": {
+          "struggle": [
+            "\"Let me OUT, you overgrown bath toy!\"",
+            "\"I'm going to be so pruny!\""
+          ],
+          "rage": [
+            "\"MARA! This is a CREW pool!\""
+          ],
+          "care": [
+            "\"Don't melt. Don't melt. Don't melt.\""
+          ],
+          "rest": [
+            "\"Breathe. It's just warm.\""
+          ],
+          "wait": [
+            "\"You always sigh first.\""
+          ],
+          "tease": [
+            "\"You're purring, Mara. In a public bath.\""
+          ],
+          "insult": [
+            "\"You'd hate the paperwork, you lazy lizard!\""
+          ],
+          "win": [
+            "You come out of her in a hot rush into the blue water, and surface, gasping, in a cloud of steam."
+          ]
+        },
+        "teased": {
+          "success": [
+            "Mara laughs a stream of bubbles, and her grip melts."
+          ],
+          "fail": [
+            "\"Mm-hm.\""
+          ],
+          "insult": [
+            "\"LIZARD?\" Mara thrashes upright in a wave of water, and her grip goes everywhere."
+          ]
+        },
+        "talk": {
+          "you": [
+            "\"Mara. If you keep me in here, you'll fall asleep and drown.\"",
+            "\"Let me out and I'll let you try again at the ball.\""
+          ],
+          "success": [
+            "Mara thinks about it. \"...At the ball?\" A slow smile you can hear. She lets you go, into the hot water."
+          ],
+          "fail": [
+            "\"I'll float. I float very well.\""
+          ]
+        },
+        "narration": {
+          "struggle": [
+            "You push up toward the blue glow, slow, through the heat.",
+            "You shove off her ribs and climb."
+          ],
+          "rage": [
+            "You thrash until the pool slops over the edge.",
+            "You kick hard, and Mara has to grab the rock."
+          ],
+          "care": [
+            "You curl up and don't let the heat get to you.",
+            "You brace and hold your breath."
+          ],
+          "rest": [
+            "You lie still. It's very, very warm.",
+            "You breathe slow, and listen to the water."
+          ],
+          "wait": [
+            "You hear her sigh. You're ready.",
+            "You wait for her to start floating."
+          ]
+        },
+        "follow": {
+          "crush": [
+            "The water presses in, hot."
+          ],
+          "squeeze": [
+            "It's unbearably comfortable."
+          ],
+          "shake": [
+            "The pool sloshes."
+          ],
+          "massage": [
+            "It's very hard to stay angry."
+          ],
+          "rest": [
+            "Everything gets slower."
+          ]
+        },
+        "win_burps": [
+          "Mara lets out one long, steamy burp and sinks down to her chin in the hot water, eyes closed, purring."
+        ],
+        "escape_burps": [
+          "Mara burps in surprise as you slide out, and a big bubble pops on the surface."
+        ],
+        "interludes": [
+          {
+            "text": "Mara sinks down until only her eyes and the top of her head are above the water, like a crocodile, and stays there, perfectly still, while the steam curls round her.",
+            "minutes": 10
+          },
+          {
+            "text": "Vera's voice beyond the moss curtain: \"Has anyone seen the rookie?\" Mara holds her breath and sinks right under. The voice moves on.",
+            "minutes": 10
+          }
+        ]
+      }
+    },
+    "w3_pool_out": {
+      "title": "The Steam Caves – private pool",
+      "character": "mara",
+      "text": "You come out of her into the hot blue water and surface in a cloud of steam, gasping, and Mara surfaces right after you, hair plastered to her face, laughing.\n\n\"You,\" she says, \"are getting very hard to keep.\"\n\n\"Good.\"\n\n\"No,\" she says, and drifts closer through the water until her nose is almost touching yours, \"it's not good. It's terrible. Now I want it even more.\"",
+      "options": [
+        {
+          "text": "Climb out before she tries again",
+          "goto": "w3_spring_end",
+          "effects": {
+            "time": 30,
+            "set_flag": [
+              "mara_escaped_pool"
+            ],
+            "relationship": {
+              "mara": 2
+            }
+          }
+        }
+      ]
+    },
+    "w3_pool_kept": {
+      "title": "The Steam Caves – private pool",
+      "character": "mara",
+      "text": "The heat wins. It was always going to.\n\nMara sinks down into the hot water until only her head is showing, with both arms folded over her middle, and keeps you. The low, contented rumble starts up in her chest, and under the water it's even deeper, everywhere at once, like being inside a warm bell.\n\n\"Yeah,\" Mara mumbles, eyes closed. \"Yeah. That's what I wanted.\"\n\nShe keeps you until the moss lanterns dim. When she lets you out, you're so loose and warm and boneless that she has to carry you up the spiral stairs over her shoulder, past the whole crew, who say nothing. Lia gives her a thumbs up.",
+      "options": [
+        {
+          "text": "Get carried home",
+          "goto": "w3_spring_end",
+          "effects": {
+            "time": 60,
+            "set_flag": [
+              "mara_kept_pool"
+            ],
+            "relationship": {
+              "mara": 2
+            },
+            "add_condition": [
+              "cozy",
+              "slimy"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_pool_escape": {
+      "title": "The Steam Caves",
+      "character": "mara",
+      "text": "You sweep a wave of hot water straight into her face, and while she's spluttering, you're out of the pool and through the moss curtain and back among the crew, dripping and laughing.\n\nBehind you, from the private pool, comes a long, offended \"HEY.\"\n\nA few minutes later Mara stalks past the big pool with her towel round her shoulders and her hair dripping, and doesn't look at you. She just says, as she passes, very quietly: \"The ball. Thursday. Wear something I can find you in.\"",
+      "options": [
+        {
+          "text": "Pretend you didn't hear that",
+          "goto": "w3_spring_end",
+          "effects": {
+            "time": 30,
+            "set_flag": [
+              "mara_ball_promise"
+            ],
+            "relationship": {
+              "mara": 1
+            }
+          }
+        }
+      ]
+    },
+    "w3_pool_ate": {
+      "title": "The Steam Caves – private pool",
+      "text": "You get a fistful of her hair and pull her under, and she's so surprised she forgets to fight until it's too late.\n\nIt's the strangest swallow of your life: underwater, in hot blue light, her hair drifting round both of you like smoke, her eyes going wide as she realizes. Then she's kicking, and you're kicking, and the pool is sloshing over the rocks, and then you surface alone, gasping, enormously heavy, and slump against the warm wall.\n\n\"In the HOT POOL,\" Mara says, muffled, outraged. \"Do you know how hot it is in here? It's like a sauna inside a sauna.\"\n\n\"You'll live.\"\n\nA long pause. Then, very quietly, as if it's been dragged out of her: \"...It's perfect. I hate you.\"",
+      "options": [
+        {
+          "text": "Soak with her inside you until the lanterns dim",
+          "goto": "w3_spring_end",
+          "effects": {
+            "time": 60,
+            "set_flag": [
+              "ate_mara_pool"
+            ],
+            "relationship": {
+              "mara": 3
+            },
+            "condition_minutes": {
+              "full": 240
+            },
+            "add_condition": [
+              "cozy"
+            ]
+          }
+        },
+        {
+          "text": "Let her out and kiss her before she can retaliate",
+          "goto": "w3_spring_end",
+          "effects": {
+            "time": 30,
+            "set_flag": [
+              "ate_mara_pool",
+              "mara_kissed"
+            ],
+            "relationship": {
+              "mara": 3
+            }
+          },
+          "reply": "You let her out into the water, and before she's even finished gasping, you kiss her. She goes completely still. Then she kisses you back, hard, and you both slide under the water and come up laughing."
+        }
+      ]
+    },
+    "w3_pool_let": {
+      "title": "The Steam Caves – private pool",
+      "character": "mara",
+      "text": "\"Go on, then,\" you say. \"Try something.\"\n\nMara looks at you through the steam for a long moment. She doesn't lunge. Instead she moves slowly across the pool until she's right in front of you, and puts her hands on the rock on either side of your head, and leans in until her mouth is right by your ear.\n\n\"Say please,\" she whispers.\n\nYour heart is going so hard you think she must hear it. She definitely hears it. She smiles against your cheek.",
+      "options": [
+        {
+          "text": "\"Please.\"",
+          "goto": "w3_pool_kept",
+          "effects": {
+            "relationship": {
+              "mara": 3
+            },
+            "set_flag": [
+              "said_please_mara"
+            ]
+          }
+        },
+        {
+          "text": "\"Make me.\"",
+          "goto": "w3_pool_caught",
+          "effects": {
+            "relationship": {
+              "mara": 2
+            }
+          }
+        },
+        {
+          "text": "Bite her ear. Lightly.",
+          "goto": "w3_pool_bite",
+          "effects": {
+            "relationship": {
+              "mara": 2
+            }
+          }
+        }
+      ]
+    },
+    "w3_pool_bite": {
+      "title": "The Steam Caves – private pool",
+      "character": "mara",
+      "text": "You turn your head and bite her ear. Lightly. Just the tip.\n\nMara makes a sound that echoes off every wall of the cave. She jerks back so fast she slips on the rock bench and goes under, and comes up spluttering, hand clapped to her ear, staring at you with her mouth open.\n\n\"You,\" she says. \"You can't just—\"\n\n\"Open season,\" you say.\n\nFor a second she looks like she's going to pounce. Then she sinks down in the water up to her nose and just stares at you, very red, eyes enormous, blowing bubbles, for the whole rest of the evening.",
+      "options": [
+        {
+          "text": "Head back up, very pleased with yourself",
+          "goto": "w3_spring_end",
+          "effects": {
+            "time": 40,
+            "set_flag": [
+              "bit_mara"
+            ],
+            "relationship": {
+              "mara": 2
+            }
+          }
+        }
+      ]
+    },
+    "w3_ball_wolf": {
+      "title": "The Molting Ball – the stairs",
+      "character": "mara",
+      "text": "There's a wolf mask on the staircase.\n\nBlack, with silver around the eyes. It's been there since you came in, at the top of the stairs, leaning on the banister, not dancing, not drinking. Just watching you. Every time you look up, it's still watching.\n\nShe's {size:mara}. There's a long tail curled round her ankles under a dark green dress. There is absolutely no question who it is.\n\nWhen you meet her eyes, she comes down the stairs, slow, one step at a time, and the crowd parts around her without knowing why.\n\n\"Moth,\" she says, stopping in front of you. She touches the gold edge of your mask with one finger. \"Pretty. Moths fly toward the light.\" Her voice drops. \"And wolves eat moths.\"",
+      "options": [
+        {
+          "text": "Take her hand and dance",
+          "goto": "w3_wolf_dance",
+          "effects": {
+            "relationship": {
+              "mara": 2
+            }
+          }
+        },
+        {
+          "text": "Lose her in the crowd",
+          "check": {
+            "stat": "agility",
+            "target": 6,
+            "pass": "w3_wolf_lost",
+            "fail": "w3_wolf_cloak"
+          }
+        },
+        {
+          "text": "\"Wolves get eaten too.\" Step closer.",
+          "goto": "w3_wolf_close",
+          "effects": {
+            "relationship": {
+              "mara": 2
+            }
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "\"I told you to wear something I could find you in,\" she adds. \"You did. Good girl.\"",
+          "if": {
+            "flags": [
+              "mara_ball_promise"
+            ]
+          }
+        },
+        {
+          "text": "Under the mask, the tip of one of her ears is still faintly pink.",
+          "if": {
+            "flags": [
+              "bit_mara"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_wolf_dance": {
+      "title": "The Molting Ball – the dance floor",
+      "character": "mara",
+      "text": "You take her hand, and she leads you out onto the floor, and the fiddle shifts into something slow, as if it knew.\n\nShe dances close. Much closer than a waltz needs. One big hand flat in the small of your back, holding you against her, and her other hand laced with yours, and her mask tilted down so her breath stirs the hair by your ear.\n\n\"Everyone's watching,\" she murmurs.\n\n\"They can't see who we are.\"\n\n\"They can see what we are.\" Her hand slides an inch lower on your back. \"Predator and prey. Only nobody can tell which is which.\" She turns you, slow, under the turning moths. \"Neither can I.\"\n\nThe song is ending. Her grip on your hand tightens. You can feel her deciding.",
+      "options": [
+        {
+          "text": "Kiss her before the song ends",
+          "goto": "w3_wolf_kiss",
+          "effects": {
+            "set_flag": [
+              "mara_kissed"
+            ],
+            "relationship": {
+              "mara": 3
+            }
+          }
+        },
+        {
+          "text": "Pull away at the last note and vanish",
+          "check": {
+            "stat": "agility",
+            "target": 6,
+            "pass": "w3_wolf_lost",
+            "fail": "w3_wolf_cloak"
+          }
+        },
+        {
+          "text": "Let her decide",
+          "goto": "w3_wolf_cloak",
+          "effects": {
+            "relationship": {
+              "mara": 1
+            }
+          }
+        }
+      ]
+    },
+    "w3_wolf_kiss": {
+      "title": "The Molting Ball – the dance floor",
+      "character": "mara",
+      "text": "You push up her wolf mask with one hand and kiss her, in the middle of the dance floor, under the moths, with the last note of the waltz still hanging in the air.\n\nSomebody gasps. Somebody whistles. Lia, behind her owl mask, screams.\n\nMara kisses you back, slow, and doesn't stop for a long time. When she finally does, she leaves her mask pushed up on her head and doesn't fix it. Her face is bare and flushed and, for once, not hiding anything.\n\n\"Everyone knows now,\" she says.\n\n\"Good.\"\n\nShe laughs, low and shaky, and pulls you back into the next dance, and doesn't let go of you for the rest of the night.",
+      "options": [
+        {
+          "text": "Dance until midnight",
+          "goto": "w3_ball_hub",
+          "effects": {
+            "time": 60,
+            "set_flag": [
+              "mara_public"
+            ],
+            "relationship": {
+              "mara": 3
+            }
+          }
+        }
+      ]
+    },
+    "w3_wolf_close": {
+      "title": "The Molting Ball – the stairs",
+      "character": "mara",
+      "text": "\"Wolves get eaten too,\" you say, and step closer, until there's no room between you at all.\n\nMara's breath catches. Behind the wolf mask, her eyes go wide and gold.\n\n\"Not in front of everyone,\" she whispers. It sounds like a dare.\n\nThere's a cloakroom behind the stairs. You both know it's there. You both look at it at the same time.",
+      "options": [
+        {
+          "text": "Drag her into the cloakroom",
+          "check": {
+            "stat": "strength",
+            "target": 7,
+            "pass": "w3_wolf_ate",
+            "fail": "w3_wolf_cloak"
+          }
+        },
+        {
+          "text": "Kiss her instead",
+          "goto": "w3_wolf_kiss",
+          "effects": {
+            "set_flag": [
+              "mara_kissed"
+            ],
+            "relationship": {
+              "mara": 3
+            }
+          }
+        }
+      ]
+    },
+    "w3_wolf_ate": {
+      "title": "The Molting Ball – the cloakroom",
+      "text": "You drag her into the cloakroom by the front of her dress, and she lets you, laughing, right up until the moment she realizes you mean it.\n\nThen she fights. Among the coats, in the dark, with the music thumping through the wall, both of you tangled in somebody's fur stole. It's a long, hot, breathless scramble, and she's bigger than you, and she nearly gets out twice. But you get her. Wolf mask and green dress and all.\n\nYou sit down on the cloakroom floor among the fallen coats with your arms round your enormous middle.\n\n\"In a CLOAKROOM,\" Mara says. \"At a BALL.\"\n\nYou keep her until midnight, sitting on the stairs outside the cloakroom with your moth mask on and your belly round and grumbling, and nobody at the Molting Ball can work out who you've eaten. People guess. Nobody guesses right.",
+      "options": [
+        {
+          "text": "Let her out at midnight",
+          "goto": "w3_ball_midnight",
+          "effects": {
+            "set_flag": [
+              "ate_mara_ball"
+            ],
+            "relationship": {
+              "mara": 3
+            },
+            "condition_minutes": {
+              "full": 180
+            }
+          }
+        }
+      ]
+    },
+    "w3_wolf_lost": {
+      "title": "The Molting Ball",
+      "character": "mara",
+      "text": "You slip into the thick of the dancers, duck under a stag's antlers, spin past an owl, and come out on the far side of the hall behind the cake tower.\n\nThrough the gap between two cakes you can see the wolf mask, turning slowly in the middle of the floor, searching. She doesn't look angry. She looks like someone having the best night of her life.\n\nShe finds you twice more before midnight, and both times you get away. The third time, she just stands across the room and raises her glass to you, and you raise yours back.",
+      "options": [
+        {
+          "text": "Wait for midnight",
+          "goto": "w3_ball_hub",
+          "effects": {
+            "time": 60,
+            "set_flag": [
+              "mara_dodged_ball"
+            ],
+            "relationship": {
+              "mara": 1
+            }
+          }
+        }
+      ]
+    },
+    "w3_wolf_cloak": {
+      "title": "The Molting Ball – the cloakroom",
+      "character": "mara",
+      "text": "The cloakroom door clicks shut behind you, and it's dark, and warm, and full of coats, and Mara is right there.\n\n\"Gotcha,\" she breathes.\n\nShe doesn't hurry. She pushes your moth mask up into your hair, slowly, so she can see your face, and looks at you for a long moment in the dark. Then she takes you, among the coats, with the music thumping through the wall and her hand cradling the back of your head.\n\nShe keeps you through the rest of the ball, sitting at the top of the stairs in her wolf mask with her arms folded over her round middle, watching the dancers, perfectly content. People keep guessing who she ate. Nobody guesses right.",
+      "options": [
+        {
+          "text": "Wait it out until midnight",
+          "goto": "w3_ball_midnight",
+          "effects": {
+            "set_flag": [
+              "mara_kept_ball"
+            ],
+            "relationship": {
+              "mara": 2
+            },
+            "add_condition": [
+              "slimy"
+            ]
           }
         }
       ]
