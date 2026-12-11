@@ -39305,8 +39305,27 @@
     },
     "w13_final": {
       "title": "The gardens – late",
-      "text": "The harvest dance ends at two in the morning. The lanterns burn down one by one, and the fiddle band packs up, and people drift home through the dark gardens carrying leftover pie and sleeping friends.\n\nThirteen weeks. You've stopped counting the days. You know the city now the way you know your own hands. You know which greenhouse floods when it rains. Which residents snore. Which bars are sticky and which ones have velvet chairs, and which owners are, it turns out, completely in love with each other. You know where the new girl sits at breakfast, and what she likes in her coffee, and which page of her notebook she turns to when she's nervous (the one headed THINGS I CAN DO NOW, which is getting longer).\n\nSomewhere above the Lodge, a tiny figure is sitting on the roof, waiting for the dawn bus, so she can wave at it. Tomorrow, you think, you might go up and wave with her.\n\nEnd of Week Thirteen. To be continued...",
-      "options": [],
+      "text": "The harvest dance ends at two in the morning. The lanterns burn down one by one, and the fiddle band packs up, and people drift home through the dark gardens carrying leftover pie and sleeping friends.\n\nThirteen weeks. You've stopped counting the days. You know the city now the way you know your own hands. You know which greenhouse floods when it rains. Which residents snore. Which bars are sticky and which ones have velvet chairs, and which owners are, it turns out, completely in love with each other. You know where the new girl sits at breakfast, and what she likes in her coffee, and which page of her notebook she turns to when she's nervous (the one headed THINGS I CAN DO NOW, which is getting longer).\n\nSomewhere above the Lodge, a tiny figure is sitting on the roof, waiting for the dawn bus, so she can wave at it. Tomorrow, you think, you might go up and wave with her.\n\nEnd of Week Thirteen.",
+      "options": [
+        {
+          "text": "Begin Week Fourteen",
+          "goto": "w14_wake",
+          "effects": {
+            "next_day": "07:00",
+            "stamina": 100,
+            "health": 40,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "cozy",
+              "tired",
+              "bruised",
+              "full",
+              "woozy"
+            ]
+          }
+        }
+      ],
       "clock": "02:00",
       "extra": [
         {
@@ -39318,6 +39337,1375 @@
           }
         }
       ]
+    },
+    "w14_wake": {
+      "title": "The Lodge – cafeteria",
+      "character": "vera",
+      "text": "Week Fourteen. Monday. Lia wakes you at six by sitting on the end of your bed and bouncing.\n\n\"SEASON TWO,\" she says. \"TONIGHT. Vera put up the sign-up sheet. There are THREE new players. Get up. Get UP. We need to make our characters again, our old ones are retired heroes now, they live in the town and run a bakery.\"\n\n\"All of them?\"\n\n\"All of them,\" says Lia. \"Pip-Pop's middle frog does the bread.\"\n\nAt breakfast, the sign-up sheet is on the fridge, in Vera's handwriting. Under the old names, three new ones: Kit (in tiny letters). Juno (in big angry letters, then crossed out, then written again). And, in elegant looping silver ink: Celeste, darling.\n\nVera is staring at the sheet with the expression of a general who has just been told the enemy is coming to dinner.\n\n\"It's fine,\" she says. \"It's fine. I can run a table of nine. I've run a table of six. It's only three more.\" A pause. \"One of them is going to try to seduce the dragon, isn't she.\"\n\n\"Definitely,\" says Lia.",
+      "options": [
+        {
+          "text": "Make a new character",
+          "goto": "w14_char"
+        }
+      ],
+      "clock": "07:00"
+    },
+    "w14_char": {
+      "title": "The map room – Hollows and Hunger, Season Two",
+      "text": "Your old character has retired. Lia says she runs a bakery now with Pip-Pop's middle frog, and that's canon, and Vera has allowed it. So you need a new one. You sit down with a blank sheet and a pencil after work, and the map room's candles flickering.",
+      "options": [
+        {
+          "text": "A ranger, quiet and watchful, with a hawk",
+          "goto": "w14_s2_open",
+          "effects": {
+            "set_flag": [
+              "s2_ranger"
+            ]
+          }
+        },
+        {
+          "text": "A cook, cheerful and stout, with a very big pot",
+          "goto": "w14_s2_open",
+          "effects": {
+            "set_flag": [
+              "s2_cook"
+            ],
+            "relationship": {
+              "mara": 1
+            }
+          }
+        },
+        {
+          "text": "A monster hunter, grim and scarred, who has never caught a monster",
+          "goto": "w14_s2_open",
+          "effects": {
+            "set_flag": [
+              "s2_hunter"
+            ],
+            "relationship": {
+              "vera": 1
+            }
+          }
+        },
+        {
+          "text": "A dragon whisperer, gentle and odd, who wants to befriend Moss's daughter",
+          "goto": "w14_s2_open",
+          "effects": {
+            "set_flag": [
+              "s2_whisperer"
+            ],
+            "relationship": {
+              "vera": 2
+            }
+          }
+        }
+      ],
+      "clock": "18:30"
+    },
+    "w14_s2_open": {
+      "title": "The map room – Hollows and Hunger, Season Two",
+      "character": "vera",
+      "text": "Nine players. The map room has never been this full. Extra chairs have been borrowed from the cafeteria. Gerald the fern has been moved to a shelf to make room, and Ilsa keeps glancing up at him guiltily.\n\nThe new players: Kit, as a halfling cleric named Sister Bramble, again, because she loved her too much to let her go. Juno, as a barbarian called Grudge, whose character sheet is mostly the word ANGRY. And Celeste, as an elven enchantress named Lady Silvermoon, with a twelve-page backstory bound in ribbon, which she presents to Vera with a little curtsy.\n\nVera accepts it like a live grenade.\n\nThen she sits down behind her screen, takes a breath, and the room changes.\n\n\"Ten years,\" says Vera, in her storytelling voice, \"after the bell was returned. The town of Mirewater is at peace. The heroes of the old tale run a bakery. And Old Mother Moss, every Sunday, comes up out of the swamp for tea, and the bell rings to say hello.\" She sets down a new figure: a small, round, green dragon, about the size of a cat, with enormous eyes. \"And then, one morning, Moss's daughter goes missing.\"",
+      "options": [
+        {
+          "text": "Listen",
+          "goto": "w14_s2_hook"
+        }
+      ],
+      "clock": "19:00",
+      "extra": [
+        {
+          "text": "Your new ranger, with a hawk named Pebble on her shoulder, sits in the corner of the tavern, watching. Vera nods. She likes a watcher.",
+          "if": {
+            "flags": [
+              "s2_ranger"
+            ]
+          }
+        },
+        {
+          "text": "Your new cook, with a pot so big she can sit in it, is already making soup for the whole party. Mara, at your elbow, approves deeply.",
+          "if": {
+            "flags": [
+              "s2_cook"
+            ]
+          }
+        },
+        {
+          "text": "Your grim monster hunter, Hunter {name}, has a long scar and a longer list of monsters she's never caught. Vera smiles a slow, wicked smile.",
+          "if": {
+            "flags": [
+              "s2_hunter"
+            ]
+          }
+        },
+        {
+          "text": "Your dragon whisperer, {name} the Kind, carries a bag of dragon treats and has never met a dragon. Vera looks at your sheet for a long time and then, very quietly, says, \"Oh, you're going to break my heart.\"",
+          "if": {
+            "flags": [
+              "s2_whisperer"
+            ]
+          }
+        }
+      ]
+    },
+    "w14_s2_hook": {
+      "title": "The map room – Hollows and Hunger, Season Two",
+      "character": "vera",
+      "append": true,
+      "text": "Old Mother Moss comes into the bakery, Vera says. Not up the swamp path, slow and grand, but crashing through the reeds, her great green sides heaving. She's frightened. You've never seen a dragon frightened.\n\n\"Fen,\" she says. \"My little Fen. She's gone. She left a note.\" Vera unfolds a real piece of paper, written in a child's wobbly crayon handwriting, and reads it aloud in a small, fierce voice:\n\n\"Dear Mum. I don't want to be a dragon who eats people. I want to be a HERO. I'm going to the Thornwood to fight the Hungry Thing. Don't follow me. Love, Fen. P.S. I took the good blanket.\"\n\nKit puts her hand over her heart. Celeste murmurs, \"Oh, she's adorable.\" Juno, who has been sitting with her arms crossed all evening, uncrosses them.\n\n\"The Thornwood,\" says Moss, \"is where things go and don't come back. Please. Bring her home.\"",
+      "options": [
+        {
+          "text": "\"We'll bring her home.\"",
+          "goto": "w14_s2_wood",
+          "effects": {
+            "relationship": {
+              "vera": 1
+            }
+          }
+        },
+        {
+          "text": "\"What's the Hungry Thing?\"",
+          "goto": "w14_s2_wood",
+          "effects": {
+            "set_flag": [
+              "s2_asked_thing"
+            ]
+          }
+        }
+      ]
+    },
+    "w14_s2_wood": {
+      "title": "The map room – Hollows and Hunger, Season Two",
+      "character": "vera",
+      "append": true,
+      "text": "The Thornwood is dark and tangled, Vera says, and the trees grow so close the light comes through in green stripes. Everything is very quiet. Too quiet. Juno's barbarian keeps shouting \"HELLO\" to see if anything shouts back, which Vera allows, because it's funny, and because each time she makes the forest shout \"HELLO\" back, slightly wrong.\n\nThen Lady Silvermoon, Celeste's enchantress, rolls to search for tracks, and rolls very high, and Vera says: \"Small dragon footprints. And next to them... something else. Big. Very big. Following her.\"\n\nKit's cleric gasps. Then Kit gasps. Then everyone at the table gasps, because Vera has just put a new figure on the map, a tall, dark, hunched thing made of twisted wire and moss, standing right behind the little green dragon.\n\n\"The Hungry Thing,\" says Vera, quietly. \"And it's nearly caught her.\"",
+      "options": [
+        {
+          "text": "Charge in to save Fen",
+          "goto": "w14_s2_charge"
+        },
+        {
+          "text": "Have your character call out to Fen, gently",
+          "goto": "w14_s2_whisper",
+          "if": {
+            "flags": [
+              "s2_whisperer"
+            ]
+          },
+          "effects": {
+            "relationship": {
+              "vera": 2
+            }
+          }
+        },
+        {
+          "text": "Set a trap for the Hungry Thing",
+          "goto": "w14_s2_trap",
+          "if": {
+            "any_flags": [
+              "s2_hunter",
+              "s2_ranger"
+            ]
+          }
+        },
+        {
+          "text": "Lure it away with soup",
+          "goto": "w14_s2_soup",
+          "if": {
+            "flags": [
+              "s2_cook"
+            ]
+          },
+          "effects": {
+            "relationship": {
+              "mara": 1
+            }
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "\"You asked what it is,\" Vera says, looking at you over her screen. \"Nobody knows. That's the point.\"",
+          "if": {
+            "flags": [
+              "s2_asked_thing"
+            ]
+          }
+        }
+      ]
+    },
+    "w14_s2_charge": {
+      "title": "The map room – Hollows and Hunger, Season Two",
+      "character": "vera",
+      "append": true,
+      "text": "You charge. The whole party charges. It's glorious. Juno's barbarian bellows a battle cry. Lia's new character, a gnome acrobat, cartwheels. Dot sings. Celeste's enchantress throws a sparkling spell that she describes for a full minute.\n\nAnd the Hungry Thing turns around. And it's not a monster at all, Vera says. It's a scarecrow, made of sticks and moss and old cloth, and inside it, curled up in the good blanket, is Fen. She built it. She's been wearing it. She's been trying to be scary, so the town would be afraid of her and she could protect them from something else.\n\n\"From what?\" you ask.\n\nVera smiles. \"Roll for initiative,\" she says, \"because it's behind you.\"",
+      "options": [
+        {
+          "text": "Turn around",
+          "goto": "w14_s2_real"
+        }
+      ]
+    },
+    "w14_s2_whisper": {
+      "title": "The map room – Hollows and Hunger, Season Two",
+      "character": "vera",
+      "append": true,
+      "text": "Your dragon whisperer kneels down in the leaves, far from the little dragon, and holds out a dragon treat in her open palm, and says, very softly, \"Fen. Your mum's worried.\"\n\nVera stops. She looks at you. Then she picks up the little green dragon figure, and turns it around, very slowly.\n\n\"Fen looks at you,\" Vera says, in a small, wobbly dragon-child voice. \"'You're not scared of me?'\"\n\n\"No,\" you say. \"Should I be?\"\n\n\"'Everyone's scared of dragons. Dragons eat people. I don't WANT to eat people. Unless they want me to. Is that a thing? Can that be a thing?'\"\n\nThe table is silent. Lia is crying, a little. Kit is crying a lot.\n\n\"It's a thing,\" you say. \"Where I come from, it's the best thing.\"\n\nFen creeps forward and takes the treat. And then the tall, dark Hungry Thing behind her moves, and Vera's voice drops. \"That's very sweet,\" she says. \"Now roll for initiative. It's real.\"",
+      "options": [
+        {
+          "text": "Stand between Fen and the Thing",
+          "goto": "w14_s2_real",
+          "effects": {
+            "set_flag": [
+              "s2_fen_friend"
+            ]
+          }
+        }
+      ]
+    },
+    "w14_s2_trap": {
+      "title": "The map room – Hollows and Hunger, Season Two",
+      "character": "vera",
+      "append": true,
+      "text": "You set a trap. You describe it in loving detail: a pit, covered in leaves, with a snare rope and a bell, because bells matter in this story. Vera listens with her chin on her hand, smiling.\n\n\"Roll,\" she says.\n\nYou roll high. The Hungry Thing steps right into it, and falls into the pit with a crash, and the bell rings, and out of the pit, a moment later, climbs a very small, very embarrassed green dragon in a costume made of sticks.\n\n\"Fen,\" says Vera, in a wobbly dragon-child voice, \"was the Hungry Thing all along. She's been trying to scare people. To keep them away from the forest.\" A pause. \"Because there's something real in here.\"\n\nThe map goes dark, under her hands, as she lays a black cloth over the trees.",
+      "options": [
+        {
+          "text": "\"What's real?\"",
+          "goto": "w14_s2_real",
+          "effects": {
+            "set_flag": [
+              "s2_trapped"
+            ]
+          }
+        }
+      ]
+    },
+    "w14_s2_soup": {
+      "title": "The map room – Hollows and Hunger, Season Two",
+      "character": "vera",
+      "append": true,
+      "text": "Your cook sets down her enormous pot in the middle of the Thornwood and starts making soup. Mara, beside you, starts describing the ingredients for you, at great length, until Vera holds up her hand.\n\n\"The smell,\" Vera says, \"drifts through the forest. And the Hungry Thing stops. And turns. And it comes, slowly, toward the soup. And then it takes its head off, because it's a costume, and inside it there's a small, round, green dragon with big eyes, and she says, 'Is that leek and potato?'\"\n\n\"It is,\" says Mara, gravely, on your behalf.\n\n\"Fen sits down,\" Vera says, \"and eats three bowls. And then she says: 'I was trying to scare everyone away. There's something in the forest. Something real.'\"",
+      "options": [
+        {
+          "text": "\"What kind of something?\"",
+          "goto": "w14_s2_real",
+          "effects": {
+            "set_flag": [
+              "s2_fed_fen"
+            ]
+          }
+        }
+      ]
+    },
+    "w14_s2_real": {
+      "title": "The map room – Hollows and Hunger, Season Two",
+      "character": "vera",
+      "text": "Vera stands up. She comes out from behind the screen, which, the regulars know, only happens when something big is about to happen. She takes her cloak off the back of her chair and puts it on.\n\n\"There is a Hungry Thing,\" she says, \"in the Thornwood. It's real, and it's old, and it eats heroes. And it's here.\" She walks slowly around the table, behind the players' chairs, like something circling. Kit shrinks down in her seat. Juno grips the table. Celeste watches with open delight.\n\nVera stops behind your chair.\n\n\"And it's chosen,\" she says, \"the bravest one.\"\n\nLia whispers, \"House rules.\"",
+      "options": [
+        {
+          "text": "Stand and face it",
+          "goto": "w14_s2_eaten",
+          "effects": {
+            "relationship": {
+              "vera": 1
+            }
+          }
+        },
+        {
+          "text": "Push Juno's barbarian forward instead",
+          "goto": "w14_s2_juno",
+          "effects": {
+            "relationship": {
+              "juno": 1
+            }
+          }
+        }
+      ],
+      "clock": "21:00",
+      "extra": [
+        {
+          "text": "Fen, the little dragon, is hiding behind your character's legs, clutching the good blanket.",
+          "if": {
+            "any_flags": [
+              "s2_fen_friend",
+              "s2_fed_fen",
+              "s2_trapped"
+            ]
+          }
+        }
+      ]
+    },
+    "w14_s2_juno": {
+      "title": "The map room – Hollows and Hunger, Season Two",
+      "character": "vera",
+      "text": "You point at Juno. \"Grudge the barbarian,\" you announce, \"is braver than me.\"\n\nJuno turns to stare at you, betrayed. \"Grudge is ANGRY,\" she says. \"That's not the same as BRAVE.\"\n\n\"Grudge,\" says Vera, gliding over to stand behind Juno's chair, \"is delicious.\" And she leans down, and says, in a low, rumbling Hungry Thing voice, right into Juno's ear: \"House rules.\"\n\nJuno's crest shoots straight up, scarlet. Celeste, across the table, sits up very straight and says, \"Oh, I want to see this.\"\n\nIt's quick, and very undignified, and Juno complains loudly all the way down, \"THIS IS SO UNFAIR, I'VE BEEN PLAYING FOR TWENTY MINUTES,\" and then Vera is sitting back down behind her screen, round and smug, while Juno thumps around inside her, still complaining, muffled.\n\n\"Grudge the barbarian,\" Vera announces, \"has been eaten. The party must rescue her. Or not. Up to you.\"\n\nCeleste rests her chin on her hand. \"Let's take our time,\" she says.",
+      "options": [
+        {
+          "text": "Rescue Grudge",
+          "goto": "w14_s2_end",
+          "effects": {
+            "set_flag": [
+              "s2_juno_eaten"
+            ],
+            "relationship": {
+              "juno": 1,
+              "celeste": 1
+            }
+          }
+        }
+      ]
+    },
+    "w14_s2_eaten": {
+      "title": "Inside the Game Master",
+      "character": "vera",
+      "text": "You stand up. You turn around. Vera is right there, in her cloak, close enough to touch.\n\n\"Hungry Thing,\" you say, in your character's voice. \"Take me. Leave the little one alone.\"\n\nBehind you, at the table, Kit gives a small, choked sob. Lia says, \"Oh, that's so good.\" Celeste says, \"Brava.\"\n\nVera looks at you. She's out of character for a second, just a flicker, a question in her eyes: okay? You nod.\n\nAnd then she's the Hungry Thing again. She sweeps her cloak around you, and lifts you, and swallows you down in one long, smooth, cloak-swirling gulp that leaves the whole table silent, and then sits back down behind her screen, very slowly, with both hands folded over her new, round middle.\n\n\"The Hungry Thing,\" she announces, voice thick and satisfied, \"has eaten the bravest hero. And Fen, the little dragon, watching from behind a tree... is very, very angry.\"\n\nInside Vera, warm and dark and snug, you hear her heart going like a war drum. She's having the best night of her life.",
+      "options": [
+        {
+          "text": "Wait for the party",
+          "goto": "w14_s2_fen_saves",
+          "effects": {
+            "add_condition": [
+              "slimy"
+            ],
+            "set_flag": [
+              "s2_you_eaten"
+            ]
+          }
+        }
+      ]
+    },
+    "w14_s2_fen_saves": {
+      "title": "Inside the Game Master",
+      "character": "vera",
+      "append": true,
+      "text": "You hear the rest of the session from inside Vera: muffled, warm, and absolutely wild.\n\nJuno's barbarian attacks the Hungry Thing and is very nearly eaten too. Celeste's enchantress tries to seduce the Hungry Thing and Vera, flustered, rules that it works for one round. Kit's cleric prays. Dot sings. Ilsa's gnome builds a ladder.\n\nAnd then Vera, very quietly, picks up the little green dragon figure. \"Fen,\" she says, in the small, wobbly voice, \"climbs onto a rock. And for the first time in her whole life, she opens her mouth and roars. And it's a real dragon's roar. And the Hungry Thing... is scared.\"\n\nYou feel Vera's heart catch, under your ear.\n\n\"The Hungry Thing,\" Vera says, \"spits out the hero. And runs. And Fen, the dragon who didn't want to eat people, saves everyone.\" A long pause. \"And decides that maybe being a dragon is alright, after all. As long as you're the right kind.\"",
+      "options": [
+        {
+          "text": "Get spat out, gently",
+          "goto": "w14_s2_end",
+          "effects": {
+            "relationship": {
+              "vera": 2
+            }
+          }
+        }
+      ]
+    },
+    "w14_s2_end": {
+      "title": "The map room – Hollows and Hunger, Season Two",
+      "text": "Session one of Season Two ends at midnight. Vera closes her notebook, and the table explodes into applause, and Celeste presses her twelve-page backstory back into Vera's hands with a new page added at the end: a thank-you note.\n\nFen, the little green dragon figure, is given a place of honor on the windowsill, next to Gerald.\n\nKit, packing her dice, says, \"I want to be like Fen.\"\n\n\"You already are,\" you say.\n\nKit thinks about it, and goes pink, and doesn't argue.",
+      "options": [
+        {
+          "text": "Tuesday",
+          "goto": "w14_d2_wake",
+          "effects": {
+            "time": 60,
+            "next_day": "07:30"
+          }
+        }
+      ],
+      "clock": "00:00",
+      "extra": [
+        {
+          "text": "Juno is still a little damp from the Hungry Thing. Celeste keeps handing her napkins, very slowly, smiling the whole time.",
+          "if": {
+            "flags": [
+              "s2_juno_eaten"
+            ]
+          }
+        },
+        {
+          "text": "You're still a little damp from the Hungry Thing. Vera keeps sneaking looks at you, flushed and proud, like she can't quite believe she pulled it off.",
+          "if": {
+            "flags": [
+              "s2_you_eaten"
+            ]
+          }
+        }
+      ]
+    },
+    "w14_d2_wake": {
+      "title": "The Lodge – cafeteria",
+      "text": "Tuesday. The chalkboard outside the Bilge, Big Bea's bar down by the docks, has been rewritten in enormous capitals:\n\nPUB QUIZ TONIGHT. TEAMS OF FOUR. PRIZE: A KEG. PENALTY FOR LAST PLACE: THE CAPTAIN GETS KEELHAULED.\n\nUnderneath, smaller, in a different hand (Marisol's): Keelhauled means Bea eats them. It's fine. It's a tradition. She's very nice about it.\n\nAt breakfast, Lia is already drawing up teams on a napkin. \"Me, you, Vera, Ilsa,\" she says. \"Brains, brawn, beauty, and Ilsa.\"\n\n\"What am I?\" asks Vera.\n\n\"Brawn,\" says Lia. Vera considers objecting, and doesn't.\n\nKit, at the end of the table, says quietly, \"Nobody's asked me to be on a team.\"",
+      "options": [
+        {
+          "text": "\"You're on my team, Kit. I'm captain.\"",
+          "goto": "w14_quiz",
+          "effects": {
+            "relationship": {
+              "kit": 2
+            },
+            "set_flag": [
+              "quiz_kit_team"
+            ],
+            "time": 720
+          }
+        },
+        {
+          "text": "Join Lia's team as planned",
+          "goto": "w14_quiz",
+          "effects": {
+            "relationship": {
+              "lia": 1
+            },
+            "set_flag": [
+              "quiz_lia_team"
+            ],
+            "time": 720
+          }
+        }
+      ],
+      "clock": "07:30"
+    },
+    "w14_quiz": {
+      "title": "The Bilge – pub quiz night",
+      "character": "bea",
+      "text": "The Bilge is a low, dark, wooden bar built into the hull of an old ship that someone, long ago, hauled up out of the lake and parked on the docks. The ceiling is ropes and lanterns. The floor tilts, slightly, permanently. Big Bea stands behind the bar in a captain's hat, with a hand bell and a ship's horn, and roars the rules.\n\n\"SIX ROUNDS. TEN QUESTIONS EACH. NO PHONES. NO CHEATING. NO EATING THE OTHER TEAMS UNTIL THE END.\"\n\nThere are eleven teams. The Glasshouse has sent a team of four in matching silk scarves, captained by Celeste. The Tar Pit has sent Juno, Marisol, Sable, and Zip. The research center has sent Dr. Ilsa's three lab assistants and a very old tortoise who is apparently a professor. Mara, Dot, Tess, and Nell are a team called The Damp Ones, which is mostly Nell's fault.\n\nAnd you're captain.",
+      "options": [
+        {
+          "text": "Start the quiz",
+          "goto": "w14_quiz_r1"
+        }
+      ],
+      "clock": "20:00",
+      "extra": [
+        {
+          "text": "Your team: you, Kit, Wren (who has read everything), and Bertha (who has lived through everything). Kit names the team Sister Bramble's Bakery. Nobody understands it except Vera, at the next table, who snorts.",
+          "if": {
+            "flags": [
+              "quiz_kit_team"
+            ]
+          }
+        },
+        {
+          "text": "Your team: you, Lia, Vera, and Ilsa. Lia names the team The Grab Legs. Ilsa brings Gerald, as a fifth member. Bea rules that ferns don't count. Ilsa takes this personally.",
+          "if": {
+            "flags": [
+              "quiz_lia_team"
+            ]
+          }
+        }
+      ]
+    },
+    "w14_quiz_r1": {
+      "title": "The Bilge – round one",
+      "character": "bea",
+      "text": "Round one: Terrarium History. Big Bea reads the questions out in a voice that rattles the lanterns.\n\n\"QUESTION ONE. In what year was the glass dome finished?\" Nobody knows. Ilsa's tortoise knows. The research team cheers.\n\n\"QUESTION FIVE. What is the name of the cat belonging to Ms. Rebecca Rex?\" Every hand in the bar shoots up. Everyone writes Admiral Pemberton. Bea sighs. \"Too easy.\"\n\n\"QUESTION NINE. Who was the first crew member ever eaten by Old Bertha?\"\n\nYour team looks at each other. Someone has to know. You have a feeling it might be important.",
+      "options": [
+        {
+          "text": "Guess: \"The founder.\"",
+          "goto": "w14_quiz_r2",
+          "effects": {
+            "set_flag": [
+              "quiz_founder"
+            ]
+          }
+        },
+        {
+          "text": "Guess: \"Ms. Rex.\"",
+          "goto": "w14_quiz_r2",
+          "effects": {
+            "set_flag": [
+              "quiz_rex_guess"
+            ]
+          }
+        },
+        {
+          "text": "Guess: \"Vera's mother.\"",
+          "goto": "w14_quiz_r2",
+          "effects": {
+            "set_flag": [
+              "quiz_vera_mom"
+            ]
+          }
+        }
+      ]
+    },
+    "w14_quiz_r2": {
+      "title": "The Bilge – round one",
+      "character": "bea",
+      "append": true,
+      "text": "Bea reads the answers at the end of the round. When she gets to question nine, she pauses, and the bar quiets.\n\n\"The first crew member ever eaten by Bertha,\" Bea says, \"was Ms. Rebecca Rex. Day one. Thirty years ago. She was nineteen. Bertha was sleepwalking.\" Bea looks over at the corner of the bar, where Ms. Rex is sitting with a single glass of wine and the newspaper, pretending not to be listening. \"She got out on her own, I hear. Climbed. Took an hour.\"\n\nEvery head in the Bilge turns to the corner. Ms. Rex turns a page of her newspaper. \"Fifty minutes,\" she says, without looking up.",
+      "options": [
+        {
+          "text": "Keep going",
+          "goto": "w14_quiz_mid"
+        }
+      ],
+      "extra": [
+        {
+          "text": "You got it right. Your team cheers. Ms. Rex, in the corner, raises her glass to you an inch.",
+          "if": {
+            "flags": [
+              "quiz_rex_guess"
+            ]
+          }
+        },
+        {
+          "text": "You got it wrong. Your team groans.",
+          "if": {
+            "no_flags": [
+              "quiz_rex_guess"
+            ]
+          }
+        },
+        {
+          "text": "Bertha, on your team, says, \"Oh! I remember now! She was ever so cross.\" A little late, but sweet.",
+          "if": {
+            "flags": [
+              "quiz_kit_team"
+            ]
+          }
+        }
+      ]
+    },
+    "w14_quiz_mid": {
+      "title": "The Bilge – pub quiz night",
+      "character": "bea",
+      "text": "The rounds go by in a blur of rum punch and shouted arguments. Round two is Music, which Dot's team wins outright. Round three is Plants, which Mara's team wins outright, and which Ilsa contests, loudly, on Gerald's behalf. Round four is Food, which Celeste's team wins on desserts and Juno's team wins on everything else. Round five is Being Eaten, which is a real category, and which, after three months, you are frankly an expert in.\n\n\"QUESTION THREE. What is the correct way to ask to be let out?\"\n\nYou don't even have to think. Tap twice.\n\nGoing into the final round, it's close. Very close. The Glasshouse is first. The Tar Pit is second. The Damp Ones are somehow third. And your team is... you squint at the chalkboard... last. By one point.\n\nBig Bea looks at you. She cracks her knuckles. She grins.\n\n\"FINAL ROUND,\" she roars. \"Double points. And the captain of the last-place team,\" she points straight at you, \"had better hope they know their sea shanties.\"",
+      "options": [
+        {
+          "text": "Answer the final round",
+          "goto": "w14_quiz_final"
+        }
+      ],
+      "clock": "22:30",
+      "extra": [
+        {
+          "text": "You got question nine right, back in round one. It wasn't enough.",
+          "if": {
+            "flags": [
+              "quiz_rex_guess"
+            ]
+          }
+        }
+      ]
+    },
+    "w14_quiz_final": {
+      "title": "Inside Captain Bea",
+      "character": "bea",
+      "text": "The final round is, of course, Sea Shanties. Big Bea sings the first line of a shanty and you have to name it. You know two of them. Two out of ten. The ones she taught the whole city at Bar Wars.\n\nIt isn't enough. When Bea adds up the scores, your team is still last, by half a point. Half a point. The Glasshouse wins the keg. Celeste accepts it with a regal nod and immediately gives it to the Tar Pit table, which is either generous or romantic or both.\n\nAnd then Big Bea comes out from behind the bar, in her captain's hat, rolling up her sleeves.\n\n\"Last place captain,\" she bellows, cheerfully. \"You know the rules. You're getting KEELHAULED.\"\n\nThe whole bar starts stamping its feet. KEEL-HAUL. KEEL-HAUL. KEEL-HAUL.\n\n\"I'll give you a sporting chance,\" says Bea, scooping you up under one arm like a sack of potatoes. \"Out before the last shanty ends, and your team gets the half point. Stay in, and you're mine till closing.\"\n\nAnd down you go, into the warm, dark, rum-scented, rolling hold of Captain Bea.",
+      "struggle": {
+        "enemy": "bea",
+        "intent": "play",
+        "win": "w14_quiz_out",
+        "lose": "w14_quiz_kept",
+        "restart": false,
+        "intro": "Last place by half a point. Big Bea is keelhauling you, by tradition, in front of the whole Bilge. Get out before the last shanty ends, and your team takes the half point.",
+        "lines": {
+          "crush": [
+            "Bea sits down on a rum barrel, hard, and the whole hold settles around you.",
+            "Bea folds her thick arms over her middle like she's battening a hatch. \"STORM'S COMING,\" she roars."
+          ],
+          "squeeze": [
+            "Bea gives you a slow, firm squeeze, like a captain checking the cargo's lashed down tight.",
+            "Bea hugs her belly and sways with the shanty. \"HAUL AWAY, JOE,\" she bellows, and squeezes on HAUL."
+          ],
+          "shake": [
+            "Bea stomps along with the chorus. Every stomp rolls you from one side of the hold to the other.",
+            "Bea dances a hornpipe on the tilted floor. You are not a good sailor."
+          ],
+          "rest": [
+            "Bea takes a long pull of rum punch, and swallows, and you go down with it, deeper into the hold.",
+            "A deep, rolling gulp between verses. \"Cargo stowed,\" Bea says, satisfied."
+          ],
+          "massage": [
+            "Bea rubs slow circles over you with one big hand, humming the low part of the shanty.",
+            "Bea pats you, slow and heavy, in time with the swaying of the ship-bar. It's horribly soothing."
+          ],
+          "blame": [
+            "\"Stop rocking the boat, chief!\" Bea roars. \"I'll lose my rhythm!\"",
+            "\"Mutiny! MUTINY in the hold! I'll have you scrubbing decks for a WEEK!\""
+          ],
+          "distracted": [
+            "Marisol drops a whole tray of glasses, and Bea spins round to shout about it, and her grip goes slack.",
+            "Someone at the Tar Pit table starts the wrong shanty, and Bea stops dead to correct them, loudly."
+          ]
+        },
+        "taunts": {
+          "start": [
+            "\"Welcome aboard, chief! Mind the step. The step is my throat.\""
+          ],
+          "tease": [
+            "\"Half a point! HALF A POINT! You'll be telling your grandchildren about that half point!\"",
+            "\"Comfortable in the brig, chief? It's got a lovely view of my lunch.\"",
+            "\"Listen to 'em chant! They LOVE you! Down here!\""
+          ],
+          "winning": [
+            "\"Last verse coming up, chief! Better start swimming!\""
+          ],
+          "losing": [
+            "\"Oi! OI! That's not how keelhauling works!\""
+          ]
+        },
+        "reactions": {
+          "hurt": [
+            "\"Ha! There's a sailor in you yet!\"",
+            "\"OOF! Good kick, that! Right in the rum!\""
+          ],
+          "slip": [
+            "\"Ahoy, nice try!\"",
+            "\"The hold's slippery, chief. That's the rum.\""
+          ],
+          "stage": [
+            "\"Not before the last verse, you scallywag!\""
+          ]
+        },
+        "you": {
+          "struggle": [
+            "\"HALF A POINT, BEA!\" you shout, and shove.",
+            "\"I KNEW the one about the soup pot!\""
+          ],
+          "tease": [
+            "\"Your heart's doing the shanty too, Bea. It's off-beat.\"",
+            "\"Is this how you treat all your quiz contestants?\""
+          ],
+          "win": [
+            "You come spilling out onto the tilted floor of the Bilge and slide, slowly, all the way to the other wall. The bar roars."
+          ]
+        },
+        "talk": {
+          "success": [
+            "Bea laughs her huge laugh. \"Alright, alright! Half a point it is!\" And out you come."
+          ],
+          "fail": [
+            "\"Can't hear you over the SHANTY!\""
+          ]
+        },
+        "burps": [
+          "Bea lets out a burp like a foghorn. Somebody's glass breaks. The whole bar cheers. \"THAR SHE BLOWS,\" says Bea.",
+          "A deep, rumbling burp, perfectly on the beat of the shanty. Bea bows to the room."
+        ],
+        "win_burps": [
+          "Bea lets out a long, rolling, triumphant burp that rattles every lantern in the Bilge. \"Cargo SECURED!\""
+        ],
+        "escape_burps": [
+          "Bea burps in astonishment as you slide free, and then laughs so hard she has to sit down on the floor."
+        ],
+        "interludes": [
+          {
+            "text": "Bea climbs up on the bar with you inside her and leads the whole Bilge in the shanty about the cook and the soup pot. The verse about you is new. It has your name in it.",
+            "minutes": 5
+          },
+          {
+            "text": "Bea collects the quiz answer sheets with one hand and pats you with the other, reading out the worst answers to the bar. Yours are among them.",
+            "minutes": 5
+          }
+        ],
+        "flavor": [
+          "It smells of rum punch and salt in here, and everything rolls, slowly, like a ship at anchor.",
+          "The whole bar is chanting KEEL-HAUL. You can feel it through Bea's ribs.",
+          "Bea's heart is a big slow drum, beating time with the shanty."
+        ]
+      }
+    },
+    "w14_quiz_out": {
+      "title": "The Bilge – pub quiz night",
+      "character": "bea",
+      "text": "You come spilling out onto the tilted floor and slide, slowly, all the way to the far wall, where you come to rest against the Glasshouse table, at Celeste's feet.\n\n\"Darling,\" says Celeste, looking down. \"You're dripping on my scarf.\"\n\nBea, laughing, rings the ship's bell. \"HALF A POINT,\" she roars, \"to the CAPTAIN!\" Your team is no longer last. You're tied for tenth. Your team celebrates like you've won the whole thing.",
+      "options": [
+        {
+          "text": "Have a rum punch",
+          "goto": "w14_quiz_end",
+          "effects": {
+            "add_condition": [
+              "slimy"
+            ],
+            "set_flag": [
+              "quiz_escaped"
+            ],
+            "relationship": {
+              "bea": 1
+            }
+          }
+        }
+      ]
+    },
+    "w14_quiz_kept": {
+      "title": "The Bilge – closing",
+      "character": "bea",
+      "text": "The last shanty ends. You're still in the hold. Bea gives a great satisfied sigh and pats you, twice, like a captain patting the side of her ship.\n\n\"Till closing,\" she says. \"Rules are rules.\"\n\nIt's actually very pleasant. Bea goes back behind the bar and serves drinks, with you swaying gently inside her, and every so often she leans on the bar and chats to somebody and pats you, and you can hear the whole Bilge laughing and singing through the warm walls around you. At some point Kit comes up to the bar and asks, very politely, if you're alright in there, and Bea says \"snug as a bug,\" and you knock once, which means \"yes, honestly,\" and Kit laughs.\n\nAt closing, Bea lets you out onto a pile of sailcloth by the fire, with a towel and a mug of cocoa. \"Good sport,\" she says. \"Best keelhauling I've had all year.\"",
+      "options": [
+        {
+          "text": "Drink your cocoa",
+          "goto": "w14_quiz_end",
+          "effects": {
+            "add_condition": [
+              "slimy",
+              "cozy"
+            ],
+            "set_flag": [
+              "quiz_keelhauled"
+            ],
+            "relationship": {
+              "bea": 2
+            }
+          }
+        }
+      ]
+    },
+    "w14_quiz_end": {
+      "title": "The Bilge – after closing",
+      "character": "rex",
+      "text": "The Bilge empties slowly. The Glasshouse team and the Tar Pit team leave together, arm in arm, rolling their keg down the dock and singing. The Damp Ones leave via the lake.\n\nMs. Rex, the last to go, stops by your table. She puts down a piece of paper. It's a quiz answer sheet, old, yellowed, the edges soft. At the top, in faded ink: The First Crew. Last place.\n\n\"Thirty years ago,\" she says. \"We lost too. By a full point.\" The corner of her mouth moves. \"The captain was keelhauled. By Bea's mother. I was the captain.\"\n\nShe leaves it on the table, and goes.",
+      "options": [
+        {
+          "text": "Wednesday",
+          "goto": "w14_d3_wake",
+          "effects": {
+            "time": 120,
+            "next_day": "08:00",
+            "add_condition": [
+              "tipsy"
+            ]
+          }
+        }
+      ],
+      "clock": "01:00"
+    },
+    "w14_d3_wake": {
+      "title": "The Lodge – morning",
+      "character": "wren",
+      "text": "Wednesday. There's an envelope pushed under your door, hand-addressed, the letters small and careful and slightly shaky. It's on archive paper, the old kind with a watermark.\n\nYou are invited to a party. At the Archive. Tonight. Come as your favorite character from a book. There will be punch. There will be (I hope) people. It's this week's new thing. It's my first party. Please come. — Wren.\n\nUnder it, smaller, crossed out but still readable: I'm very scared nobody will come.\n\nYou check. Everyone in the Lodge got one. Lia is already planning her costume. Vera says \"I'm not dressing up,\" and then spends forty minutes in the costume shop.",
+      "options": [
+        {
+          "text": "Help Wren set up",
+          "goto": "w14_wren_setup",
+          "effects": {
+            "relationship": {
+              "wren": 2
+            },
+            "time": 480
+          }
+        },
+        {
+          "text": "Get a costume and arrive with everyone",
+          "goto": "w14_costume",
+          "effects": {
+            "time": 600
+          }
+        }
+      ],
+      "clock": "08:00"
+    },
+    "w14_wren_setup": {
+      "title": "The City Archive – the reading room",
+      "character": "wren",
+      "text": "You find Wren in the Archive's great reading room, surrounded by paper chains, completely overwhelmed. She's made a hundred and twelve paper lanterns. She's labeled them. Each one has a quotation from a book on it, in her tiny handwriting.\n\n\"I don't know how to do parties,\" she says. \"I've read about parties. Three hundred and eleven of them. In books. They always go wrong. Someone always gets murdered or proposed to or both.\"\n\n\"Nobody's getting murdered,\" you say. \"Ilsa did that last week.\"\n\nIt takes all afternoon. You hang the lanterns. You push the long reading tables to the walls. You make punch in a huge glass bowl that Wren finds in a cupboard labeled BOWLS (LARGE) (FESTIVE). And at six, she stands in the middle of the reading room, in the lantern light, in her costume (a little grey owl, from a children's book, with round paper spectacles), and turns in a slow circle.\n\n\"It looks like a party,\" she whispers. \"It looks like a party in a book.\"\n\nThen she hugs you, very suddenly, very hard, and lets go, and goes pink to the tips of her ears.",
+      "options": [
+        {
+          "text": "Get your own costume",
+          "goto": "w14_costume",
+          "effects": {
+            "set_flag": [
+              "helped_wren_party"
+            ],
+            "time": 60
+          }
+        }
+      ],
+      "clock": "16:00"
+    },
+    "w14_costume": {
+      "title": "Fern Street – the costume shop",
+      "append": true,
+      "text": "The costume shop on Fern Street has been picked nearly clean. You get there at the last minute.",
+      "options": [
+        {
+          "text": "Go as a sea captain from an old adventure novel",
+          "goto": "w14_party",
+          "effects": {
+            "set_flag": [
+              "cos_captain"
+            ],
+            "relationship": {
+              "bea": 1
+            }
+          }
+        },
+        {
+          "text": "Go as a ghost from a gothic romance, in a white sheet",
+          "goto": "w14_party",
+          "effects": {
+            "set_flag": [
+              "cos_ghost"
+            ]
+          }
+        },
+        {
+          "text": "Go as the brave little cleric from Hollows and Hunger",
+          "goto": "w14_party",
+          "effects": {
+            "set_flag": [
+              "cos_bramble"
+            ],
+            "relationship": {
+              "kit": 2
+            }
+          }
+        },
+        {
+          "text": "Go as the Hungry Thing from the Thornwood",
+          "goto": "w14_party",
+          "effects": {
+            "set_flag": [
+              "cos_thing"
+            ],
+            "relationship": {
+              "vera": 2
+            }
+          }
+        }
+      ],
+      "clock": "18:00"
+    },
+    "w14_party": {
+      "title": "The City Archive – the party",
+      "character": "wren",
+      "text": "The Archive at night is magic. The lanterns glow. The stacks rise into darkness. Someone has wound fairy lights through the old iron spiral stairs.\n\nAnd people came. Everyone came. Lia, as a pirate queen, in a hat the size of a cartwheel. Vera, as a vampire count, looking far too good in it. Dot, as a mermaid, being pushed around in a library cart because she can't walk in the tail. Mara, as a giant talking turnip from a children's book. Kit, as a girl detective, with a real magnifying glass. Juno and Celeste, as a pair of famous star-crossed lovers, in matching costumes, which nobody comments on, out loud. Bertha, as a dragon from a fairy tale, in a felt costume with wings, which is, strictly speaking, just Bertha in a felt costume.\n\nAnd Wren, the little grey owl, standing by the punch bowl, watching all of it with her paper spectacles slipping down her nose and her hands over her mouth.\n\n\"They came,\" she says to you, as you arrive. \"They all came. I don't know what to do now.\"\n\n\"You enjoy it,\" you say.\n\n\"How?\"",
+      "options": [
+        {
+          "text": "Dance with Wren",
+          "goto": "w14_party_dance",
+          "effects": {
+            "relationship": {
+              "wren": 2
+            }
+          }
+        },
+        {
+          "text": "Get everyone playing a party game",
+          "goto": "w14_party_game"
+        },
+        {
+          "text": "Find Kit, who's hiding in the stacks",
+          "goto": "w14_party_kit",
+          "effects": {
+            "relationship": {
+              "kit": 1
+            }
+          }
+        }
+      ],
+      "clock": "20:00",
+      "extra": [
+        {
+          "text": "You helped hang every one of these lanterns. You know that the one over the door says Every book is a door. You know Wren chose it for you.",
+          "if": {
+            "flags": [
+              "helped_wren_party"
+            ]
+          }
+        },
+        {
+          "text": "You're a sea captain, with a tricorn hat and a telescope. Big Bea, arriving as a mermaid's grandmother, salutes you.",
+          "if": {
+            "flags": [
+              "cos_captain"
+            ]
+          }
+        },
+        {
+          "text": "You're a ghost, in a white sheet with eyeholes. Everybody keeps saying \"oooo\" at you. You keep saying \"oooo\" back.",
+          "if": {
+            "flags": [
+              "cos_ghost"
+            ]
+          }
+        },
+        {
+          "text": "You're Sister Bramble, with a little round shield and a sprig of holly. Kit sees you and makes a sound like a whistle being stepped on.",
+          "if": {
+            "flags": [
+              "cos_bramble"
+            ]
+          }
+        },
+        {
+          "text": "You're the Hungry Thing, in a costume of sticks and moss and old cloth. Vera sees you across the room and puts a hand over her heart.",
+          "if": {
+            "flags": [
+              "cos_thing"
+            ]
+          }
+        }
+      ]
+    },
+    "w14_party_dance": {
+      "title": "Inside the little grey owl",
+      "character": "wren",
+      "text": "There's an old gramophone in the corner. Wren puts on a record, very carefully, the oldest one in the Archive, a crackling waltz. You hold out your hand.\n\nShe takes it. She doesn't know how to dance, she says. She's read about it. She knows the steps from a book. She does them exactly, counting under her breath, a quarter-beat behind the music.\n\nHalfway through, she stops counting. You don't know if she's noticed. She's just dancing now, in the lantern light, with her paper spectacles crooked, and she's smiling.\n\n\"This is the best new thing,\" she says. \"So far. I keep saying that.\"\n\n\"It keeps being true.\"\n\nShe looks up at you. \"Can I keep you,\" she says, \"for the rest of the record? The owl in the book keeps the lost child safe inside her, through the long winter. It's my favorite part.\"\n\nYou know the book. You say yes. She takes you in, slow and careful, owl-quiet, and holds you close and keeps dancing, a little unsteady now, very round, very happy, while the waltz crackles on. Through her ribs, you hear her whisper the line from the book, the one about the owl: and she kept the little one warm all winter, and in the spring, she let it go.",
+      "options": [
+        {
+          "text": "Stay until spring",
+          "goto": "w14_party_end",
+          "effects": {
+            "add_condition": [
+              "cozy",
+              "slimy"
+            ],
+            "set_flag": [
+              "w14_wren_kept"
+            ],
+            "relationship": {
+              "wren": 2
+            }
+          }
+        }
+      ]
+    },
+    "w14_party_game": {
+      "title": "The City Archive – the stacks",
+      "character": "wren",
+      "text": "\"Party game,\" you announce, clapping your hands. \"Every book party has a game.\"\n\nWren looks at you, terrified and thrilled.\n\nYou pick an old one from a book: Hide the Reader. One person is the Librarian. Everyone else hides in the stacks. The Librarian has to find them before the clock strikes. Anyone she finds, she keeps.\n\n\"Who's the Librarian?\" Lia asks, eyes shining.\n\nEveryone turns, as one, to look at Wren.\n\n\"Oh,\" says Wren. \"Oh, no. Oh, I couldn't.\" A pause. \"...Could I?\"\n\nShe can. She's very good at it, it turns out. She knows every corner of the Archive, every gap behind every shelf. She finds Lia in the poetry section in two minutes and keeps her, with a little gasp of surprise at herself. She finds Kit in the encyclopedias and gently tells her she's next, after Lia, and Kit says \"okay\" in a very small voice. She finds Ilsa in the science section, but Ilsa is too busy reading to notice, so she lets her be.\n\nAnd then, with ten seconds left, she finds you.",
+      "options": [
+        {
+          "text": "\"Caught fair and square.\"",
+          "goto": "w14_party_end",
+          "effects": {
+            "add_condition": [
+              "cozy"
+            ],
+            "set_flag": [
+              "w14_librarian"
+            ],
+            "relationship": {
+              "wren": 2
+            }
+          }
+        }
+      ]
+    },
+    "w14_party_kit": {
+      "title": "The City Archive – the stacks",
+      "character": "kit",
+      "text": "You find Kit in the back of the stacks, sitting on a little step stool between Ancient History and Modern History, holding her magnifying glass and looking at the floor.\n\n\"I'm fine,\" she says, before you can ask. \"It's just a lot of people. I'm having fun. I just needed a minute.\"\n\nYou sit down on the floor next to her stool. You don't say anything. After a while, she holds out the magnifying glass, and you look through it at the shelves, and she shows you a book she found: The First Crew, a slim, home-bound history of the Lodge. In the back, there's a photo: Ms. Rex at nineteen, soaking wet and furious, standing next to a very young Bertha.\n\n\"She got out on her own,\" Kit says. \"Fifty minutes.\"\n\n\"She told you?\"\n\n\"She told me at breakfast,\" says Kit. \"She said, everyone was new once.\" She closes the book. \"Okay. I'm ready to go back.\"",
+      "options": [
+        {
+          "text": "Go back to the party",
+          "goto": "w14_party_end",
+          "effects": {
+            "set_flag": [
+              "w14_kit_stacks"
+            ],
+            "relationship": {
+              "kit": 2
+            }
+          }
+        }
+      ]
+    },
+    "w14_party_end": {
+      "title": "The City Archive – after the party",
+      "character": "wren",
+      "text": "The party goes on until two. Nobody gets murdered. Nobody proposes. (Juno comes close, Celeste says later, but loses her nerve, and buys her a punch instead.) Dot sings from her library cart. Bertha falls asleep in her felt dragon costume in the children's section, and Mara tucks a blanket over her.\n\nAt the end, Wren stands at the Archive door in her owl costume and says goodbye to every single guest, one by one, and thanks them for coming, and asks if they had fun, and they all say yes, and she believes them.\n\nWhen it's only you and her, she turns around and looks at the empty reading room: the half-empty punch bowl, the paper lanterns still glowing, the scattered cups.\n\n\"Next week's new thing,\" she says, \"is going to have to be very big, to beat this.\"",
+      "options": [
+        {
+          "text": "Thursday",
+          "goto": "w14_d4_wake",
+          "effects": {
+            "time": 240,
+            "next_day": "08:00"
+          }
+        }
+      ],
+      "clock": "02:00",
+      "extra": [
+        {
+          "text": "You're still a little warm and sleepy from the owl's long winter. Wren let you out in the spring, which was, in the end, about forty minutes later, at the end of the third record.",
+          "if": {
+            "flags": [
+              "w14_wren_kept"
+            ]
+          }
+        },
+        {
+          "text": "Wren, the Librarian, kept you until the clock struck, and then until the next clock, and then let you out by the gramophone, damp, dazed, and laughing.",
+          "if": {
+            "flags": [
+              "w14_librarian"
+            ]
+          }
+        },
+        {
+          "text": "Kit spent the second half of the party telling everyone about the photo in the history book. Ms. Rex, when she hears, will pretend to be annoyed.",
+          "if": {
+            "flags": [
+              "w14_kit_stacks"
+            ]
+          }
+        }
+      ]
+    },
+    "w14_d4_wake": {
+      "title": "The Lodge – cafeteria",
+      "character": "rex",
+      "text": "Thursday. Ms. Rex comes into the cafeteria at breakfast holding a clipboard, which is never good news, and looks around the table at all of you over her glasses.\n\n\"This crew,\" she says, \"has been to eleven parties in the last fourteen days.\"\n\nNobody denies it.\n\n\"You've been eaten,\" she goes on, consulting the clipboard, \"a combined forty-three times. Lia, nine of those were you eating yourself, somehow. I don't want to know.\" Lia opens her mouth. \"I said I don't want to know.\" Ms. Rex lowers the clipboard. \"Tonight, the Steam Caves are closed to the public. The whole crew is going. Nobody's going to sing, nobody's going to compete, and nobody's going to keep anyone for a bet. You're going to soak in hot water and do nothing. That's an order.\"\n\nThe table is silent.\n\n\"Is there punch?\" says Lia.\n\n\"There's herbal tea,\" says Ms. Rex, and walks out.",
+      "options": [
+        {
+          "text": "Work, then the Steam Caves",
+          "goto": "w14_spa",
+          "effects": {
+            "time": 660
+          }
+        }
+      ],
+      "clock": "07:30"
+    },
+    "w14_spa": {
+      "title": "The Steam Caves – night",
+      "character": "nell",
+      "text": "The Steam Caves at night, with nobody else around, are a different place: the long spiral stairs down from behind the research center, the door marked CREW: YES, DR. ILSA: NO (Ilsa has been allowed in, just tonight, and is vibrating), and then the great warm cavern, full of glowing blue pools and drifting steam and the slow drip of water from the stone.\n\nSomebody has lit candles along the edges of the pools. Somebody else has brought fluffy towels and a huge pot of herbal tea. That's all. No music. No games. Just warm water and quiet.\n\nIt's very strange. Nobody knows what to do.\n\nLia lasts four minutes before she starts splashing. Dot lasts six before she hums. Vera sits on the edge of the biggest pool with her feet in the water and a book, and actually reads it, and actually relaxes, and is visibly shocked about it. Kit sinks into the shallowest pool up to her chin and sighs so deeply everyone laughs.\n\nAnd Nell, who has been underwater since you arrived, surfaces in the middle of the deepest pool, slicks her wet hair back, and grins at you.\n\n\"Finally,\" she says. \"A party I'm good at.\"",
+      "options": [
+        {
+          "text": "Swim with Nell in the deep pool",
+          "goto": "w14_spa_nell",
+          "effects": {
+            "relationship": {
+              "nell": 2
+            }
+          }
+        },
+        {
+          "text": "Soak with Kit in the shallow pool",
+          "goto": "w14_spa_kit",
+          "effects": {
+            "relationship": {
+              "kit": 1
+            }
+          }
+        },
+        {
+          "text": "Find a quiet corner and actually relax",
+          "goto": "w14_spa_alone",
+          "effects": {
+            "stamina": 30
+          }
+        }
+      ],
+      "clock": "19:00"
+    },
+    "w14_spa_nell": {
+      "title": "The Steam Caves – the deep pool",
+      "character": "nell",
+      "text": "The deep pool is warmer than the others, and so clear you can see straight down to the glowing stones at the bottom, a long way below. Nell swims around you in slow, lazy circles, and her long tail cuts through the water without a sound.\n\n\"Do you know,\" she says, floating on her back, \"this is the only place in the city where I can fit all the way under the water and still be warm? The lake gets cold at night. Here, it's always like this.\"\n\nShe's quiet for a while. Nell is always quiet for a while. Then she rolls over, and looks at you, with just her eyes and the top of her head above the water, like a crocodile, like she did on Day Two, at the lake, when she ate you and swam off with you and wouldn't let you go for an hour.\n\n\"I've been thinking,\" she says. \"About the lake. The first time. You were so scared.\"\n\n\"I was.\"\n\n\"I was showing off,\" says Nell. \"I'm sorry. I'd like to do it again. Properly. Here, where it's warm. If you want.\" She tilts her head. \"I'll float. I won't dive. You'll be able to hear everyone. Tap twice whenever.\"",
+      "options": [
+        {
+          "text": "\"Okay. Properly, this time.\"",
+          "goto": "w14_spa_nell_keep",
+          "effects": {
+            "relationship": {
+              "nell": 3
+            }
+          }
+        },
+        {
+          "text": "\"Maybe just swim, tonight.\"",
+          "goto": "w14_spa_end",
+          "effects": {
+            "relationship": {
+              "nell": 1
+            },
+            "set_flag": [
+              "w14_nell_swim"
+            ]
+          }
+        }
+      ]
+    },
+    "w14_spa_nell_keep": {
+      "title": "Inside Nell – the deep pool",
+      "character": "nell",
+      "text": "She's slow about it. Nell is never slow, but she's slow about it now. She holds you in the warm water and makes sure you're ready, and then takes you in, carefully, all the way, and then rolls onto her back and floats, with you curled up inside her, warm on warm, the water lapping at her sides.\n\nIt's not like the lake at all. In the lake you were cold and frightened and she was laughing, diving, showing off to the crowd on the shore. Here, she just floats. You can feel her breathing, slow and deep, and the water rocking her, and you, gently, like being rocked in a hammock inside a hammock.\n\nYou can hear everyone, too, through her, muffled and soft. Lia splashing. Dot humming, finally, because she couldn't hold out any longer. Vera turning a page. Kit saying \"Is Nell okay? She's very round,\" and Vera saying \"She's fine. They're both fine.\"\n\nAfter a long time, Nell says, very quietly: \"This is nice. I'm not good at nice. I'm good at fast.\"\n\nYou press a hand against her, through everything.\n\n\"Okay,\" she says. \"Okay. Nice, then.\" She lets out a small, warm burp, which bubbles up through the water, and laughs at herself, and floats on.",
+      "options": [
+        {
+          "text": "Float with her until the candles burn low",
+          "goto": "w14_spa_end",
+          "effects": {
+            "add_condition": [
+              "cozy",
+              "slimy"
+            ],
+            "set_flag": [
+              "w14_nell_kept"
+            ],
+            "relationship": {
+              "nell": 2
+            }
+          }
+        }
+      ]
+    },
+    "w14_spa_kit": {
+      "title": "The Steam Caves – the shallow pool",
+      "character": "kit",
+      "text": "The shallow pool is just deep enough to sit in up to your shoulders. Kit has found a ledge, and is sitting on it, with a cup of tea balanced on the rock beside her and her eyes half closed. Her frill of little horns is beaded with steam.\n\n\"I didn't know,\" she says, as you sink in beside her, \"that a job could have a spa.\"\n\n\"Most don't.\"\n\n\"My last job,\" says Kit, and stops. She's never talked about her last job. You wait. The water drips. Somewhere, Lia is trying to teach Ilsa to do a handstand underwater, and failing.\n\n\"My last job, nobody knew my name,\" Kit says, eventually. \"For two years. They called me 'the new girl' for two years. And here...\" She laughs, a little shakily. \"Here, everyone knows my name on day one. Bertha knows my name. Bertha's a hundred years old and she knows my name.\"\n\nShe puts her head on your shoulder, very lightly, as if she's not sure it's allowed. You don't move. After a while, she falls asleep there, in the warm water, and you stay very still, and Vera, passing with her book, puts a folded towel under Kit's head, wordlessly, and moves on.",
+      "options": [
+        {
+          "text": "Let her sleep",
+          "goto": "w14_spa_end",
+          "effects": {
+            "set_flag": [
+              "w14_kit_spa"
+            ],
+            "relationship": {
+              "kit": 2
+            }
+          }
+        }
+      ]
+    },
+    "w14_spa_alone": {
+      "title": "The Steam Caves – a side cave",
+      "character": "rex",
+      "text": "You find a pool in a side cave, small and round and perfectly hot, with a single candle burning on a ledge above it. You sink in up to your chin. You close your eyes.\n\nYou actually relax. You can't remember the last time. Three months of being swallowed, chased, kept, sung to, kept again. Now there's just warm water, and the drip of the cave, and the far-off sound of your friends laughing, and nothing at all to do.\n\nYou don't notice when Ms. Rex comes in. You open your eyes and she's just there, in a bathrobe, at the other side of the pool, with a cup of tea, also with her eyes closed.\n\nNeither of you says anything. It's the most comfortable silence you've ever had with her.\n\nAfter a long time, she says, without opening her eyes: \"Good work this month.\" And then nothing else at all.",
+      "options": [
+        {
+          "text": "Close your eyes again",
+          "goto": "w14_spa_end",
+          "effects": {
+            "set_flag": [
+              "w14_rex_spa"
+            ],
+            "relationship": {
+              "rex": 2
+            }
+          }
+        }
+      ]
+    },
+    "w14_spa_end": {
+      "title": "The Steam Caves – the stairs",
+      "text": "The candles burn down. People drift out of the pools, wrinkled and pink and drowsy, wrapped in towels, drinking cold tea. Nobody sang. Nobody competed. Nobody kept anyone for a bet. It's the most relaxing night the crew has ever had, and they all agree, climbing the long spiral stairs, that it was wonderful, and they should never, ever do it again, because it was so boring.\n\n\"Same time next month?\" says Vera.\n\n\"Same time next month,\" says everyone.",
+      "options": [
+        {
+          "text": "Friday",
+          "goto": "w14_d5_wake",
+          "effects": {
+            "time": 120,
+            "next_day": "08:00",
+            "stamina": 100
+          }
+        }
+      ],
+      "clock": "23:00",
+      "extra": [
+        {
+          "text": "You're still loose and warm and drowsy from floating inside Nell. She walks up the stairs beside you, dripping, unusually quiet, and every now and then bumps your shoulder with hers.",
+          "if": {
+            "flags": [
+              "w14_nell_kept"
+            ]
+          }
+        },
+        {
+          "text": "You swam with Nell for an hour. She was fast. She can't help it. But she slowed down for you.",
+          "if": {
+            "flags": [
+              "w14_nell_swim"
+            ]
+          }
+        },
+        {
+          "text": "Kit woke up an hour later on your shoulder, mortified, and then not mortified, and then asleep again.",
+          "if": {
+            "flags": [
+              "w14_kit_spa"
+            ]
+          }
+        },
+        {
+          "text": "Ms. Rex said nothing else all night. You keep thinking about it. Good work this month. From her, that's a medal.",
+          "if": {
+            "flags": [
+              "w14_rex_spa"
+            ]
+          }
+        }
+      ]
+    },
+    "w14_d5_wake": {
+      "title": "The Lodge – cafeteria",
+      "character": "dot",
+      "text": "Friday. Dot comes down to breakfast in a dress. Not a stage dress. A real dress, yellow, with little white flowers on it. She sits down. She doesn't hum. Dot always hums.\n\nEveryone stares at her.\n\n\"What,\" says Dot.\n\n\"You're not humming,\" says Lia.\n\n\"I'm not nervous,\" says Dot, and then puts her face in her hands. \"I'm so nervous. Pip asked me out. A real date. Tonight. Dinner and a walk by the lake. To look at herons.\" She peeks through her fingers. \"I've never been on a date that wasn't on a stage.\"\n\nThe whole table goes \"AWWW.\" Dot moans.\n\n\"We'll help,\" says Lia, instantly.\n\n\"Please don't help,\" says Dot.\n\n\"We'll help SECRETLY,\" says Lia, and the look in her eyes is very, very dangerous.",
+      "options": [
+        {
+          "text": "\"We're not spying on Dot's date, Lia.\"",
+          "goto": "w14_date_no",
+          "effects": {
+            "relationship": {
+              "dot": 2
+            }
+          }
+        },
+        {
+          "text": "\"...What kind of secretly?\"",
+          "goto": "w14_date_plan",
+          "effects": {
+            "relationship": {
+              "lia": 1
+            }
+          }
+        }
+      ],
+      "clock": "08:00"
+    },
+    "w14_date_no": {
+      "title": "The Lodge – cafeteria",
+      "character": "dot",
+      "append": true,
+      "text": "\"We're not spying on Dot's date, Lia,\" you say firmly.\n\nLia deflates. Dot gives you a look of such pure gratitude that you nearly tear up.\n\n\"Fine,\" says Lia. \"FINE. We won't spy.\" She goes back to her toast. Then she says, much too casually, \"But we could all happen to be at the lake tonight. Coincidentally. Separately. Having our own, unrelated, private evenings, which happen to be near herons.\"\n\nVera, from behind her newspaper: \"I'm in.\"\n\nDot puts her face back in her hands.",
+      "options": [
+        {
+          "text": "Help Dot get ready instead",
+          "goto": "w14_date_ready",
+          "effects": {
+            "relationship": {
+              "dot": 2
+            },
+            "time": 540
+          }
+        }
+      ]
+    },
+    "w14_date_plan": {
+      "title": "The Lodge – cafeteria",
+      "character": "lia",
+      "append": true,
+      "text": "Lia's plan, drawn on a napkin, is enormous. It has code names. It has positions. Vera, it turns out, has binoculars, and Zip has a delivery route that runs along the lake, and Mara can hide in any flowerbed in the city, and Nell can hide in the lake itself.\n\n\"Operation Heron,\" says Lia. \"The goal is to make sure the date goes PERFECTLY. If anything goes wrong, we step in. Secretly.\"\n\n\"What could go wrong?\" says Kit.\n\nEveryone at the table looks at each other. Then everyone looks at Dot, who is still sitting there, listening to the entire plan, with her face in her hands.\n\n\"I can hear you,\" says Dot. \"I'm RIGHT HERE.\"\n\n\"Operation Heron,\" says Lia, undeterred, \"starts at seven.\"",
+      "options": [
+        {
+          "text": "Help Dot get ready first",
+          "goto": "w14_date_ready",
+          "effects": {
+            "relationship": {
+              "dot": 1
+            },
+            "time": 540,
+            "set_flag": [
+              "op_heron"
+            ]
+          }
+        }
+      ]
+    },
+    "w14_date_ready": {
+      "title": "The Lodge – Dot's room",
+      "character": "dot",
+      "text": "You spend the afternoon in Dot's room, helping her get ready. She tries on four outfits and goes back to the yellow dress. She practices conversation topics. She writes them on her hand, then washes them off, then writes them on a card, then loses the card.\n\n\"What if I sing at him,\" she says. \"I sing at everything. I sang at the mailman yesterday.\"\n\n\"He likes your singing.\"\n\n\"What if I get nervous,\" says Dot, \"and eat him? I did that on the train. In front of EVERYONE.\" She clutches a pillow. \"In character! But still!\"\n\n\"He said it was a very good heron,\" you remind her. \"He liked it.\"\n\nDot looks at you over the pillow. \"He did say that,\" she says slowly. \"Didn't he.\" She stands up, and looks in the mirror, and smooths down the yellow dress, and takes a breath. And then, for the first time all day, very softly, she hums.",
+      "options": [
+        {
+          "text": "Send her off",
+          "goto": "w14_date_go"
+        }
+      ],
+      "clock": "17:00"
+    },
+    "w14_date_go": {
+      "title": "The Lodge – front steps",
+      "character": "dot",
+      "text": "Pip arrives at seven, exactly, in his best coat, holding a single yellow flower and a pair of binoculars. He's thin and very serious, a little shorter than Dot, and when Dot comes down the stairs in her yellow dress, his mouth falls open and stays open.\n\n\"Hello,\" says Dot.\n\n\"You look like a goldfinch,\" says Pip, and then goes red, because it's the most romantic thing he knows how to say, and Dot goes red, because she knows that.\n\nThey walk off down the path toward the lake, side by side, not quite holding hands.",
+      "options": [
+        {
+          "text": "Follow them, as part of Operation Heron",
+          "goto": "w14_heron",
+          "if": {
+            "flags": [
+              "op_heron"
+            ]
+          }
+        },
+        {
+          "text": "Follow them, very coincidentally, with Lia and Vera",
+          "goto": "w14_heron",
+          "if": {
+            "no_flags": [
+              "op_heron"
+            ]
+          }
+        },
+        {
+          "text": "Leave them alone. Go to the Tar Pit",
+          "goto": "w14_tarpit",
+          "effects": {
+            "relationship": {
+              "dot": 2
+            }
+          }
+        }
+      ],
+      "clock": "19:00"
+    },
+    "w14_heron": {
+      "title": "The lake – the boathouse",
+      "character": "dot",
+      "text": "Operation Heron is a disaster from the very beginning.\n\nMara is in a flowerbed by the lake path, disguised as a bush, and is fine. Zip runs past on her delivery route six times in ten minutes, which is suspicious. Vera, in the reeds with binoculars, is fine until a duck sits on her head. Nell is in the lake, and is fine, mostly, until she surfaces right next to the dock where Dot and Pip are sitting and says \"evening\" and sinks again.\n\nYou and Lia and Kit are hiding behind the old boathouse. Lia is narrating everything in a whisper, like a sports commentator. \"He's pointing at a heron. She's looking at the heron. She's looking at HIM. He's looking at the heron. Oh, he's so BAD at this.\"\n\nAnd then Pip says something you can't hear, and Dot laughs, and leans her head on his shoulder. And then, very slowly, very tenderly, she says something to him, and he nods, and she takes him in, slow and careful and so gentle, right there on the dock in the orange sunset light, his binoculars the last thing to go.\n\nShe sits there afterwards, alone on the dock, with both hands folded over a round, contented middle, and starts to sing to him. Softly. A song you've never heard before. You think she's making it up.\n\nLia, behind the boathouse, is sobbing silently into Kit's shoulder.\n\nThen Kit, leaning out to see better, steps on a rake.",
+      "options": [
+        {
+          "text": "Run!",
+          "goto": "w14_caught"
+        },
+        {
+          "text": "Freeze and hope for the best",
+          "goto": "w14_caught"
+        }
+      ],
+      "clock": "20:00"
+    },
+    "w14_caught": {
+      "title": "The lake – sunset",
+      "character": "dot",
+      "text": "The rake smacks Kit in the face. She yelps. Lia yelps. A whole flock of ducks takes off. Vera falls out of the reeds. Mara stands up, still a bush. Nell surfaces.\n\nDot turns around on the dock and looks at all of you. At the entire crew of the Maintenance Department of Terrarium, caught in the act, in a row, along the shore.\n\nThere's a long silence.\n\nThen Dot stands up, round and glowing in her yellow dress, with Pip inside her, and her face does something complicated, and then she bursts out laughing.\n\n\"You're all IDIOTS,\" she shouts across the water. \"I LOVE you. GO AWAY.\"\n\nFrom inside Dot, very faintly, Pip says, \"Hello, everyone.\"\n\nYou go away. Everyone goes away. Lia is still crying. Vera is picking duck feathers out of her hair. And behind you, as you climb the path, you hear Dot start to sing again, to the person inside her, to the lake, to the herons.",
+      "options": [
+        {
+          "text": "Go to the Tar Pit",
+          "goto": "w14_tarpit",
+          "effects": {
+            "set_flag": [
+              "w14_heron_caught"
+            ]
+          }
+        }
+      ]
+    },
+    "w14_tarpit": {
+      "title": "The Tar Pit – Friday night",
+      "character": "juno",
+      "text": "The Tar Pit on a Friday night is packed and loud and sticky, as it should be. Juno is behind the bar. Celeste is at the end of it, on a stool, in silk, drinking something pink, where she now sits every Friday, as if she's always sat there. Marisol is carrying four kegs at once. Sable is on the tiny stage, playing something slow on a borrowed guitar.\n\nJuno slides you a Fresh Start without being asked.\n\n\"Heard about the heron thing,\" she says. \"Whole city's heard. Bea's already writing a shanty.\"\n\n\"It was a disaster,\" you say.\n\n\"It was romantic,\" says Celeste, from her stool. \"Darling, I'd kill for a crew that would hide in a flowerbed for me.\"\n\nJuno looks at her. Celeste looks at her drink. Juno says, very gruffly, \"I'd hide in a flowerbed for you,\" and then goes very red and goes to change a keg that doesn't need changing.\n\nCeleste watches her go with an expression you've never seen on her face before.",
+      "options": [
+        {
+          "text": "Stay until closing",
+          "goto": "w14_final",
+          "effects": {
+            "time": 240
+          }
+        }
+      ],
+      "clock": "21:30",
+      "extra": [
+        {
+          "text": "Lia has told the whole bar about the rake. Kit has a bump on her forehead, and is very proud of it, because it's a story now.",
+          "if": {
+            "flags": [
+              "w14_heron_caught"
+            ]
+          }
+        },
+        {
+          "text": "At ten, Dot and Pip come in, holding hands. Dot is humming. Pip is still a little damp. The whole bar cheers. Dot hides behind Pip, which isn't easy, since he's shorter than she is and half as wide.",
+          "if": {
+            "no_flags": [
+              "w14_heron_caught"
+            ]
+          }
+        }
+      ]
+    },
+    "w14_final": {
+      "title": "The city – late",
+      "text": "At closing time, you walk home through the city. The streets are quiet and warm, the dome overhead full of stars. From the direction of the lake, very faintly, you can hear someone singing.\n\nWeek Fourteen. A new season of Hollows and Hunger, with a little dragon who doesn't want to eat people, except when they want her to. Half a point at a pub quiz. A party at the Archive, where nobody got murdered. A night of doing absolutely nothing. A date, spied on by the entire crew, which went perfectly anyway.\n\nSomewhere ahead, the Lodge is lit up, every window, because nobody's gone to bed yet. Someone on the roof is waving at you. You wave back.\n\nEnd of Week Fourteen. To be continued...",
+      "options": [],
+      "clock": "02:00"
     }
   },
   "prey": {
@@ -40048,6 +41436,44 @@
         "kit": 7,
         "zip": 6,
         "sable": 6
+      }
+    },
+    {
+      "id": "w14",
+      "name": "Week Fourteen (single)",
+      "scene": "w14_wake",
+      "day": 91,
+      "time": "07:00",
+      "flags": [
+        "why_curious",
+        "tess_ally",
+        "met_juno",
+        "zip_stayed",
+        "met_wren",
+        "wren_friend",
+        "celeste_truce",
+        "tess_zip",
+        "w12_moss_beaten",
+        "w13_solved",
+        "rpg_knight"
+      ],
+      "relationship": {
+        "lia": 8,
+        "vera": 8,
+        "mara": 8,
+        "juno": 7,
+        "dot": 8,
+        "tess": 9,
+        "wren": 8,
+        "rex": 8,
+        "celeste": 8,
+        "bea": 8,
+        "nell": 7,
+        "marisol": 6,
+        "kit": 8,
+        "zip": 7,
+        "sable": 6,
+        "ilsa": 6
       }
     }
   ]
