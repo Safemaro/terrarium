@@ -549,3 +549,10 @@ Voltas para casa com escolha de caminho: o caminho longo é seguro mas cansa; o 
 - Semana 10: Hesper, velha vigia do túnel da Linha 2 (`w10_way`).
 - Semana 13: Vex volta (`w13_way`). Semana 14: Silt volta, no cais do Bilge (`w14_way`).
 Escapando, dá para fugir, denunciar ou engolir de volta (soltar ou ficar com ela: `gone_<id>`).
+
+## Versão de 5 semanas (2026-12-11)
+
+O jogo termina em `w5_final`. As semanas 6 a 16 foram cortadas; cópia em `/mnt/project-files/terrarium/rascunhos/terrarium_16semanas.html`.
+Cada noite tem poucos caminhos longos (um por noite) em vez de menus com várias mini-atividades.
+Fio da Mara: Semana 2 `w2_mara_hunt` (caçada da semana; final `w2_free_mara` na tempestade), Semana 3 `w3_mara_dawn` ("open season", flag `mara_game2`; piscina `w3_private_mara`; lobo no baile `w3_ball_wolf`), Semana 4 (escada no apagão com a Rook `w4_dark_stairs`, esconderijo no terror, cobertor no pijama, roda-gigante), Semana 5 (Vex comeu a Mara no ninho `w5_month_mara`, final `w5_mara_finale`, flag `dating_mara`).
+Presas novas: `mara`, `vera`, `anna`.

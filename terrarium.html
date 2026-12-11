@@ -25201,6 +25201,17 @@
           "text": "\"Only if you can catch me.\"",
           "goto": "w5_glass_fight"
         }
+      ],
+      "extra": [
+        {
+          "text": "Outside, pressed against the glass wall of the old greenhouse, two gold eyes are watching Celeste's hand on your arm. They do not blink. When you look again, they're gone, and there's a fig on the windowsill, squashed flat.",
+          "if": {
+            "any_flags": [
+              "mara_game2",
+              "dating_mara"
+            ]
+          }
+        }
       ]
     },
     "w5_glass_pass": {
@@ -25717,8 +25728,10 @@
           "text": "The final is starting",
           "goto": "w5_snap_final",
           "if": {
-            "visited": [
-              "w5_snap_watch"
+            "any_visited": [
+              "w5_snap_kiki",
+              "w5_snap_watch",
+              "w5_snap_bar"
             ]
           }
         }
@@ -25730,52 +25743,8 @@
       "text": "Cards slap down at sixteen tables. Somebody groans. Somebody cheers. The bracket on the chalkboard fills in, name by name.",
       "options": [
         {
-          "text": "Play your first-round match against Kiki",
-          "goto": "w5_snap_kiki",
-          "if": {
-            "not_visited": [
-              "w5_snap_kiki"
-            ],
-            "no_flags": [
-              "gone_kiki"
-            ]
-          },
-          "effects": {
-            "time": 25
-          }
-        },
-        {
-          "text": "Watch Anna play Celeste",
-          "goto": "w5_snap_watch",
-          "if": {
-            "not_visited": [
-              "w5_snap_watch"
-            ]
-          },
-          "effects": {
-            "time": 25
-          }
-        },
-        {
-          "text": "Help Juno behind the bar",
-          "goto": "w5_snap_bar",
-          "if": {
-            "not_visited": [
-              "w5_snap_bar"
-            ]
-          },
-          "effects": {
-            "time": 20
-          }
-        },
-        {
           "text": "The final is starting",
-          "goto": "w5_snap_final",
-          "if": {
-            "visited": [
-              "w5_snap_watch"
-            ]
-          }
+          "goto": "w5_snap_final"
         }
       ]
     },
@@ -26347,67 +26316,8 @@
       "text": "Above, the stars wheel slowly. Around you, the roof party hums: laughter, guitar, the clink of glasses, Ilsa counting under her breath.",
       "options": [
         {
-          "text": "Look through the telescope with Dr. Ilsa",
-          "goto": "w5_star_scope",
-          "if": {
-            "not_visited": [
-              "w5_star_scope"
-            ]
-          },
-          "effects": {
-            "time": 20
-          }
-        },
-        {
-          "text": "Play Never Have I Ever",
-          "goto": "w5_star_never",
-          "if": {
-            "not_visited": [
-              "w5_star_never"
-            ],
-            "no_flags": [
-              "gone_kiki"
-            ]
-          },
-          "effects": {
-            "time": 30
-          }
-        },
-        {
-          "text": "Listen to Dot and Sable's acoustic set",
-          "goto": "w5_star_music",
-          "if": {
-            "not_visited": [
-              "w5_star_music"
-            ]
-          },
-          "effects": {
-            "time": 20
-          }
-        },
-        {
-          "text": "Find out why Ms. Rex and Anna are dancing",
-          "goto": "w5_star_dance",
-          "if": {
-            "not_visited": [
-              "w5_star_dance"
-            ]
-          },
-          "effects": {
-            "time": 15
-          }
-        },
-        {
           "text": "The meteor shower is starting",
-          "goto": "w5_star_shower",
-          "if": {
-            "any_visited": [
-              "w5_star_scope",
-              "w5_star_never",
-              "w5_star_music",
-              "w5_star_dance"
-            ]
-          }
+          "goto": "w5_star_shower"
         }
       ]
     },
@@ -26593,8 +26503,9 @@
           "text": "Watch with Mara",
           "goto": "w5_star_mara",
           "if": {
-            "flags": [
-              "dating_mara"
+            "any_flags": [
+              "dating_mara",
+              "mara_game2"
             ]
           }
         },
@@ -26825,11 +26736,24 @@
           }
         },
         {
-          "text": "The garden, and the fig tree",
+          "text": "The garden, and the fig tree. Mara said to come at sunset.",
           "goto": "w5_month_mara",
           "if": {
-            "flags": [
-              "dating_mara"
+            "no_flags": [
+              "gone_vex",
+              "vex_banned",
+              "vex_exiled"
+            ]
+          }
+        },
+        {
+          "text": "The garden, and the fig tree. Mara said to come at sunset.",
+          "goto": "w5_month_mara_calm",
+          "if": {
+            "any_flags": [
+              "gone_vex",
+              "vex_banned",
+              "vex_exiled"
             ]
           }
         },
@@ -26922,37 +26846,61 @@
       ]
     },
     "w5_month_mara": {
-      "title": "The garden – the fig tree",
-      "character": "mara",
-      "text": "The garden at sunset is gold and green and full of the smell of figs. Mara is waiting under the fig tree, in her nest, which she has decorated. Badly. With a lot of flowers, some of which still have roots on.\n\n\"Lia said you do things for one-month,\" she says, a bit defensively. \"Flowers. So.\" She gestures at the nest. \"Flowers.\"\n\n\"They're beautiful.\"\n\n\"They're weeds, mostly. I panicked.\" She lifts the blanket. \"Get in.\"\n\nYou get in. She wraps around you. And you lie together under the fig tree and watch the sun go down over the glass roof, and the fireflies come out over the flowers, like they did that very first night, a month ago, when she ate you on the garden path and you climbed out furious and she grinned.\n\n\"One month,\" she says. \"You know what I thought, that first day? I thought: that one's going to be trouble.\" She pulls you closer. \"I was right. Best trouble I ever had.\"",
+      "title": "The garden – Mara's nest",
+      "character": "vex",
+      "text": "The garden at sunset is gold and green and full of the smell of figs. Mara said to meet her at the nest. She said it twice, at breakfast, and went red, and left before you could ask why.\n\nThe nest is decorated. Badly. With a lot of flowers, some of which still have roots on.\n\nAnd lying in the middle of it, propped up on Mara's blankets with her boots crossed and her hands folded on a very large, very round belly, is Vex.\n\n\"Oh, hi, sweetheart,\" she says. Chipped-tooth grin. Bleached hair. \"Your big girlfriend? Turns out she naps in the afternoons. Who knew.\" She pats her stomach. Something inside it shoves back, hard, and a muffled voice roars something you're glad you can't make out. \"She's FURIOUS. It's adorable.\"",
       "options": [
         {
-          "text": "\"Keep me tonight. Like the first night. But nicer.\"",
-          "goto": "w5_month_mara2",
-          "effects": {
-            "relationship": {
-              "mara": 3
+          "text": "Hit her right where it counts",
+          "check": {
+            "stat": "strength",
+            "target": 6,
+            "pass": "w5_vex_spit",
+            "fail": "w5_vex_flees"
+          }
+        },
+        {
+          "text": "\"Spit her out, or I'll tell Celeste where you sleep.\"",
+          "random": [
+            {
+              "goto": "w5_vex_spit",
+              "weight": 1
+            },
+            {
+              "goto": "w5_vex_flees",
+              "weight": 1
             }
+          ]
+        },
+        {
+          "text": "Grab her by the jacket before she can stand up",
+          "check": {
+            "stat": "agility",
+            "target": 6,
+            "pass": "w5_vex_spit",
+            "fail": "w5_vex_flees"
           }
         }
-      ]
-    },
-    "w5_month_mara2": {
-      "append": true,
-      "text": "Mara laughs, low and warm. \"The first night,\" she says. \"You punched me in the stomach. From the inside.\"\n\n\"You deserved it.\"\n\n\"I did.\" She takes you in, slow and gentle, nothing like that first night, and settles back into her flower-strewn nest with both arms wrapped around her middle, and rumbles, and the fireflies drift over her like stars.\n\n\"One month,\" she murmurs, to you, to herself, to the garden. \"Let's do a hundred more.\"",
-      "options": [
+      ],
+      "clock": "19:00",
+      "extra": [
         {
-          "text": "One month down",
-          "goto": "w5_final",
-          "effects": {
-            "time": 120,
-            "relationship": {
-              "mara": 3
-            },
-            "add_condition": [
-              "cozy"
+          "text": "\"Remember me?\" Vex adds. \"Old Panes? You got away. Figured I'd take the next best thing.\"",
+          "if": {
+            "flags": [
+              "met_vex"
             ],
-            "next_day": "08:00"
+            "no_flags": [
+              "beat_vex"
+            ]
+          }
+        },
+        {
+          "text": "\"You beat me in the Panes,\" Vex adds, and for a second the grin goes thin and mean. \"Took me a month to work out how to get you back. Turns out you've got a weak spot. About six foot three.\"",
+          "if": {
+            "flags": [
+              "beat_vex"
+            ]
           }
         }
       ]
@@ -31893,6 +31841,298 @@
             "relationship": {
               "mara": 3
             }
+          }
+        }
+      ]
+    },
+    "w5_month_mara_calm": {
+      "title": "The garden – Mara's nest",
+      "character": "mara",
+      "text": "The garden at sunset is gold and green and full of the smell of figs. Mara is waiting under the fig tree, in her nest, which she has decorated. Badly. With a lot of flowers, some of which still have roots on.\n\n\"Lia said you do things for one month,\" she says, a bit defensively. \"Flowers. So.\" She gestures. \"Flowers.\"\n\n\"They're beautiful.\"\n\n\"They're weeds, mostly. I panicked.\"",
+      "options": [
+        {
+          "text": "Sit down with her",
+          "goto": "w5_mara_finale"
+        }
+      ]
+    },
+    "w5_vex_spit": {
+      "title": "The garden – Mara's nest",
+      "text": "You don't give her time to get up. You drive your fist into the middle of that smug round belly with everything you've got.\n\nVex's eyes bulge. Her mouth opens. And Mara comes out of her in one long, furious, slithering rush, like a cork from a bottle, and lands on her feet in the flowers, soaked, hair plastered to her face, gold eyes blazing.\n\nFor one second, nobody moves.\n\nThen Mara turns, very slowly, toward Vex, who has gone extremely pale.\n\n\"Hi,\" says Vex. \"So. Funny story.\"",
+      "options": [
+        {
+          "text": "\"She's yours, Mara.\"",
+          "goto": "w5_vex_mara_eats",
+          "effects": {
+            "relationship": {
+              "mara": 2
+            }
+          }
+        },
+        {
+          "text": "Step in front of Mara. \"No. Mine.\"",
+          "check": {
+            "stat": "strength",
+            "target": 6,
+            "pass": "w5_vex_you_eat",
+            "fail": "w5_vex_mara_eats"
+          }
+        },
+        {
+          "text": "\"Let her run. It's our night. She's not worth it.\"",
+          "goto": "w5_mara_finale",
+          "reply": "\"Let her run,\" you say, and put a hand on Mara's arm. Mara is shaking with rage. Then she looks at you, and breathes out, slowly, and nods. Vex is gone over the garden wall before anyone can change their mind. \"You're too nice,\" Mara mutters, wringing out her hair. \"It's disgusting. Come here.\"",
+          "effects": {
+            "relationship": {
+              "mara": 1
+            },
+            "set_flag": [
+              "vex_spared_garden"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_vex_mara_eats": {
+      "title": "The garden – Mara's nest",
+      "character": "mara",
+      "text": "Mara doesn't say a word. She doesn't need to. Vex scrambles backwards out of the nest on her elbows, and Mara follows, slow, dripping, one step at a time, the way she followed you down the stairs at the ball.\n\n\"Wait,\" says Vex. \"Wait, wait, I was going to let you out—\"\n\nIt doesn't take long. Vex is fast, but she's full of regret and Mara is full of fury, and the garden is Mara's. Then there's just Mara, standing in the middle of her ruined flowers with her arms folded over a round, kicking middle, breathing hard.\n\n\"Nobody,\" she says, to the garden, \"touches my nest.\"\n\nThen she looks at you, and all the fury drains out of her face at once.\n\n\"You came for me,\" she says quietly. \"You punched someone. For me.\"",
+      "options": [
+        {
+          "text": "\"Obviously.\"",
+          "goto": "w5_mara_finale",
+          "reply": "An hour later, Mara lets Vex out at the garden gate, slimy and humbled, and watches her walk all the way to the bus stop. \"Next bus out,\" Mara calls after her. \"Every bus out. Forever.\" Vex doesn't look back.",
+          "effects": {
+            "set_flag": [
+              "vex_exiled",
+              "mara_ate_vex"
+            ],
+            "relationship": {
+              "mara": 3
+            }
+          }
+        }
+      ]
+    },
+    "w5_vex_you_eat": {
+      "title": "The garden – Mara's nest",
+      "text": "\"No,\" you say, and step in front of Mara. \"Mine.\"\n\nVex has time to say \"oh, come ON,\" and then you're on her, in the ruined flowers, with Mara watching. Vex fights all the way down, the way she always fights: fast and furious and without a plan. She's still tired from carrying Mara. It's enough.\n\nYou sit down in the nest with your arms round your middle, and Mara sinks down beside you, staring at you, soaked and shaking.\n\n\"That,\" she says, \"was the hottest thing I have ever seen.\"\n\nFrom inside you, Vex groans.",
+      "options": [
+        {
+          "text": "Let Vex out at the bus stop. Every bus out.",
+          "goto": "w5_mara_finale",
+          "reply": "You walk Vex to the bus stop an hour later, still slimy, and put her on the last bus out of Terrarium. Mara walks beside you the whole way, holding your hand, and waves at the bus until it's gone.",
+          "effects": {
+            "set_flag": [
+              "vex_exiled",
+              "ate_vex_garden"
+            ],
+            "relationship": {
+              "mara": 3
+            },
+            "condition_minutes": {
+              "full": 120
+            }
+          }
+        },
+        {
+          "text": "Keep her. For good.",
+          "goto": "w5_mara_finale",
+          "reply": "You don't let Vex out. She works it out, in the end, and goes quiet for once in her life, and then she doesn't say anything at all. Mara watches you for a long time without speaking. Then she lies down in the nest next to you, and puts her head on your heavy middle, and says, very softly: \"Remind me never to make you angry.\"",
+          "effects": {
+            "set_flag": [
+              "gone_vex",
+              "ate_vex"
+            ],
+            "relationship": {
+              "mara": 2
+            },
+            "condition_minutes": {
+              "full": 480
+            }
+          }
+        }
+      ]
+    },
+    "w5_vex_flees": {
+      "title": "The Old Panes – night",
+      "text": "You're too slow. Vex rolls out of the nest, quick as a cat even with Mara inside her, and vaults the garden wall in one bound, and is gone into the dusk, laughing, with Mara roaring inside her the whole way.\n\nYou chase her. Of course you chase her. Through the market, over a footbridge, into the Old Panes, where the light is going and the glass is everywhere. But she knows every gap and every broken door, and you don't, and after an hour you're standing alone among the dark greenhouses, shouting Mara's name at nothing.\n\nYou don't go home. You can't. You sit on the steps of the Lodge all night with your knees pulled up, waiting.",
+      "options": [
+        {
+          "text": "Wait",
+          "goto": "w5_mara_back"
+        }
+      ]
+    },
+    "w5_mara_back": {
+      "title": "The Lodge steps – dawn",
+      "character": "mara",
+      "text": "At dawn, someone comes limping up the garden path.\n\nMara. Soaked to the bone, covered in something you don't want to think about, hair wild, one sleeve torn, and grinning so wide it must hurt.\n\n\"I escaped,\" she announces. \"Obviously.\" She drops onto the step next to you, and steam rises off her in the cool morning air. \"She tried to take me all the way to the far side of the Panes. Didn't make it. I got so annoying in there she had to stop and lie down. Then I just...\" She makes a vague, enormous shoving gesture. \"Left.\"\n\n\"Where is she?\"\n\n\"Running. Still, probably.\" Mara leans her head on your shoulder. \"You waited all night.\"\n\n\"Obviously.\"\n\nShe's quiet for a long time. Then: \"Nobody ever waited for me before.\"",
+      "options": [
+        {
+          "text": "Take her home and dry her off",
+          "goto": "w5_mara_finale",
+          "effects": {
+            "set_flag": [
+              "mara_escaped_vex"
+            ],
+            "relationship": {
+              "mara": 3
+            },
+            "time": 60
+          }
+        }
+      ],
+      "clock": "06:00"
+    },
+    "w5_mara_finale": {
+      "title": "The garden – Mara's nest",
+      "character": "mara",
+      "text": "Later, in the nest, under the fig tree, with the fireflies coming out over what's left of the flowers, Mara lies on her side facing you, close.\n\n\"One month,\" she says. \"You know what I thought, that first day? When I ate you on the garden path and you punched me from the inside?\" She smiles. \"I thought: that one's going to be trouble.\"\n\n\"And?\"\n\n\"And I was right.\" Her hand finds your waist. Her voice drops. \"So here's what I want. I want you to be mine. Properly. Not a game. Not a hunt.\" A pause, and the grin comes back, slow and wicked. \"Well. Also a hunt. Always a hunt. But mine.\"",
+      "options": [
+        {
+          "text": "\"Yes.\" Then: \"Who keeps who tonight?\"",
+          "goto": "w5_mara_who",
+          "effects": {
+            "set_flag": [
+              "dating_mara"
+            ],
+            "relationship": {
+              "mara": 3
+            }
+          }
+        },
+        {
+          "text": "Kiss her instead of answering",
+          "goto": "w5_mara_who",
+          "effects": {
+            "set_flag": [
+              "dating_mara",
+              "mara_kissed"
+            ],
+            "relationship": {
+              "mara": 3
+            }
+          }
+        },
+        {
+          "text": "\"Catch me first.\" And run.",
+          "goto": "w5_mara_lastrun",
+          "effects": {
+            "set_flag": [
+              "dating_mara"
+            ],
+            "relationship": {
+              "mara": 2
+            }
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "Every round this month comes back to you at once: the back booth, the pantry, the hot pool, the cloakroom, the wheel. All the times she caught you. All the times you caught her.",
+          "if": {
+            "any_flags": [
+              "ate_mara_1",
+              "ate_mara_pool",
+              "ate_mara_ball",
+              "ate_mara_wheel",
+              "ate_mara_sleepover",
+              "mara_caught_1",
+              "mara_kept_pool",
+              "mara_kept_ball"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_mara_who": {
+      "title": "The garden – Mara's nest",
+      "character": "mara",
+      "text": "\"Who keeps who tonight?\" you ask.\n\nMara's eyes go slowly gold. She doesn't answer. She just looks at you, and you look at her, and the fireflies drift between you.\n\nThen you both move at the same moment, and it's a tangle of blankets and flowers and laughing, and neither of you is going to give in, and both of you know it.",
+      "options": [
+        {
+          "text": "Win",
+          "check": {
+            "stat": "strength",
+            "target": 6,
+            "pass": "w5_mara_end_you",
+            "fail": "w5_mara_end_her"
+          }
+        },
+        {
+          "text": "Lose, on purpose",
+          "goto": "w5_mara_end_her",
+          "effects": {
+            "relationship": {
+              "mara": 1
+            }
+          }
+        }
+      ]
+    },
+    "w5_mara_lastrun": {
+      "title": "The garden – night",
+      "character": "mara",
+      "text": "\"Catch me first,\" you say, and you're up and out of the nest and running through the dark garden before she's even sat up.\n\nBehind you comes a laugh, low and delighted, and then the sound of something big moving very fast through the ferns.\n\nYou make it to the pond. You make it round the pond. You make it almost to the greenhouse, and then a long arm hooks round your waist and lifts you clean off your feet, and you're spun round, breathless, into Mara's chest.\n\n\"Always,\" she pants into your hair. \"I'll always catch you. That's the deal.\"\n\n\"And sometimes I'll catch you.\"\n\n\"Sometimes,\" she agrees, and kisses you, under the fig tree, in the dark, while the fireflies go mad all round you.",
+      "options": [
+        {
+          "text": "Let her carry you back to the nest",
+          "goto": "w5_mara_end_her",
+          "effects": {
+            "relationship": {
+              "mara": 2
+            }
+          }
+        }
+      ]
+    },
+    "w5_mara_end_you": {
+      "title": "The garden – Mara's nest",
+      "text": "You win.\n\nShe fights you for every inch, laughing, swearing, kicking flowers everywhere. And then she's inside you, the whole huge warm weight of her, and you lie back in her nest with both arms round your middle and the fireflies drifting over you like stars.\n\n\"One month,\" she murmurs, from inside you. \"And look at me. The scariest girl in the garden.\" A long, contented sigh. \"Kept.\"\n\nAround midnight, she starts to purr.\n\nYou keep her until sunrise. When you let her out, she lies in the blankets looking at you like you hung the moon, and says: \"Again. Tomorrow. And the day after. And the day after that.\"",
+      "options": [
+        {
+          "text": "One month down",
+          "goto": "w5_final",
+          "effects": {
+            "time": 480,
+            "next_day": "08:00",
+            "set_flag": [
+              "kept_mara_month"
+            ],
+            "relationship": {
+              "mara": 3
+            },
+            "add_condition": [
+              "cozy"
+            ],
+            "condition_minutes": {
+              "full": 300
+            }
+          }
+        }
+      ]
+    },
+    "w5_mara_end_her": {
+      "title": "The garden – Mara's nest",
+      "character": "mara",
+      "text": "She wins. She was always going to win this one. She takes you slow, in her flower-strewn nest, her hand cradling the back of your head, her eyes on yours until the very last moment.\n\nThen she settles back with both arms wrapped round her middle, and rumbles, and the fireflies drift over her like stars.\n\n\"First day,\" she murmurs, \"you punched me. From the inside.\" A soft laugh rolls through you. \"Now look at you. Not punching at all.\"\n\nYou tap twice. Not to come out. She knows what it means. She taps back, twice, through her own skin.\n\n\"Mine,\" she says. \"Let's do a hundred more months.\"",
+      "options": [
+        {
+          "text": "One month down",
+          "goto": "w5_final",
+          "effects": {
+            "time": 480,
+            "next_day": "08:00",
+            "set_flag": [
+              "mara_kept_month"
+            ],
+            "relationship": {
+              "mara": 3
+            },
+            "add_condition": [
+              "cozy"
+            ]
           }
         }
       ]
