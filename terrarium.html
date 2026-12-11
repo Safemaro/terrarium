@@ -30243,8 +30243,27 @@
     },
     "w9_final": {
       "title": "The Lodge – back porch",
-      "text": "Saturday morning. The fair stalls are being packed away in the square below. The Ferris wheel stands still against the sky.\n\nYou sit on the back porch of the Lodge with a cup of coffee. Two months. A portrait of a dragon, or a friend. A surprise party for a woman who'd never had one. A Forest Guardian, a jam jar lantern, and a party asleep in the moss. A speech that wasn't a confession. A fair, a booth, a dunk tank, a wheel.\n\nThe bus is coming up the road to the gates again, full of new faces pressed against the glass. Down at the Tar Pit, Marisol is setting out a sign: NEW ARRIVALS: FIRST DRINK FREE. ASK FOR THE LAST STOOL.\n\nEnd of Month Two. To be continued...",
-      "options": [],
+      "text": "Saturday morning. The fair stalls are being packed away in the square below. The Ferris wheel stands still against the sky.\n\nYou sit on the back porch of the Lodge with a cup of coffee. Two months. A portrait of a dragon, or a friend. A surprise party for a woman who'd never had one. A Forest Guardian, a jam jar lantern, and a party asleep in the moss. A speech that wasn't a confession. A fair, a booth, a dunk tank, a wheel.\n\nThe bus is coming up the road to the gates again, full of new faces pressed against the glass. Down at the Tar Pit, Marisol is setting out a sign: NEW ARRIVALS: FIRST DRINK FREE. ASK FOR THE LAST STOOL.\n\nEnd of Month Two.",
+      "options": [
+        {
+          "text": "Begin Month Three",
+          "goto": "w10_wake",
+          "effects": {
+            "next_day": "07:00",
+            "stamina": 100,
+            "health": 40,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "cozy",
+              "tired",
+              "bruised",
+              "full",
+              "woozy"
+            ]
+          }
+        }
+      ],
       "clock": "09:00",
       "extra": [
         {
@@ -30276,6 +30295,979 @@
           "if": {
             "flags": [
               "booth_volunteer"
+            ]
+          }
+        }
+      ]
+    },
+    "w10_wake": {
+      "title": "The Lodge – cafeteria",
+      "character": "rex",
+      "text": "Month Three begins with Ms. Rex standing at the head of the breakfast table holding a whistle. Nobody has ever seen Ms. Rex with a whistle. It's terrifying.\n\n\"Crew retreat,\" she says. \"Two days. One night. The Wild Quarter.\"\n\nA murmur goes around the table. The Wild Quarter is the far corner of the dome, past the lake, where the city lets the forest grow however it wants: tall ferns, old trees, a river, no lampposts. Most residents never go. The ones who do come back with stories.\n\n\"Team building,\" says Ms. Rex, as if the words taste bad. \"Holdings says we have to. Tents, campfire, a canoe race, a scavenger hunt.\" She blows the whistle, once, experimentally, and Admiral Pemberton flees the room. \"We leave in an hour. Pack light. Share tents.\"\n\n\"Share tents with WHO?\" says Lia, already vibrating.\n\n\"Figure it out,\" says Ms. Rex.",
+      "options": [
+        {
+          "text": "Pack a bag",
+          "goto": "w10_hike",
+          "effects": {
+            "time": 60
+          }
+        }
+      ],
+      "clock": "07:30"
+    },
+    "w10_hike": {
+      "title": "The Wild Quarter – the clearing",
+      "text": "The hike out to the Wild Quarter takes all morning. The paths get narrower, the trees get taller, and the sounds of the city fade until all you can hear is birdsong and the creak of branches and Zip, somewhere up ahead, running back and forth along the line of hikers \"to scout.\"\n\nEveryone's carrying something. Vera has a pack the size of a small refrigerator, organized by color. Lia has a bag of marshmallows and nothing else. Tess has a first-aid kit, a second first-aid kit, and a laminated map. Dot, home for the week, has her lute. Ilsa has Gerald, and a net, \"for specimens.\" Wren, who came because Vera personally invited her, has a book and a look of quiet terror.\n\nAt noon you reach the camp: a clearing by the river, with a big flat rock for a table and a ring of old stones for a fire. The trees lean in close overhead. It's beautiful, and strange, and very far from anywhere.\n\nMs. Rex drops her pack. \"Tents,\" she says. \"Pair up.\"",
+      "options": [
+        {
+          "text": "Share a tent with Lia",
+          "goto": "w10_tents",
+          "effects": {
+            "set_flag": [
+              "tent_lia"
+            ]
+          }
+        },
+        {
+          "text": "Share a tent with Vera",
+          "goto": "w10_tents",
+          "effects": {
+            "set_flag": [
+              "tent_vera"
+            ]
+          }
+        },
+        {
+          "text": "Share a tent with Wren",
+          "goto": "w10_tents",
+          "if": {
+            "any_flags": [
+              "met_wren"
+            ]
+          },
+          "effects": {
+            "set_flag": [
+              "tent_wren"
+            ]
+          }
+        },
+        {
+          "text": "Share a tent with Tess",
+          "goto": "w10_tents",
+          "effects": {
+            "set_flag": [
+              "tent_tess"
+            ]
+          }
+        }
+      ],
+      "clock": "12:00",
+      "extra": [
+        {
+          "text": "Mara isn't hiking. Mara said the Wild Quarter was \"too far from her flowers,\" and then, at the last minute, showed up at the trailhead with a backpack full of seeds, \"for planting.\" She walks at the back, very slowly, touching every tree.",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ]
+          }
+        },
+        {
+          "text": "Juno couldn't come. She has the bar. But she packed you a lunch, with a note inside: Don't get eaten by a bear. Unless it's a cute bear. Then tell me everything.",
+          "if": {
+            "flags": [
+              "dating_juno"
+            ]
+          }
+        }
+      ]
+    },
+    "w10_tents": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Help set up camp",
+          "goto": "w10_camp"
+        }
+      ],
+      "extra": [
+        {
+          "text": "Lia grabs your hand and drags you to the best spot, right under a big old tree, before anyone else can claim it. \"Roomies in the woods,\" she says. \"This is the dream.\" It takes you forty minutes to put up the tent, because Lia keeps getting distracted by birds, and the poles are labeled in Vera's handwriting and Lia ignores every label.",
+          "if": {
+            "flags": [
+              "tent_lia"
+            ]
+          }
+        },
+        {
+          "text": "Vera nods, once, as if you've passed a test, and has the tent up in four minutes flat, with military precision, before you've even unpacked. \"I've done this a hundred times,\" she says. Then, quieter: \"Never with anyone. Always alone.\" She looks at the tent. \"It's a two-person tent. I always bought two-person tents.\" She doesn't explain.",
+          "if": {
+            "flags": [
+              "tent_vera"
+            ]
+          }
+        },
+        {
+          "text": "Wren looks like she might faint from relief. \"Thank you,\" she whispers. \"I was so scared I'd have to share with Zip.\" She doesn't know how to put up a tent. Neither, it turns out, do you. It takes an hour and the help of three books from her bag, one of which is a novel and therefore not helpful. When it's finally standing, slightly crooked, she looks at it with enormous pride. \"We built a house,\" she says.",
+          "if": {
+            "flags": [
+              "tent_wren"
+            ]
+          }
+        },
+        {
+          "text": "Tess looks up from her laminated map, startled. \"Me? Really?\" Her tail swishes. \"Zip's sharing with Dot. She said it was 'strategic.' I don't know what that means.\" She has the tent up quickly and neatly, and then puts a first-aid kit in each corner, \"just in case.\" You don't ask in case of what.",
+          "if": {
+            "flags": [
+              "tent_tess"
+            ]
+          }
+        }
+      ]
+    },
+    "w10_camp": {
+      "title": "The Wild Quarter – the river",
+      "text": "The afternoon is the canoe race.\n\nMs. Rex pairs everyone up, two to a canoe, and lines you up along the bank of the river. The course runs downstream, around a big rock in the middle called the Old Molar, and back up to camp. \"Winners,\" says Ms. Rex, \"get the first marshmallows. Losers wash up.\" She blows the whistle.\n\nChaos. Lia and Zip's canoe goes in a circle. Ilsa tries to take notes while paddling, and loses both the notebook and the paddle. Vera and Tess are a machine, perfectly in sync, and pull ahead immediately.\n\nYour canoe is somewhere in the middle. Your partner is paddling hard. The Old Molar is coming up fast.",
+      "options": [
+        {
+          "text": "Paddle with everything you've got",
+          "check": {
+            "stat": "strength",
+            "target": 6,
+            "pass": "w10_canoe_win",
+            "fail": "w10_canoe_flip"
+          }
+        },
+        {
+          "text": "Take the tight line around the rock",
+          "check": {
+            "stat": "agility",
+            "target": 7,
+            "pass": "w10_canoe_win",
+            "fail": "w10_canoe_flip"
+          }
+        }
+      ],
+      "clock": "14:00"
+    },
+    "w10_canoe_win": {
+      "title": "The Wild Quarter – the river",
+      "text": "You dig in. The canoe shoots around the Old Molar so close you could touch it, and on the way back upstream, you draw level with Vera and Tess. Vera looks over, sees you, and her eyes narrow, and she starts paddling twice as fast.\n\nYou win by a nose. Barely. The whole camp is cheering on the bank. Vera, dripping, climbs out of her canoe, walks over to you, and shakes your hand, very seriously.\n\n\"Rematch,\" she says. \"Tomorrow. Dawn.\"\n\n\"There's no race tomorrow.\"\n\n\"There is now,\" says Vera.",
+      "options": [
+        {
+          "text": "Claim your marshmallows",
+          "goto": "w10_fire",
+          "effects": {
+            "time": 180,
+            "relationship": {
+              "vera": 1
+            },
+            "set_flag": [
+              "canoe_won"
+            ]
+          }
+        }
+      ]
+    },
+    "w10_canoe_flip": {
+      "title": "The Wild Quarter – the river",
+      "character": "nell",
+      "text": "You hit the rapids by the Old Molar wrong, and the canoe tips, slowly, gracefully, and deposits you both into the river.\n\nIt's cold. You come up spluttering. And then something large and warm rises out of the water next to you, and it's Nell, who has apparently followed the crew all the way from the lake, underwater, \"for fun.\"\n\n\"Hello,\" she says. \"You fell in.\"\n\nAnd before you can say anything, she takes you in, quick and easy, and swims you back upstream to camp, with your canoe partner clinging to her back, laughing. She gets there before half the canoes. \"Is that cheating?\" Tess asks Ms. Rex, worriedly. Ms. Rex considers it. \"That's resourceful,\" she says.\n\nNell lets you out on the bank with a long, bubbling burp that echoes off the trees. \"Excuse me,\" she says, and sinks back into the river with a satisfied smile, and you're left dripping on the grass while everyone applauds.",
+      "options": [
+        {
+          "text": "Dry off by the fire",
+          "goto": "w10_fire",
+          "effects": {
+            "time": 180,
+            "relationship": {
+              "nell": 2
+            },
+            "add_condition": [
+              "slimy"
+            ]
+          }
+        }
+      ]
+    },
+    "w10_fire": {
+      "title": "The Wild Quarter – the campfire",
+      "text": "Night falls fast in the Wild Quarter. There are no lampposts, no windows, nothing but the fire and the stars through the glass far above. The trees creak. Something hoots. The river talks to itself in the dark.\n\nThe crew sits in a ring around the fire with marshmallows on sticks. Dot plays something soft on her lute. Ms. Rex sits on a log with her whistle around her neck and a mug of cocoa, looking, for once, almost relaxed.\n\nThen Lia, inevitably, holds a flashlight under her chin. \"Ghost stories,\" she says, in a spooky voice. \"Who's first?\"\n\nEveryone looks at Vera. Vera, who runs horror one-shots. Vera sighs, and puts down her marshmallow, and leans into the firelight.",
+      "options": [
+        {
+          "text": "Listen to Vera's ghost story",
+          "goto": "w10_ghost"
+        }
+      ],
+      "clock": "21:00"
+    },
+    "w10_ghost": {
+      "title": "The Wild Quarter – the campfire",
+      "character": "vera",
+      "text": "\"There's a story,\" Vera says, low, \"about the Wild Quarter. About why the city leaves it alone.\"\n\nThe fire crackles. Wren grips your sleeve.\n\n\"Long ago, before the dome, there was a woman who lived in these woods. She was very old, and very lonely, and very hungry. They called her the Hollow Mother. She'd come to campfires, at night, and sit down at the edge of the light, and ask if she could warm her hands. And if you said yes...\" Vera pauses. \"She'd ask if she could warm the rest of her, too.\"\n\n\"That's not scary,\" says Zip. \"That's nice.\"\n\n\"She never let them go,\" says Vera. \"She just kept walking. Deeper and deeper into the woods. With them inside her. Forever. And they say...\" She leans in. \"They say on quiet nights, out here, you can still hear her humming. Looking for someone to keep.\"\n\nSilence. The fire pops.\n\nAnd then, from somewhere out in the dark trees, very faint, very low, someone starts to hum.",
+      "options": [
+        {
+          "text": "\"That's Mara, isn't it.\"",
+          "goto": "w10_ghost_hum"
+        },
+        {
+          "text": "Grab the nearest person and scream",
+          "goto": "w10_ghost_hum",
+          "effects": {
+            "set_flag": [
+              "ghost_screamed"
+            ]
+          }
+        }
+      ]
+    },
+    "w10_ghost_hum": {
+      "append": true,
+      "text": "The humming gets closer. Twigs snap. The whole circle goes rigid. Tess has her first-aid kit clutched to her chest like a shield. Zip is behind Dot. Wren is behind you. Even Lia has stopped grinning.\n\nAnd then a shape steps out of the trees, into the firelight: tall and broad and slow, with leaves in her hair.\n\n\"Hello,\" says Mara. \"I was planting. Is there cocoa?\"\n\nThe whole circle screams, and then collapses into helpless, hysterical laughter. Mara looks puzzled, and sits down on a log, and accepts a mug of cocoa from Ms. Rex, who is laughing harder than anyone, silently, her shoulders shaking.\n\n\"What?\" says Mara. \"What did I do?\"",
+      "options": [
+        {
+          "text": "Head to the tents",
+          "goto": "w10_night"
+        }
+      ],
+      "extra": [
+        {
+          "text": "You realize you're clinging to Ms. Rex's arm. Ms. Rex looks down at you. You let go, very slowly. Neither of you ever mentions it again.",
+          "if": {
+            "flags": [
+              "ghost_screamed"
+            ]
+          }
+        }
+      ]
+    },
+    "w10_night": {
+      "title": "The Wild Quarter – your tent",
+      "text": "It gets cold in the Wild Quarter at night. Much colder than in the city. The fire dies down to embers, and the crew drifts off to the tents in twos, and you lie in yours, in your sleeping bag, listening to the trees creak and the river whisper and something, far off, hooting.\n\nYour tent-mate is shivering.",
+      "options": [
+        {
+          "text": "\"Come here. I'll keep you warm.\"",
+          "goto": "w10_night_keep"
+        },
+        {
+          "text": "\"I'm freezing too. Can you keep me?\"",
+          "goto": "w10_night_kept"
+        },
+        {
+          "text": "Zip the sleeping bags together",
+          "goto": "w10_night_bags"
+        }
+      ],
+      "clock": "23:00"
+    },
+    "w10_night_keep": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Sleep",
+          "goto": "w10_d2",
+          "effects": {
+            "time": 450,
+            "add_condition": [
+              "cozy"
+            ],
+            "condition_minutes": {
+              "full": 300
+            },
+            "next_day": "06:30"
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "Lia doesn't even pretend to argue. She wriggles out of her sleeping bag and into your lap with her teeth chattering, and you take her in, quick and warm, and she lets out a long, blissful \"ohhhhh\" as she settles. \"So warm,\" she mumbles. \"You're a furnace. You're my furnace.\" A minute later you burp, softly, and she giggles sleepily. \"Furnace noises.\" She's asleep in five minutes. You lie there with her curled up inside you, warm and round, listening to the woods, and feel very, very content.",
+          "if": {
+            "flags": [
+              "tent_lia"
+            ]
+          }
+        },
+        {
+          "text": "Vera hesitates. She actually hesitates, and in the dark you can feel her deciding something. Then she climbs out of her sleeping bag and kneels beside you. \"Only because it's tactically sound,\" she whispers. \"Body heat.\" You take her in, slow and careful, and she goes very still, and then, very slowly, she relaxes, all the way, for the first time all day. \"Two-person tent,\" she murmurs from inside you, half asleep. \"I always bought two-person tents.\" You understand, now, what she meant.",
+          "if": {
+            "flags": [
+              "tent_vera"
+            ]
+          }
+        },
+        {
+          "text": "Wren looks at you over the top of her sleeping bag, her big eyes reflecting the last of the embers through the tent wall. \"Yes,\" she whispers. \"Please. It's so dark out there.\" You take her in, gently, and she's so small and light and cold that you can feel her warming up inside you, little by little, her shivers slowing. \"The Hollow Mother,\" she whispers, muffled, \"wasn't scary at all. I think she was just lonely.\" A pause. \"I think she would have liked us.\" She falls asleep reading nothing, with no light, for the first time in her life.",
+          "if": {
+            "flags": [
+              "tent_wren"
+            ]
+          }
+        },
+        {
+          "text": "Tess looks at you, wide-eyed, and then nods quickly. \"Only if you're sure. Only if it's okay. Tap twice, right? I'll tap twice if... okay.\" You take her in, and she lets out a tiny surprised squeak, and then a long sigh. \"Oh,\" she says. \"Oh, that's so much better. Zip always kicks.\" A pause. \"Don't tell Zip I said that.\" She's asleep in seconds, and snores, very softly, like a kettle.",
+          "if": {
+            "flags": [
+              "tent_tess"
+            ]
+          }
+        }
+      ]
+    },
+    "w10_night_kept": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Sleep",
+          "goto": "w10_d2",
+          "effects": {
+            "time": 450,
+            "add_condition": [
+              "cozy",
+              "slimy"
+            ],
+            "next_day": "06:30"
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "Lia lights up in the dark. \"Yes. Yes. Come here.\" She takes you in, quick and bouncy, and then flops back onto her sleeping bag with a happy sigh and a little burp. \"Oops. Hi. You're in my tummy in the woods. This is the best camping trip ever.\" She hums sea shanties until she falls asleep, both hands wrapped around her middle, and you sleep curled up in the warm dark, rocking gently with her breathing.",
+          "if": {
+            "flags": [
+              "tent_lia"
+            ]
+          }
+        },
+        {
+          "text": "Vera is silent for a long moment. Then: \"Okay.\" She sits up, and pulls you close, and takes you in, slow and precise, and lies back down with you curled up inside her and both her arms wrapped around you. \"If anything comes into the tent,\" she murmurs, \"I'll handle it.\" She's asleep in ten minutes. You stay awake a little longer, listening to her heartbeat, slow and steady, and the woods outside, and you've never felt safer.",
+          "if": {
+            "flags": [
+              "tent_vera"
+            ]
+          }
+        },
+        {
+          "text": "Wren's eyes go huge. \"Me? Keep you?\" She looks down at herself. \"You're bigger than me.\" \"Not by much.\" She swallows. \"Okay. Okay. One new thing.\" It takes a long time, and a lot of patience, and she hiccups twice and burps once, and apologizes every time. But then you're inside her, and she lies back, panting, with both hands over you, and whispers, \"I did it. In the woods. In the dark.\" She's so proud she can't sleep for an hour. Neither can you. You talk through the walls of her about everything until dawn.",
+          "if": {
+            "flags": [
+              "tent_wren"
+            ]
+          }
+        },
+        {
+          "text": "Tess blinks. \"Me? Keep... you?\" She's very pink. \"I can do that. I can definitely do that.\" She does it very carefully, with a running commentary of apologies, and when you're inside, she lies back and pats you, and lets out a tiny burp and nearly dies of embarrassment. \"I'm so sorry. I'm so sorry. That was so unprofessional.\" You tap twice. She laughs, and the laugh rocks you to sleep.",
+          "if": {
+            "flags": [
+              "tent_tess"
+            ]
+          }
+        }
+      ]
+    },
+    "w10_night_bags": {
+      "append": true,
+      "text": "You zip the two sleeping bags together into one big one, and climb in, and it's still cold, but it's better. Much better. You lie there in the dark, shoulder to shoulder, listening to the woods.\n\nSomewhere outside, very far off, someone is humming. You're almost sure it's Mara.\n\nAlmost.",
+      "options": [
+        {
+          "text": "Sleep",
+          "goto": "w10_d2",
+          "effects": {
+            "time": 450,
+            "next_day": "06:30"
+          }
+        }
+      ]
+    },
+    "w10_d2": {
+      "title": "The Wild Quarter – morning",
+      "character": "rex",
+      "text": "You wake to birdsong and the smell of coffee. Ms. Rex is up already, crouched by the fire, making breakfast in a black iron pan with the focus of a surgeon. Mara is asleep against a tree, covered in dew and moss, looking like she's always been there.\n\nAfter breakfast: the scavenger hunt. Ms. Rex hands out lists. Teams of two. Find everything on the list by noon. First team back wins the Golden Whistle, which is her whistle, spray-painted gold.\n\nYou look at the list.\n\nA FEATHER. A HEART-SHAPED STONE. SOMETHING THAT HUMS. SOMETHING YOU CAN'T SEE. A SECRET.\n\n\"What's something you can't see?\" asks Tess.\n\n\"And how do you find a secret?\" asks Lia.\n\nMs. Rex blows the whistle.",
+      "options": [
+        {
+          "text": "Hunt with your tent-mate",
+          "goto": "w10_hunt"
+        }
+      ],
+      "clock": "07:30"
+    },
+    "w10_hunt": {
+      "title": "The Wild Quarter – the river bank",
+      "text": "The feather is easy: Gerald obligingly drops one at your feet. The heart-shaped stone takes an hour of wading in the river shallows, splashing each other, until your partner holds one up, triumphant and soaked. Something that hums: you find Mara, who's still planting at the edge of the clearing, and ask her to hum, and she does, and you count it.\n\nSomething you can't see: you think about it for a long time, sitting on a log in the sun. And then your partner says, \"The wind,\" and you hold up an empty jar to the breeze and close the lid.\n\nAnd then: a secret.\n\nYou sit on the log together. The river talks. The birds sing. Neither of you says anything for a while.",
+      "options": [
+        {
+          "text": "Tell your partner a secret",
+          "goto": "w10_secret"
+        }
+      ],
+      "clock": "10:00"
+    },
+    "w10_secret": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Race back to camp",
+          "goto": "w10_return",
+          "effects": {
+            "time": 120
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "You tell Lia the truth: that on the very first day, on the bus, you almost didn't get off. That you sat there at the gates for a long time. That the reason you finally stood up was a pteranodon girl on the roof of the Lodge, waving at the bus like a lunatic, because she waved at every bus. Lia stares at you. Then she starts to cry. \"I DO wave at every bus,\" she says. \"Every single one. In case someone needs it.\" She takes your hand. \"My secret is I'm going to keep waving forever. Even now. Even though you're already here.\"",
+          "if": {
+            "flags": [
+              "tent_lia"
+            ]
+          }
+        },
+        {
+          "text": "You tell Vera that the first time she ate you, on the second day, you weren't scared. You were impressed. Vera stares at the river for a long time. Then she says: \"My secret is that I picked that fight on purpose. Because you were the first rookie in four years who looked at me like you weren't scared of me. And I didn't know what to do with that.\" She doesn't look at you. Her ears are scarlet. \"So I ate you. It seemed like the tactically sound option.\"",
+          "if": {
+            "flags": [
+              "tent_vera"
+            ]
+          }
+        },
+        {
+          "text": "You tell Wren that sometimes you're lonely too. Even here, even with everyone. Wren is quiet for a long time. Then she pulls something out of her cardigan pocket: a little notebook, worn soft, full of tiny handwriting. \"My secret,\" she says, \"is that I'm writing a book. About you. About all of us. About a girl who got off a bus.\" She doesn't hand it over. She just holds it. \"When it's done, you can read it. Then you'll never be lonely. Because you'll know someone was paying attention the whole time.\"",
+          "if": {
+            "flags": [
+              "tent_wren"
+            ]
+          }
+        },
+        {
+          "text": "You tell Tess that you think she's braver than anyone in the crew. Tess goes bright red. Then she says, very quietly: \"My secret is that I almost didn't stay. After the audit. After Ms. Quill. I had a bus ticket. I was going to leave.\" She picks at the heart-shaped stone. \"Then you said I could sit with you at lunch. And Zip ran into me in the hallway. And I tore up the ticket.\" She looks at you. \"So that's two people who are why I'm here.\"",
+          "if": {
+            "flags": [
+              "tent_tess"
+            ]
+          }
+        },
+        {
+          "text": "You sit together in the sun and trade secrets. They're small ones, mostly: favorite foods, worst haircuts, the thing you'd never admit at the Tar Pit. But the last one isn't small, and when you've both said it, you sit there for a while without talking, and it's okay.",
+          "if": {
+            "no_flags": [
+              "tent_lia",
+              "tent_vera",
+              "tent_wren",
+              "tent_tess"
+            ]
+          }
+        }
+      ]
+    },
+    "w10_return": {
+      "title": "The edge of the Wild Quarter",
+      "text": "You race back to camp with your jar of wind and your heart-shaped stone and your secret. You're not first. Vera and Zip got back an hour ago (Zip ran; Vera ran after Zip), and they're sitting on the flat rock looking smug, with the Golden Whistle.\n\n\"What was your secret?\" Lia asks them.\n\nZip and Vera look at each other. \"It's a secret,\" says Zip.\n\nMs. Rex packs up the camp. You hike back through the Wild Quarter in the long afternoon light, tired and sunburned and full of marshmallows. At the edge of the woods, where the trees give way to the first lampposts of the city, everyone stops, without anyone saying anything, and looks back.\n\nSomewhere behind you, deep in the trees, someone is humming. Mara is right here, with you. You all hear it.\n\nNobody says a word all the way home.",
+      "options": [
+        {
+          "text": "Wednesday",
+          "goto": "w10_d3_wake",
+          "effects": {
+            "time": 240,
+            "add_condition": [
+              "tired"
+            ],
+            "next_day": "07:30"
+          }
+        }
+      ],
+      "clock": "15:00"
+    },
+    "w10_d3_wake": {
+      "title": "The Lodge – cafeteria",
+      "text": "Wednesday. Your legs ache from the hike, and you're still finding pine needles in your hair. At breakfast, there's a small, neatly folded note on your tray, in very small, very neat handwriting.\n\nThe City Archive Book Club (founded today) invites you to its first meeting. Tonight, 7pm. Tea and biscuits. This month's book: the first three chapters of something new. Please be kind. —W.\n\n\"Wren's started a book club?\" says Lia, reading over your shoulder. \"Wren? Wren who hid in a cardigan for the whole talent show?\"\n\n\"She's been brave lately,\" says Vera, not looking up from her coffee. \"It's the new thing. Every week.\" A pause. \"She invited me too. I'm going.\"\n\n\"Everyone's going,\" says Tess. \"She put a note on everyone's tray. Even Ms. Rex.\"",
+      "options": [
+        {
+          "text": "Go to the Archive at seven",
+          "goto": "w10_book",
+          "effects": {
+            "time": 690
+          }
+        }
+      ],
+      "clock": "07:30"
+    },
+    "w10_book": {
+      "title": "The City Archive – the reading room",
+      "character": "wren",
+      "text": "The Archive's reading room has been rearranged. A ring of mismatched armchairs, borrowed from every corner of the Lodge, sits around a low table with a teapot the size of a bucket and a plate of biscuits arranged in a spiral. Candles in jam jars line the bookshelves.\n\nAnd they came. All of them. Lia, Vera, Tess, Zip, Dot, Ilsa with Gerald, Juno and Marisol (the bar closed for an hour, a sign on the door: BOOK CLUB, BACK SOON). Even Ms. Rex, in the biggest armchair, with Admiral Pemberton on her lap and a pair of reading glasses nobody knew she owned.\n\nWren stands by the table, holding a stack of paper against her chest, trembling so hard the pages rustle.\n\n\"Thank you for coming,\" she says. \"I didn't think... I thought maybe two people.\" She looks around at the full circle. Her face does something complicated. \"I wrote something. It's about a girl who gets off a bus. In a city like this one.\" She swallows. \"It's about all of you. Sort of. With different names.\" A pause. \"Please don't be mad.\"",
+      "options": [
+        {
+          "text": "\"Read it to us, Wren.\"",
+          "goto": "w10_book_read"
+        },
+        {
+          "text": "\"Want me to read it? So you can watch everyone's faces?\"",
+          "goto": "w10_book_you_read"
+        }
+      ],
+      "clock": "19:00"
+    },
+    "w10_book_read": {
+      "append": true,
+      "text": "Wren reads.\n\nHer voice is small at first, and shaky, and she has to stop twice to drink tea. But then the story catches her, the way stories do, and her voice gets steadier, and warmer, and she forgets to be scared.\n\nIt's about a girl named Rue who gets off a bus at the gates of a glass city, with one bag and no plan. It's about a receptionist with a bell on her tail, and a roommate who flies everywhere and waves at every bus, and a rival who fights her on her second day and then, slowly, carefully, becomes something else. A gentle giant in a garden. A bartender with a frill. A crew chief with a cat and a secret. A tiny archivist who's too scared to talk to anyone, until one day she does.\n\nIt's funny. It's very, very funny. Lia laughs so hard at her own character that she falls out of her armchair. And it's kind. Wren has written every one of them kinder than they think they are, and as she reads, you watch them recognize it. Vera goes very still at her chapter. Juno puts a hand over her mouth. Ms. Rex takes off her reading glasses, and rubs her eyes, and puts them back on, and doesn't say anything.\n\nWhen Wren reads the last line of chapter three, there's a long, long silence.",
+      "options": [
+        {
+          "text": "Start the applause",
+          "goto": "w10_book_after"
+        }
+      ]
+    },
+    "w10_book_you_read": {
+      "append": true,
+      "text": "Wren stares at you. Then, slowly, she hands you the pages, and sits down in the armchair next to yours, with her knees pulled up to her chest, and watches.\n\nYou read. It's about a girl named Rue who gets off a bus at the gates of a glass city. It's about a receptionist with a bell on her tail, and a roommate who flies everywhere, and a rival who fights her on her second day and then slowly becomes something else. A gentle giant in a garden. A bartender with a frill. A crew chief with a cat and a secret. A tiny archivist who's too scared to talk, until one day she does.\n\nIt's funny, and it's kind, and you watch the crew recognize themselves in it, one by one. Lia, delighted, then quiet. Vera, rigid, then soft. Ms. Rex, behind her reading glasses, very still.\n\nAnd Wren watches them too. You can see her, out of the corner of your eye, watching their faces, and every time someone laughs at the right moment, her tail tightens around the leg of her chair and she presses her sleeve to her mouth to hide a smile.",
+      "options": [
+        {
+          "text": "Finish chapter three",
+          "goto": "w10_book_after",
+          "effects": {
+            "relationship": {
+              "wren": 2
+            }
+          }
+        }
+      ]
+    },
+    "w10_book_after": {
+      "title": "The City Archive – the reading room",
+      "text": "The applause is loud enough that someone on the floor below knocks on the ceiling.\n\nThen everyone is talking at once. Lia wants to know if her character gets a love interest. Vera wants to know why her character is \"so emotionally transparent,\" and then, quietly, if she can have a copy. Juno is wiping her eyes. Zip wants to know if there's a character who runs fast, and when Wren says yes, Zip makes a noise like a whistle.\n\nAnd Ms. Rex, from her armchair, says, very gruffly: \"The crew chief. With the cat.\" Everyone goes quiet. \"You got her right.\" She takes off her glasses. \"Write more.\"\n\nWren bursts into tears. Then she laughs. Then she does both at once, and hides her face in her cardigan, and Lia hugs her so hard they both nearly go over.",
+      "options": [
+        {
+          "text": "Stay after everyone leaves",
+          "goto": "w10_book_late"
+        }
+      ],
+      "clock": "21:00"
+    },
+    "w10_book_late": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Thursday",
+          "goto": "w10_d4_wake",
+          "effects": {
+            "time": 90,
+            "next_day": "07:30"
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "When the others have gone, Wren collapses into the reading chair by the round window and stares at the ceiling. \"I did it,\" she says. \"I read it out loud. To everybody.\" She looks at you. \"Will you keep me? I'm shaking. I can't stop.\" You take her in, there in her reading chair, slow and warm, and she curls up inside you and breathes, and her shaking slows, and stops. \"Chapter four,\" she whispers after a while, muffled, \"is about the girl and the archivist. It's a love story.\" A pause. \"I haven't written the ending yet. I'm waiting to see what happens.\" You burp, softly, and she giggles. \"That's going in the book.\"",
+          "if": {
+            "flags": [
+              "dating_wren"
+            ]
+          }
+        },
+        {
+          "text": "When the others have gone, Wren starts stacking teacups, and drops one, and catches it, and laughs. \"I can't believe it,\" she says. \"Everyone came. Everyone liked it.\" She looks at you. \"Rue is a little bit you. I hope that's okay.\" You tell her it's more than okay. She smiles, the brave one. \"Come back next month? Chapter four is about friendship. I think you'll like it.\"",
+          "if": {
+            "no_flags": [
+              "dating_wren"
+            ]
+          }
+        }
+      ]
+    },
+    "w10_d4_wake": {
+      "title": "Fountain Square – the chalkboards",
+      "text": "Thursday. A chalkboard has appeared in the middle of Fountain Square overnight. Then a second one. Then a third. Together they say:\n\nBAR WARS. TONIGHT. THE TAR PIT vs. THE GLASSHOUSE vs. THE BILGE. THREE BARS. THREE CHALLENGES. ONE CHAMPION. CREW: PICK A SIDE.\n\n\"Whose idea was this?\" you ask Lia.\n\n\"Celeste's,\" says Lia. \"Obviously. She said the truce was getting boring.\" She grins. \"Juno said yes before Celeste finished the sentence. And Bea said 'what's a truce?'\"\n\nThe challenges are posted on the boards. One: a cocktail contest, judged blind. Two: a shanty-off. Three: \"the Gauntlet,\" which has no description, just a little drawing of a stomach with a crown on it.",
+      "options": [
+        {
+          "text": "Join Team Tar Pit",
+          "goto": "w10_wars",
+          "effects": {
+            "set_flag": [
+              "team_tarpit"
+            ],
+            "time": 660
+          }
+        },
+        {
+          "text": "Join Team Glasshouse",
+          "goto": "w10_wars",
+          "effects": {
+            "set_flag": [
+              "team_glass"
+            ],
+            "time": 660
+          }
+        },
+        {
+          "text": "Join Team Bilge",
+          "goto": "w10_wars",
+          "effects": {
+            "set_flag": [
+              "team_bilge"
+            ],
+            "time": 660
+          }
+        }
+      ],
+      "clock": "08:00"
+    },
+    "w10_wars": {
+      "title": "Fountain Square – Bar Wars",
+      "text": "Fountain Square at seven o'clock is packed. Three long bars have been set up in a triangle around the fountain: the Tar Pit's, amber-lit and cluttered, with Juno and Marisol behind it; the Glasshouse's, all crystal and silver, with Celeste and her trio; and the Bilge's, which is mostly barrels and a giant soup pot, with Big Bea standing on top of it in her captain's hat.\n\nHalf the city is here. Everybody's wearing a team color. The crew is split right down the middle, and already trash-talking.\n\nThe first challenge is the cocktail contest. Each bar makes one drink. The judges, Ms. Rex, Anna, and a very nervous visitor pulled at random from the crowd, taste them blind.",
+      "options": [
+        {
+          "text": "Watch the cocktail round",
+          "goto": "w10_wars_drinks"
+        }
+      ],
+      "clock": "19:00",
+      "extra": [
+        {
+          "text": "Juno hands you a Tar Pit apron and says, very seriously, \"We are going to win this. I've been practicing a cocktail for three years. Nobody knows about it. Not even Marisol.\" Marisol, beside her: \"I know about it.\" Juno: \"How?\"",
+          "if": {
+            "flags": [
+              "team_tarpit"
+            ]
+          }
+        },
+        {
+          "text": "Celeste hands you a silver sash and looks you up and down. \"Darling. I'm so glad you chose wisely.\" She leans in. \"I have no idea how to win a shanty-off. Do you?\"",
+          "if": {
+            "flags": [
+              "team_glass"
+            ]
+          }
+        },
+        {
+          "text": "Big Bea picks you up and puts you on her shoulders. \"TABLE SEVEN! MY CAPTAIN! WE'RE GOING TO WIN EVERYTHING!\" You're not sure Bea knows what the challenges are.",
+          "if": {
+            "flags": [
+              "team_bilge"
+            ]
+          }
+        }
+      ]
+    },
+    "w10_wars_drinks": {
+      "title": "Fountain Square – Bar Wars",
+      "text": "The Glasshouse serves a pale violet cocktail with a single floating flower, so beautiful the visitor judge gasps out loud. The Tar Pit serves something in a plain glass that's dark amber and smells like cherries and smoke and summer, and when Ms. Rex tastes it, she closes her eyes and doesn't say anything for a long time. The Bilge serves soup.\n\n\"It's a soup cocktail,\" Bea explains, from the top of her pot. \"Very good. Very warming.\"\n\nThe judges confer. Anna scores the Glasshouse highest, for presentation. The visitor scores the Bilge highest, because she's afraid of Big Bea. And Ms. Rex scores the Tar Pit highest, and when asked why, she says only: \"It tastes like the first night.\" Juno, behind her bar, goes completely still.\n\nThe score is tied, one each. On to the shanty-off.",
+      "options": [
+        {
+          "text": "On to the shanty-off",
+          "goto": "w10_wars_shanty"
+        }
+      ]
+    },
+    "w10_wars_shanty": {
+      "title": "Fountain Square – Bar Wars",
+      "text": "The shanty-off is not close. Big Bea's team has been singing shanties every month for years, and the whole Bilge crowd roars the chorus so loud the fountain ripples. The Glasshouse's trio plays a jazz shanty, which is surprisingly good, and Celeste sings one verse in a smoky alto that makes half the square fall a little in love with her. The Tar Pit's team mostly forgets the words, but Dot, who chose Tar Pit at the last minute, sings the lighthouse song, and the whole square goes quiet.\n\nThe judges call it for the Bilge. Bea is so happy she cries into her soup.\n\nBilge: one. Tar Pit: one. Glasshouse: one. One challenge left.\n\n\"THE GAUNTLET,\" announces Celeste, climbing onto her bar in her silver dress. \"Each bar sends one champion. The champions face off in the middle of the square.\" She smiles. \"The rules are simple. Last one standing wins. Champions may eat each other.\" She pauses. \"One at a time, darlings. We're civilized.\"\n\nEvery head in your team turns to look at you.",
+      "options": [
+        {
+          "text": "Step up as your team's champion",
+          "goto": "w10_gauntlet"
+        },
+        {
+          "text": "\"Someone else should go.\"",
+          "goto": "w10_gauntlet_watch"
+        }
+      ]
+    },
+    "w10_gauntlet_watch": {
+      "append": true,
+      "text": "Your team groans, and then sends someone else. The Gauntlet is a glorious mess. Juno and Celeste face off in the middle of the square, circling each other, and Big Bea charges in, roaring, and swallows Celeste in two gulps, and then Juno, with a look of tremendous determination, swallows Big Bea.\n\nNobody can believe it. Including Juno. One at a time, darlings: as Bea goes down, Celeste comes shooting back out of her with an outraged squawk and lands in the fountain. And Juno stands in the middle of the square, enormous, staggering, holding Big Bea, and lets out a burp so loud the windows rattle. Then she sits down on the cobbles, very carefully.\n\n\"I won,\" she says, faintly. \"I think I won. I can't feel my legs.\" From inside her, Bea booms: \"GOOD GAME!\" and Juno winces.\n\nThe Tar Pit wins Bar Wars. It takes ten minutes and three volunteers to get Big Bea back out.",
+      "options": [
+        {
+          "text": "Celebrate",
+          "goto": "w10_wars_end",
+          "effects": {
+            "set_flag": [
+              "wars_tarpit"
+            ]
+          }
+        }
+      ]
+    },
+    "w10_gauntlet": {
+      "append": true,
+      "text": "You step into the middle of the square. Across from you, the other two champions step forward.",
+      "options": [
+        {
+          "text": "Rush the biggest threat",
+          "check": {
+            "stat": "strength",
+            "target": 7,
+            "pass": "w10_gauntlet_win",
+            "fail": "w10_gauntlet_lose"
+          }
+        },
+        {
+          "text": "Hang back and let them fight first",
+          "check": {
+            "stat": "agility",
+            "target": 6,
+            "pass": "w10_gauntlet_win",
+            "fail": "w10_gauntlet_lose"
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "For the Glasshouse, Celeste herself, unfolding her long wings with a slow, dangerous smile. For the Bilge, Big Bea, cracking her knuckles. \"Nothing personal, table seven.\"",
+          "if": {
+            "flags": [
+              "team_tarpit"
+            ]
+          }
+        },
+        {
+          "text": "For the Tar Pit, Juno, rolling up her sleeves, frill wide open. For the Bilge, Big Bea, cracking her knuckles. \"Nothing personal, table seven.\"",
+          "if": {
+            "flags": [
+              "team_glass"
+            ]
+          }
+        },
+        {
+          "text": "For the Tar Pit, Juno, rolling up her sleeves, frill wide open. For the Glasshouse, Celeste, unfolding her long wings with a slow, dangerous smile.",
+          "if": {
+            "flags": [
+              "team_bilge"
+            ]
+          }
+        }
+      ]
+    },
+    "w10_gauntlet_win": {
+      "title": "Fountain Square – the Gauntlet",
+      "text": "It happens fast. The other two champions go for each other first, the way you'd hoped, circling, feinting, and then one of them lunges, and the other one swallows her in a single furious gulp, and stands there, round and staggering and triumphant, just for a second too long.\n\nThat second is all you need.\n\nYou take the winner in, prize and all (one at a time, darlings: the first one pops out with a squawk as you swallow, and lands in the fountain), and stand in the middle of Fountain Square with your champion inside you, swaying, enormous, victorious. The crowd goes completely silent.\n\nThen you burp. It's an enormous burp. It echoes off every building in the square.\n\nThe crowd goes wild.\n\n\"WE HAVE A CHAMPION!\" Celeste shouts from the fountain, dripping and laughing. Your team rushes the square, and lifts you up, which is difficult, given your current size, but they manage.",
+      "options": [
+        {
+          "text": "Celebrate",
+          "goto": "w10_wars_end",
+          "effects": {
+            "set_flag": [
+              "wars_champion"
+            ],
+            "condition_minutes": {
+              "full": 420
+            },
+            "add_condition": [
+              "slimy"
+            ]
+          }
+        }
+      ]
+    },
+    "w10_gauntlet_lose": {
+      "title": "Fountain Square – the Gauntlet",
+      "text": "You go for it. You almost have it. And then a pair of arms closes around you from behind, and you're lifted off the ground, and you hear a voice in your ear say, very pleased, \"Gotcha,\" and then you're going down, swallowed whole in the middle of Fountain Square to the roar of the crowd.\n\nIt's warm and dark and loud in there. Through the walls you can hear the battle continuing: a roar, a shriek, a long, triumphant gulp. Then your captor lets out a burp that you feel in every bone, and sways, and you realize she's swallowed the third champion too, and you get squeezed out the top like toothpaste, to land in the fountain next to whoever she ate first.\n\nYou sit in the fountain, dripping, with your fellow loser, and start laughing, and can't stop.",
+      "options": [
+        {
+          "text": "Celebrate anyway",
+          "goto": "w10_wars_end",
+          "effects": {
+            "add_condition": [
+              "slimy",
+              "woozy"
+            ]
+          }
+        }
+      ]
+    },
+    "w10_wars_end": {
+      "title": "Fountain Square – after the war",
+      "text": "Bar Wars ends, as all wars in Terrarium apparently end, in one enormous party. The three bars merge into one. Juno pours Celeste's violet cocktail; Celeste ladles Bea's soup; Bea, very carefully, holding a glass in each enormous hand, serves the Tar Pit's dark amber drink and asks everyone if it \"tastes like the first night,\" because she likes the sound of it.\n\nMs. Rex, at the edge of the square, finally explains it, when Juno asks. \"The first night the dome was finished. The founder made a drink. Cherries, smoke, and a little bit of whatever she had.\" She looks at Juno. \"You made it. Exactly. Without knowing.\" Juno doesn't say anything. Then she goes behind her bar, and writes something on the chalkboard: THE FIRST NIGHT. And underneath, smaller: for the founder.\n\nThe party goes until two. Someone puts the three chalkboards together, and someone else writes on them, in huge letters: EVERYBODY WINS.",
+      "options": [
+        {
+          "text": "Friday",
+          "goto": "w10_d5_wake",
+          "effects": {
+            "time": 180,
+            "next_day": "08:30"
+          }
+        }
+      ],
+      "clock": "23:00"
+    },
+    "w10_d5_wake": {
+      "title": "The Lodge – your room",
+      "text": "Friday morning, you wake up to a thump on the roof. Then another thump. Then Lia's face, upside down, appears in your window, hanging from the gutter by her feet.\n\n\"GUESS WHAT DAY IT IS,\" she shouts through the glass.\n\n\"Friday?\"\n\n\"IT'S MY BIRTHDAY,\" Lia shouts. \"AND I'M HAVING A SKY PARTY. ON THE ROOF. EVERYBODY'S INVITED. YOU HAVE TO COME. YOU'RE MY ROOMMATE. ROOMMATES ARE LEGALLY REQUIRED TO COME.\" She pauses. \"I MADE THAT UP.\"\n\nShe drops off the gutter, and you hear her land in the bushes, and then her voice, fading as she runs off: \"SUNSET! BRING PRESENTS! OR DON'T! BUT BRING PRESENTS!\"",
+      "options": [
+        {
+          "text": "Find Lia a present",
+          "goto": "w10_gift",
+          "effects": {
+            "time": 60
+          }
+        }
+      ],
+      "clock": "08:30"
+    },
+    "w10_gift": {
+      "title": "Terrarium – the market",
+      "text": "You spend the morning hunting for the perfect gift. What do you get a pteranodon who has everything, and by everything, you mean a pile of shiny bottle caps, a bedsheet cape, and four hundred photographs of buses?",
+      "options": [
+        {
+          "text": "A pair of real flying goggles from Gwen's shop",
+          "goto": "w10_sky",
+          "effects": {
+            "set_flag": [
+              "gift_goggles"
+            ],
+            "time": 480
+          }
+        },
+        {
+          "text": "A scrapbook of every bus she's ever waved at, with you on the last page",
+          "goto": "w10_sky",
+          "effects": {
+            "set_flag": [
+              "gift_scrapbook"
+            ],
+            "time": 480
+          }
+        },
+        {
+          "text": "A kite, painted like the Sky Whale",
+          "goto": "w10_sky",
+          "effects": {
+            "set_flag": [
+              "gift_kite"
+            ],
+            "time": 480
+          }
+        }
+      ],
+      "clock": "09:30"
+    },
+    "w10_sky": {
+      "title": "The Lodge roof – Lia's sky party",
+      "character": "lia",
+      "text": "The Lodge roof at sunset has been turned into a party. Strings of lights tied to the chimneys. A banner that says HAPPY BIRTHDAY LIA in Lia's own handwriting, which is enormous. Every blanket in the Lodge, spread across the flat part of the roof. A cake from the bakery, shaped like a pteranodon, slightly lopsided. Juno has brought a cooler. Big Bea has brought soup, of course. Dot has her lute.\n\nAnd Lia is everywhere at once. Swooping off the edge of the roof and back again, hugging everyone, eating cake with her hands, shrieking every time someone new climbs up the ladder. She's wearing a paper crown and her bedsheet cape, and she's so happy she's practically glowing.\n\n\"You came!\" she yells, landing in front of you so hard the roof shakes. \"Did you bring a present? You don't have to have brought a present. Did you bring a present?\"",
+      "options": [
+        {
+          "text": "Give her the present",
+          "goto": "w10_sky_gift"
+        }
+      ],
+      "clock": "19:00"
+    },
+    "w10_sky_gift": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Party on",
+          "goto": "w10_sky_late"
+        }
+      ],
+      "extra": [
+        {
+          "text": "Lia tears open the paper and freezes. Real flying goggles: brass and leather, with tinted lenses, the kind real aviators wore. She puts them on. She looks ridiculous. She looks perfect. Then she takes off from the edge of the roof without a word, and does three huge loops over the Lodge in the sunset, whooping so loud the whole city must hear, and lands back in front of you, breathless, goggles pushed up on her forehead, and kisses you, or hugs you, so hard you both go over.",
+          "if": {
+            "flags": [
+              "gift_goggles"
+            ]
+          }
+        },
+        {
+          "text": "Lia opens the scrapbook. On every page, a bus: the morning bus, the evening bus, the bus in the rain, the bus at the Open Day. Under each one, in your handwriting, a little note: She waved. She waved. She waved. And on the last page, a photo of you, on the first day, stepping off the bus, squinting up at the Lodge roof, where a tiny figure is waving like a lunatic. Under it: She waved, and I got off. Lia looks at it for a long, long time. Then she closes the scrapbook very carefully, and holds it against her chest, and cries, the happiest crying you've ever seen.",
+          "if": {
+            "flags": [
+              "gift_scrapbook"
+            ]
+          }
+        },
+        {
+          "text": "Lia unrolls the kite and shrieks. It's the Sky Whale: big and blue and smiling, with stars painted on its sides, and a little stick figure in a pirate hat painted inside its belly. She runs straight to the edge of the roof and throws it into the wind, and it catches, and soars, and Lia flies up alongside it, holding the string, laughing, a pteranodon and her whale, high over the city in the last of the light.",
+          "if": {
+            "flags": [
+              "gift_kite"
+            ]
+          }
+        }
+      ]
+    },
+    "w10_sky_late": {
+      "title": "The Lodge roof – midnight",
+      "character": "lia",
+      "text": "The party goes on as the stars come out. Dot sings. Juno pours. Big Bea gets into an arm-wrestling contest with Vera and loses, to everyone's shock, and demands a rematch, and loses again. Zip runs laps around the chimneys. Wren, who has never been on a roof, sits very close to the middle with a blanket over her head, and is very happy. Ms. Rex comes up the ladder at ten, with a small wrapped box for Lia, and refuses to say what's in it, and when Lia opens it, it's a whistle, a real one, silver, engraved: For the girl who waves at every bus. Lia puts it around her neck and doesn't take it off.\n\nAnd near midnight, when the party has quieted down and people are lying on the blankets looking up at the stars, Lia flops down next to you.\n\n\"Best birthday,\" she says. \"Every year is the best birthday. But this is the best best.\" She takes your hand. \"Can I have one more present?\"",
+      "options": [
+        {
+          "text": "\"Anything.\"",
+          "goto": "w10_sky_last"
+        }
+      ],
+      "clock": "23:45"
+    },
+    "w10_sky_last": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Wake up at dawn",
+          "goto": "w10_final",
+          "effects": {
+            "time": 420,
+            "add_condition": [
+              "cozy"
+            ],
+            "next_day": "07:00"
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "\"Keep me,\" Lia whispers. \"Up here. Under the stars. All night. On my birthday.\" You take her in, slow, the way she likes it when nobody's watching, on the blankets on the Lodge roof, with the whole sky above you. She settles inside you with a long, happy sigh, and her new whistle rattles faintly, and you burp, a little, and she laughs so hard you both shake. \"Birthday burp,\" she says. \"Best present.\" She falls asleep humming. You lie awake for a while, holding her, and watching the stars through the glass, and somewhere in the city below, the first bus of the morning grinds up the road to the gates. You think about waking her to wave. You don't. She's earned the rest.",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "Lia looks up at the stars. \"Let me keep you,\" she says. \"Just for a bit. I want to fly. With someone. I've never flown with anyone before.\" She takes you in, quick and warm and giggling, there on the blanket, and then she stands up on the edge of the roof, and spreads her wings, and jumps. Inside her, you feel the drop, and then the lift, the wind roaring around her, her heart pounding, her laugh echoing all around you. She flies one slow lap over the sleeping city with you inside her, and lands back on the roof as gently as a leaf, and lets out a small, proud burp. \"Best present,\" she says, breathless. She lets you out, and lies down next to you, and you both fall asleep under the stars.",
+          "if": {
+            "no_flags": [
+              "dating_lia"
+            ]
+          }
+        }
+      ]
+    },
+    "w10_final": {
+      "title": "The Lodge roof – dawn",
+      "text": "Saturday. You wake up on the Lodge roof, under a pile of blankets, with the sun coming up and the birthday banner flapping gently in the breeze. Everyone's still asleep around you. Somebody is snoring like a landslide (Big Bea, probably; maybe Ms. Rex).\n\nTen weeks. Two nights in the woods, a ghost story, a humming in the trees. A book about a girl who got off a bus. Three bars, three challenges, one drink that tasted like the first night. A birthday on a roof.\n\nBelow, the first bus of the morning is grinding up the road to the gates. And on the edge of the roof, in her paper crown and her new silver whistle, Lia is already awake, standing, waving at it.\n\nEnd of Week Ten. To be continued...",
+      "options": [],
+      "clock": "07:00",
+      "extra": [
+        {
+          "text": "On the Tar Pit's chalkboard, under THE FIRST NIGHT, someone has added in elegant violet ink: (Best drink in the city. —C.) And under that, in greasy marker: (soup is better —B.)",
+          "if": {
+            "any_flags": [
+              "wars_champion",
+              "wars_tarpit",
+              "team_tarpit",
+              "team_glass",
+              "team_bilge"
+            ]
+          }
+        },
+        {
+          "text": "Wren's manuscript is sitting on your bedside table when you get downstairs, with a note: You can read chapter four first. Before anyone. —W.",
+          "if": {
+            "flags": [
+              "dating_wren"
+            ]
+          }
+        },
+        {
+          "text": "A golden whistle hangs on a nail by the Lodge's front door. Under it, a card in Ms. Rex's handwriting: SCAVENGER HUNT CHAMPIONS. NEXT YEAR, NO RUNNING.",
+          "if": {
+            "visited": [
+              "w10_return"
             ]
           }
         }
@@ -30846,6 +31838,68 @@
         "bea": 7,
         "nell": 5,
         "marisol": 5
+      }
+    },
+    {
+      "id": "w10",
+      "name": "Month Three (single)",
+      "scene": "w10_wake",
+      "day": 63,
+      "time": "07:00",
+      "flags": [
+        "why_curious",
+        "tess_ally",
+        "met_juno",
+        "zip_stayed",
+        "met_wren",
+        "wren_friend",
+        "celeste_truce",
+        "tess_zip",
+        "old_king_beaten",
+        "talent_winner",
+        "booth_volunteer"
+      ],
+      "relationship": {
+        "lia": 8,
+        "vera": 7,
+        "mara": 7,
+        "juno": 7,
+        "dot": 8,
+        "tess": 8,
+        "wren": 6,
+        "rex": 8,
+        "celeste": 6,
+        "bea": 7,
+        "nell": 5,
+        "marisol": 6
+      }
+    },
+    {
+      "id": "w10_lia",
+      "name": "Month Three (dating Lia)",
+      "scene": "w10_wake",
+      "day": 63,
+      "time": "07:00",
+      "flags": [
+        "why_fresh",
+        "tess_ally",
+        "met_juno",
+        "zip_stayed",
+        "dating_lia",
+        "kept_lia",
+        "met_wren",
+        "wren_friend",
+        "tess_zip"
+      ],
+      "relationship": {
+        "lia": 10,
+        "vera": 7,
+        "mara": 6,
+        "juno": 6,
+        "dot": 8,
+        "tess": 8,
+        "wren": 5,
+        "rex": 7
       }
     }
   ]
