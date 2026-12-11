@@ -266,6 +266,12 @@
       "description": "Visitor, bride-to-be, human",
       "color": "#e7b9c8",
       "height": 166
+    },
+    "dev": {
+      "name": "Dev",
+      "description": "Visitor, groom, human",
+      "color": "#8fa7c9",
+      "height": 178
     }
   },
   "enemies": {
@@ -17515,9 +17521,19 @@
       ]
     },
     "w3_d4_wake": {
-      "title": "To be continued",
-      "text": "The masquerade is coming. (Week Three continues in the next update.)",
-      "options": []
+      "title": "The Lodge – reception",
+      "character": "anna",
+      "text": "Thursday. When you come down to breakfast, the hallway is lined with paper masks: foxes, owls, moths, stags, every one hand-painted, every one hung on its own little nail with a name tag underneath.\n\nYours is a moth. Pale green, with gold on the wings. The name tag says {name} in Anna's neat handwriting.\n\n\"The Molting Ball,\" says Anna, from the reception desk, before you can ask. Today's cardigan has little masks on it. \"Every year, on the third Thursday after Open Day. We put on masks, we dance, and we leave behind whatever we've been carrying.\" She sips her tea. \"It's a tradition. I started it thirty years ago. Nobody remembers that, so they think it's ancient.\"\n\n\"Leave behind what?\"\n\n\"Oh, anything, dear. Grudges. Embarrassments. Old skins.\" She smiles. \"Mostly it's an excuse to dress up and eat cake.\"\n\nBehind you, Lia is trying on her mask, which is an owl, and hooting.",
+      "options": [
+        {
+          "text": "Get through the day and get ready",
+          "goto": "w3_ball",
+          "effects": {
+            "time": 600
+          }
+        }
+      ],
+      "clock": "07:30"
     },
     "w3_darts": {
       "title": "The Tar Pit – lunchtime",
@@ -18572,6 +18588,944 @@
         }
       ],
       "clock": "23:00"
+    },
+    "w3_ball": {
+      "title": "The Lodge – the Molting Ball",
+      "character": "rex",
+      "text": "The great hall of the Lodge has been transformed. Usually it's where the crew stacks spare furniture. Tonight, the furniture is gone, the floor has been polished until it shines, and the ceiling is hung with hundreds of paper moths that turn slowly in the warm air from the candles. The stegosaurus cook has built a tower of cakes. The triceratops twins are the band, one on a fiddle, one on an accordion, both in matching bull masks.\n\nAnd everyone is masked. Everyone. Crew and residents, Lodge and city. You spot Lia's owl instantly, because she's hooting. You spot Vera's raven, because she's standing in a corner with her arms crossed. But most of the guests are strangers in feathers and paint, and it's thrilling and a little eerie, not knowing who anyone is.\n\nMs. Rex, in a mask shaped like a crown, raps on the floor with a cane. The music stops.\n\n\"Before the dancing,\" she says, \"a warning.\" She pauses. \"There is a Phantom at the ball.\"\n\nA murmur goes through the room.\n\n\"Every year,\" says Ms. Rex, \"somebody masked goes around the ball and... hugs people.\" She chooses the word carefully. \"Swallows them, briefly, without warning, and lets them out a few minutes later. Unharmed. Happy. Sleepy. Nobody has ever caught her.\" Her eyes, behind the crown mask, sweep the room. \"If you find out who it is before midnight, you win a prize.\"\n\nShe raps the cane again. The music starts.",
+      "options": [
+        {
+          "text": "Dance with a masked stranger",
+          "goto": "w3_ball_dance",
+          "if": {
+            "not_visited": [
+              "w3_ball_dance"
+            ]
+          },
+          "effects": {
+            "time": 25
+          }
+        },
+        {
+          "text": "Get a drink at the punch bowl",
+          "goto": "w3_ball_punch",
+          "if": {
+            "not_visited": [
+              "w3_ball_punch"
+            ]
+          },
+          "effects": {
+            "time": 15
+          }
+        },
+        {
+          "text": "Talk to Dr. Ilsa, who was hugged",
+          "goto": "w3_ball_ilsa",
+          "if": {
+            "not_visited": [
+              "w3_ball_ilsa"
+            ]
+          },
+          "effects": {
+            "time": 15
+          }
+        },
+        {
+          "text": "Talk to Zip, who was hugged",
+          "goto": "w3_ball_zip",
+          "if": {
+            "not_visited": [
+              "w3_ball_zip"
+            ]
+          },
+          "effects": {
+            "time": 15
+          }
+        },
+        {
+          "text": "Wander the dark balcony alone",
+          "goto": "w3_ball_balcony",
+          "if": {
+            "not_visited": [
+              "w3_ball_balcony"
+            ]
+          },
+          "effects": {
+            "time": 20
+          }
+        },
+        {
+          "text": "The clock is striking midnight",
+          "goto": "w3_ball_midnight",
+          "if": {
+            "any_visited": [
+              "w3_ball_ilsa",
+              "w3_ball_zip",
+              "w3_ball_balcony"
+            ]
+          }
+        }
+      ],
+      "clock": "20:00"
+    },
+    "w3_ball_hub": {
+      "title": "The Lodge – the Molting Ball",
+      "text": "The ball swirls on around you: masks and candlelight, the fiddle and the accordion, paper moths turning overhead. Somewhere in the crowd, the Phantom is moving.",
+      "options": [
+        {
+          "text": "Dance with a masked stranger",
+          "goto": "w3_ball_dance",
+          "if": {
+            "not_visited": [
+              "w3_ball_dance"
+            ]
+          },
+          "effects": {
+            "time": 25
+          }
+        },
+        {
+          "text": "Get a drink at the punch bowl",
+          "goto": "w3_ball_punch",
+          "if": {
+            "not_visited": [
+              "w3_ball_punch"
+            ]
+          },
+          "effects": {
+            "time": 15
+          }
+        },
+        {
+          "text": "Talk to Dr. Ilsa, who was hugged",
+          "goto": "w3_ball_ilsa",
+          "if": {
+            "not_visited": [
+              "w3_ball_ilsa"
+            ]
+          },
+          "effects": {
+            "time": 15
+          }
+        },
+        {
+          "text": "Talk to Zip, who was hugged",
+          "goto": "w3_ball_zip",
+          "if": {
+            "not_visited": [
+              "w3_ball_zip"
+            ]
+          },
+          "effects": {
+            "time": 15
+          }
+        },
+        {
+          "text": "Wander the dark balcony alone",
+          "goto": "w3_ball_balcony",
+          "if": {
+            "not_visited": [
+              "w3_ball_balcony"
+            ]
+          },
+          "effects": {
+            "time": 20
+          }
+        },
+        {
+          "text": "The clock is striking midnight",
+          "goto": "w3_ball_midnight",
+          "if": {
+            "any_visited": [
+              "w3_ball_ilsa",
+              "w3_ball_zip",
+              "w3_ball_balcony"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_ball_dance": {
+      "title": "The Lodge – the dance floor",
+      "text": "A masked stranger appears at your elbow and bows. Their mask is a fox, painted in deep red and gold, and covers everything but their mouth, which is smiling.\n\nThey don't say a word. They just hold out a hand.\n\nYou take it. The fiddle strikes up a waltz, and the stranger leads you out onto the floor, and you dance: slow, sure, close, around and around under the turning moths. The stranger dances like they've known you for years.\n\nYou have a guess. You have a very good guess.",
+      "options": [
+        {
+          "text": "Lift the fox mask",
+          "goto": "w3_ball_dance2"
+        }
+      ]
+    },
+    "w3_ball_dance2": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Back into the ball",
+          "goto": "w3_ball_hub",
+          "effects": {
+            "time": 10
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "Lia. Of course. Under the fox mask, her eyes are shining. \"I swapped with Dot,\" she whispers. \"She's wearing my owl. She's been hooting all night so nobody would notice.\" She grins. \"I wanted to see if you'd know me.\"\n\n\"I knew you.\"\n\n\"How?\"\n\n\"You stepped on my feet three times.\"\n\nShe laughs so loud the whole hall turns around.",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "Vera, red to the ears. \"Shut up,\" she says, before you can say anything. \"I borrowed it. The raven was a decoy. I put the raven on a coat rack.\" She doesn't let go of your hand. \"Don't make it weird. Keep dancing.\"",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ],
+            "no_flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "Under the fox mask, a pair of yellow eyes and a very smug grin. Mara. \"Wasn't invited,\" she says. \"Brought my own mask. Nobody stopped me.\" She pulls you closer. \"Nobody ever stops me.\"",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ],
+            "no_flags": [
+              "dating_lia",
+              "dating_vera"
+            ]
+          }
+        },
+        {
+          "text": "Freckles. Amber eyes. A frill tucked very carefully under the edge of the mask, where it's been trying to open all night. \"Juno,\" you say, and she laughs, low. \"I closed the bar again,\" she says. \"Twice in one month. People are going to start talking.\"",
+          "if": {
+            "flags": [
+              "dating_juno"
+            ],
+            "no_flags": [
+              "dating_lia",
+              "dating_vera",
+              "dating_mara"
+            ]
+          }
+        },
+        {
+          "text": "Dot, beaming, her crest folded back under the mask so tightly that it's been whistling faintly all night. \"You didn't guess!\" she says, delighted. \"Nobody ever doesn't guess me! I'm so loud!\" She hugs you. \"Best disguise ever.\"",
+          "if": {
+            "no_flags": [
+              "dating_lia",
+              "dating_vera",
+              "dating_mara",
+              "dating_juno"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_ball_punch": {
+      "title": "The Lodge – the punch bowl",
+      "character": "juno",
+      "text": "The punch bowl is a huge cut-glass thing, glowing pink in the candlelight, and behind it stands a figure in a cat mask, ladling. You'd know those rolled-up sleeves anywhere.\n\n\"Evening, moth,\" says Juno. \"Punch? It's mostly fruit. Mostly.\"",
+      "options": [
+        {
+          "text": "\"Seen anything suspicious tonight?\"",
+          "goto": "w3_ball_punch2",
+          "effects": {
+            "set_flag": [
+              "w3_clue_soap"
+            ]
+          }
+        },
+        {
+          "text": "\"Are you the Phantom?\"",
+          "goto": "w3_ball_punch2",
+          "effects": {
+            "set_flag": [
+              "w3_asked_juno"
+            ]
+          }
+        }
+      ],
+      "effects": {
+        "add_condition": [
+          "tipsy"
+        ]
+      }
+    },
+    "w3_ball_punch2": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Back into the ball",
+          "goto": "w3_ball_hub",
+          "effects": {
+            "time": 5
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "Juno thinks about it. \"Someone came by about half an hour ago. Small mask. Mouse, maybe. Asked for two cups of punch, drank both, very fast, and then said sorry. Twice. Then she went straight into the crowd and five minutes later, Dr. Ilsa was missing.\" She sniffs. \"Smelled like dish soap. Which is weird, at a ball.\"",
+          "if": {
+            "flags": [
+              "w3_clue_soap"
+            ]
+          }
+        },
+        {
+          "text": "Juno laughs, delighted. \"Me? I'm behind a punch bowl all night. Where would I put anyone?\" She pats her flat waistcoat. Then she leans in. \"But I'll tell you something. Whoever it is says sorry. Every time. Ilsa told me. 'Sorry, sorry, this'll only take a minute.' Real polite phantom.\"",
+          "if": {
+            "flags": [
+              "w3_asked_juno"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_ball_ilsa": {
+      "title": "The Lodge – the Molting Ball",
+      "character": "ilsa",
+      "text": "Dr. Ilsa is sitting on a bench by the wall in a peacock mask, looking extremely relaxed, slightly damp, and furiously writing in a notebook.\n\n\"I was hugged,\" she announces, before you can ask. \"Phantom. Ten minutes ago. Fascinating.\" She flips a page. \"Short duration. Very gentle technique. Excellent temperature regulation. I've been swallowed by a lot of people, for science, and this was a nine out of ten.\"\n\n\"Did you see who it was?\"\n\n\"No. Mask. Mouse, I think. Smaller than me.\" She taps her pencil. \"But I did notice something. Inside, there was a... a tune. She was humming the whole time.\" Ilsa hums it, off-key. It takes you a moment to recognize it.\n\nIt's the lighthouse song. From the Tar Pit.",
+      "options": [
+        {
+          "text": "Back into the ball",
+          "goto": "w3_ball_hub",
+          "effects": {
+            "time": 5,
+            "set_flag": [
+              "w3_clue_song"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_ball_zip": {
+      "title": "The Lodge – under the cake table",
+      "character": "zip",
+      "text": "Zip is lying flat on her back under the cake table, in a rabbit mask, staring at the ceiling with a dreamy smile.\n\n\"Zip? Were you hugged?\"\n\n\"Hugged,\" Zip confirms, blissfully. \"So hugged. Best four minutes of my life. I've been running since I was born. I've never stopped. And for four minutes, I stopped.\" She sighs. \"I'm gonna take a nap now. Here. Under the cake.\"\n\n\"Did you see who it was?\"\n\nZip thinks about it. \"Small. Mouse mask. Kind of a choppy haircut sticking out the back.\" She yawns. \"And she had a tail that wouldn't stop twitching. Like, nervous. Even when she was doing the hugging, it was going like a metronome.\"",
+      "options": [
+        {
+          "text": "Back into the ball",
+          "goto": "w3_ball_hub",
+          "effects": {
+            "time": 5,
+            "set_flag": [
+              "w3_clue_tail"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_ball_balcony": {
+      "title": "The Lodge – the balcony",
+      "text": "The balcony is dark and cool, after the warm hall. The city glitters below. You lean on the railing and let the noise of the ball fade behind you.\n\nYou don't hear the footsteps. Nobody ever does, apparently.\n\nTwo small hands touch your shoulders, very lightly, from behind. A voice, muffled by a mask, whispers: \"Sorry. Sorry, this'll only take a minute.\"",
+      "options": [
+        {
+          "text": "Let it happen",
+          "goto": "w3_ball_hugged",
+          "effects": {
+            "set_flag": [
+              "w3_hugged"
+            ]
+          }
+        },
+        {
+          "text": "Spin around and grab the mask",
+          "check": {
+            "stat": "agility",
+            "target": 7,
+            "pass": "w3_ball_catch",
+            "fail": "w3_ball_hugged"
+          }
+        }
+      ]
+    },
+    "w3_ball_hugged": {
+      "append": true,
+      "text": "The world goes warm and soft and dark, and you're inside someone, curled up, small and safe.\n\nIt's quick, but it's so gentle. Whoever she is, she's careful in a way that feels almost apologetic. You can hear her heart, fast and nervous. You can hear her humming, very softly. The lighthouse song.\n\nAnd you can smell, faintly, through everything, something clean and familiar.\n\nDish soap.\n\nFour minutes later, you're sitting on the balcony floor, damp, relaxed, a little dazed, and alone. On the railing in front of you is a single paper moth, folded very neatly.",
+      "options": [
+        {
+          "text": "Go back inside, thinking hard",
+          "goto": "w3_ball_hub",
+          "effects": {
+            "time": 10,
+            "set_flag": [
+              "w3_clue_soap",
+              "w3_clue_song"
+            ],
+            "add_condition": [
+              "cozy"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_ball_catch": {
+      "character": "tess",
+      "append": true,
+      "text": "You spin around fast and grab, and your fingers close on the edge of a mouse mask, and it comes off in your hand.\n\nUnderneath, staring at you with enormous, horrified eyes, is Tess.\n\n\"Oh no,\" says Tess.",
+      "options": [
+        {
+          "text": "\"Tess? YOU'RE the Phantom?\"",
+          "goto": "w3_ball_tess_caught"
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "w3_caught_tess"
+        ]
+      }
+    },
+    "w3_ball_tess_caught": {
+      "append": true,
+      "text": "Tess puts her face in her hands. Her tail is twitching like a metronome.\n\n\"Only this year!\" she says, muffled. \"There was a different one before! I don't know who! I just...\" She peeks at you through her fingers. \"After the bar, and the tower, and the bonfire, and the fort... I kept thinking about how it felt. Keeping someone. How it made them feel safe, and it made me feel like I was good for something. And everyone here has been so tired, and so stressed, after the audit, after everything. And I thought, if I could just give everyone four minutes of that. Just four minutes of being held.\" She stops. \"That's stupid. Isn't it.\"\n\nBehind you, the hall is full of masked, relaxed, sleepy, smiling people. Zip under the cake table. Ilsa writing poems about temperature regulation.",
+      "options": [
+        {
+          "text": "\"It's not stupid. It's the nicest thing anyone's done at this ball.\"",
+          "goto": "w3_ball_tess_kind",
+          "effects": {
+            "relationship": {
+              "tess": 3
+            }
+          }
+        },
+        {
+          "text": "\"I'm going to have to turn you in. For the prize.\"",
+          "goto": "w3_ball_tess_kind",
+          "effects": {
+            "set_flag": [
+              "w3_tess_turned_in"
+            ],
+            "relationship": {
+              "tess": 1
+            }
+          }
+        }
+      ]
+    },
+    "w3_ball_tess_kind": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Wait for midnight",
+          "goto": "w3_ball_midnight"
+        }
+      ],
+      "extra": [
+        {
+          "text": "Tess stares at you. Then she smiles, slow and wobbly, and puts the mouse mask back on.\n\n\"Then don't tell,\" she whispers. \"Let me finish the round. I've still got a list.\" She holds it up: a little paper list, in tiny handwriting. Half the crew is ticked off. At the bottom, underlined twice: MS. REX (??? BRAVE).\n\nAnd she's gone into the crowd.",
+          "if": {
+            "no_flags": [
+              "w3_tess_turned_in"
+            ]
+          }
+        },
+        {
+          "text": "Tess laughs, nervous and startled. \"That's fair! That's fair. I'd turn me in too.\" She hesitates. \"Can I... can I at least finish my list first? I haven't done Ms. Rex yet.\" She shows you the list. At the bottom, underlined twice: MS. REX (??? BRAVE).\n\nYou let her go. You have to see how that one turns out.",
+          "if": {
+            "flags": [
+              "w3_tess_turned_in"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_ball_midnight": {
+      "title": "The Lodge – midnight",
+      "character": "rex",
+      "text": "The clock in the hall strikes twelve. The music stops. Ms. Rex raps her cane on the floor.\n\n\"Midnight,\" she says. \"Masks off. And if anyone has an accusation to make about the Phantom, make it now.\"\n\nEvery head turns to look around. Lia hoots. Someone giggles nervously. You step forward.",
+      "options": [
+        {
+          "text": "\"The Phantom is Tess.\"",
+          "goto": "w3_ball_accuse_tess",
+          "if": {
+            "any_flags": [
+              "w3_clue_soap",
+              "w3_clue_tail",
+              "w3_caught_tess"
+            ]
+          }
+        },
+        {
+          "text": "\"The Phantom is Juno.\"",
+          "goto": "w3_ball_accuse_wrong",
+          "effects": {
+            "set_flag": [
+              "w3_accused_juno"
+            ]
+          }
+        },
+        {
+          "text": "\"The Phantom is Mara.\"",
+          "goto": "w3_ball_accuse_wrong",
+          "effects": {
+            "set_flag": [
+              "w3_accused_mara"
+            ]
+          }
+        },
+        {
+          "text": "Say nothing. Let the Phantom keep her secret.",
+          "goto": "w3_ball_secret",
+          "effects": {
+            "relationship": {
+              "tess": 2
+            }
+          }
+        }
+      ],
+      "clock": "23:55",
+      "extra": [
+        {
+          "text": "Ms. Rex's crown mask is slightly askew. She looks, for Ms. Rex, unusually relaxed. You notice her coat is a little damp.",
+          "if": {
+            "any_flags": [
+              "w3_caught_tess"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_ball_accuse_tess": {
+      "append": true,
+      "text": "\"Tess,\" you say.\n\nThe whole hall turns to look at a small figure in a mouse mask, standing by the cake table with a dish towel still tucked into her belt.\n\nTess slowly takes off the mask. She's bright red. She lifts both hands. \"Guilty,\" she squeaks.\n\nFor a second there's silence. Then Zip, from under the cake table, shouts \"THANK YOU, PHANTOM!\" and the whole hall erupts. People cheer. People clap. Ilsa stands on a bench and announces she's writing a paper about it. One by one, every single person Tess hugged comes up to her, and hugs her back, the ordinary way.\n\nMs. Rex hands you the prize: a little silver moth pin. Then she looks at Tess for a long moment.\n\n\"Four minutes,\" says Ms. Rex. \"Very gentle technique.\" She pauses. \"I was impressed.\"\n\nTess makes a sound like a kettle and has to sit down.",
+      "options": [
+        {
+          "text": "Find Tess after the crowd thins out",
+          "goto": "w3_ball_tess_end"
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "w3_phantom_solved"
+        ],
+        "relationship": {
+          "tess": 2,
+          "rex": 1
+        }
+      }
+    },
+    "w3_ball_accuse_wrong": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Find out who it really was",
+          "goto": "w3_ball_reveal"
+        }
+      ],
+      "extra": [
+        {
+          "text": "You point at the cat mask behind the punch bowl. \"Juno.\"\n\nJuno lifts her mask, raises an eyebrow, and pats her completely flat stomach. \"Been here all night, moth. Ask anyone.\" Several people nod. Somebody says \"she spiked the punch, though,\" and Juno says \"allegedly.\"",
+          "if": {
+            "flags": [
+              "w3_accused_juno"
+            ]
+          }
+        },
+        {
+          "text": "You point at the fox mask, or the big shape in the corner, or wherever Mara is lurking. \"Mara.\"\n\nMara lifts her mask and looks genuinely offended. \"Me? Hug people? For four minutes? And let them OUT?\" She snorts. \"If I'd done it, nobody would have come back.\"",
+          "if": {
+            "flags": [
+              "w3_accused_mara"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_ball_reveal": {
+      "append": true,
+      "text": "Nobody else steps forward. Then, from the cake table, a very small voice says, \"It was me.\"\n\nTess takes off her mouse mask. She's bright red. \"I'm sorry. I just... everyone's been so tired. I wanted to give people four minutes of being held.\"\n\nThe hall goes quiet. Then Zip, from under the table, shouts \"THANK YOU, PHANTOM!\" and everyone cheers.\n\nMs. Rex gives the prize to Tess for, as she puts it, \"an outstanding performance in the role.\" Tess tries to give it back. Ms. Rex won't take it.",
+      "options": [
+        {
+          "text": "Find Tess after the crowd thins out",
+          "goto": "w3_ball_tess_end"
+        }
+      ],
+      "effects": {
+        "relationship": {
+          "tess": 1
+        }
+      }
+    },
+    "w3_ball_secret": {
+      "append": true,
+      "text": "You open your mouth. Then you close it, and shake your head, and step back.\n\nMs. Rex waits. Nobody speaks. \"Another year,\" she says finally, \"the Phantom escapes.\" She raps her cane. \"Resume the dancing.\"\n\nAcross the hall, a small figure in a mouse mask catches your eye, and puts her hands together, and bows to you, very slightly. Then she melts back into the crowd.",
+      "options": [
+        {
+          "text": "Find the Phantom after the crowd thins out",
+          "goto": "w3_ball_tess_end"
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "w3_phantom_secret"
+        ]
+      }
+    },
+    "w3_ball_tess_end": {
+      "title": "The Lodge – the balcony",
+      "character": "tess",
+      "text": "You find Tess on the balcony, where it all started, with her mask in her hands, looking out over the city.\n\n\"I never got to do you,\" she says, when she sees you. \"Properly. On purpose. You're the last one on the list.\" She looks at you sideways. \"You're the reason there's a list.\"\n\n\"Then you'd better finish it.\"\n\nTess smiles. She doesn't say sorry. Not once. She just steps close and takes you in, slow and warm and sure, and leans on the railing with her arms folded over her middle, and hums the lighthouse song, all of it, from beginning to end, while the city glitters below.\n\n\"Thank you,\" she says, when it's done, and she means for everything.",
+      "options": [
+        {
+          "text": "Go to bed, warm and sleepy",
+          "goto": "w3_ball_night",
+          "effects": {
+            "time": 20,
+            "relationship": {
+              "tess": 3
+            },
+            "add_condition": [
+              "cozy"
+            ]
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "You've been inside her once tonight already, by surprise. This is different. She's not hiding behind a mask.",
+          "if": {
+            "flags": [
+              "w3_hugged"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_ball_night": {
+      "title": "Room 3 – night",
+      "text": "The ball ends the way it always does, Anna says: with everyone asleep in strange places. On the stairs. Under tables. In a pile in the corner. The paper moths go on turning slowly overhead.\n\nYou climb into bed with glitter in your hair and a mask on your nightstand. Tomorrow, Margo is getting married.",
+      "options": [
+        {
+          "text": "Sleep",
+          "goto": "w3_d5_wake",
+          "effects": {
+            "next_day": "08:00",
+            "stamina": 100,
+            "health": 30,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "cozy",
+              "tired",
+              "bruised"
+            ]
+          }
+        }
+      ],
+      "clock": "23:59"
+    },
+    "w3_d5_wake": {
+      "title": "The Lodge – morning",
+      "text": "Friday. The wedding is at four o'clock, at the gates, under the big fig tree. Margo has sent eleven messages to the Lodge since dawn. Four of them are about the cake. Three of them are about you.\n\nThe whole crew is going. Ms. Rex said yes on the condition that \"nobody eats the groom.\" Lia has borrowed a dress. Vera has borrowed a tie. Anna has knitted Margo a wedding present, which looks like a blanket and may be a hammock.",
+      "options": [
+        {
+          "text": "Head to the gates",
+          "goto": "w3_wedding",
+          "effects": {
+            "time": 420
+          }
+        }
+      ],
+      "clock": "08:00"
+    },
+    "w3_wedding": {
+      "title": "The gates – the wedding",
+      "character": "margo",
+      "text": "The wedding is beautiful.\n\nThe fig tree is hung with ribbons and paper moths, borrowed from the ball. There are rows of folding chairs, half of them full of humans in suits and dresses, and half of them full of Terrarium residents, who have mostly never been to a human wedding and are very curious about it. Gwen is crying before anything has even happened. Nell has come up from the lake by the canal and is lounging in the water by the gates, wearing a bow tie. Dot is going to sing.\n\nMargo comes down the aisle in a white dress and her plastic dinosaur tiara, and when she passes you, she grins and gives you a thumbs up.\n\nThe groom is waiting under the fig tree. He's {size:dev}, lanky and earnest, in glasses and a slightly crooked tie, and he is visibly, desperately nervous. Every time a resident shifts in their seat, his eyes flick over.\n\n\"That's Dev,\" whispers Priya, beside you. \"He's scared of literally everything. She's marrying him anyway. It's very romantic.\"",
+      "options": [
+        {
+          "text": "Watch the ceremony",
+          "goto": "w3_wedding2"
+        }
+      ],
+      "clock": "16:00"
+    },
+    "w3_wedding2": {
+      "append": true,
+      "text": "The vows are short and sweet. Margo's are funny. Dev's make half the audience cry, including Rook, who is sitting at the very back and will deny it until she dies. When they kiss, Dot sings a single, soaring note through her crest that rolls across the whole city, and every bird in the canopy takes off at once, and the residents, who didn't know you were supposed to throw rice, throw flowers instead, and also some of the rice they brought for lunch.\n\nThen it's the reception. Long tables in the garden by the gates. Lanterns. Cake. Music. Margo grabs you by both hands before you've even sat down.\n\n\"Okay,\" she says. \"Okay. I need a favor. Wedding favor. Last bucket list item. Not mine.\" She points at Dev, who is sitting at the head table, very stiff, eating a bread roll like it might attack him. \"His.\"",
+      "options": [
+        {
+          "text": "\"What's on his list?\"",
+          "goto": "w3_wedding_dev"
+        }
+      ]
+    },
+    "w3_wedding_dev": {
+      "character": "dev",
+      "append": true,
+      "text": "Margo produces a second clipboard. This one is blue. It has one item on it, in Dev's small, careful handwriting.\n\n1. Don't be scared of dinosaurs anymore (???)\n\n\"He's been terrified all week,\" Margo says. \"He's lovely. He's so lovely. But he's scared of everything, and now we're married, and I'm going to drag him back here every year, and I want him to love it like I do.\" She clasps her hands. \"You know who's nice. Help him.\"",
+      "options": [
+        {
+          "text": "Introduce him to Gwen",
+          "goto": "w3_dev_gwen",
+          "effects": {
+            "relationship": {
+              "gwen": 1
+            }
+          }
+        },
+        {
+          "text": "Introduce him to Nell, in the canal",
+          "goto": "w3_dev_nell",
+          "effects": {
+            "relationship": {
+              "nell": 1
+            }
+          }
+        },
+        {
+          "text": "Do it yourself",
+          "goto": "w3_dev_you"
+        }
+      ]
+    },
+    "w3_dev_gwen": {
+      "title": "The gates – the reception",
+      "character": "gwen",
+      "text": "You walk Dev over to Gwen, who is sitting in a folding chair with a plate of cake and an expression of pure joy.\n\n\"Oh, look at you,\" Gwen says. \"Look at this nice young man. Sit down, sweetie, you look like you haven't eaten in a week.\"\n\nDev sits. Gwen gives him cake. Then she gives him more cake, and tea, and asks about his job, and his mother, and how he met Margo, and listens to every answer with her chin in her hand and her eyes crinkled up, and somewhere in the middle of the second slice, you watch his shoulders come down from around his ears.\n\n\"You know,\" says Gwen, after a while. \"If you ever want to know what it's like. Being held. I'm told I'm very comfortable.\" She pats her generous middle. \"Like a big armchair. Ask anyone.\"\n\nDev looks at Gwen. Then at you. Then at Margo, across the garden, who is giving him two enormous thumbs up.\n\n\"...Just for a minute?\" he says, in a very small voice.",
+      "options": [
+        {
+          "text": "Watch what happens",
+          "goto": "w3_dev_gwen2"
+        }
+      ]
+    },
+    "w3_dev_gwen2": {
+      "append": true,
+      "text": "It is, by all accounts, the gentlest thing anyone has ever seen. Gwen doesn't even stand up. She just gathers him up like a grandmother gathering a grandchild into her lap, and hums, and he's gone, and she settles back into her folding chair with her hands folded over her middle and her eyes closed, rocking very slightly.\n\n\"There we are,\" she murmurs. \"There we are, sweetie. Nothing to be scared of.\"\n\nThe whole reception is watching. Margo has her hands over her mouth.\n\nAfter five minutes, Gwen lets him out, and he sits on the grass at her feet, rumpled and damp and blinking, with his glasses askew and an expression of total, dazed wonder.\n\n\"That was,\" he says. \"That was...\" He looks up at Margo. \"Can we come back every year?\"\n\nMargo bursts into tears and runs across the garden to hug him, damp and all.",
+      "options": [
+        {
+          "text": "Dance at the reception",
+          "goto": "w3_wedding_dance",
+          "effects": {
+            "relationship": {
+              "margo": 2,
+              "gwen": 2
+            },
+            "set_flag": [
+              "w3_dev_brave"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_dev_nell": {
+      "title": "The canal by the gates",
+      "character": "nell",
+      "text": "You walk Dev down to the canal, where Nell is lounging in the water by the gates in her bow tie, and he goes white.\n\n\"THE GROOM,\" Nell booms. Then, seeing his face, much more quietly: \"Hello, the groom. Congratulations on your wedding.\"\n\n\"Th-thank you.\"\n\n\"Do you swim?\"\n\nHe does, it turns out. Badly. But Nell is patient, and the canal is shallow and warm, and after twenty minutes, Dev is floating on his back in the water next to the biggest resident in the lake, listening to her explain the life cycle of a water lily, and he isn't scared at all. Then Nell offers to show him the best place in the world, like she did for you, and to your amazement, he says yes.\n\nHe comes back up ten minutes later, dripping, glasses fogged, with a water lily on his head and a look on his face like he's seen the inside of a cathedral.",
+      "options": [
+        {
+          "text": "Dance at the reception",
+          "goto": "w3_wedding_dance",
+          "effects": {
+            "relationship": {
+              "margo": 2,
+              "nell": 2
+            },
+            "set_flag": [
+              "w3_dev_brave"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_dev_you": {
+      "character": "dev",
+      "append": true,
+      "text": "You sit down next to Dev at the head table. He flinches, then tries to hide it, then apologizes for flinching.\n\n\"It's okay,\" you say. \"I was scared too. My first day here, I tripped on a root and got eaten in the garden before I'd even seen my room.\"\n\nHe stares at you. \"And you stayed?\"\n\n\"I stayed. Do you want to know why?\"\n\nYou tell him. Not all of it. Just the parts that matter. The crew. The Tar Pit. The storm, and the fort, and the dragon, and how somewhere along the way, being swallowed stopped meaning being in danger and started meaning being close. He listens. His shoulders come down a little.\n\n\"Margo wants me to love it here,\" he says. \"I want to. I just don't know how.\"\n\n\"Want me to show you?\"",
+      "options": [
+        {
+          "text": "Show him, gently",
+          "goto": "w3_dev_you2",
+          "effects": {
+            "relationship": {
+              "margo": 3
+            },
+            "set_flag": [
+              "w3_dev_brave",
+              "w3_kept_dev"
+            ]
+          }
+        },
+        {
+          "text": "\"Start small. Dance with a dinosaur.\"",
+          "goto": "w3_wedding_dance",
+          "effects": {
+            "relationship": {
+              "margo": 1
+            }
+          }
+        }
+      ]
+    },
+    "w3_dev_you2": {
+      "append": true,
+      "text": "He hesitates for a long time. Then he takes off his glasses, folds them, and hands them to you to hold.\n\n\"Okay,\" he says. \"Okay. Margo's going to be so proud of me.\"\n\nYou do it the way the people who love you do it: slowly, warmly, telling him what's happening, \"tap twice and I'll let you right out,\" and then he's inside you, curled up and rigid with nerves, his heart going like a rabbit's.\n\nYou sit very still. You put your hand over him. You hum, the lighthouse song, because everyone seems to hum that now.\n\nIt takes about a minute. Then you feel it: the moment he uncurls, the moment his heart slows down, the moment he goes from scared to warm.\n\n\"Oh,\" he says, very quietly, muffled. \"Oh. Okay. I get it.\"\n\nWhen you let him out, Margo is standing in front of you with tears running down her face, and she doesn't even wait for him to dry off before she hugs him.",
+      "options": [
+        {
+          "text": "Dance at the reception",
+          "goto": "w3_wedding_dance"
+        }
+      ]
+    },
+    "w3_wedding_dance": {
+      "title": "The gates – the reception",
+      "character": "margo",
+      "text": "The band strikes up, the same two triceratops twins from the ball, and the reception spills onto the grass. Humans dancing with residents. Crew dancing with visitors. Dot singing. Lia teaching Priya a dance that is definitely made up.\n\nThen Margo climbs onto a chair with her bouquet. \"Bouquet toss!\" she shouts. \"Everybody who wants to get married next, line up!\"\n\nHalf the garden lines up. A surprising number of them are residents.",
+      "options": [
+        {
+          "text": "Line up and try to catch it",
+          "check": {
+            "stat": "agility",
+            "target": 7,
+            "pass": "w3_bouquet_catch",
+            "fail": "w3_bouquet_miss"
+          }
+        },
+        {
+          "text": "Stay back and watch",
+          "goto": "w3_bouquet_miss"
+        }
+      ]
+    },
+    "w3_bouquet_catch": {
+      "append": true,
+      "text": "The bouquet sails over the crowd. Lia leaps for it. Dot leaps for it. Kiki, who has somehow got in the line, leaps for it. And it lands, perfectly, in your hands.\n\nThe whole reception cheers. Margo screams. And then everyone turns, with great interest, to look at whoever is standing next to you.",
+      "options": [
+        {
+          "text": "Look",
+          "goto": "w3_wedding_end"
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "w3_bouquet"
+        ]
+      },
+      "extra": [
+        {
+          "text": "It's Lia. Her face goes through about six colors. \"Don't look at ME,\" she squeaks. \"I'm not... I mean... not yet... I mean...\" She covers her face with both wings. The reception howls.",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "It's Vera. She looks at the bouquet. She looks at you. \"No,\" she says. \"Absolutely not. We've known each other three weeks.\" A pause. \"Ask me in a year.\"",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ],
+            "no_flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "It's Mara, who wasn't even in the line, who has simply appeared behind you. She looks down at the bouquet, and then at you, and grins slowly. \"Well,\" she says. \"Don't threaten me with a good time.\"",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ],
+            "no_flags": [
+              "dating_lia",
+              "dating_vera"
+            ]
+          }
+        },
+        {
+          "text": "It's Juno, who came to the wedding to run the bar, and is holding a cocktail shaker frozen in mid-air. Her frill opens so fast it knocks her hat off.",
+          "if": {
+            "flags": [
+              "dating_juno"
+            ],
+            "no_flags": [
+              "dating_lia",
+              "dating_vera",
+              "dating_mara"
+            ]
+          }
+        },
+        {
+          "text": "It's Kiki, who looks at the bouquet in your hands, then at you, and says, \"I can steal that for you, if you don't want it,\" and everyone laughs.",
+          "if": {
+            "no_flags": [
+              "dating_lia",
+              "dating_vera",
+              "dating_mara",
+              "dating_juno"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_bouquet_miss": {
+      "append": true,
+      "text": "The bouquet sails over the crowd, bounces off Dot's crest, ricochets off a lantern, and lands, with perfect aim, in the lap of Ms. Rex, who was sitting at a table at the back drinking tea and did not line up.\n\nThe garden goes dead silent.\n\nMs. Rex looks at the bouquet. She looks at the crowd. She picks it up, smells it, and puts it in her hat, next to Admiral Pemberton.\n\n\"Carry on,\" she says.\n\nAnna, at the next table, laughs so hard she has to be helped out of her chair.",
+      "options": [
+        {
+          "text": "Dance until the lanterns burn out",
+          "goto": "w3_wedding_end"
+        }
+      ]
+    },
+    "w3_wedding_end": {
+      "title": "The gates – night",
+      "text": "You dance until the lanterns burn low. Then Margo and Dev leave in a little electric cart with cans tied to the back, waving, and the whole reception runs after them to the gates, cheering, throwing flowers.\n\nAt the gates, Margo turns around in her seat and shouts back at you across the crowd: \"NEXT YEAR! SAME TIME! KEEP NUMBER SEVEN WARM!\"\n\nAnd then they're gone, down the road, into the dark, and the gates swing shut, and it's just the crew and the residents under the fig tree, in the warm night, among the fallen flowers.\n\nThree weeks. You've been here three weeks. You've been eaten by a predator in a garden, by a dragon in a story, by a phantom at a ball. You've been kept by people who love you during a thunderstorm. You've held a bride inside you at a bar, and a groom at his own wedding, and sung a song about a lighthouse more times than you can count.\n\nIt's a weird job. It's a weird city.\n\nEnd of Week Three. To be continued...",
+      "options": [],
+      "clock": "23:30",
+      "extra": [
+        {
+          "text": "Lia slips her hand into yours on the walk home and doesn't say anything at all, which for Lia is the loudest thing in the world.",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "Vera walks you home, and at the door to Room 3, she says, very fast, \"Ask me in a year, I meant it,\" and runs.",
+          "if": {
+            "flags": [
+              "dating_vera",
+              "w3_bouquet"
+            ]
+          }
+        },
+        {
+          "text": "Mara is waiting at the garden gate. She doesn't say anything. She just lifts the blanket.",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ]
+          }
+        },
+        {
+          "text": "Juno walks you down to the Tar Pit, and opens the bar just for the two of you, and pours you your drink, the one with your name.",
+          "if": {
+            "flags": [
+              "dating_juno"
+            ]
+          }
+        },
+        {
+          "text": "On the way home, you pass the dish room window. Tess is inside, humming the lighthouse song, a silver moth pin on her apron.",
+          "if": {
+            "any_flags": [
+              "w3_phantom_solved",
+              "w3_phantom_secret"
+            ]
+          }
+        }
+      ]
     }
   },
   "prey": {
