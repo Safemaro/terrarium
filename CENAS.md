@@ -412,3 +412,37 @@ Discussões de verdade, com escolhas, ficam nas cenas.
 - Textos sempre entre aspas duplas `"..."`.
 - Não escreva `</script>` dentro de um texto.
 - Se aparecer "syntax error", cole o bloco em https://jsonlint.com para achar a linha.
+
+## Atalho para testar: `chapters`
+
+No topo do JSON, `chapters` cria a opção **Settings → New game starts at**. Um novo jogo começa direto
+naquela cena, com dia, hora, flags e relacionamentos prontos (só para testar; deixe em "The beginning" para jogar normal):
+
+```json
+"chapters": [
+  { "id": "w2_lia", "name": "Week Two (dating Lia)", "scene": "w2_wake", "day": 8, "time": "07:30",
+    "flags": ["dating_lia"], "relationship": { "lia": 8 } }
+]
+```
+
+## Mapa da Semana 2 (Dias 8 a 12, "Quiet Week")
+
+Depois do fim da Semana 1 (`d7_final`, opção "Begin Week Two"). Portões fechados, turnos leves, uma tradição por noite.
+
+- **Dia 8, bar Tar Pit** (`w2_d8_*`, `w2_bar_*`): entrega com a Juno (bartender nova, romance), dardos com a Vera (aposta: quem perde é engolido), karaokê com a Dot, jogo da garrafa "Gulp or Gossip", "house special" da Juno depois de fechar.
+- **Dia 9, noite de jogos** (`w2_gn_*`): Snapjaw contra a Anna (quem perde vai "para o pote", a Ms. Rex), Bone Tower, mímica, dados com a Dr. Ilsa, e Sardines (esconde-esconde: o par te esconde dentro dela).
+- **Dia 10, RPG de mesa** (`w2_rpg_*`): Hollows and Hunger, mestrado pela Vera. Regra da casa: se o seu personagem é engolido, a mestre te engole de verdade.
+- **Dia 11, aniversário da Dot no lago** (`w2_party_*`): presente, Kiki rouba caixa, Nell te carrega no lago, Rook nos juncos, fogueira "Truth or Gulp", show e fogos (a Dot te guarda durante os fogos).
+- **Dia 12, free night** (`w2_free_*`, `w2_fort_*`): tempestade com a Lia, ginásio com a Vera, ninho da Mara, bar fechado com a Juno, ou forte de cobertores. Fim: `w2_final`.
+
+Flags úteis: `met_juno`, `juno_special`, `juno_date`, `dating_juno`, `beat_vera_darts`, `ate_vera`, `beat_anna`, `knows_rebecca`, `kept_by_lia`/`kept_lia`, `kept_by_vera`/`kept_vera`, `kept_by_mara`, `kept_by_juno`, `kept_by_dot`, `kept_by_tess`, `dot_kept`, `rook_party`, `kiki_gift`, `zip_stayed`, `rpg_regular`. Condições novas: `tipsy`, `cozy`.
+
+## Mapa da Semana 3 (`w3_*`)
+
+- **Dia 1**: despedida de solteira (Margo e amigas, humanas). Lista da noiva, item 7: "ser engolida por uma garota dinossauro". Trivia no Tar Pit (3 perguntas, placar por flags `w3_q1..3`).
+- **Dia 2**: revanche de dardos com a Vera; Steam Caves (termas da equipe): sauna, lama da Gwen, conversa com a Ms. Rex, piscina escondida com o par.
+- **Dia 3**: RPG sessão 2, a jogadora entra na dragoa para tirar o badalo amaldiçoado.
+- **Dia 4**: Molting Ball (baile de máscaras) e o mistério do "Phantom" que abraça (engole) as pessoas. Pistas: `w3_clue_soap`, `w3_clue_song`, `w3_clue_tail`. É a Tess.
+- **Dia 5**: casamento da Margo e do Dev. Fim: "End of Week Three".
+
+Engolimentos românticos são cenas normais (sem briga), com a regra "tap twice to come out".
