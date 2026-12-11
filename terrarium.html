@@ -16741,9 +16741,47 @@
       ]
     },
     "w3_d2_wake": {
-      "title": "To be continued",
-      "text": "Tuesday is coming. (Week Three continues in the next update.)",
-      "options": []
+      "title": "The Lodge – cafeteria",
+      "character": "vera",
+      "text": "Tuesday. You write the report for Ms. Rex at breakfast. It's one line long: Six in. Six out. They had fun.\n\nMs. Rex reads it. Reads it again. Then she signs it, puts it in a folder, and says, \"Good,\" which from her is a standing ovation.\n\nVera slides into the seat across from you before you've finished your toast. She has her dart case under her arm.\n\n\"Lunch,\" she says. \"Tar Pit. Rematch.\"",
+      "options": [
+        {
+          "text": "\"You're on.\"",
+          "goto": "w3_darts",
+          "effects": {
+            "time": 240
+          }
+        },
+        {
+          "text": "\"What are the stakes this time?\"",
+          "goto": "w3_darts",
+          "effects": {
+            "time": 240,
+            "set_flag": [
+              "w3_darts_asked"
+            ]
+          }
+        }
+      ],
+      "clock": "07:30",
+      "extra": [
+        {
+          "text": "\"I've been practicing,\" she adds. \"Every night. Since you beat me.\" Her eyes narrow. \"You won't get lucky twice.\"",
+          "if": {
+            "flags": [
+              "beat_vera_darts"
+            ]
+          }
+        },
+        {
+          "text": "\"You lost last time,\" she adds. \"I'm giving you a chance to get your dignity back.\" A pause. \"You won't, but it's polite to offer.\"",
+          "if": {
+            "no_flags": [
+              "beat_vera_darts"
+            ]
+          }
+        }
+      ]
     },
     "w3_wake": {
       "title": "The Lodge – morning briefing",
@@ -17475,6 +17513,1065 @@
           }
         }
       ]
+    },
+    "w3_d4_wake": {
+      "title": "To be continued",
+      "text": "The masquerade is coming. (Week Three continues in the next update.)",
+      "options": []
+    },
+    "w3_darts": {
+      "title": "The Tar Pit – lunchtime",
+      "character": "vera",
+      "text": "The Tar Pit at lunchtime is a different place: sunlight leaking down the stairs, a few builders eating soup, the jukebox playing something sleepy. Juno is behind the bar doing the crossword.\n\nVera marks the tape line. Opens the case. Hands you a dart.\n\n\"Same rules. Five rounds. Loser goes in.\" She smirks. \"In front of the lunch crowd. All four of them.\"",
+      "options": [
+        {
+          "text": "Throw carefully",
+          "check": {
+            "stat": "agility",
+            "target": 7,
+            "pass": "w3_darts_win",
+            "fail": "w3_darts_lose"
+          }
+        },
+        {
+          "text": "Trash-talk her between every throw",
+          "check": {
+            "stat": "agility",
+            "target": 6,
+            "pass": "w3_darts_win",
+            "fail": "w3_darts_lose"
+          },
+          "effects": {
+            "set_flag": [
+              "w3_trash_talk"
+            ]
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "\"Stakes,\" says Vera, \"are the same. Plus the loser buys lunch. Plus the winner gets to pick the song on the jukebox. For a week.\" Behind the bar, Juno groans.",
+          "if": {
+            "flags": [
+              "w3_darts_asked"
+            ]
+          }
+        },
+        {
+          "text": "Juno looks up from the crossword, sees the two of you, and puts a stopwatch on the bar without a word."
+        }
+      ]
+    },
+    "w3_darts_win": {
+      "append": true,
+      "text": "It's closer than last time. Much closer. Vera has been practicing; you can tell. Her darts land in a tight little cluster every round, and the four builders at the soup table have stopped eating to watch.\n\nLast round. Last dart. You're tied.\n\nYou throw. Bullseye.\n\nVera stares at the board. Then she laughs, half in disbelief, and drops her head back to stare at the ceiling. \"Unbelievable. Unbelievable! I practiced every night!\"\n\n\"I could tell. You were amazing.\"\n\n\"Don't be nice to me, I'm trying to be mad.\" But she's grinning. She spreads her arms. \"Go on, then. Bet's a bet.\"",
+      "options": [
+        {
+          "text": "Collect your winnings",
+          "goto": "w3_darts_eat"
+        },
+        {
+          "text": "\"Let's call it even. Buy me lunch.\"",
+          "goto": "w3_darts_lunch",
+          "effects": {
+            "relationship": {
+              "vera": 2
+            }
+          }
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "w3_beat_vera"
+        ]
+      },
+      "extra": [
+        {
+          "text": "\"And for the record,\" she adds, \"your trash talk is terrible. 'Your mom paints nice soldiers' isn't an insult. That's just true.\"",
+          "if": {
+            "flags": [
+              "w3_trash_talk"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_darts_eat": {
+      "character": "vera",
+      "append": true,
+      "text": "This time Vera doesn't stand like a soldier. She steps right up to you, close, and leans her forehead against yours for a second before she goes.\n\n\"Two minutes,\" she murmurs. \"Count them out loud. I like your voice.\"\n\nYou take her in, slow and easy, the way you've learned. She tucks her arms in and goes without a single grumble, and settles inside you with a long, deep breath, like she's lowering herself into a hot bath.\n\nThe builders applaud politely. Juno clicks the stopwatch.\n\nYou count out loud. You don't hurry. Somewhere around ninety seconds, a muffled voice says, \"You're counting slow on purpose.\"\n\n\"Am not.\"\n\n\"You are. ...Don't stop.\"",
+      "options": [
+        {
+          "text": "Let her out at exactly two minutes. Probably.",
+          "goto": "w3_darts_after",
+          "effects": {
+            "time": 30,
+            "relationship": {
+              "vera": 2
+            }
+          }
+        }
+      ]
+    },
+    "w3_darts_lunch": {
+      "append": true,
+      "text": "Vera opens her mouth to argue, and then closes it, and then says, \"Fine,\" and orders two bowls of the soup.\n\nYou eat lunch together at the bar while Juno does the crossword. Vera reads the clues over Juno's shoulder and answers all of them before Juno can, which Juno tolerates for exactly four clues before she moves the newspaper.",
+      "options": [
+        {
+          "text": "Head back to work",
+          "goto": "w3_darts_after",
+          "effects": {
+            "time": 30
+          }
+        }
+      ]
+    },
+    "w3_darts_lose": {
+      "append": true,
+      "text": "It's close. So close. But Vera has been practicing, and on the last round she puts three darts in the bullseye in a row, one, two, three, like a drumbeat, and turns around before the third one has even stopped quivering.\n\n\"Told you,\" she says. \"No luck twice.\"\n\nThe builders cheer. Juno clicks her stopwatch, expectantly.\n\nVera steps toward you, and this time, she's not smirking. She looks almost shy. \"I'll be nice,\" she says, quietly. \"Promise.\"",
+      "options": [
+        {
+          "text": "\"I know you will.\"",
+          "goto": "w3_darts_eaten",
+          "effects": {
+            "relationship": {
+              "vera": 2
+            }
+          }
+        },
+        {
+          "text": "\"Make me work for it.\"",
+          "goto": "w3_darts_fight"
+        }
+      ]
+    },
+    "w3_darts_eaten": {
+      "character": "vera",
+      "append": true,
+      "text": "She is nice. Slow and warm and careful, and then you're curled up inside her in the dark, listening to her heart beating hard, then softer, then steady.\n\nShe sits down at the bar. You feel her order a soda, and you hear Juno ask, \"Comfortable in there?\" and Vera say, \"She's fine. She's great. Mind your business.\"\n\nThe two minutes go by. Then three. Then Vera says, \"I lost count,\" very innocently, and Juno says, \"You absolutely didn't,\" and Vera says, \"Prove it.\"\n\nYou don't mind at all.",
+      "options": [
+        {
+          "text": "Get let out eventually",
+          "goto": "w3_darts_after",
+          "effects": {
+            "time": 30,
+            "relationship": {
+              "vera": 2
+            },
+            "add_condition": [
+              "slimy"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_darts_fight": {
+      "character": "vera",
+      "append": true,
+      "text": "Vera's eyes light up. \"Oh, now you're talking.\"\n\nShe doesn't go easy. She grabs you round the middle, and down you go into the dark, and then she's laughing, and the walls are tightening, and you hear her say, \"Two minutes, rookie. Get out if you can.\"",
+      "struggle": {
+        "enemy": "vera_play",
+        "intent": "play",
+        "win": "w3_darts_fight_win",
+        "lose": "w3_darts_fight_lose",
+        "restart": false
+      }
+    },
+    "w3_darts_fight_win": {
+      "title": "The Tar Pit – lunchtime",
+      "character": "vera",
+      "text": "You get out in a minute forty, sliding out onto the Tar Pit floor in a heap. Vera stares down at you with her hands on her hips, impressed and furious.\n\n\"You're getting good at that,\" she says. \"I hate it.\" She offers you a hand up. \"I love it. I hate it.\"",
+      "options": [
+        {
+          "text": "Head back to work",
+          "goto": "w3_darts_after",
+          "effects": {
+            "time": 30,
+            "relationship": {
+              "vera": 2
+            },
+            "add_condition": [
+              "slimy"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_darts_fight_lose": {
+      "title": "The Tar Pit – lunchtime",
+      "character": "vera",
+      "text": "Two minutes pass. Vera lets you out, gently, into a chair, and hands you a bar towel and a glass of water before you've even caught your breath.\n\n\"Good fight,\" she says. And then, quieter: \"You're the only one who ever makes me work for it.\"",
+      "options": [
+        {
+          "text": "Head back to work",
+          "goto": "w3_darts_after",
+          "effects": {
+            "time": 30,
+            "relationship": {
+              "vera": 1
+            },
+            "add_condition": [
+              "slimy"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_darts_after": {
+      "title": "The Lodge – evening",
+      "text": "The afternoon is ordinary: a lost visitor, a broken sprinkler, a resident who needs help getting a goat out of a tree, for reasons nobody explains. By five o'clock you're sweaty and tired and sore.\n\nWhich is perfect timing, because Lia catches you in the hallway and says, \"Steam Caves tonight! Second Tuesday of the month! Bring a towel!\" and is gone before you can ask what the Steam Caves are.",
+      "options": [
+        {
+          "text": "Find out what the Steam Caves are",
+          "goto": "w3_springs"
+        }
+      ],
+      "clock": "17:00"
+    },
+    "w3_springs": {
+      "title": "The Steam Caves",
+      "text": "The Steam Caves are under the city. You go down a long spiral staircase behind the research center, through a door marked AUTHORIZED STAFF ONLY (CREW: YES, DR. ILSA: NO), and into a cavern full of warm, glowing water.\n\nIt's beautiful. The rock is smooth and pale, and the pools are lit from underneath by some kind of glowing moss, so they shine blue and green like jewels. Steam curls up toward a ceiling hung with little lanterns. Somewhere, water is trickling. Everything smells like minerals and warm stone and eucalyptus.\n\nThe whole crew is here, in towels and old swimsuits, sprawled across the rocks like lizards in the sun. Somebody has brought snacks. Somebody always brings snacks.\n\n\"Second Tuesday,\" says Lia, floating past on her back with her wings spread out on the water like a raft. \"Best tradition. Don't tell the residents. If they knew about this place, they'd never leave.\"",
+      "options": [
+        {
+          "text": "Soak in the big pool with the crew",
+          "goto": "w3_spring_pool",
+          "if": {
+            "not_visited": [
+              "w3_spring_pool"
+            ]
+          },
+          "effects": {
+            "time": 30
+          }
+        },
+        {
+          "text": "Try the sauna challenge",
+          "goto": "w3_spring_sauna",
+          "if": {
+            "not_visited": [
+              "w3_spring_sauna"
+            ]
+          },
+          "effects": {
+            "time": 25
+          }
+        },
+        {
+          "text": "Visit Gwen's mud bath",
+          "goto": "w3_spring_mud",
+          "if": {
+            "not_visited": [
+              "w3_spring_mud"
+            ]
+          },
+          "effects": {
+            "time": 25
+          }
+        },
+        {
+          "text": "Sit with Ms. Rex in the quiet pool",
+          "goto": "w3_spring_rex",
+          "if": {
+            "not_visited": [
+              "w3_spring_rex"
+            ]
+          },
+          "effects": {
+            "time": 25
+          }
+        },
+        {
+          "text": "Slip away to a private pool",
+          "goto": "w3_spring_private",
+          "if": {
+            "not_visited": [
+              "w3_spring_private"
+            ],
+            "any_flags": [
+              "dating_lia",
+              "dating_vera",
+              "dating_mara",
+              "dating_juno"
+            ]
+          }
+        },
+        {
+          "text": "Dry off and head home",
+          "goto": "w3_spring_end",
+          "if": {
+            "any_visited": [
+              "w3_spring_pool",
+              "w3_spring_sauna",
+              "w3_spring_mud",
+              "w3_spring_rex"
+            ]
+          }
+        }
+      ],
+      "clock": "19:00"
+    },
+    "w3_spring_hub": {
+      "title": "The Steam Caves",
+      "text": "Steam drifts across the glowing pools. Somebody laughs, and the sound echoes off the rock. You stretch, warm and loose, and look around for what to do next.",
+      "options": [
+        {
+          "text": "Soak in the big pool with the crew",
+          "goto": "w3_spring_pool",
+          "if": {
+            "not_visited": [
+              "w3_spring_pool"
+            ]
+          },
+          "effects": {
+            "time": 30
+          }
+        },
+        {
+          "text": "Try the sauna challenge",
+          "goto": "w3_spring_sauna",
+          "if": {
+            "not_visited": [
+              "w3_spring_sauna"
+            ]
+          },
+          "effects": {
+            "time": 25
+          }
+        },
+        {
+          "text": "Visit Gwen's mud bath",
+          "goto": "w3_spring_mud",
+          "if": {
+            "not_visited": [
+              "w3_spring_mud"
+            ]
+          },
+          "effects": {
+            "time": 25
+          }
+        },
+        {
+          "text": "Sit with Ms. Rex in the quiet pool",
+          "goto": "w3_spring_rex",
+          "if": {
+            "not_visited": [
+              "w3_spring_rex"
+            ]
+          },
+          "effects": {
+            "time": 25
+          }
+        },
+        {
+          "text": "Slip away to a private pool",
+          "goto": "w3_spring_private",
+          "if": {
+            "not_visited": [
+              "w3_spring_private"
+            ],
+            "any_flags": [
+              "dating_lia",
+              "dating_vera",
+              "dating_mara",
+              "dating_juno"
+            ]
+          }
+        },
+        {
+          "text": "Dry off and head home",
+          "goto": "w3_spring_end",
+          "if": {
+            "any_visited": [
+              "w3_spring_pool",
+              "w3_spring_sauna",
+              "w3_spring_mud",
+              "w3_spring_rex"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_spring_pool": {
+      "title": "The Steam Caves – the big pool",
+      "text": "You sink into the big pool up to your chin, and every ache in your body melts at once. You actually groan. Out loud. The crew laughs at you, but in a sympathetic way.\n\nThe big pool is where the gossip happens. In the first ten minutes, you learn that one of the twins has a crush on a builder; that Anna once arm-wrestled a sauropod and won; that Dr. Ilsa has been banned from the caves since an incident involving a thermometer, a rubber duck, and \"an unauthorized experiment in buoyancy.\"\n\nThen the conversation turns to you.\n\n\"So,\" says one of the twins, drifting closer. \"How many people have eaten you this month? Real number. No lying.\"",
+      "options": [
+        {
+          "text": "Count honestly, on your fingers",
+          "goto": "w3_spring_pool2",
+          "effects": {
+            "set_flag": [
+              "w3_count"
+            ]
+          }
+        },
+        {
+          "text": "\"A lady never tells.\"",
+          "goto": "w3_spring_pool2",
+          "effects": {
+            "set_flag": [
+              "w3_lady"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_spring_pool2": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Float back to the rocks",
+          "goto": "w3_spring_hub",
+          "effects": {
+            "time": 10,
+            "stamina": 30
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "You start counting. Mara. Nell. Ms. Quill. You run out of fingers on one hand. Then the other. Lia starts helping. \"Don't forget me! Twice! And Tess! Three times! And...\" The crew watches, fascinated, as you borrow a twin's hands too.\n\n\"Okay, but,\" says the twin, \"how many of them were because they wanted to eat you, and how many were because they wanted to hug you?\"\n\nYou open your mouth. You close it. You realize you don't know the answer, and that it's changed, somewhere along the way, and that you like the way it's changed.",
+          "if": {
+            "flags": [
+              "w3_count"
+            ]
+          }
+        },
+        {
+          "text": "The twin groans. \"Boo.\" But Lia, floating past, leans in and stage-whispers to the whole pool, \"It's a lot. It's so many. She has a notebook,\" and you splash her so hard she goes under.",
+          "if": {
+            "flags": [
+              "w3_lady"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_spring_sauna": {
+      "title": "The Steam Caves – sauna",
+      "character": "vera",
+      "text": "The sauna is a little wooden room built into the rock, and it's hot. Not warm. Not cozy. Hot, like the inside of a kettle.\n\nVera is already in there. So is Rook, who you're fairly sure isn't crew, and who stares at you through the steam like you've interrupted a duel. They're both sitting rigid on the top bench, sweating, refusing to look at each other.\n\n\"Sauna challenge,\" says Vera, without turning her head. \"Last one in wins.\"\n\n\"How long have you been in here?\"\n\n\"Forty minutes,\" say Vera and Rook, at exactly the same time, and glare at each other.",
+      "options": [
+        {
+          "text": "Sit down. You're not losing to either of them.",
+          "check": {
+            "stat": "strength",
+            "target": 7,
+            "pass": "w3_sauna_win",
+            "fail": "w3_sauna_lose"
+          }
+        },
+        {
+          "text": "Sit down and pour more water on the coals",
+          "check": {
+            "stat": "strength",
+            "target": 8,
+            "pass": "w3_sauna_win",
+            "fail": "w3_sauna_lose"
+          },
+          "effects": {
+            "set_flag": [
+              "w3_sauna_water"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_sauna_win": {
+      "append": true,
+      "text": "You last. Somehow. Rook goes first, after another twenty minutes: she stands up without a word, walks very straight to the door, and then you hear a huge splash as she throws herself into the cold pool. Vera goes five minutes after that, muttering \"this is stupid, this is so stupid,\" and crawls out on her hands and knees.\n\nYou stagger out last, the color of a boiled shrimp, to applause.\n\nRook, in the cold pool, looks up at you. Then she does something you've never seen her do: she raises a hand out of the water, and gives you a thumbs up.\n\nVera, lying flat on the rocks, says, \"I hate you,\" and then, \"...good job.\"",
+      "options": [
+        {
+          "text": "Collapse into the cold pool",
+          "goto": "w3_spring_hub",
+          "effects": {
+            "time": 10,
+            "relationship": {
+              "vera": 1,
+              "rook": 2
+            },
+            "stamina": -10,
+            "set_flag": [
+              "w3_sauna_champ"
+            ]
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "Pouring more water on the coals, it turns out, was a war crime. Vera says so, several times, from the floor.",
+          "if": {
+            "flags": [
+              "w3_sauna_water"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_sauna_lose": {
+      "append": true,
+      "text": "You last eight minutes. Eight minutes, and then the room starts to spin, and you stand up and walk straight into the door.\n\nYou wake up on the cool rocks outside with a wet towel on your forehead. Vera and Rook are both crouched over you, both still pink and steaming from the sauna, both looking deeply guilty.\n\n\"She's fine,\" says Rook.\n\n\"She's fine,\" agrees Vera.\n\n\"Who won?\" you ask.\n\nThey look at each other. \"We stopped,\" Vera mutters. \"When you fell over. We both got up at the same time.\" A pause. \"So it's a tie. Thanks a lot.\"",
+      "options": [
+        {
+          "text": "Lie there a bit longer",
+          "goto": "w3_spring_hub",
+          "effects": {
+            "time": 15,
+            "relationship": {
+              "vera": 1,
+              "rook": 1
+            }
+          }
+        }
+      ]
+    },
+    "w3_spring_mud": {
+      "title": "The Steam Caves – mud bath",
+      "character": "gwen",
+      "text": "In a side cave, in a big round pool of warm gray mud, sits Gwen, up to her shoulders, with cucumber slices on her eyes and a flowered shower cap on her head. She has, apparently, a standing invitation, \"from before the current crew were born, sweetie.\"\n\n\"Come in, come in,\" she says, patting the mud. \"Good for the skin. Good for the joints. Good for the soul.\"\n\nYou climb in. It's warm and thick and heavenly, and you sink down next to her until only your face is showing.\n\n\"Now,\" says Gwen, removing one cucumber slice to look at you. \"You look tense. Are you eating properly? You look like you're not eating properly.\"",
+      "options": [
+        {
+          "text": "\"I'm eating fine, Gwen.\"",
+          "goto": "w3_spring_mud2"
+        },
+        {
+          "text": "\"Honestly? I've been eaten more than I've been eating.\"",
+          "goto": "w3_spring_mud2",
+          "effects": {
+            "relationship": {
+              "gwen": 1
+            },
+            "set_flag": [
+              "w3_gwen_honest"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_spring_mud2": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Climb out, very clean and very relaxed",
+          "goto": "w3_spring_hub",
+          "effects": {
+            "time": 10,
+            "relationship": {
+              "gwen": 1
+            },
+            "stamina": 20
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "Gwen laughs so hard the mud ripples. \"Oh, sweetie. That's just how it is around here. It means people like you.\" She puts the cucumber back. \"When I was a girl, I got eaten so often my mother started packing me a lunch for the inside. Little sandwich. Little apple.\" She sighs, fond. \"Good times.\"",
+          "if": {
+            "flags": [
+              "w3_gwen_honest"
+            ]
+          }
+        },
+        {
+          "text": "Gwen hums, unconvinced. Then she reaches under the mud and produces, from somewhere, a paper bag containing a slice of pie, entirely clean. You have no idea how. You decide not to ask.",
+          "if": {
+            "no_flags": [
+              "w3_gwen_honest"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_spring_rex": {
+      "title": "The Steam Caves – the quiet pool",
+      "character": "rex",
+      "text": "The quiet pool is at the very back of the cave, small and deep and dim, lit by just a few strands of glowing moss. Ms. Rex is in it, alone, up to her shoulders, eyes closed. Without her coat and hat she looks different. Smaller, almost. Older.\n\nYou hesitate at the edge.\n\n\"Sit, crew member,\" she says, without opening her eyes. \"You're blocking the steam.\"\n\nYou slide in. For a long time, neither of you says anything. It's very peaceful.\n\n\"Can I ask you something?\" you say eventually.\n\n\"You can ask.\"\n\n\"Why did you hire me? On my application, I had no experience. None.\"",
+      "options": [
+        {
+          "text": "Wait for her answer",
+          "goto": "w3_spring_rex2"
+        }
+      ]
+    },
+    "w3_spring_rex2": {
+      "append": true,
+      "text": "Ms. Rex opens her eyes. She looks at the ceiling for a while.\n\n\"Twenty-two years ago,\" she says, \"a young tyrannosaurus got off a bus at those gates with no experience either. She was big and angry and scared of everything, and the first thing she did was eat the crew chief who came to meet her, because she panicked.\" A pause. \"He let her. He climbed out an hour later and gave her a job.\"\n\n\"Why?\"\n\n\"That's what I asked him.\" Ms. Rex closes her eyes again. \"He said: anyone can be trained to fix a sign. I'm looking for people who keep coming back.\" She sinks a little lower in the water. \"On your application, under 'previous experience,' you wrote 'none, but I'm stubborn.' I read that, and I thought of him.\"\n\nThe water laps at the rock. Far away, Lia is laughing.\n\n\"Don't tell the others I said that,\" says Ms. Rex. \"Or anything else. Ever.\"",
+      "options": [
+        {
+          "text": "\"Your secret's safe, Rebecca.\"",
+          "goto": "w3_spring_hub",
+          "if": {
+            "flags": [
+              "knows_rebecca"
+            ]
+          },
+          "effects": {
+            "time": 10,
+            "relationship": {
+              "rex": 3
+            },
+            "set_flag": [
+              "w3_rex_story"
+            ]
+          }
+        },
+        {
+          "text": "\"Thank you, Ms. Rex.\"",
+          "goto": "w3_spring_hub",
+          "effects": {
+            "time": 10,
+            "relationship": {
+              "rex": 2
+            },
+            "set_flag": [
+              "w3_rex_story"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_spring_private": {
+      "title": "The Steam Caves – the hidden pool",
+      "text": "At the far end of the cave, behind a curtain of hanging moss, there's a little pool just big enough for two. The water is warmer here, almost hot, and glowing a soft, deep blue. Nobody else is around. The noise of the crew is muffled to a pleasant murmur.\n\nYou're not alone for long.",
+      "options": [
+        {
+          "text": "Lia",
+          "goto": "w3_private_lia",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "Vera",
+          "goto": "w3_private_vera",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ]
+          }
+        },
+        {
+          "text": "Mara",
+          "goto": "w3_private_mara",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ]
+          }
+        },
+        {
+          "text": "Juno",
+          "goto": "w3_private_juno",
+          "if": {
+            "flags": [
+              "dating_juno"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_private_lia": {
+      "character": "lia",
+      "append": true,
+      "text": "Lia slips through the moss curtain with her wings folded tight and a guilty grin. \"Found you. Obviously.\"\n\nShe slides into the water next to you and immediately goes boneless with a sigh. Her wings float out on the water around both of you, warm and soft.\n\n\"You know what I've always wanted to try?\" she says, with her eyes closed. \"Keeping someone. In the hot water. Like, warm on the inside and warm on the outside. Double warm.\" She opens one eye. \"Too weird?\"\n\n\"Not too weird.\"\n\nShe grins, and pulls you close under the water, and then you're inside her, and it is double warm: the heat of the pool soaking through her, and her own heat around you, and the gentle rock of the water. It's like being wrapped in a summer afternoon. Lia sinks down until the water is up to her chin, wings spread wide around her, and makes a noise of such total contentment that you can feel it in your teeth.\n\n\"Oh,\" she says. \"Oh, this is the best idea I've ever had.\"\n\nShe floats there, holding you, for a long, long time, humming, while the glowing moss shines blue on the water.",
+      "options": [
+        {
+          "text": "Stay until you're both pruny",
+          "goto": "w3_spring_hub",
+          "effects": {
+            "time": 40,
+            "relationship": {
+              "lia": 3
+            },
+            "add_condition": [
+              "cozy"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_private_vera": {
+      "character": "vera",
+      "append": true,
+      "text": "Vera slips through the moss curtain, red-faced from the sauna, and drops into the pool with a groan.\n\n\"I followed you,\" she says. \"Don't make it weird.\"\n\nYou float together in silence for a while. Then, without looking at you, she says, \"Hey. That thing. From free night. In the gym.\" Her ears go pink. \"Can we... in here? It's warm. I want to know what it's like when it's warm.\"\n\nYou pull her close. She tucks her arms in, and closes her eyes, and lets you, with only the smallest hitch of breath, and then she's curled up inside you, and you lean back against the warm stone with the hot water up to your shoulders and both hands resting over her.\n\nFor a long time, she doesn't say anything. Then, very softly, half asleep: \"...Yeah. That's what I thought it would be like. Better, actually.\"\n\nYou stay there until the moss starts to dim.",
+      "options": [
+        {
+          "text": "Stay until the moss dims",
+          "goto": "w3_spring_hub",
+          "effects": {
+            "time": 40,
+            "relationship": {
+              "vera": 3
+            },
+            "add_condition": [
+              "cozy"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_private_mara": {
+      "character": "mara",
+      "append": true,
+      "text": "The moss curtain parts, and Mara ducks through it, dripping, wearing nothing but a towel around her shoulders and a very pleased expression.\n\n\"Crew-only caves,\" she says. \"I know. Lia told me about them. Lia tells me everything if I look at her long enough.\" She sinks into the water with a groan of pure pleasure. \"Oh, this is unfair. Why does the crew get this? I should have joined the crew.\"\n\n\"You'd hate the paperwork.\"\n\n\"I'd eat the paperwork.\" She reaches for you lazily. \"C'mere. I want to try something.\"\n\nShe takes you in, slow and heavy, and then sinks down into the hot water until only her head is showing. The heat soaks through everything. Her heartbeat slows. The low, contented rumble starts up in her chest, and under the water, it's even deeper, everywhere at once, like being inside a warm bell.\n\n\"Yeah,\" Mara mumbles. \"Yeah. That's what I wanted. I'm never leaving.\"\n\nShe doesn't, for a long time.",
+      "options": [
+        {
+          "text": "Stay as long as she wants",
+          "goto": "w3_spring_hub",
+          "effects": {
+            "time": 50,
+            "relationship": {
+              "mara": 3
+            },
+            "add_condition": [
+              "cozy"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_private_juno": {
+      "character": "juno",
+      "append": true,
+      "text": "The moss curtain parts and Juno steps through, in a borrowed swimsuit and a towel, looking deeply out of place.\n\n\"Lia snuck me in,\" she says. \"Said you'd be back here. Said, and I quote, 'go get your girl.'\" She sinks into the hot water with a sigh that seems to come up from her boots. \"Oh. Oh, that's... I've been standing behind a bar for six years. Oh, my back.\"\n\nYou float together for a while, while her frill slowly unfolds in the steam until it's spread out completely, glowing faintly blue in the moss light.\n\n\"House special?\" she says eventually, quiet. \"In here? I've always wondered what it'd be like in hot water.\"\n\n\"Thought you'd never ask.\"\n\nShe laughs, and takes you in, slow and sure, and leans back against the stone. You're curled up inside her, warm through and through, and you can feel her whole body go loose, and hear her hum the song in the language you don't know, softly, while the water laps around you both.\n\n\"Best room in the house,\" she murmurs. \"Got an upgrade.\"",
+      "options": [
+        {
+          "text": "Stay until the lanterns dim",
+          "goto": "w3_spring_hub",
+          "effects": {
+            "time": 40,
+            "relationship": {
+              "juno": 3
+            },
+            "add_condition": [
+              "cozy"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_spring_end": {
+      "title": "The Lodge – night",
+      "text": "You climb the spiral staircase back up to the surface late, pink and clean and loose as noodles, wrapped in a towel. The whole crew is the same: everyone soft and slow and smiling at nothing.\n\n\"Second Tuesday,\" Lia sighs, on the stairs. \"Best tradition.\"\n\n\"You said that about trivia,\" says Vera.\n\n\"Every tradition is the best tradition, Vera.\"\n\nTomorrow is Wednesday. Old Mother Moss is waiting.",
+      "options": [
+        {
+          "text": "Sleep like a rock",
+          "goto": "w3_d3_wake",
+          "effects": {
+            "next_day": "07:00",
+            "stamina": 100,
+            "health": 40,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "cozy",
+              "tired",
+              "bruised"
+            ]
+          }
+        }
+      ],
+      "clock": "23:30",
+      "extra": [
+        {
+          "text": "Ms. Rex passes you on the stairs, in her coat again, hat on her head. She doesn't say anything. But she nods at you, once, and you know she means: the thing in the pool stays in the pool.",
+          "if": {
+            "flags": [
+              "w3_rex_story"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_d3_wake": {
+      "title": "The monorail – daytime",
+      "character": "lia",
+      "text": "Wednesday. You spend the day fixing a broken monorail switch with Lia, who talks about nothing but Hollows and Hunger the whole time. \"Do you think Old Mother Moss will be back? Do you think she's mad? Do you think she'll eat Pip-Pop? She can't eat Pip-Pop, Pip-Pop is three frogs, she'd get indigestion.\"\n\nAt six o'clock sharp, you climb the observatory stairs to the map room.",
+      "options": [
+        {
+          "text": "Go in",
+          "goto": "w3_rpg_start"
+        }
+      ],
+      "clock": "09:00"
+    },
+    "w3_rpg_start": {
+      "title": "The map room – Hollows and Hunger",
+      "character": "vera",
+      "text": "The table has grown. Last week there were six chairs. Tonight there are eight.\n\nLia, Tess, Dot, Ilsa with Gerald, and you. And, in the new chairs:",
+      "options": [
+        {
+          "text": "Begin the session",
+          "goto": "w3_rpg_1"
+        }
+      ],
+      "clock": "18:00",
+      "extra": [
+        {
+          "text": "Zip, in a cap that now says ZIP'S – ALWAYS HOT, ALWAYS FAST, ALWAYS WEDNESDAY, with a character sheet already filled in and a stack of pizzas she \"forgot to deliver.\"",
+          "if": {
+            "flags": [
+              "zip_stayed"
+            ]
+          }
+        },
+        {
+          "text": "Zip, who wandered in with the pizza and refused to leave. Vera made her a character sheet in four minutes flat. \"Messenger,\" Vera says. \"She runs fast. That's all she does.\" \"That's all I do,\" agrees Zip.",
+          "if": {
+            "no_flags": [
+              "zip_stayed"
+            ]
+          }
+        },
+        {
+          "text": "And Juno, in a borrowed wizard hat, sitting next to you, holding her dice like they might bite. \"I've never done this,\" she whispers. \"Lia said I should come. Lia says a lot of things.\" Her frill is quivering. \"I'm a barbarian. Is that right? I asked to be a barbarian.\"",
+          "if": {
+            "flags": [
+              "dating_juno"
+            ]
+          }
+        },
+        {
+          "text": "And Rook. Rook, sitting very stiffly in her chair with a pencil and a blank character sheet, as far from everyone as the table allows. \"Lia said there's a dragon,\" she says, to nobody. \"I want to fight the dragon.\"",
+          "if": {
+            "flags": [
+              "rook_party"
+            ],
+            "no_flags": [
+              "dating_juno"
+            ]
+          }
+        },
+        {
+          "text": "At the head of the table, behind the dragon screen, sits Vera in her cloak. She doesn't look embarrassed about it this week. She looks like a queen."
+        }
+      ]
+    },
+    "w3_rpg_1": {
+      "append": true,
+      "text": "\"Last time,\" says Vera, in her storyteller voice, \"you returned the stolen bell to the town of the Drowned Antler. You were heroes. You were paid. You were, briefly, happy.\"\n\nShe turns down the lamp.\n\n\"Tonight, a week later, the bell is ringing. By itself. In the middle of the night. And from the swamp, carried on the wind, comes a sound nobody in the town has ever heard before.\" She leans forward. \"Old Mother Moss is crying.\"\n\nThe table goes silent. Dot's crest gives a little sad whistle.\n\n\"The hooded figure comes to your room at the tavern,\" Vera continues. \"She says the dragon is sick. Something's stuck inside her. Something cursed. Something she swallowed long ago, which is slowly poisoning her.\" Vera puts the green dragon figure on the map. \"And the only way to get it out,\" she says, \"is from the inside.\"",
+      "options": [
+        {
+          "text": "\"I'll go in.\"",
+          "goto": "w3_rpg_volunteer",
+          "effects": {
+            "relationship": {
+              "vera": 2
+            }
+          }
+        },
+        {
+          "text": "\"Why would we help the dragon? She tried to eat us.\"",
+          "goto": "w3_rpg_why"
+        },
+        {
+          "text": "\"Wait. Does this mean the house rule...\"",
+          "goto": "w3_rpg_houserule2"
+        }
+      ]
+    },
+    "w3_rpg_why": {
+      "append": true,
+      "text": "\"Because,\" says Vera, and she stops, and for a second you can see her looking for the words. \"Because she was lonely. And you visited. And she gave the bell back.\" She looks at you over the screen. \"And because heroes help monsters sometimes. That's what makes them heroes.\"\n\nLia is nodding hard. Tess is nodding harder.",
+      "options": [
+        {
+          "text": "\"Okay. I'll go in.\"",
+          "goto": "w3_rpg_volunteer",
+          "effects": {
+            "relationship": {
+              "vera": 1
+            }
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "Rook mutters, \"Fine. But I'm still stabbing something.\"",
+          "if": {
+            "flags": [
+              "rook_party"
+            ],
+            "no_flags": [
+              "dating_juno"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_rpg_houserule2": {
+      "append": true,
+      "text": "Vera smiles. Slowly. It's a dangerous smile.\n\n\"The house rule,\" she says, \"is that if your character gets swallowed, you get swallowed. One player can go inside the dragon. Only one: Old Mother Moss is big, but not that big.\" She glances at the table, then back at you. \"So. Who's going in?\"\n\nEvery head turns to look at you.",
+      "options": [
+        {
+          "text": "\"Me. Obviously.\"",
+          "goto": "w3_rpg_volunteer",
+          "effects": {
+            "relationship": {
+              "vera": 2
+            }
+          }
+        }
+      ]
+    },
+    "w3_rpg_volunteer": {
+      "character": "vera",
+      "append": true,
+      "text": "\"Your character,\" says Vera, \"walks into the swamp alone. The rain is falling. Old Mother Moss is curled around the broken greenhouse, wheezing. She opens one huge golden eye, and sees you, and she doesn't growl. She whispers.\" And then, the voice: \"Little morsel. You came back.\"\n\nVera stands up, cloak swirling, and walks around the table.\n\n\"She opens her mouth,\" says Vera, in her own voice, quieter now. \"And you climb in.\"\n\nShe holds out her hands. The whole table watches. You take them, and stand, and she brings you close, and then she takes you in, slow and careful, the way she's learned to, while the others watch in reverent silence.\n\nThen you're inside, in the warm dark, with Vera's heart beating steady and close. You feel her walk back to her chair and sit down. Her hand settles over you. And her voice, all around you, goes on with the story.\n\n\"It's dark inside Old Mother Moss,\" she says. \"And warm. And you can hear her heart, slow and old and tired. Somewhere ahead, deeper in, you see a faint, sickly glow.\" A pause. \"What do you do?\"",
+      "options": [
+        {
+          "text": "\"I follow the glow.\"",
+          "goto": "w3_rpg_inside"
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "w3_rpg_inside"
+        ]
+      }
+    },
+    "w3_rpg_inside": {
+      "append": true,
+      "text": "It's the strangest, best game you've ever played. Vera tells you the story of the inside of the dragon from all around you, and you answer, muffled, and she hears you, and the rest of the table plays out the other half of the adventure outside: holding off the town guard, who think the dragon is attacking; keeping the rain off the dragon with a giant tarp; Dot singing to Old Mother Moss to keep her calm. Every so often, Lia leans over and talks to Vera's stomach directly: \"How's it going in there? Find anything? Want a snack?\"\n\nInside the dragon, your character follows the glow down a long, winding passage, past the bones of old adventurers, past a hoard of swallowed treasure, past the confused goose from last week, who is still in there and seems to have made a nest. And at the very end, in the deepest, warmest part of the dragon, wrapped in moss, you find it.\n\n\"A clapper,\" Vera says. \"The clapper from a bell. Black iron, cold to the touch, carved with words you can't read.\" Her voice changes, very slightly. \"It's the clapper from the town bell. The real one. The one that was stolen long, long ago, before the town was even called the Drowned Antler. She didn't steal the bell last week to be cruel. She stole it because she was trying to put the clapper back.\"\n\nYou can feel her heartbeat speed up. Just a little.\n\n\"Roll,\" she says. \"To pull it free.\"",
+      "options": [
+        {
+          "text": "Roll with everything you've got",
+          "check": {
+            "stat": "strength",
+            "target": 6,
+            "pass": "w3_rpg_pull",
+            "fail": "w3_rpg_pull_fail"
+          }
+        },
+        {
+          "text": "Ask the table to roll with you",
+          "goto": "w3_rpg_pull",
+          "effects": {
+            "set_flag": [
+              "w3_rpg_together"
+            ],
+            "relationship": {
+              "lia": 1,
+              "tess": 1,
+              "dot": 1
+            }
+          }
+        }
+      ]
+    },
+    "w3_rpg_pull_fail": {
+      "append": true,
+      "text": "You roll. From inside Vera, you can't see the dice, so Lia reads it out. \"...It's a two.\"\n\n\"Your character,\" says Vera, \"pulls with all her strength. The clapper doesn't move.\" A long pause. \"But Old Mother Moss feels it. And she does something she's never done before.\" The dragon voice, very soft: \"Little morsel. Let me help.\"\n\n\"The dragon coughs,\" says Vera. \"Gently. And the clapper comes loose.\" She sounds like she's smiling. \"You didn't do it alone. Nobody ever does.\"",
+      "options": [
+        {
+          "text": "Climb out with the clapper",
+          "goto": "w3_rpg_end"
+        }
+      ]
+    },
+    "w3_rpg_pull": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Climb out with the clapper",
+          "goto": "w3_rpg_end"
+        }
+      ],
+      "extra": [
+        {
+          "text": "\"Everyone,\" you call, muffled. \"Roll with me.\"\n\nAnd they do. Every single player at the table picks up a die, even the newcomers, and rolls at the same time, and the dice clatter across the map like hail. Lia counts them out loud. It's more than enough.\n\n\"Your character pulls,\" says Vera, and her voice is a little thick. \"And everyone outside pulls on the rope tied around your waist, and Dot sings, and the clapper comes free all at once, and the whole dragon lets out a breath like a sigh she's been holding for a hundred years.\"",
+          "if": {
+            "flags": [
+              "w3_rpg_together"
+            ]
+          }
+        },
+        {
+          "text": "You roll. Lia reads it out. \"NINETEEN!\"\n\nThe table explodes. \"Your character pulls,\" says Vera, \"and the clapper comes free, and the whole dragon shudders, and lets out a long, slow breath, like a sigh she's been holding for a hundred years.\"",
+          "if": {
+            "no_flags": [
+              "w3_rpg_together"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_rpg_end": {
+      "title": "The map room – Hollows and Hunger",
+      "character": "vera",
+      "text": "Vera lets you out, slow and gentle, into the candlelight and cheering. You sit down in your chair, damp and dazed, and somebody wraps a towel around your shoulders and somebody else hands you a slice of pizza.\n\n\"Old Mother Moss,\" says Vera, as the noise dies down, \"is well again. The clapper goes back in the bell. The bell goes back in the tower. And every night, when it rings, she hears it from the swamp, and she isn't lonely anymore.\" She closes her notebook. \"End of session.\"\n\nThe table cheers. But Vera doesn't look up. She's staring at the little green dragon figure in her hands.\n\n\"She was my mom's,\" Vera says quietly. \"Old Mother Moss. She was my mom's character. In the first game we ever played.\" She turns the figure over. \"I've been trying to give her a good ending for years. I never knew how.\" She looks at you. \"Now I do.\"\n\nNobody says anything. Then Dot starts crying, loudly, and Lia starts crying, and Tess starts crying, and Zip says \"it's dusty in here\" and leaves the room very fast, and Vera laughs, wet and shaky, and wipes her eyes on her cloak.",
+      "options": [
+        {
+          "text": "Stay behind after the others leave",
+          "goto": "w3_rpg_after"
+        }
+      ],
+      "clock": "22:00",
+      "extra": [
+        {
+          "text": "Juno, beside you, squeezes your hand under the table. \"I didn't know games could do that,\" she whispers. \"I'm coming every week. Is that allowed? I'm coming every week.\"",
+          "if": {
+            "flags": [
+              "dating_juno"
+            ]
+          }
+        }
+      ]
+    },
+    "w3_rpg_after": {
+      "append": true,
+      "text": "The candle burns down. The others clatter away down the stairs, still talking about the dragon. Vera sits behind her screen, holding the little figure.\n\n\"Thanks,\" she says. \"For going in. Both times.\"\n\n\"Anytime.\"\n\nShe sets the dragon down on the map, very carefully, right in the middle of the swamp. \"Next week,\" she says, \"I'm starting a new campaign. Something bigger. You're in it.\" It isn't a question.",
+      "options": [
+        {
+          "text": "Kiss her goodnight",
+          "goto": "w3_rpg_night",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ]
+          },
+          "effects": {
+            "relationship": {
+              "vera": 2
+            }
+          }
+        },
+        {
+          "text": "\"Wouldn't miss it.\"",
+          "goto": "w3_rpg_night",
+          "effects": {
+            "relationship": {
+              "vera": 2
+            }
+          }
+        }
+      ]
+    },
+    "w3_rpg_night": {
+      "title": "The Lodge – night",
+      "text": "You walk down the observatory stairs in the dark. Through the glass roof the stars are out. Somewhere out in the city, a bell rings once, faintly, from the clock tower by the market.\n\nYou know it's just the hour. But you think of Old Mother Moss anyway, and smile.\n\nTomorrow is Thursday. Anna has been hanging up paper masks in the hallway all week, and won't tell anyone why.",
+      "options": [
+        {
+          "text": "Sleep",
+          "goto": "w3_d4_wake",
+          "effects": {
+            "next_day": "07:00",
+            "stamina": 100,
+            "health": 30,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "cozy",
+              "tired",
+              "bruised"
+            ]
+          }
+        }
+      ],
+      "clock": "23:00"
     }
   },
   "prey": {
