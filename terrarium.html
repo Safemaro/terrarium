@@ -31239,8 +31239,27 @@
     },
     "w10_final": {
       "title": "The Lodge roof – dawn",
-      "text": "Saturday. You wake up on the Lodge roof, under a pile of blankets, with the sun coming up and the birthday banner flapping gently in the breeze. Everyone's still asleep around you. Somebody is snoring like a landslide (Big Bea, probably; maybe Ms. Rex).\n\nTen weeks. Two nights in the woods, a ghost story, a humming in the trees. A book about a girl who got off a bus. Three bars, three challenges, one drink that tasted like the first night. A birthday on a roof.\n\nBelow, the first bus of the morning is grinding up the road to the gates. And on the edge of the roof, in her paper crown and her new silver whistle, Lia is already awake, standing, waving at it.\n\nEnd of Week Ten. To be continued...",
-      "options": [],
+      "text": "Saturday. You wake up on the Lodge roof, under a pile of blankets, with the sun coming up and the birthday banner flapping gently in the breeze. Everyone's still asleep around you. Somebody is snoring like a landslide (Big Bea, probably; maybe Ms. Rex).\n\nTen weeks. Two nights in the woods, a ghost story, a humming in the trees. A book about a girl who got off a bus. Three bars, three challenges, one drink that tasted like the first night. A birthday on a roof.\n\nBelow, the first bus of the morning is grinding up the road to the gates. And on the edge of the roof, in her paper crown and her new silver whistle, Lia is already awake, standing, waving at it.\n\nEnd of Week Ten.",
+      "options": [
+        {
+          "text": "Begin Week Eleven",
+          "goto": "w11_wake",
+          "effects": {
+            "next_day": "07:00",
+            "stamina": 100,
+            "health": 40,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "cozy",
+              "tired",
+              "bruised",
+              "full",
+              "woozy"
+            ]
+          }
+        }
+      ],
       "clock": "07:00",
       "extra": [
         {
@@ -31268,6 +31287,832 @@
           "if": {
             "visited": [
               "w10_return"
+            ]
+          }
+        }
+      ]
+    },
+    "w11_wake": {
+      "title": "The Lodge – the kitchen",
+      "character": "bea",
+      "text": "Week Eleven. Monday morning, the Lodge smells like onions.\n\nYou follow your nose down to the kitchen and find Big Bea, in an apron the size of a tablecloth, stirring a pot the size of a bathtub, surrounded by a mountain of chopped vegetables. Marisol is chopping more. Lia is \"helping,\" which seems to mean eating carrots.\n\n\"SOUP-OFF,\" Bea booms, when she sees you. \"Tonight! At the Bilge! Me versus Juno versus ANYONE BRAVE ENOUGH!\" She points her ladle at you. \"Juno says her soup is better than mine. JUNO. Who makes DRINKS.\" She sniffs, deeply offended. \"Mara's judging. Mara is the fairest woman in the city. Also she grows all the vegetables, so she knows.\"\n\n\"Do I have to enter?\" you ask.\n\nBea looks at you very seriously. \"Table seven,\" she says. \"Everybody has a soup inside them.\" She pauses. \"That came out wrong. But it's true.\"",
+      "options": [
+        {
+          "text": "\"I'm in. I'll make a soup.\"",
+          "goto": "w11_soup_enter"
+        },
+        {
+          "text": "\"I'll be Bea's sous-chef.\"",
+          "goto": "w11_soup_bea",
+          "effects": {
+            "relationship": {
+              "bea": 2
+            }
+          }
+        },
+        {
+          "text": "\"I'll just eat.\"",
+          "goto": "w11_soup",
+          "effects": {
+            "time": 660,
+            "set_flag": [
+              "soup_eater"
+            ]
+          }
+        }
+      ],
+      "clock": "07:30"
+    },
+    "w11_soup_enter": {
+      "append": true,
+      "text": "You spend the afternoon in a corner of the Lodge kitchen, surrounded by borrowed pots and Mara's vegetables, trying to remember every soup you've ever loved. In the end, you make something simple: the kind of soup someone made you once, when you were small and sick and the world was too big. It's not fancy. It tastes like being looked after.\n\nLia tastes it, and goes very quiet, and then says \"can I have more\" in a small voice.",
+      "options": [
+        {
+          "text": "Carry your pot to the Bilge",
+          "goto": "w11_soup",
+          "effects": {
+            "time": 540,
+            "set_flag": [
+              "soup_entered"
+            ]
+          }
+        }
+      ]
+    },
+    "w11_soup_bea": {
+      "append": true,
+      "text": "\"SOUS-CHEF!\" Bea roars, and throws you an apron.\n\nBeing Big Bea's sous-chef is like being an assistant to a hurricane. She tastes everything. She shouts at the onions. She sings to the stock. She tells you the secret to her soup, which is \"love, and also a ham bone, and also NEVER LETTING IT STOP,\" and then makes you stir for three hours without stopping while she tells you the history of every soup she's ever made. At one point she tastes a spoonful, and her eyes fill with tears, and she says \"it's ready,\" and then \"no, it needs more ham,\" and you keep stirring.",
+      "options": [
+        {
+          "text": "Carry the giant pot to the Bilge",
+          "goto": "w11_soup",
+          "effects": {
+            "time": 540,
+            "set_flag": [
+              "soup_sous"
+            ]
+          }
+        }
+      ]
+    },
+    "w11_soup": {
+      "title": "The Bilge – the Soup-Off",
+      "character": "mara",
+      "text": "The Bilge is packed to the portholes. Three tables have been set up at the front, each with a pot and a ladle and a little card with a number. Behind them, on a barrel draped in a tablecloth, sits Mara, in her gardening hat, with a spoon in one big hand and an expression of deep, solemn responsibility.\n\n\"The rules,\" says Marisol, who is somehow hosting. \"Mara tastes each soup blind. She picks the winner. The winner gets...\" She checks a piece of paper. \"Bea says, 'the respect of the whole city and also this ladle.'\" She holds up a ladle painted gold.\n\nThe soups are lined up. Bea's, of course: dark and thick, with chunks of everything. Juno's: a clear golden broth that smells like ginger and cherries and something smoky, served in a cocktail glass, because she couldn't help it.",
+      "options": [
+        {
+          "text": "Watch Mara taste",
+          "goto": "w11_soup_taste"
+        }
+      ],
+      "clock": "19:00",
+      "extra": [
+        {
+          "text": "And yours, in a borrowed pot, the simplest one on the table.",
+          "if": {
+            "flags": [
+              "soup_entered"
+            ]
+          }
+        }
+      ]
+    },
+    "w11_soup_taste": {
+      "append": true,
+      "text": "Mara tastes each soup slowly. She closes her eyes. She chews. She thinks. The whole Bilge holds its breath. Big Bea is twisting her apron into a rope. Juno is pretending to be calm, and her frill is giving her away.\n\nFinally, Mara puts down her spoon.\n\n\"All three,\" she rumbles, \"are very good.\" A groan from the crowd. \"But one of them...\" She looks around the room. \"One of them made me feel like someone was taking care of me.\"",
+      "options": [
+        {
+          "text": "Hear the winner",
+          "goto": "w11_soup_win_you",
+          "if": {
+            "flags": [
+              "soup_entered"
+            ]
+          }
+        },
+        {
+          "text": "Hear the winner",
+          "goto": "w11_soup_win_bea",
+          "if": {
+            "no_flags": [
+              "soup_entered"
+            ]
+          }
+        }
+      ]
+    },
+    "w11_soup_win_you": {
+      "title": "The Bilge – the winner",
+      "character": "mara",
+      "text": "She points at your pot.\n\nThe Bilge goes silent. Then it explodes. Big Bea roars, not in anger, in delight, and lifts you over her head, and parades you around the room shouting \"MY STUDENT! MY STUDENT!\" even though you were never her student. Juno laughs and laughs and comes over and kisses your cheek, or punches your arm, depending. Mara hands you the golden ladle with great ceremony.\n\n\"It tasted like home,\" she says quietly. \"Like a home I didn't have.\" She looks at the pot. \"Will you make it again? For me? When it's cold?\"\n\n\"Every time,\" you say.\n\nLater, Bea comes over with a bowl of your soup, and eats it, very slowly, and then says, in the smallest voice you've ever heard from her: \"That's what soup is supposed to be.\" And she hugs you so hard your spine cracks in four places.",
+      "options": [
+        {
+          "text": "Stay for the feast",
+          "goto": "w11_soup_feast",
+          "effects": {
+            "relationship": {
+              "mara": 3,
+              "bea": 3
+            },
+            "set_flag": [
+              "soup_champion"
+            ]
+          }
+        }
+      ]
+    },
+    "w11_soup_win_bea": {
+      "title": "The Bilge – the winner",
+      "character": "bea",
+      "text": "She points at Big Bea's pot.\n\nBea bursts into tears. Huge, joyful, soup-scented tears. She hugs Mara, which takes Mara off her barrel. She hugs Juno, who says \"oof.\" She hugs you, and then hugs you again.\n\n\"It was the ham,\" Bea sobs. \"It's always the ham.\"\n\n\"It was the stirring,\" says Mara, gently, and looks at you. \"Somebody stirred it very well.\"\n\nJuno, graceful in defeat, raises her cocktail glass of soup. \"To Bea,\" she says. \"Queen of soup. I'm going back to drinks.\" And the whole Bilge roars.",
+      "options": [
+        {
+          "text": "Stay for the feast",
+          "goto": "w11_soup_feast",
+          "effects": {
+            "relationship": {
+              "bea": 3,
+              "mara": 1
+            }
+          }
+        }
+      ]
+    },
+    "w11_soup_feast": {
+      "title": "The Bilge – the feast",
+      "text": "After the judging, the soup is for everyone. All three pots, passed around the Bilge in mugs and bowls and, in one case, a hat. You eat until you can't move. Everybody does. By ten o'clock the whole Bilge is full of round, sleepy, groaning people sprawled on barrels, and the air is thick with contented burps. Big Bea leads a slow, heavy shanty about a sailor who ate too much soup and sank. Nobody can sing the high notes.\n\nSomebody, you think it's Juno, starts a contest to see who can burp the lowest note. Mara wins, with a deep, rolling rumble that rattles the portholes. She looks very surprised at herself, and then very pleased.",
+      "options": [
+        {
+          "text": "Waddle home",
+          "goto": "w11_d2_wake",
+          "effects": {
+            "time": 120,
+            "condition_minutes": {
+              "full": 360
+            },
+            "next_day": "07:30"
+          }
+        }
+      ],
+      "clock": "21:00",
+      "extra": [
+        {
+          "text": "Mara walks you home, slowly. You're both too full to talk. At the Lodge door, she rests her chin on top of your head for a moment, which is how Mara says goodnight.",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ]
+          }
+        }
+      ]
+    },
+    "w11_d2_wake": {
+      "title": "The Lodge – cafeteria",
+      "character": "ilsa",
+      "text": "Tuesday. Ilsa has fixed the old film projector in the observatory.\n\n\"It was broken for twenty years,\" she says at breakfast, vibrating with pride. \"I rebuilt the motor. I recalibrated the lens. Gerald helped.\" Gerald, on her shoulder, looks smug. \"And in the archive, Wren found a box of old films. From before the dome. Horror films.\" Her glasses flash. \"Tonight. Double feature. In the observatory. Bring blankets.\"\n\nLia drops her spoon. \"Horror?\"\n\n\"Very old horror,\" says Ilsa. \"Black and white. Monsters. Screaming. One of them is about a lagoon creature who swallows people.\" She considers. \"It's very inaccurate. I'll be taking notes.\"",
+      "options": [
+        {
+          "text": "Build a blanket nest in the observatory",
+          "goto": "w11_movie",
+          "effects": {
+            "time": 660
+          }
+        }
+      ],
+      "clock": "07:30"
+    },
+    "w11_movie": {
+      "title": "The Lodge – the observatory",
+      "text": "The observatory at night, with the lights off and the dome full of stars and the old projector clicking and whirring, is the most atmospheric place you've ever been. Ilsa has hung a white sheet from the telescope for a screen. The floor is covered wall to wall in a blanket nest built by the whole crew: every pillow and quilt in the Lodge, piled into hills and valleys.\n\nEveryone's here, in pajamas, with popcorn. Lia has claimed the biggest pillow and is already hiding behind it. Vera is sitting very upright, insisting she doesn't get scared. Tess and Zip are sharing a quilt. Wren has brought tea in a thermos and is sitting very close to the wall. Even Ms. Rex has come, with Admiral Pemberton, and has a bowl of popcorn on her lap that nobody else is allowed to touch.\n\nThe projector flickers. A title card appears, jagged and dripping: CREATURE OF THE BLACK LAGOON. Lia whimpers.\n\nSomebody snuggles up next to you in the nest.",
+      "options": [
+        {
+          "text": "Watch the first movie",
+          "goto": "w11_movie1"
+        }
+      ],
+      "clock": "19:30",
+      "extra": [
+        {
+          "text": "Lia, abandoning her pillow. \"I'm not scared,\" she whispers. \"I just want to be near you. For no reason.\"",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "Vera, who has quietly moved her blanket next to yours. \"In case you get scared,\" she says. \"Tactically.\"",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ]
+          }
+        },
+        {
+          "text": "Mara can't fit in the observatory doorway lying down, so she watches from the hall with her head poking in, and you sit right next to her chin.",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ]
+          }
+        },
+        {
+          "text": "Juno, who closed the bar early again. \"Marisol says I'm a bad influence on myself,\" she says, stealing your popcorn.",
+          "if": {
+            "flags": [
+              "dating_juno"
+            ]
+          }
+        },
+        {
+          "text": "Wren, who has left the safety of the wall to sit next to you, holding her thermos like a shield.",
+          "if": {
+            "flags": [
+              "dating_wren"
+            ]
+          }
+        },
+        {
+          "text": "Tess, who is already terrified and pretending very hard not to be. \"Zip fell asleep in the first five minutes,\" she whispers. \"She always does.\"",
+          "if": {
+            "no_flags": [
+              "dating_lia",
+              "dating_vera",
+              "dating_mara",
+              "dating_juno",
+              "dating_wren"
+            ]
+          }
+        }
+      ]
+    },
+    "w11_movie1": {
+      "title": "The Lodge – the observatory",
+      "text": "The movie is very old and very silly and somehow very, very scary. The creature has a rubber suit and a terrible roar. It lurks in a swamp. It rises from the water, slowly, dripping, while a woman on a boat doesn't notice, and the music goes DUN DUN DUN, and the whole blanket nest screams.\n\nIlsa is taking notes out loud. \"Inaccurate. Inaccurate. Lagoon creatures don't roar before they swallow, it wastes energy.\" Gerald coos in agreement.\n\nAnd then the creature catches someone, and swallows them, in one big rubbery gulp, and the scene cuts to the creature's stomach, which is a cardboard set with a lot of smoke, and the person inside starts screaming, and Nell, who has come up to the observatory window from the lake to watch, starts laughing so hard the glass fogs up.\n\n\"That's not what it's like,\" she rumbles. \"It's much cozier than that.\"\n\nThe next scene is the creature sneaking up on the heroine in the dark. The music builds. Your neighbor grabs your arm.",
+      "options": [
+        {
+          "text": "\"Want to hide somewhere safe?\"",
+          "goto": "w11_movie_keep"
+        },
+        {
+          "text": "\"Hide me. Please.\"",
+          "goto": "w11_movie_kept"
+        },
+        {
+          "text": "Just hold their hand",
+          "goto": "w11_movie_hand"
+        }
+      ]
+    },
+    "w11_movie_keep": {
+      "append": true,
+      "text": "You open the blanket like a tent. \"In here,\" you whisper. \"Safest place in the Lodge.\"\n\nThey don't need to be asked twice. You take them in, there in the dark, slow and warm, while on the screen the creature creeps closer. Inside you, they curl up tight. And you watch the rest of the movie for both of you, narrating the scary parts very quietly, the way you'd describe a storm to someone hiding under the covers.\n\n\"Is it over?\" a muffled voice asks, every few minutes.\n\n\"Not yet.\"\n\nA small burp sneaks out of you during the big chase scene. The whole nest goes \"EW\" and then starts laughing, and the creature on the screen roars, and from inside you, someone giggles so hard you feel it in your ribs.",
+      "options": [
+        {
+          "text": "Second feature",
+          "goto": "w11_movie2",
+          "effects": {
+            "add_condition": [
+              "cozy"
+            ],
+            "condition_minutes": {
+              "full": 240
+            }
+          }
+        }
+      ]
+    },
+    "w11_movie_kept": {
+      "append": true,
+      "text": "\"Hide me,\" you whisper. \"Please. It's looking at me.\"\n\nThe creature on the screen is definitely not looking at you. Your neighbor doesn't argue. They take you in, quick and warm, under the blanket, and settle back into the nest with both arms around their middle.\n\nIt's dark and cozy and safe inside, and you can still hear the movie, muffled and far away: the roars, the screams, the DUN DUN DUN. It's much less scary from in here. You can feel your keeper jump at every scary part, and every time, they pat you, as if you're the one who needs reassuring.\n\nAt the big chase scene, they let out a small, startled burp, and the whole blanket nest turns to stare, and they say, very dignified, \"That was the creature,\" and nobody believes them.",
+      "options": [
+        {
+          "text": "Second feature",
+          "goto": "w11_movie2",
+          "effects": {
+            "add_condition": [
+              "cozy",
+              "slimy"
+            ]
+          }
+        }
+      ]
+    },
+    "w11_movie_hand": {
+      "append": true,
+      "text": "You find their hand in the dark and hold on. They squeeze back, hard, and don't let go for the rest of the movie, not even when the creature is defeated and the credits roll and Ilsa turns the lights back on and everybody pretends they weren't screaming.",
+      "options": [
+        {
+          "text": "Second feature",
+          "goto": "w11_movie2"
+        }
+      ]
+    },
+    "w11_movie2": {
+      "title": "The Lodge – the observatory",
+      "text": "The second feature is called THE HUNGRY HOUSE, and it's about a haunted mansion that swallows its guests, one by one, through the floorboards. It's less scary than the first one and much, much funnier, mostly because the special effects are terrible, and also because Lia starts doing voices for the house, and then Juno does a voice for the staircase, and then the whole nest is doing voices, and the actual movie is just background noise.\n\nBy midnight, half the crew is asleep in the nest. The projector is still clicking. The house on the screen has swallowed everyone, and is sitting, alone, contented, on a hill, as the credits roll.\n\n\"That's a happy ending,\" Wren says, sleepily, from somewhere in the blankets. \"For the house.\"\n\n\"Inaccurate,\" mumbles Ilsa, asleep, with her pen still in her hand.",
+      "options": [
+        {
+          "text": "Sleep in the nest",
+          "goto": "w11_d3_wake",
+          "effects": {
+            "time": 360,
+            "next_day": "07:30"
+          }
+        }
+      ],
+      "clock": "00:00"
+    },
+    "w11_d3_wake": {
+      "title": "The Lodge – cafeteria",
+      "character": "tess",
+      "text": "Wednesday. Vera comes down to breakfast without her dice bag. Everyone stares.\n\n\"I'm not running tonight,\" she announces. \"Tess is.\"\n\nTess, at the end of the table, goes the color of a tomato and slides down in her chair until only her ears are visible.\n\n\"She's been writing it for a month,\" Vera goes on, sitting down. \"She showed it to me. It's good.\" A pause. \"It's very different. It's a mystery. A cozy one. In a tea shop.\"\n\n\"A cozy mystery RPG?\" says Lia. \"With MURDER?\"\n\n\"Nobody gets murdered,\" says Tess, very fast, from under the table. \"Somebody gets... stolen. A cake. A prize-winning cake.\" Her voice drops. \"And there's a house rule.\"\n\nThe whole table leans in.\n\n\"If you accuse the wrong person,\" says Tess, \"the person you accused gets to eat you. For real. Until the end of the session.\" She peeks over the edge of the table. \"For the drama. And the stakes. Vera said a game needs stakes.\"",
+      "options": [
+        {
+          "text": "Count down to six o'clock",
+          "goto": "w11_tess_game",
+          "effects": {
+            "time": 630
+          }
+        }
+      ],
+      "clock": "07:30"
+    },
+    "w11_tess_game": {
+      "title": "The map room – the Honeypot Tea Rooms",
+      "character": "tess",
+      "text": "Tess has transformed the map room into a tea shop. Lace tablecloths. A tiered plate of real cakes (one of them conspicuously missing, with a little sign: STOLEN). A handwritten menu. Tess herself sits behind the GM screen in a frilly apron, holding her notes with trembling hands.\n\n\"Welcome,\" she says, voice wobbling, \"to the Honeypot Tea Rooms. In the village of Little Fernwick. It's the morning of the Great Fernwick Bake-Off, and the prize-winning cake of Mrs. Plum has been STOLEN.\" She takes a breath. \"You are the village's amateur detectives. You have until teatime to find the thief.\"\n\nEveryone else at the table is playing a suspect. That's the trick of it. Lia is the vicar, who has a sweet tooth. Vera is the retired colonel, who hated Mrs. Plum. Zip is the delivery girl, who was \"in the area, very fast.\" Dot is the rival baker. Ilsa is the village scientist, who wanted the cake \"for analysis.\"\n\nAnd you are the detective.\n\n\"Interview the suspects,\" says Tess, gaining confidence. \"Look for clues. And when you're ready, make your accusation.\" She swallows. \"Choose carefully.\"",
+      "options": [
+        {
+          "text": "Interview the suspects",
+          "goto": "w11_tess_clues"
+        }
+      ],
+      "clock": "18:00"
+    },
+    "w11_tess_clues": {
+      "title": "The map room – the accusation",
+      "character": "tess",
+      "text": "The interviews are wonderful. Tess plays every minor character in the village, doing tiny voices, gaining confidence with every one. Lia, as the vicar, has crumbs on her collar and a terrible alibi (\"I was praying. In the kitchen. Near the cake.\"). Vera, as the colonel, gives a long, tactical account of her movements that's so precise it's suspicious. Zip, as the delivery girl, was in six places at once, apparently. Dot, as the rival baker, bursts into song when questioned. Ilsa, as the scientist, admits she wanted to study the cake, and then admits she wanted to study the cake \"with her mouth.\"\n\nAnd there are clues. A trail of crumbs that goes the wrong way. A muddy footprint, very small. A feather, grey-blue. And Mrs. Plum's cat, who has, Tess notes very casually, \"an unusually round tummy today.\"\n\nTime to make an accusation.",
+      "options": [
+        {
+          "text": "Accuse the vicar (Lia)",
+          "goto": "w11_tess_wrong",
+          "effects": {
+            "set_flag": [
+              "acc_lia"
+            ]
+          }
+        },
+        {
+          "text": "Accuse the colonel (Vera)",
+          "goto": "w11_tess_wrong",
+          "effects": {
+            "set_flag": [
+              "acc_vera"
+            ]
+          }
+        },
+        {
+          "text": "Accuse the delivery girl (Zip)",
+          "goto": "w11_tess_wrong",
+          "effects": {
+            "set_flag": [
+              "acc_zip"
+            ]
+          }
+        },
+        {
+          "text": "Accuse the cat",
+          "goto": "w11_tess_right"
+        }
+      ]
+    },
+    "w11_tess_right": {
+      "append": true,
+      "text": "\"The cat,\" you say. \"It was the cat.\"\n\nThe table goes silent. Tess stares at you. Then a slow, enormous smile spreads across her face, and she claps her hands over her mouth, and squeaks.\n\n\"Yes,\" she says. \"YES. Mrs. Plum's cat, Sir Whiskers, ate the cake. The crumbs went the wrong way because he dragged it. The footprint was his. The feather was from his favorite toy.\" She's so excited she's practically bouncing. \"Nobody's ever... I didn't think anyone would get it! Vera didn't get it when she playtested!\"\n\nVera, very quietly: \"I accused the vicar.\"\n\nThe whole table applauds. Tess is glowing. And then she clears her throat.\n\n\"There's one more rule,\" she says. \"If the detective solves the case...\" She looks at her notes, and goes pink. \"The detective gets a reward. From the GM.\" She looks up. \"If they want.\"",
+      "options": [
+        {
+          "text": "\"What's the reward?\"",
+          "goto": "w11_tess_reward"
+        }
+      ]
+    },
+    "w11_tess_reward": {
+      "title": "The map room – the epilogue",
+      "character": "tess",
+      "text": "\"A slice of the real cake,\" says Tess, holding up a plate. \"I baked it. It's Mrs. Plum's recipe. And...\" She takes a deep breath. \"And the GM keeps the detective. For the epilogue. While I read it. It's long.\" She hides behind her notes. \"Vera said that's tradition now. The GM keeping someone.\"\n\nYou look at Vera. Vera shrugs. \"It is now.\"\n\nYou eat the cake (it's very good). And then Tess, very carefully, with a lot of apologizing, takes you in, there behind the GM screen, and settles back in her chair with a small, startled \"oh!\" and then a long, happy sigh. And she reads the epilogue: Sir Whiskers, confessing; Mrs. Plum, forgiving; the whole village of Little Fernwick, having tea together. Her voice is warm and steady, and her hand rests over you the whole time.\n\nHalfway through, she burps, a tiny, cake-scented hiccup of a burp, and stops reading, horrified. The whole table bursts out laughing. \"That was Sir Whiskers,\" Tess says, desperately. Nobody believes her.",
+      "options": [
+        {
+          "text": "End the session",
+          "goto": "w11_tess_end",
+          "effects": {
+            "relationship": {
+              "tess": 4
+            },
+            "add_condition": [
+              "cozy",
+              "slimy"
+            ],
+            "set_flag": [
+              "tess_case_solved"
+            ]
+          }
+        }
+      ]
+    },
+    "w11_tess_wrong": {
+      "append": true,
+      "text": "You point dramatically across the table.\n\nTess looks at you for a long moment. Then she shakes her head, very slowly, with a tiny, sad smile. \"Oh no,\" she says. \"Oh, detective. I'm so sorry.\" She looks at her notes. \"It wasn't them. It was the cat.\"\n\n\"THE CAT?\"\n\n\"The crumbs went the wrong way because he dragged it,\" Tess explains, apologetically. \"And the feather was from his toy. And his tummy was round.\" She bites her lip. \"And the house rule...\"\n\nYour accused suspect is already standing up, grinning.",
+      "options": [
+        {
+          "text": "Accept your fate",
+          "goto": "w11_tess_eaten"
+        }
+      ]
+    },
+    "w11_tess_eaten": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "End the session",
+          "goto": "w11_tess_end",
+          "effects": {
+            "add_condition": [
+              "slimy"
+            ]
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "Lia, as the vicar, comes around the table with her hands folded piously. \"Bless you, my child,\" she says, \"for this false accusation,\" and takes you in with one gleeful gulp. Then she sits back down, pats her middle, and lets out a big, unholy burp. \"The vicar,\" she announces, \"forgives you.\" She does the rest of the session in character, with you inside her, delivering a sermon on the dangers of jumping to conclusions. Every so often she pats you and says \"amen.\"",
+          "if": {
+            "flags": [
+              "acc_lia"
+            ]
+          }
+        },
+        {
+          "text": "Vera, as the colonel, stands, straightens an imaginary medal, and says, \"Slander, detective. Slander most foul.\" And then she takes you in, slow and precise and very, very smug, and sits back down with her arms folded over you. \"The colonel,\" she says, \"has been vindicated.\" For the rest of the session, she offers tactical advice to the other detectives, while occasionally rapping her knuckles on her stomach and saying \"you should have checked the cat.\"",
+          "if": {
+            "flags": [
+              "acc_vera"
+            ]
+          }
+        },
+        {
+          "text": "Zip, as the delivery girl, is around the table before you finish your sentence. \"WRONG!\" she shouts happily, and takes you in at about a thousand miles an hour, and then remembers she's supposed to sit still, and sits very still for nearly a minute, and then can't help it, and runs two laps around the map room with you bouncing inside her. Tess has to beg her to sit down. When she finally does, she burps, loudly, and says \"delivery complete.\"",
+          "if": {
+            "flags": [
+              "acc_zip"
+            ]
+          }
+        }
+      ]
+    },
+    "w11_tess_end": {
+      "title": "The map room – after the game",
+      "character": "tess",
+      "text": "After the session, Tess sits behind her GM screen with her notes in her lap, looking stunned. Everyone's talking at once: about the cat, about the vicar's terrible alibi, about the colonel's suspiciously detailed timeline. Vera comes over and puts a hand on her shoulder.\n\n\"That was really good,\" Vera says. \"Really, really good. Better than my first one.\" A pause. \"Want to run it again next month? I'll play the cat.\"\n\nTess makes a sound like a kettle. Zip picks her up and spins her around.",
+      "options": [
+        {
+          "text": "Thursday",
+          "goto": "w11_d4_wake",
+          "effects": {
+            "time": 60,
+            "next_day": "07:30"
+          }
+        }
+      ],
+      "clock": "22:00"
+    },
+    "w11_d4_wake": {
+      "title": "The Lodge – cafeteria",
+      "character": "juno",
+      "text": "Thursday. A poster appears on the Tar Pit's door, in bold purple lettering with lightning bolts:\n\nDUETS NIGHT. SABLE IS BACK. THURSDAY. BRING A PARTNER. THE BEST DUET WINS A SPOT ON STAGE AT SABLE'S CONCERT NEXT MONTH. NO SOLOS. NO EXCUSES.\n\n\"Sable,\" says Lia, at breakfast, darkly. \"The singer from the sing-off. With the headbutting.\"\n\n\"She's back on tour,\" says Juno, who has dropped in for breakfast, frill twitching. \"She called me. She wanted to do a duets night. At my bar.\" She looks at you. \"I said yes. Because I'm an idiot.\" A pause. \"You need a partner. Everyone needs a partner. Pick one before Lia picks you.\"\n\n\"Too late,\" says Lia.",
+      "options": [
+        {
+          "text": "Duet with Lia",
+          "goto": "w11_duets",
+          "effects": {
+            "set_flag": [
+              "duet_lia"
+            ],
+            "time": 690
+          }
+        },
+        {
+          "text": "Duet with Vera",
+          "goto": "w11_duets",
+          "effects": {
+            "set_flag": [
+              "duet_vera"
+            ],
+            "time": 690
+          }
+        },
+        {
+          "text": "Duet with Juno",
+          "goto": "w11_duets",
+          "effects": {
+            "set_flag": [
+              "duet_juno"
+            ],
+            "time": 690
+          }
+        },
+        {
+          "text": "Duet with Dot",
+          "goto": "w11_duets",
+          "effects": {
+            "set_flag": [
+              "duet_dot"
+            ],
+            "time": 690
+          }
+        }
+      ],
+      "clock": "07:30"
+    },
+    "w11_duets": {
+      "title": "The Tar Pit – Duets Night",
+      "character": "sable",
+      "text": "The Tar Pit is packed. A real stage has been built at the end of the bar this time, with lights and a microphone, and the jukebox has been unplugged and pushed into a corner, sulking. Celeste's trio is playing backup. Every table has a candle and two chairs.\n\nAnd on the stage, warming up, is Sable: purple-streaked hair, leather jacket, the hard, domed crown of her head shining under the lights. She sees you in the crowd and points, with a grin that's all teeth.\n\n\"YOU,\" she says into the microphone. \"The one who beat me. Or didn't.\" She laughs. \"Doesn't matter. Tonight it's duets. Two voices, one song.\" She spreads her arms. \"And the house rule, from the Sable tour: the winning duet gets to keep each other for the encore. On stage. In front of everyone.\"\n\nThe crowd roars. You look at your partner.",
+      "options": [
+        {
+          "text": "Take the stage",
+          "goto": "w11_duet_sing"
+        }
+      ],
+      "clock": "19:00"
+    },
+    "w11_duet_sing": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Wait for the results",
+          "goto": "w11_duet_result"
+        }
+      ],
+      "extra": [
+        {
+          "text": "You and Lia sing a sea shanty, because Lia insists, and Lia gets so excited she takes off halfway through the second verse and finishes the song hovering over the crowd, upside down, while you hold the melody from the stage. It's chaos. The crowd loves it.",
+          "if": {
+            "flags": [
+              "duet_lia"
+            ]
+          }
+        },
+        {
+          "text": "You and Vera sing the slow, sad song about the sailor and the moon, the one from Shanty Night, the one she sang quietly. She's terrified. You can see it. But she holds your hand on the stage, and when she comes in on the harmony, her low, beautiful voice fills the whole bar, and Sable, at the side of the stage, actually puts a hand over her heart.",
+          "if": {
+            "flags": [
+              "duet_vera"
+            ]
+          }
+        },
+        {
+          "text": "You and Juno sing the song the jukebox always plays at closing, the one with the brushed drums and the soft piano. Juno can't sing. She says so, into the microphone, before you start. And then she sings anyway, cracked and wobbly and completely sincere, looking at you the whole time, and by the end the whole bar is singing along to cover for her, and she's crying, and laughing, and so are you.",
+          "if": {
+            "flags": [
+              "duet_juno"
+            ]
+          }
+        },
+        {
+          "text": "You and Dot sing the lighthouse song, the duet you did at the talent show, and it's even better this time. Dot's voice fills the bar like the sea filling a cave. When you finish, there's a silence so deep you can hear the candles flickering. Then Sable, at the side of the stage, says, \"Okay. Okay, that's not fair,\" and the crowd explodes.",
+          "if": {
+            "flags": [
+              "duet_dot"
+            ]
+          }
+        }
+      ]
+    },
+    "w11_duet_result": {
+      "title": "The Tar Pit – the winners",
+      "character": "sable",
+      "text": "The other duets are wonderful and terrible. Tess and Zip sing a song so fast nobody can understand the words. Big Bea and the kite man sing a love ballad, and Bea gets so emotional she has to sit down. Celeste and Marisol, an unlikely pair, sing a smoky jazz number, and Marisol turns out to have a voice like velvet, and goes bright red when the whole bar stands up for her.\n\nAt the end, Sable climbs back on stage. \"Okay,\" she says. \"I've heard them all. And the winner, the duet that made me feel something, which I hate...\" She points.\n\nAt you and your partner.\n\nThe bar erupts. \"ENCORE!\" Sable yells. \"House rule! Keep each other! One of you keeps, one of you sings! GO!\"",
+      "options": [
+        {
+          "text": "Keep your partner while you sing",
+          "goto": "w11_duet_keep"
+        },
+        {
+          "text": "Let your partner keep you while they sing",
+          "goto": "w11_duet_kept"
+        }
+      ]
+    },
+    "w11_duet_keep": {
+      "append": true,
+      "text": "You take your partner in, there on the stage, under the lights, slow and sure, while the whole Tar Pit cheers and whistles. They settle inside you with a happy little wriggle. And then you sing the encore alone, with them warm inside you, and you can feel them humming along from in there, the two voices together in a way nobody else can hear.\n\nAt the end of the song, a burp sneaks out of you, right into the microphone. It echoes through the whole bar. There's a horrified silence.\n\nThen Sable falls over laughing. Then everyone does. \"THAT'S,\" Sable wheezes, \"THAT'S PUNK ROCK.\" She grabs the microphone. \"You're opening for me next month. Both of you. Burp included.\"",
+      "options": [
+        {
+          "text": "Celebrate",
+          "goto": "w11_d5_wake",
+          "effects": {
+            "time": 120,
+            "relationship": {
+              "sable": 3
+            },
+            "add_condition": [
+              "cozy"
+            ],
+            "condition_minutes": {
+              "full": 240
+            },
+            "set_flag": [
+              "sable_opener"
+            ],
+            "next_day": "08:00"
+          }
+        }
+      ]
+    },
+    "w11_duet_kept": {
+      "append": true,
+      "text": "Your partner takes you in, there on the stage, under the lights, while the whole Tar Pit cheers. Inside, it's warm and dark and the music is muffled and enormous, and you can feel their voice when they start to sing the encore: not hear it, feel it, resonating all around you, every note.\n\nYou hum along. They can feel it. You know they can, because halfway through, their hand comes down and rests over you, and stays there.\n\nAt the end of the song, they let out a small, surprised burp into the microphone. Silence. Then Sable falls over laughing, and the bar explodes. \"THAT'S PUNK ROCK,\" Sable wheezes. \"You're opening for me next month. Both of you.\"",
+      "options": [
+        {
+          "text": "Celebrate",
+          "goto": "w11_d5_wake",
+          "effects": {
+            "time": 120,
+            "relationship": {
+              "sable": 3
+            },
+            "add_condition": [
+              "cozy",
+              "slimy"
+            ],
+            "set_flag": [
+              "sable_opener"
+            ],
+            "next_day": "08:00"
+          }
+        }
+      ]
+    },
+    "w11_d5_wake": {
+      "title": "The lake shore – morning",
+      "character": "nell",
+      "text": "Friday morning, Nell is waiting at the edge of the lake when you come down for your morning walk. She's never waiting for anyone. She's lounging half out of the water, chin on her arms, watching you come down the path.\n\n\"There's an island,\" she says, without preamble. \"In the middle of the lake. A little one. Sand and three trees. Nobody goes there.\" She tilts her head. \"Except me. Every summer, on the longest night, I throw a party there.\" A slow smile. \"I've never invited anyone before. I'm inviting everyone this year.\"\n\n\"How do people get there?\"\n\nNell's smile gets wider. \"I carry them,\" she says. \"One at a time.\"",
+      "options": [
+        {
+          "text": "\"Count me in.\"",
+          "goto": "w11_island",
+          "effects": {
+            "time": 600
+          }
+        }
+      ],
+      "clock": "08:30"
+    },
+    "w11_island": {
+      "title": "The lake shore – sunset",
+      "character": "nell",
+      "text": "At sunset, the whole crew gathers on the lake shore with picnic baskets and blankets and lanterns. And one by one, Nell carries them across.\n\nIt's a sight. Nell wades in, takes someone in with one smooth gulp, and swims out across the gold water with her crest glowing, and comes back a few minutes later with a contented burp that echoes across the lake, and takes the next. Lia shrieks the whole way. Vera goes stiffly, and comes out on the island looking thoughtful. Big Bea takes Nell three tries, and two rest breaks, and at the end Nell lies on the island's beach for ten minutes, groaning happily. Ms. Rex refuses, and then, when everyone else is across, sighs, and lets Nell take her, and is carried over in total silence, and climbs out on the island and straightens her shirt and says, \"Not a word.\" Nobody says a word. Everybody is smiling.\n\nThen it's your turn. Nell rises out of the water in front of you, eyes amber in the sunset.\n\n\"Last one,\" she says. \"I saved you for last. You're my favorite passenger.\" She opens her arms. \"Ready?\"",
+      "options": [
+        {
+          "text": "\"Ready.\"",
+          "goto": "w11_island_ride"
+        }
+      ],
+      "clock": "19:00"
+    },
+    "w11_island_ride": {
+      "title": "The lake – inside Nell",
+      "character": "nell",
+      "text": "She takes you in slow, much slower than the others, and you slide down into the warm, dim, familiar dark. Then she slides into the water, and swims.\n\nIt's the gentlest ride you've ever had. You can feel the water all around her, the slow powerful strokes of her tail, the sway of the lake. You can hear the crew on the island, far off, cheering. And you can hear Nell humming, deep and low, the lighthouse song, all around you.\n\nHalfway across, she stops. Just floats, in the middle of the gold lake, with you inside her.\n\n\"I'm very old,\" she says, softly. \"I've kept a thousand people. Most of them didn't want to be kept. Most of them never came back.\" A long pause. \"You keep coming back.\"\n\nShe lets out a long, slow burp, like a sigh, that sends bubbles racing up past her to the surface. \"Sorry,\" she says. \"That happens when I'm happy.\"\n\nAnd then she swims the rest of the way.",
+      "options": [
+        {
+          "text": "Arrive at the island",
+          "goto": "w11_island_party",
+          "effects": {
+            "relationship": {
+              "nell": 4
+            },
+            "add_condition": [
+              "slimy"
+            ]
+          }
+        }
+      ]
+    },
+    "w11_island_party": {
+      "title": "Nell's island – the longest night",
+      "text": "The island is tiny: a crescent of white sand, three old willow trees, and a fire pit Nell has clearly been using for centuries. The crew has strung lanterns in the willows and spread blankets on the sand. Dot is playing her lute. Big Bea has somehow brought soup.\n\nIt's the longest night of the year, and nobody wants it to end. You eat, and swim, and lie on the sand. Lia and Zip have a race around the island that takes eleven seconds. Wren finds a tide pool and sits beside it for an hour, naming every snail. Vera and Ms. Rex play chess on a board drawn in the sand, and Ms. Rex wins, and Vera demands a rematch, and wins, and they both look very pleased.\n\nAnd near midnight, the lanterns burn low, and the crew drifts into pairs on the blankets under the willows, and Nell lies in the shallows at the edge of the island with just her eyes and her glowing crest above the water, watching over all of you.",
+      "options": [
+        {
+          "text": "Find someone to share a blanket with",
+          "goto": "w11_island_night"
+        }
+      ],
+      "clock": "22:00"
+    },
+    "w11_island_night": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Sleep under the willows",
+          "goto": "w11_final",
+          "effects": {
+            "time": 480,
+            "add_condition": [
+              "cozy"
+            ],
+            "next_day": "08:00"
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "Lia drags her blanket next to yours and flops down. \"Longest night,\" she says. \"That means the most hours of being kept. Mathematically.\" She's already climbing into your lap. You take her in, slow, under the willows, and she settles with a happy hum, and you lie back on the sand and burp softly at the stars, and she giggles herself to sleep.",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "Vera lies down next to you, close but not touching, the way she does. Then, after a while: \"Ms. Rex let me win the second game.\" A pause. \"I let her win the first.\" She rolls over. \"Keep me. Please. I want to fall asleep on an island inside the person I...\" She doesn't finish. You keep her anyway. She falls asleep almost at once.",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ]
+          }
+        },
+        {
+          "text": "Mara has made a nest at the foot of the biggest willow, from blankets and sand and leaves, of course. When you come over, she holds out her arms. \"The longest night,\" she rumbles. \"I want to keep you for all of it.\" She takes you in, slow and warm and endless, and lies back in her nest, and hums with Nell across the water until you both fall asleep.",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ]
+          }
+        },
+        {
+          "text": "Juno closed the Tar Pit for the whole night. A sign on the door: GONE TO AN ISLAND. MARISOL'S IN CHARGE. GOD HELP US. She sits down on your blanket, pulls you into her lap, and takes you in without a word, and lies back on the sand, and lets out a long, happy burp at the sky. \"I never take a night off,\" she murmurs. \"I'm taking a night off.\" She's asleep in five minutes.",
+          "if": {
+            "flags": [
+              "dating_juno"
+            ]
+          }
+        },
+        {
+          "text": "Wren comes back from her tide pool with sand on her knees, and sits down next to you, and looks at the water for a long time. \"I've never been on an island,\" she says. \"I've never been carried across a lake. I've never stayed up for the longest night.\" She takes a breath. \"Keep me? I want to add one more thing to the list.\" You keep her, and she whispers the names of the snails to you until she falls asleep.",
+          "if": {
+            "flags": [
+              "dating_wren"
+            ]
+          }
+        },
+        {
+          "text": "You share a blanket with Dot, who plays her lute softly until her fingers get tired, and then lies back and tells you about the next tour, and the cities, and how scared she is, and how much less scared she is now. Around one, she falls asleep mid-sentence. Across the water, Nell hums the last verse of the lighthouse song.",
+          "if": {
+            "no_flags": [
+              "dating_lia",
+              "dating_vera",
+              "dating_mara",
+              "dating_juno",
+              "dating_wren"
+            ]
+          }
+        }
+      ]
+    },
+    "w11_final": {
+      "title": "Nell's island – dawn",
+      "character": "nell",
+      "text": "Saturday morning. You wake on the island with sand everywhere and the sun coming up gold over the lake. The lanterns have burned out in the willows. The crew is scattered across the beach in sleepy heaps.\n\nNell is already in the shallows, waiting, chin on her arms. \"Ferry service,\" she says. \"Back to shore. One at a time.\" She smiles. \"Take your time deciding who's first.\"\n\nEleven weeks. A soup that tasted like home. A creature in a lagoon and a house that ate its guests. A cat who stole a cake. A duet, an encore, a burp into a microphone. An island on the longest night.\n\nEnd of Week Eleven. To be continued...",
+      "options": [],
+      "clock": "08:00",
+      "extra": [
+        {
+          "text": "The golden ladle is hanging over your bed. Mara has asked for the soup again already. Twice.",
+          "if": {
+            "flags": [
+              "soup_champion"
+            ]
+          }
+        },
+        {
+          "text": "A purple poster is pinned to the Tar Pit's door: SABLE: LIVE. OPENING ACT: A DUET. THE ONE WITH THE BURP.",
+          "if": {
+            "flags": [
+              "sable_opener"
+            ]
+          }
+        },
+        {
+          "text": "Tess has framed the stolen-cake sign from her game and hung it in the map room, next to Vera's old photograph.",
+          "if": {
+            "flags": [
+              "tess_case_solved"
             ]
           }
         }
@@ -31900,6 +32745,37 @@
         "tess": 8,
         "wren": 5,
         "rex": 7
+      }
+    },
+    {
+      "id": "w11_vera",
+      "name": "Week Eleven (dating Vera)",
+      "scene": "w11_wake",
+      "day": 70,
+      "time": "07:00",
+      "flags": [
+        "why_protect",
+        "tess_ally",
+        "met_juno",
+        "zip_stayed",
+        "dating_vera",
+        "kept_vera",
+        "rpg_regular",
+        "met_wren",
+        "wren_friend",
+        "tess_zip",
+        "old_king_beaten"
+      ],
+      "relationship": {
+        "lia": 8,
+        "vera": 10,
+        "mara": 6,
+        "juno": 6,
+        "dot": 8,
+        "tess": 9,
+        "wren": 6,
+        "rex": 8,
+        "bea": 6
       }
     }
   ]
