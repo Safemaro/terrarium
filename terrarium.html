@@ -42024,9 +42024,955 @@
     },
     "w15_final": {
       "title": "The lake path – late",
-      "text": "You walk home along the lake path in the dark. Behind you, the old steamer sits at the dock, its last lanterns glowing, creaking gently in the water. It looks like it's always been there.\n\nWeek Fifteen. Medals made of cardboard. A girl who was scared of forty things, telling jokes to a full bar. A very small dragon being brave. A birthday nobody could count, and a party everyone slept through. A boat that came back from the bottom of the lake.\n\nYou think about the founder, who said the lake could keep the boat. A fair trade, she said. You think the lake must have changed its mind. You think, maybe, it decided the boat had been waiting long enough, and it was time for someone new to come along and find it.\n\nEnd of Week Fifteen. To be continued...",
-      "options": [],
+      "text": "You walk home along the lake path in the dark. Behind you, the old steamer sits at the dock, its last lanterns glowing, creaking gently in the water. It looks like it's always been there.\n\nWeek Fifteen. Medals made of cardboard. A girl who was scared of forty things, telling jokes to a full bar. A very small dragon being brave. A birthday nobody could count, and a party everyone slept through. A boat that came back from the bottom of the lake.\n\nYou think about the founder, who said the lake could keep the boat. A fair trade, she said. You think the lake must have changed its mind. You think, maybe, it decided the boat had been waiting long enough, and it was time for someone new to come along and find it.\n\nEnd of Week Fifteen.",
+      "options": [
+        {
+          "text": "Begin Week Sixteen",
+          "goto": "w16_wake",
+          "effects": {
+            "next_day": "07:00",
+            "stamina": 100,
+            "health": 40,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "cozy",
+              "tired",
+              "bruised",
+              "full",
+              "woozy"
+            ]
+          }
+        }
+      ],
       "clock": "02:00"
+    },
+    "w16_wake": {
+      "title": "The Lodge – cafeteria",
+      "character": "marisol",
+      "text": "Week Sixteen. Monday. A flyer has been slipped under every door in the Lodge, printed on paper that is half black-and-silver and half red-and-sticky, which can only mean one thing.\n\nMIXOLOGY MONDAY. A cocktail class for beginners. Taught by Juno (Tar Pit) and Celeste (Glasshouse). Tonight, eight o'clock, at the Glasshouse. Bring an apron. (Bring two, says Juno. It gets messy.) (It does not get messy, says Celeste.)\n\nAt breakfast, Marisol, who has come up from the Tar Pit with the morning delivery, reads it and laughs so hard she has to sit down.\n\n\"They've been arguing about the syllabus for a week,\" she says. \"Juno thinks a cocktail is anything with ice in it. Celeste has a list of forty rules. Last night Juno threw a lemon at her.\"\n\n\"Is that bad?\" asks Kit.\n\n\"Celeste caught it,\" says Marisol, \"and juiced it, and made her a drink with it. Then they didn't speak for an hour. Then they made up behind the bar.\" She wiggles her eyebrows. \"It's the best entertainment in the city. You have to come.\"",
+      "options": [
+        {
+          "text": "Go to the cocktail class",
+          "goto": "w16_mix",
+          "effects": {
+            "time": 780
+          }
+        }
+      ],
+      "clock": "07:30"
+    },
+    "w16_mix": {
+      "title": "The Glasshouse – Mixology Monday",
+      "character": "celeste",
+      "text": "The Glasshouse has been set up like a classroom, with little workstations along the bar, each with a shaker, a strainer, a jigger, a cutting board and a bowl of fruit. Twelve students: you, Kit, Lia, Vera, Wren, Dot, Tess, Zip, Mara, Big Bea, Sable, and Bertha, who has brought her own enormous shaker.\n\nAt the front, behind the bar, stand the two teachers. Celeste, in a crisp white apron over black silk, with a laminated list. Juno, in a red apron with a stain on it that was there before the class began, with no list at all.\n\n\"Rule one,\" says Celeste, \"is precision.\"\n\n\"Rule one,\" says Juno, at the same moment, \"is vibes.\"\n\nThey look at each other. The students look at each other. Bertha opens a bottle with her teeth.\n\n\"We'll start,\" says Celeste, through a smile, \"with a classic.\"",
+      "options": [
+        {
+          "text": "Follow Celeste's precise method",
+          "goto": "w16_mix_celeste",
+          "effects": {
+            "relationship": {
+              "celeste": 2
+            }
+          }
+        },
+        {
+          "text": "Follow Juno's 'vibes' method",
+          "goto": "w16_mix_juno",
+          "effects": {
+            "relationship": {
+              "juno": 2
+            }
+          }
+        },
+        {
+          "text": "Invent something of your own",
+          "goto": "w16_mix_invent"
+        }
+      ],
+      "clock": "20:00"
+    },
+    "w16_mix_celeste": {
+      "title": "The Glasshouse – Mixology Monday",
+      "character": "celeste",
+      "text": "You follow Celeste. Measure the gin to the line. Exactly. Not a drop over. Ice, stirred, not shaken, thirty times clockwise. Strain into a chilled glass. Twist of lemon peel, held over the glass, squeezed so the oil mists across the surface.\n\nIt takes forever. It's very calming. Celeste walks along the bar watching everyone, and when she gets to you, she picks up your glass, sips it, and closes her eyes.\n\n\"Darling,\" she says. \"That's perfect.\"\n\nJuno, from the other end of the bar, says, \"It's BORING,\" and Celeste says, \"It's PERFECT,\" and Juno says \"PERFECT IS BORING,\" and they glare at each other with such obvious affection that Lia sighs out loud.",
+      "options": [
+        {
+          "text": "Move on to the competition",
+          "goto": "w16_mix_comp",
+          "effects": {
+            "set_flag": [
+              "mix_precise"
+            ]
+          }
+        }
+      ]
+    },
+    "w16_mix_juno": {
+      "title": "The Glasshouse – Mixology Monday",
+      "character": "juno",
+      "text": "You follow Juno. Juno's method is: grab whatever's nearest, pour until it looks right, shake it like it owes you money, and taste. If it's bad, add more lime. If it's still bad, add sugar. If it's still bad, it's a shot now.\n\nYour first drink is purple, and you don't know why. Your second drink is a sort of brown. Your third drink, somehow, is delicious, and you don't know why that either.\n\nJuno tastes it, and nods, slowly. \"That's the one,\" she says. \"That's a Tar Pit drink.\" She pats you on the shoulder so hard you nearly drop the shaker. \"What's in it?\"\n\n\"I don't know.\"\n\n\"Perfect,\" says Juno. \"Neither do I. Never write it down.\" Celeste, from the other end of the bar, makes a small pained noise.",
+      "options": [
+        {
+          "text": "Move on to the competition",
+          "goto": "w16_mix_comp",
+          "effects": {
+            "set_flag": [
+              "mix_vibes"
+            ]
+          }
+        }
+      ]
+    },
+    "w16_mix_invent": {
+      "title": "The Glasshouse – Mixology Monday",
+      "character": "celeste",
+      "text": "You ignore both of them and make something new. A little of Celeste's precision. A little of Juno's chaos. Plum, because it's still plum week in your heart after Bertha's birthday. Something fizzy. A sprig of rosemary from Mara's garden, which she happens to have in her pocket.\n\nYou pour it into a glass. It's a deep, glowing red, with a green sprig in it.\n\nBoth teachers come over at once. Celeste sips it. Juno sips it. They look at each other.\n\n\"Hm,\" says Celeste.\n\n\"Huh,\" says Juno.\n\n\"It needs a name,\" says Celeste.\n\n\"It's both of you,\" you say. \"In a glass.\"\n\nThere's a short, very loud silence. Juno's crest goes up, scarlet. Celeste, for the first time you've ever seen, blushes all the way to her hairline. Lia, three stations down, drops her shaker.",
+      "options": [
+        {
+          "text": "Move on to the competition",
+          "goto": "w16_mix_comp",
+          "effects": {
+            "set_flag": [
+              "mix_both"
+            ],
+            "relationship": {
+              "juno": 1,
+              "celeste": 1
+            }
+          }
+        }
+      ]
+    },
+    "w16_mix_comp": {
+      "title": "The Glasshouse – the competition",
+      "character": "juno",
+      "text": "The last hour is a competition. Each student makes one drink, and both teachers judge. The prize is a bottle of something old from the Glasshouse cellar. The penalty, Juno announces, cracking her knuckles, is that the worst drink of the night has to be drunk by its maker, in one go, while both teachers watch.\n\nBertha's drink is a bucket of plum juice with a whole pineapple in it. It's actually quite good. Dot's drink is pink and sings when you shake it, somehow. Zip's drink is gone before anyone can taste it; she drank it on the way to the judging table. Big Bea's drink is rum. Just rum. In a bucket. \"It's a CLASSIC,\" she says.\n\nKit's drink is a small glass of orange juice with a paper umbrella in it. \"It's a Fresh Start,\" she says, very seriously. \"With an umbrella. Because it's raining a lot in my life, and I'm learning to keep dry.\" Both teachers look at her for a long moment, and Celeste quietly writes something down.\n\nAnd then it's your turn.",
+      "options": [
+        {
+          "text": "Present your drink",
+          "goto": "w16_mix_result"
+        }
+      ],
+      "clock": "22:00"
+    },
+    "w16_mix_result": {
+      "title": "The Glasshouse – the competition",
+      "character": "bea",
+      "text": "The judges confer. It takes a while. There's arguing. There's a lemon. Finally they come out from behind the bar, together.\n\n\"First prize,\" says Celeste, \"goes to Kit, for the Fresh Start with an umbrella.\"\n\nKit makes a noise like a kettle. The Glasshouse applauds.\n\n\"We know it's just juice,\" says Juno. \"We don't care.\"\n\n\"And the worst drink of the night,\" says Celeste, \"goes, by unanimous vote, to Big Bea.\"\n\n\"IT'S A CLASSIC,\" roars Bea.\n\n\"It's a bucket of rum, Bea.\"\n\nBea drinks it, in one go, to cheering, and then, glowing and enormous and very cheerful, grabs the nearest student in a hug of celebration, which happens to be you, and swallows you, because Bea, it turns out, gets affectionate when she's had a bucket of rum.\n\nFrom inside, warm and rum-scented and swaying, you hear Celeste say \"oh, for heaven's sake,\" and Juno laughing so hard she has to hold on to the bar.",
+      "options": [
+        {
+          "text": "Wait for Bea to calm down",
+          "goto": "w16_mix_end",
+          "effects": {
+            "add_condition": [
+              "slimy",
+              "tipsy"
+            ],
+            "set_flag": [
+              "mix_bea"
+            ],
+            "relationship": {
+              "bea": 1
+            }
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "Your perfect, precise gin drink comes second. Celeste looks proud. Juno looks betrayed.",
+          "if": {
+            "flags": [
+              "mix_precise"
+            ]
+          }
+        },
+        {
+          "text": "Your mystery purple-brown-delicious drink comes third. Juno is outraged on your behalf. \"VIBES,\" she says. \"It had VIBES.\"",
+          "if": {
+            "flags": [
+              "mix_vibes"
+            ]
+          }
+        },
+        {
+          "text": "Your red-and-green drink gets a special mention. Celeste and Juno agree to put it on both their menus. They're going to call it The Truce. They have this argument for an hour.",
+          "if": {
+            "flags": [
+              "mix_both"
+            ]
+          }
+        }
+      ]
+    },
+    "w16_mix_end": {
+      "title": "The Glasshouse – closing time",
+      "text": "Big Bea lets you out twenty minutes later, behind the Glasshouse, by the bins, very apologetic and very rum-scented, and then sits down on a crate and sings a shanty to the moon.\n\nYou go back inside. The class has dissolved into a party, as everything in this city does. The pianist is playing. Celeste and Juno are behind the bar, together, making drinks for everyone, arguing in low voices that keep turning into laughter.\n\nAt the end of the night, as you're leaving, you see them through the Glasshouse window. Juno has taken off her stained red apron. Celeste has taken off her crisp white one. They're folding them together, carefully, and putting them away in the same drawer.",
+      "options": [
+        {
+          "text": "Tuesday",
+          "goto": "w16_d2_wake",
+          "effects": {
+            "time": 120,
+            "next_day": "08:00"
+          }
+        }
+      ],
+      "clock": "00:00"
+    },
+    "w16_d2_wake": {
+      "title": "The Lodge – cafeteria",
+      "character": "tess",
+      "text": "Tuesday. At breakfast, Tess stands up, taps her spoon on her glass, and says, very fast, as if she's rehearsed it many times: \"I'm running a ghost hunt tonight. In the Lodge. After dark. There are clues and puzzles and costumes and Zip helped and I've been planning it for a month and please come and please don't laugh.\"\n\nShe sits down. She's bright red.\n\nNobody laughs. Lia claps. Then everyone claps.\n\n\"What's the ghost?\" asks Kit.\n\nTess's eyes go wide and spooky. \"The Lost Crew Member,\" she says. \"The one from the Steam Caves. The one who went down alone and never came back up.\" She lowers her voice. \"And tonight... she's come back. For a new crew member to keep her company. FOREVER.\"\n\nKit, who is the newest crew member, puts down her toast very slowly.",
+      "options": [
+        {
+          "text": "Go ghost hunting",
+          "goto": "w16_ghost",
+          "effects": {
+            "time": 720,
+            "relationship": {
+              "tess": 1
+            }
+          }
+        }
+      ],
+      "clock": "08:00"
+    },
+    "w16_ghost": {
+      "title": "The Lodge – a dark night",
+      "character": "tess",
+      "text": "At nine o'clock, the Lodge is dark. Tess has turned off every light and replaced them with candles. There are cobwebs, which Wren helped make from old library thread. There's a soundtrack of wind and creaking doors playing from somewhere, which Dot recorded.\n\nThe crew gathers in the front hall, holding flashlights. Tess, in a long black cloak, hands each of you a map of the Lodge.\n\n\"There are five clues,\" she says, in a spooky voice that keeps breaking into a giggle. \"Find them all, and you'll learn the ghost's true name. Say it out loud, and she'll be at peace. But beware...\" She leans in. \"If the ghost catches you before you find the clues... she keeps you. Until dawn.\"\n\nSomewhere upstairs, a door creaks. Everyone jumps.\n\n\"That wasn't me,\" says Tess, slightly alarmed.",
+      "options": [
+        {
+          "text": "Search the observatory",
+          "goto": "w16_ghost_obs"
+        },
+        {
+          "text": "Search the cellar",
+          "goto": "w16_ghost_cellar"
+        },
+        {
+          "text": "Pair up with Kit, who is terrified",
+          "goto": "w16_ghost_kit",
+          "effects": {
+            "relationship": {
+              "kit": 2
+            }
+          }
+        }
+      ],
+      "clock": "21:00"
+    },
+    "w16_ghost_obs": {
+      "title": "The observatory – dark",
+      "text": "The observatory is pitch black except for the moonlight coming down through the glass dome onto the great brass telescope. You find the first clue taped to the eyepiece: a photograph, very old, of a young woman in a crew jacket. On the back, in faded pencil: Third crew. Lost in the caves.\n\nYou find the second clue in the map room, tucked under the dragon screen: a page from a diary, in the same faded pencil. I'm going down to find the hot spring nobody's found. Don't tell R. She'll worry.\n\nR. Ms. Rex? It can't be. This was before her time.\n\nYou're reading it by flashlight when something cold and wet touches the back of your neck.",
+      "options": [
+        {
+          "text": "Scream",
+          "goto": "w16_ghost_caught"
+        },
+        {
+          "text": "Turn around slowly",
+          "goto": "w16_ghost_caught"
+        }
+      ],
+      "clock": "21:30"
+    },
+    "w16_ghost_cellar": {
+      "title": "The cellar – dark",
+      "text": "The cellar is cold and damp and full of shelves of preserves, Mara's tomatoes, Bertha's plum jam. You find the first clue in a jar: a map of the Steam Caves, hand-drawn, with one tunnel marked in red. The second clue is scratched into the stone wall, very small, near the floor: a name. Half rubbed out. M-something.\n\nSomething drips behind you.\n\nYou turn your flashlight. Nothing.\n\nYou turn back. There's a figure at the bottom of the stairs, tall and pale and dripping, its long wet hair hanging over its face. It raises one arm, slowly, and points at you.\n\n\"You,\" it says, in a deep, hollow voice. \"You'll... do... nicely.\"",
+      "options": [
+        {
+          "text": "Run!",
+          "goto": "w16_ghost_caught"
+        },
+        {
+          "text": "\"Nell, is that you?\"",
+          "goto": "w16_ghost_nell",
+          "effects": {
+            "relationship": {
+              "nell": 1
+            }
+          }
+        }
+      ],
+      "clock": "21:30"
+    },
+    "w16_ghost_nell": {
+      "title": "The cellar – dark",
+      "character": "nell",
+      "append": true,
+      "text": "The figure stops. There's a long pause.\n\n\"...No,\" it says.\n\n\"It's definitely you, Nell. You're dripping. You're always dripping.\"\n\nAnother pause. Then the ghost pushes its wet hair out of its face, and it's Nell, scowling. \"Tess said I was perfect for it,\" she mutters. \"Because I'm always wet. I'm not supposed to break character.\" She looks at you. \"I'm still supposed to catch you.\"\n\n\"You could pretend you didn't see me.\"\n\nNell considers this. Then she grins, the crocodile grin. \"I could,\" she says. \"But I won't.\"",
+      "options": [
+        {
+          "text": "Get caught by the ghost",
+          "goto": "w16_ghost_caught",
+          "effects": {
+            "set_flag": [
+              "ghost_nell"
+            ]
+          }
+        }
+      ]
+    },
+    "w16_ghost_kit": {
+      "title": "The Lodge – the hallway",
+      "character": "kit",
+      "text": "Kit is standing in the middle of the front hall with her flashlight pointed straight up at her own chin, frozen.\n\n\"I'm not scared,\" she says, as you come up. \"I'm just standing very still. On purpose.\"\n\nYou take her hand. She grips it so hard it hurts. Together, you creep through the Lodge, room by room, finding clues: a photograph in the observatory, a diary page in the map room, a map in the cellar. Kit reads each one out loud in a tiny whisper, and then writes it in her notebook, and somewhere around the third clue, she stops shaking, and starts frowning, and starts thinking.\n\n\"The name on the cellar wall,\" she whispers. \"M-something. And the diary says 'don't tell R.' And R can't be Ms. Rex, because that was too long ago.\" She looks up at you. \"Unless it's a different R. Unless it's the founder.\"\n\nAnd then, from the darkness behind you, a cold, wet hand lands on Kit's shoulder. She doesn't scream. She just goes very, very still.\n\n\"Run,\" she whispers. \"Save yourself. Tell my notebook I loved it.\"",
+      "options": [
+        {
+          "text": "Stay with Kit",
+          "goto": "w16_ghost_caught",
+          "effects": {
+            "set_flag": [
+              "ghost_with_kit"
+            ],
+            "relationship": {
+              "kit": 2
+            }
+          }
+        }
+      ],
+      "clock": "22:00"
+    },
+    "w16_ghost_caught": {
+      "title": "The Lodge – dark",
+      "character": "nell",
+      "append": true,
+      "text": "The ghost is Nell, of course. Wet hair, wet cloak, white paint on her face, very pleased with herself. She's been creeping through the Lodge all night, catching people. She's already caught Lia (who screamed for a full minute) and Zip (who ran into a wall).\n\n\"Caught,\" she says, in her hollow ghost voice. \"And the ghost... keeps what she catches.\"",
+      "options": [
+        {
+          "text": "Get kept by the ghost",
+          "goto": "w16_ghost_kept"
+        }
+      ],
+      "extra": [
+        {
+          "text": "She's still holding Kit by the shoulder. She looks at Kit, then at you, then back at Kit. \"One of you,\" she says. \"Ghost rules.\" Kit looks at you with enormous eyes.",
+          "if": {
+            "flags": [
+              "ghost_with_kit"
+            ]
+          }
+        }
+      ]
+    },
+    "w16_ghost_kept": {
+      "title": "Inside the ghost",
+      "character": "nell",
+      "text": "Nell keeps you, quick and cool and damp, the way she does everything, and you slide down into the dark inside her, which smells of lake water and the white face paint.\n\nAnd then she does something you don't expect. She doesn't keep creeping around. She takes you down to the Lodge library, sits down in the big armchair by the window, and says, in her normal voice, quietly:\n\n\"I know the ghost's name. I'm the only one who does. Tess doesn't even know. She just found the photos.\" A pause. \"It was Maud. She was the founder's sister. She went down to find the hot spring nobody had found, and she found it, the big one, the one we swim in now. And she never came back up. Ten years ago I found her lantern and her crew badge at the bottom of the deepest pool, and brought them up, and Ms. Rex planted them in the garden, under the old fig tree.\"\n\nYou don't say anything.\n\n\"Nobody knows that,\" says Nell. \"Only me and Ms. Rex. And now you.\" She lays a hand over you. \"Say her name, at the end. Tess will cry. It'll be good.\"",
+      "options": [
+        {
+          "text": "Wait for the end of the hunt",
+          "goto": "w16_ghost_end",
+          "effects": {
+            "add_condition": [
+              "slimy"
+            ],
+            "set_flag": [
+              "know_maud"
+            ],
+            "relationship": {
+              "nell": 2
+            }
+          }
+        }
+      ],
+      "clock": "23:00",
+      "extra": [
+        {
+          "text": "Kit, outside, safe, is going through the clues with Tess. You can hear her through Nell, very faintly, arguing that \"R\" must be the founder.",
+          "if": {
+            "flags": [
+              "ghost_with_kit"
+            ]
+          }
+        }
+      ]
+    },
+    "w16_ghost_end": {
+      "title": "The Lodge – midnight",
+      "character": "rex",
+      "text": "At midnight, everyone gathers in the front hall again, with candles. Tess stands on the stairs in her cloak, nervous and proud. Nell lets you out, by the fire, damp and quiet.\n\n\"Has anyone,\" says Tess, \"worked out the ghost's name?\"\n\nNobody has. Kit has a theory about the founder. Ilsa has a theory involving ferns. Lia has no theory at all.\n\nYou step forward.\n\n\"Maud,\" you say. \"Her name was Maud. She was the founder's sister. She found the hot spring.\"\n\nThe hall goes silent. Tess's mouth falls open. Nell, by the fire, nods once. And from the back of the hall, where nobody saw her come in, Ms. Rex, in her dressing gown, says quietly: \"Yes. That's right.\"\n\nTess bursts into tears. Then Lia does. Then, somehow, everyone does, a little, in the candlelight. And then Ms. Rex says \"Cocoa, I think,\" and everybody goes to the kitchen, and the night ends with the whole crew around the big table, drinking cocoa, while Ms. Rex tells them, for the first time, about Maud.",
+      "options": [
+        {
+          "text": "Wednesday",
+          "goto": "w16_d3_wake",
+          "effects": {
+            "time": 120,
+            "next_day": "08:00",
+            "relationship": {
+              "rex": 2,
+              "tess": 2
+            }
+          }
+        }
+      ],
+      "clock": "00:00"
+    },
+    "w16_d3_wake": {
+      "title": "The map room – Hollows and Hunger, Season Two",
+      "character": "vera",
+      "text": "Wednesday. Session three of Season Two: the rescue of the hundred dragons. Vera has been up since four. Lia says she heard her practicing \"at least six different dragon voices, one of them very, very small.\"\n\nAt seven, the map room is lit with every candle in the Lodge. On the table, the palace of the Dragon Market, with its dungeons, and inside the dungeons, a hundred tiny painted dragons, each one different. Vera has painted them all herself. It must have taken weeks.\n\nKit picks one up, very carefully. It has a little bow on its head. \"Did you paint every single one?\"\n\n\"Every single one,\" says Vera, and takes it back, gently, and puts it back in its cage.",
+      "options": [
+        {
+          "text": "Begin the rescue",
+          "goto": "w16_rescue"
+        }
+      ],
+      "clock": "19:00"
+    },
+    "w16_rescue": {
+      "title": "The map room – Hollows and Hunger, Season Two",
+      "character": "vera",
+      "text": "The party breaks into the palace at midnight, Vera says. Juno's barbarian kicks down the door. Celeste's enchantress charms the guards to sleep with a lullaby, which Celeste actually sings, beautifully, and three real people at the table start to yawn. Tess's rogue picks every lock in the dungeon in one roll. Dot's paladin sings a hymn so loud the walls shake.\n\nAnd the cages open, one by one, and a hundred little dragons come tumbling out, squeaking, flapping, terrified, and the Market Master is coming down the stairs, and there's only one way out, through the swamp, and the little ones can't swim.\n\n\"Fen looks at the hundred dragons,\" Vera says, in the small, wobbly voice. \"And then she looks at the heroes. 'We can't carry them all,' she says. 'Not in our arms. Not in time.'\"",
+      "options": [
+        {
+          "text": "\"Then we carry them the dragon way. Everyone takes one.\"",
+          "goto": "w16_rescue_carry",
+          "effects": {
+            "relationship": {
+              "vera": 3
+            }
+          }
+        },
+        {
+          "text": "\"I'll hold off the Market Master. Get them out.\"",
+          "goto": "w16_rescue_hold",
+          "effects": {
+            "relationship": {
+              "vera": 1
+            }
+          }
+        }
+      ],
+      "clock": "21:00"
+    },
+    "w16_rescue_carry": {
+      "title": "The map room – Hollows and Hunger, Season Two",
+      "character": "vera",
+      "append": true,
+      "text": "\"Then we carry them the dragon way,\" you say. \"Everyone takes one. One each. Like Fen did for us.\"\n\nVera stops. Behind the screen, she puts her pencil down.\n\n\"Everyone at the table,\" she says slowly, \"takes one dragon. Inside. Safe. One each.\" She looks up. \"That's nine. There are a hundred.\"\n\n\"Then we make nine trips,\" says Lia.\n\n\"Or,\" says Kit, in a small voice, \"we ask the town.\" Everyone looks at her. \"In the last session, the town rang the bell when Moss came. To say hello. What if we ring the bell to say... help?\"\n\nVera stares at Kit. Then she reaches under the screen and pulls out a small brass bell, a real one, and puts it on the table.\n\n\"Ring it,\" she says. Her voice is rough.\n\nKit rings it. And Vera, voice shaking, describes the whole town of Mirewater coming down to the swamp in the moonlight: the bakers and the farmers and the retired heroes from Season One, and Old Mother Moss herself, rising up out of the water, huge and green and furious and kind. And every single one of them taking a little dragon, safe, inside, and walking them home.\n\nThe table is completely silent. Lia is crying. Juno is pretending not to cry. Celeste isn't pretending at all.\n\n\"Fen,\" says Vera, very quietly, \"carries the last one. The smallest. The one with the bow.\"",
+      "options": [
+        {
+          "text": "Finish the session",
+          "goto": "w16_rescue_end",
+          "effects": {
+            "set_flag": [
+              "s2_bell_help"
+            ]
+          }
+        }
+      ]
+    },
+    "w16_rescue_hold": {
+      "title": "Inside the Market Master",
+      "character": "vera",
+      "text": "\"I'll hold off the Market Master,\" you say. \"Get them out.\"\n\nVera looks at you. \"Alone?\"\n\n\"Alone.\"\n\nAnd she comes out from behind the screen, in the cold silken voice of the Market Master, and stands in front of you. \"Brave,\" she says. \"Again.\" And she swallows you, slow and dramatic and showy, and sits back down behind the screen with her hands folded over you, and says: \"The hero is taken. Again. But the hero bought time.\"\n\nInside, you listen to the rest of the session: the party carrying the little dragons through the swamp, one each, nine trips, while the Market Master sits on her throne, digesting her prize, too pleased with herself to notice. And on the ninth trip, Fen, alone, comes back for you. You hear her roar, through Vera's ribs. You feel the Market Master flinch.\n\n\"The Market Master,\" says Vera, softly, \"spits out the hero. And runs. And never comes back.\" A pause. \"Fen saves the hero. Again. It's becoming a habit.\"",
+      "options": [
+        {
+          "text": "Get spat out",
+          "goto": "w16_rescue_end",
+          "effects": {
+            "add_condition": [
+              "slimy"
+            ],
+            "set_flag": [
+              "s2_held_master"
+            ],
+            "relationship": {
+              "vera": 2
+            }
+          }
+        }
+      ]
+    },
+    "w16_rescue_end": {
+      "title": "The map room – Hollows and Hunger, Season Two",
+      "character": "vera",
+      "text": "The session ends at midnight. The table claps for a long time. Vera sits behind her screen with her hands in her lap, looking at the hundred little dragons, all out of their cages now, scattered across the swamp map, safe.\n\n\"That's the end of the arc,\" she says. \"Next session, Fen goes home.\"\n\nAfterwards, as everyone is leaving, she catches your sleeve. She takes the little dragon with the bow out of her pocket, and presses it into your hand.\n\n\"Keep it,\" she says. \"I painted that one first. Before I knew how the story ended.\"",
+      "options": [
+        {
+          "text": "Thursday",
+          "goto": "w16_d4_wake",
+          "effects": {
+            "time": 60,
+            "next_day": "08:00",
+            "relationship": {
+              "vera": 2
+            }
+          }
+        }
+      ],
+      "clock": "00:00",
+      "extra": [
+        {
+          "text": "Kit rang the bell. Kit is never, ever going to stop talking about ringing the bell.",
+          "if": {
+            "flags": [
+              "s2_bell_help"
+            ]
+          }
+        }
+      ]
+    },
+    "w16_d4_wake": {
+      "title": "The Lodge – cafeteria",
+      "character": "wren",
+      "text": "Thursday. Wren finds you at breakfast. She's holding a small, homemade booklet, stapled at the spine, with a pressed flower on the cover. Her hands are shaking.\n\n\"This week's new thing,\" she says, and her voice is shaking too. \"I'm reading. Out loud. At the Archive. Tonight. Poetry night.\" She swallows. \"My poetry.\"\n\nThe whole table goes quiet.\n\n\"You write poetry?\" says Lia.\n\n\"I've written poetry since I was nine,\" says Wren. \"Nobody's ever read it. Not one person.\" She puts the booklet down on the table in front of you, very carefully, as if it might break. \"I'd like you to read it first. Before tonight. So that if it's terrible, someone can tell me before everyone hears it.\"",
+      "options": [
+        {
+          "text": "Read it, right now",
+          "goto": "w16_poem_read",
+          "effects": {
+            "relationship": {
+              "wren": 2
+            }
+          }
+        },
+        {
+          "text": "\"I'd rather hear it tonight, in your voice.\"",
+          "goto": "w16_poem_wait",
+          "effects": {
+            "relationship": {
+              "wren": 1
+            }
+          }
+        }
+      ],
+      "clock": "08:00"
+    },
+    "w16_poem_read": {
+      "title": "The Lodge – cafeteria",
+      "character": "wren",
+      "text": "You read it, right there at the table, while Wren sits across from you with her hands over her face, peeking through her fingers.\n\nThe poems are short. Most of them are about the Archive: the dust in the light, the smell of old paper, a book that nobody has opened in a hundred years. Some of them are about being small, and quiet, and unnoticed. And the last few are new. You can tell, because the ink is fresher. They're about a bus, and a roof, and someone waving. About a crew. About being kept somewhere warm and being let go again, and how the letting go is the best part, because it means you'll come back.\n\nYou close the booklet. You don't say anything for a moment.\n\n\"It's terrible,\" says Wren, from behind her hands. \"I knew it.\"\n\n\"Wren,\" you say. \"It's beautiful.\"\n\nShe lowers her hands. Her eyes are very bright. \"Really?\"\n\n\"Read the last one tonight,\" you say. \"The one about letting go.\"",
+      "options": [
+        {
+          "text": "Go to poetry night",
+          "goto": "w16_poetry",
+          "effects": {
+            "set_flag": [
+              "poem_read"
+            ],
+            "time": 660
+          }
+        }
+      ]
+    },
+    "w16_poem_wait": {
+      "title": "The Lodge – cafeteria",
+      "character": "wren",
+      "append": true,
+      "text": "\"I'd rather hear it tonight,\" you say. \"In your voice. The way you meant it.\"\n\nWren looks at you for a long moment. Then she takes the booklet back, and holds it to her chest, and nods, very fast. \"Okay,\" she says. \"Okay. In my voice.\" She stands up. Sits down. Stands up again. \"I'm going to go and be sick now. In a calm way.\"",
+      "options": [
+        {
+          "text": "Go to poetry night",
+          "goto": "w16_poetry",
+          "effects": {
+            "time": 660
+          }
+        }
+      ]
+    },
+    "w16_poetry": {
+      "title": "The City Archive – poetry night",
+      "character": "wren",
+      "text": "The Archive's reading room has been set up with chairs in rows, and a single lamp on a little table at the front, and a glass of water. It's packed. The whole crew. Half the city. Ms. Rex in the front row, with Admiral Pemberton. Celeste and Juno at the back, holding hands openly now. Bertha in three chairs.\n\nThere are other readers first. Ilsa reads a poem about Gerald, which is long and surprisingly moving. Dot sings hers, of course. Big Bea reads a poem that is clearly a sea shanty with the tune taken out, and nobody minds. Kit reads one called \"Things I Can Do Now,\" which is just the list from her notebook, all twenty-three things, and it brings the house down.\n\nThen the lamp is turned down a little, and it's Wren's turn.\n\nShe walks to the front. She sits in the little chair. She opens the booklet. Her hands are shaking so much the pages rattle.\n\nShe looks up, and finds you in the crowd.",
+      "options": [
+        {
+          "text": "Nod. You've got this.",
+          "goto": "w16_poetry_read",
+          "effects": {
+            "relationship": {
+              "wren": 1
+            }
+          }
+        },
+        {
+          "text": "Tap twice on your chair, like Kit at the comedy night",
+          "goto": "w16_poetry_read",
+          "if": {
+            "flags": [
+              "kit_comedy"
+            ]
+          },
+          "effects": {
+            "relationship": {
+              "wren": 2,
+              "kit": 1
+            }
+          }
+        }
+      ],
+      "clock": "20:00"
+    },
+    "w16_poetry_read": {
+      "title": "The City Archive – poetry night",
+      "character": "wren",
+      "text": "Wren reads.\n\nHer voice is very small at first, and then, by the second poem, not so small, and by the fourth, clear and steady, filling the whole reading room. The dust in the light. The smell of old paper. The book nobody has opened in a hundred years.\n\nAnd then the last poem. The new one.\n\nShe reads it looking at the page, and then, halfway through, she stops looking at the page, because she knows it, and looks up instead, at the crowd, at the crew, at you. It's about a bus, and a roof, and someone waving. About being kept somewhere warm. About the letting go being the best part, because it means you'll come back.\n\nWhen she finishes, there's silence. A real silence, the kind that only happens when nobody wants to be the first to break it.\n\nThen Ms. Rex, in the front row, stands up, and starts to clap. Slowly. And then everyone does.\n\nWren sits there in the lamplight with the booklet in her lap and tears running down her face and doesn't move, and doesn't hide, and lets them clap.",
+      "options": [
+        {
+          "text": "Find her afterwards",
+          "goto": "w16_poetry_after"
+        }
+      ],
+      "clock": "21:00",
+      "extra": [
+        {
+          "text": "Somewhere in the middle of the last poem, you realize she changed a line from the version you read this morning. It's about you now. Specifically you.",
+          "if": {
+            "flags": [
+              "poem_read"
+            ]
+          }
+        }
+      ]
+    },
+    "w16_poetry_after": {
+      "title": "The City Archive – the stacks",
+      "character": "wren",
+      "text": "You find her afterwards, in the stacks, behind the poetry section, sitting on the floor with her back against the shelves and her booklet in her lap, still a little teary.\n\n\"I did a new thing,\" she says.\n\n\"You did a very big new thing.\"\n\n\"Next week's new thing,\" she says, \"is going to have to be very small. To recover.\" She laughs, wetly. And then she looks up at you, and her face goes very serious. \"Can I ask you something? It's not a new thing. It's an old thing. I've wanted to ask since Week Six.\"",
+      "options": [
+        {
+          "text": "\"Ask.\"",
+          "goto": "w16_poetry_ask"
+        }
+      ],
+      "clock": "22:00"
+    },
+    "w16_poetry_ask": {
+      "title": "The City Archive – the stacks",
+      "character": "wren",
+      "append": true,
+      "text": "\"In the poem,\" says Wren. \"The part about being kept. About the letting go.\" She holds the booklet tight. \"It's not really about letting go. It's about the other part. The coming back.\"",
+      "options": [
+        {
+          "text": "\"Wren. Keep me. I'll come back.\"",
+          "goto": "w16_poetry_kept",
+          "effects": {
+            "relationship": {
+              "wren": 2
+            }
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "\"You always come back,\" she says. \"Every week. With me, I mean. Even when it's a silly new thing. Even when it's roller skating.\" She looks down. \"I'd like you to keep coming back. For a long time. That's the question. Will you?\"",
+          "if": {
+            "flags": [
+              "dating_wren"
+            ]
+          }
+        },
+        {
+          "text": "\"Everyone always leaves the Archive,\" she says. \"They come in, they get a book, they go. You come back. Every week.\" She looks down. \"I'd like to keep you. Just for a bit. Just to know that you'll come back after. Is that strange?\"",
+          "if": {
+            "no_flags": [
+              "dating_wren"
+            ]
+          }
+        }
+      ]
+    },
+    "w16_poetry_kept": {
+      "title": "Inside Wren – the stacks",
+      "character": "wren",
+      "text": "She keeps you, there in the stacks, behind the poetry section, among the old books and the dust in the lamplight. It's slow and shy and careful, the way Wren does everything, and when you're inside, she pulls her knees up and wraps her arms around them, and around you, and sits very still.\n\nYou can hear her reading. Very quietly. To you. The last poem, again, the one about coming back.\n\nSomewhere outside the stacks, the poetry night is turning into a party, the way everything in this city does. You hear Dot singing. You hear Lia laughing. But in here, behind the poetry section, it's just Wren's voice and Wren's heartbeat, and the soft rustle of a page turning.\n\nAfter a long time, a very small, very surprised burp escapes her, and she says \"oh, that wasn't in the poem,\" and you both laugh, and she lets you out, and you come back.",
+      "options": [
+        {
+          "text": "Friday",
+          "goto": "w16_d5_wake",
+          "effects": {
+            "add_condition": [
+              "cozy",
+              "slimy"
+            ],
+            "set_flag": [
+              "wren_poem_kept"
+            ],
+            "time": 120,
+            "next_day": "08:00",
+            "relationship": {
+              "wren": 2
+            }
+          }
+        }
+      ]
+    },
+    "w16_d5_wake": {
+      "title": "Ms. Rex's office",
+      "character": "rex",
+      "text": "Friday. Ms. Rex calls you into her office at eight.\n\nIt's the first time you've been in here since the week you arrived. The same desk. The same window. The same old photo on the wall: the first crew, squinting into the sun. And next to it, now, a new one: the crew, three months later, on the Lodge steps, fifty people laughing. And you're in it.\n\n\"Kit's training is complete,\" says Ms. Rex. \"As of today. Four weeks.\" She slides a folder across the desk. \"Tradition says the trainer decides when the trainee is ready. And tradition says there's a final test.\"\n\nYou open the folder. It says, in Ms. Rex's neat handwriting: Final Test. Trainee keeps Trainer for one full song at the Tar Pit, in front of the crew. If the Trainer escapes before the song ends, the Trainee repeats a week.\n\nYou look up.\n\n\"I did this test,\" says Ms. Rex. \"Thirty years ago. With the founder. I lasted a full song and a half.\" She almost smiles. \"She told me afterwards she let me win. I've never been sure if she was joking.\"",
+      "options": [
+        {
+          "text": "\"Kit's ready.\"",
+          "goto": "w16_grad_ready",
+          "effects": {
+            "relationship": {
+              "rex": 1,
+              "kit": 1
+            }
+          }
+        },
+        {
+          "text": "\"Do I have to try to escape?\"",
+          "goto": "w16_grad_ask"
+        }
+      ],
+      "clock": "08:00"
+    },
+    "w16_grad_ask": {
+      "title": "Ms. Rex's office",
+      "character": "rex",
+      "append": true,
+      "text": "\"Do I have to try to escape?\" you ask.\n\nMs. Rex looks at you over her glasses for a long moment.\n\n\"The test,\" she says, \"is that you try. Really try. And that she holds on anyway. That's what she'll need, out there. Holding on when someone's pushing.\" She closes the folder. \"Whether you try as hard as you can,\" she adds, \"is between you and your conscience.\"",
+      "options": [
+        {
+          "text": "\"Kit's ready.\"",
+          "goto": "w16_grad_ready",
+          "effects": {
+            "relationship": {
+              "rex": 1
+            }
+          }
+        }
+      ]
+    },
+    "w16_grad_ready": {
+      "title": "The Tar Pit – Kit's final test",
+      "character": "kit",
+      "text": "The news spreads through the Lodge by lunch. By the afternoon, the whole city knows. By evening, the Tar Pit is packed to the walls, louder than it's ever been, with a banner over the bar that Lia painted: GOOD LUCK KIT!!! (and, smaller, underneath, in Vera's handwriting: and good luck to the trainer, who is going to need it).\n\nKit is sitting at the bar, very pale, with a Fresh Start she hasn't touched.\n\n\"What if I can't hold on?\" she says. \"What if you get out in ten seconds and I have to do another week and everyone sees?\"\n\n\"Then you do another week,\" you say. \"And everyone sees you try.\"\n\nKit looks at you. Then at the crowd. Then at her notebook, open on the bar, at the page headed THINGS I CAN DO NOW. Twenty-three things. Twenty-four is blank.\n\nJuno, behind the bar, puts a song on the jukebox. A long one. Eight minutes. Celeste, next to her, raises an eyebrow. \"That's cruel, darling.\" \"It's a test,\" says Juno. \"It's supposed to be cruel.\"\n\nThe opening chords start. The whole bar goes quiet.\n\nKit stands up.",
+      "options": [
+        {
+          "text": "Stand in front of her",
+          "goto": "w16_grad_swallow"
+        }
+      ],
+      "clock": "21:00"
+    },
+    "w16_grad_swallow": {
+      "title": "Inside Kit – the final test",
+      "character": "kit",
+      "text": "She does it the way you taught her. Shoulders first. Breathe through the nose. Don't rush. Check, once, with her eyes: okay? You nod. She doesn't giggle this time. She doesn't stop halfway. One long, steady, determined swallow, and then another, and then you're inside her, warm and tight and dark, and her heart is pounding like a drum, and the whole Tar Pit is roaring.\n\n\"Eight minutes,\" you hear Juno shout. \"Starting NOW.\"\n\nKit puts both hands flat over you. Her voice comes down through her chest, shaky and fierce: \"I'm sorry. I'm not letting go.\"\n\nGood, you think. And then you start to push. Really push. Because the test is that you try.",
+      "struggle": {
+        "enemy": "kit",
+        "intent": "play",
+        "win": "w16_grad_out",
+        "lose": "w16_grad_pass",
+        "restart": false,
+        "intro": "Kit's final test: she has to hold you for one full song at the Tar Pit, in front of everyone. Your part is to really try to get out. Her part is to hold on anyway.",
+        "lines": {
+          "crush": [
+            "Kit hunches forward over the bar and folds both arms around her middle, tight as a knot. \"Not. Letting. Go.\"",
+            "Kit sits down on the bar stool, hard, and plants her feet, and the whole world squeezes in around you."
+          ],
+          "squeeze": [
+            "Kit squeezes, firm and steady, exactly the way you taught her. You'd be proud if you weren't being squeezed.",
+            "Kit takes a deep breath through her nose and squeezes on the exhale. Shoulders first. Don't rush."
+          ],
+          "shake": [
+            "Kit sways from foot to foot with the song, holding on, and you rock from side to side with her.",
+            "Kit spins around on the bar stool to face the crowd, and you slosh all the way round with her."
+          ],
+          "rest": [
+            "Kit swallows, slow and deliberate, settling you a little deeper. \"You taught me that,\" she says. \"Sorry.\"",
+            "A long, careful gulp. You slide down. The crowd groans for you and cheers for her."
+          ],
+          "massage": [
+            "Kit rubs small circles over you, hands shaking. \"It's okay. It's okay. I've got you.\"",
+            "Kit pats you in time with the song, soft and steady, like she's calming herself down as much as you."
+          ],
+          "blame": [
+            "\"You're really trying!\" Kit gasps. \"You're REALLY trying! That's so mean! That's the test!\"",
+            "\"I can feel your elbows! I hate your elbows! I love you, I hate your elbows!\""
+          ],
+          "distracted": [
+            "Lia shouts \"COME ON KIT!\" so loud that Kit jumps, and her grip wavers.",
+            "Kit glances down at her notebook, at the blank line twenty-four, and for one second forgets to hold on."
+          ]
+        },
+        "taunts": {
+          "start": [
+            "\"I'm sorry. I'm not letting go. I'm really sorry. I'm really not.\""
+          ],
+          "tease": [
+            "\"Four weeks ago I couldn't get off a bus,\" Kit says, to you, to the whole bar. \"Look at me now. I'm holding my TRAINER.\"",
+            "\"You're very warm. I'm not supposed to say that. It's the test. It's still true.\"",
+            "\"You told me, tap twice. I'm saying it back. Tap twice, and I'll let you out. But you won't, because that's cheating, and you never cheat.\""
+          ],
+          "winning": [
+            "\"The song's nearly done. I can hear the last chorus. I can DO this.\""
+          ],
+          "losing": [
+            "\"No, no, no, hold on, Kit, hold ON!\""
+          ]
+        },
+        "reactions": {
+          "hurt": [
+            "\"Ow! That was a good one. I'm STILL not letting go.\"",
+            "\"Oof! You're so strong! Why are you so strong!\""
+          ],
+          "slip": [
+            "\"I've got you! I've got you! Ha!\"",
+            "\"Shoulders first! I remembered!\""
+          ],
+          "stage": [
+            "\"Not before the song's over! Not before the song's OVER!\""
+          ]
+        },
+        "you": {
+          "struggle": [
+            "\"Hold on, then!\" you shout, and push with everything.",
+            "\"Make me proud, rookie!\""
+          ],
+          "tease": [
+            "\"Your heart's going so fast, Kit. You're doing it.\"",
+            "\"Twenty-four things.\""
+          ],
+          "win": [
+            "You come sliding out onto the Tar Pit floor. The whole bar groans, and then cheers, because you can see on Kit's face that she's not even sad. She's laughing."
+          ]
+        },
+        "talk": {
+          "success": [
+            "Kit laughs. \"Okay, okay. You talked me out of it. I'm repeating a week. I don't even mind.\""
+          ],
+          "fail": [
+            "\"Nope. You taught me not to fall for that.\""
+          ]
+        },
+        "burps": [
+          "Kit lets out a small, astonished burp, mid-song, and the whole Tar Pit goes \"OOOOOH,\" and she goes crimson to the tips of her horns and holds on tighter.",
+          "A determined little burp. \"That was nerves,\" Kit tells the bar. \"Not victory. Not yet.\""
+        ],
+        "win_burps": [
+          "As the last chord fades, Kit lets out a long, proud, wobbly burp, and the Tar Pit explodes."
+        ],
+        "escape_burps": [
+          "Kit hiccups as you slide free, says \"oh!\", and then sits on the floor next to you, laughing."
+        ],
+        "interludes": [
+          {
+            "text": "The song goes into a long guitar solo. Kit closes her eyes and just holds on, both arms tight around you, swaying, and the whole Tar Pit goes quiet to let her.",
+            "minutes": 2
+          },
+          {
+            "text": "Ms. Rex, in the corner, looks at her watch, and then at Kit, and very slightly nods. Kit sees it. You feel her heart jump.",
+            "minutes": 2
+          }
+        ],
+        "flavor": [
+          "You can hear the whole Tar Pit chanting KIT! KIT! KIT! through her ribs.",
+          "Kit's heart is going like a rabbit's. But it's getting steadier. Every verse, a little steadier.",
+          "The song thumps through the bar. Somewhere, Lia is crying already."
+        ]
+      }
+    },
+    "w16_grad_pass": {
+      "title": "The Tar Pit – the final chord",
+      "character": "kit",
+      "text": "The last chord rings out. The song ends. You're still inside.\n\nFor one second, there's total silence in the Tar Pit.\n\nThen Kit says, very small, into the silence: \"I did it.\"\n\nAnd the roof comes off. Lia screams. Dot sings a note so high a glass breaks. Big Bea lifts Kit, with you still inside her, onto her shoulders, and parades her round the bar while everyone cheers. Juno rings the last-orders bell, over and over, though it isn't last orders. Celeste dabs her eyes with a silk handkerchief and says \"oh, the child, the child.\"\n\nAnd Ms. Rex, in the corner, stands up, and crosses the room, and waits until Bea sets Kit down. And then she holds out her hand.\n\nKit, round and wobbly and crying, shakes it.\n\n\"Welcome to the Maintenance Crew,\" says Ms. Rex. \"Properly.\"\n\nFrom inside, you tap twice. Kit lets you out, very gently, onto a bar stool, and the first thing she does, before she even wipes her eyes, is grab her notebook, and write, on line twenty-four, in letters so big they take up half the page: HELD ON.",
+      "options": [
+        {
+          "text": "Celebrate",
+          "goto": "w16_grad_party",
+          "effects": {
+            "add_condition": [
+              "slimy",
+              "cozy"
+            ],
+            "set_flag": [
+              "kit_graduated"
+            ],
+            "relationship": {
+              "kit": 3,
+              "rex": 1
+            }
+          }
+        }
+      ],
+      "clock": "21:10"
+    },
+    "w16_grad_out": {
+      "title": "The Tar Pit – seven minutes",
+      "character": "kit",
+      "text": "You get out. Seven minutes in. You come sliding out onto the floor of the Tar Pit, and the whole bar groans.\n\nKit stands there, empty, flushed, staring at you. And you brace for her to cry.\n\nInstead, she laughs. A real laugh. \"You really tried,\" she says. \"You really, really tried.\" She sits down on the floor next to you, in her nice dress, in the sticky Tar Pit, and keeps laughing. \"I held on for seven minutes. Seven! Against YOU!\"\n\nMs. Rex comes over and looks down at the two of you. \"Seven minutes,\" she says. \"Against her.\" She considers. \"I'll allow it.\"\n\n\"But the test...\" says Kit.\n\n\"Was to hold on when someone was pushing,\" says Ms. Rex. \"And to get up after. You held on. And you're laughing.\" She holds out her hand to help Kit up. \"Welcome to the Maintenance Crew. Properly.\"\n\nKit takes her hand, and stands up, and the Tar Pit goes absolutely wild anyway.",
+      "options": [
+        {
+          "text": "Celebrate",
+          "goto": "w16_grad_party",
+          "effects": {
+            "add_condition": [
+              "slimy"
+            ],
+            "set_flag": [
+              "kit_graduated",
+              "kit_seven_minutes"
+            ],
+            "relationship": {
+              "kit": 2,
+              "rex": 1
+            }
+          }
+        }
+      ],
+      "clock": "21:08"
+    },
+    "w16_grad_party": {
+      "title": "The Tar Pit – the back step",
+      "character": "kit",
+      "text": "The party goes all night. Everyone wants to buy Kit a Fresh Start. Everyone wants to tell her about their own first month. Bertha tells her about Ms. Rex at nineteen. Ms. Rex tells her, to everyone's astonishment, about the founder letting her win. Vera gives her a new character sheet for Season Two: Sister Bramble, level up.\n\nAt two in the morning, Kit finds you on the Tar Pit's back step, where it's quieter, looking up at the dome.\n\nShe sits down next to you. She doesn't say anything for a while. Then she says: \"Next month, there's a new hire coming. Ms. Rex told me.\"\n\nYou look at her.\n\n\"She asked who should train her,\" says Kit. \"I said you. She said, no. She said, I think it should be you.\" Kit pulls her knees up to her chest. \"Me. Training someone. Can you believe it?\"\n\nYou can, actually. You can believe it completely.",
+      "options": [
+        {
+          "text": "\"You'll be great.\"",
+          "goto": "w16_final",
+          "effects": {
+            "relationship": {
+              "kit": 2
+            }
+          }
+        },
+        {
+          "text": "\"Sit next to her on the bus.\"",
+          "goto": "w16_final",
+          "effects": {
+            "relationship": {
+              "kit": 3
+            },
+            "set_flag": [
+              "kit_bus_advice"
+            ]
+          }
+        }
+      ],
+      "clock": "02:00",
+      "extra": [
+        {
+          "text": "\"Seven minutes,\" she adds, with a grin. \"I'll tell her about the seven minutes.\"",
+          "if": {
+            "flags": [
+              "kit_seven_minutes"
+            ]
+          }
+        }
+      ]
+    },
+    "w16_final": {
+      "title": "The city – dawn",
+      "text": "You walk home through the city with Kit, as the sky above the dome starts to grey. Past the Glasshouse, dark and silver. Past the Archive, where a single lamp is still lit in the window of the reading room. Past the old steamer, creaking at the dock. Past the fountain in the plaza, where a hundred pigeons are already waiting for Bertha.\n\nOn the Lodge roof, a small figure is sitting cross-legged, waiting for the morning bus.\n\n\"Lia,\" says Kit. \"She does that every day?\"\n\n\"Every single day.\"\n\nKit looks up at the roof for a long time. Then she says, \"Can I go up there with her? Tomorrow? To wave?\"\n\n\"She'd love that,\" you say.\n\nFour months. Sixteen weeks. The new girl isn't new anymore. Neither are you.\n\nEnd of Month Four. To be continued...",
+      "options": [],
+      "clock": "05:00",
+      "extra": [
+        {
+          "text": "\"Sit next to her on the bus,\" Kit says, under her breath, as if she's memorizing it. \"Sit next to her on the bus.\"",
+          "if": {
+            "flags": [
+              "kit_bus_advice"
+            ]
+          }
+        }
+      ]
     }
   },
   "prey": {
@@ -42834,6 +43780,46 @@
         "sable": 6,
         "ilsa": 6,
         "bertha": 7
+      }
+    },
+    {
+      "id": "w16",
+      "name": "Week Sixteen (single)",
+      "scene": "w16_wake",
+      "day": 105,
+      "time": "07:00",
+      "flags": [
+        "why_curious",
+        "tess_ally",
+        "met_juno",
+        "zip_stayed",
+        "met_wren",
+        "wren_friend",
+        "celeste_truce",
+        "tess_zip",
+        "w12_moss_beaten",
+        "s2_whisperer",
+        "s2_fen_friend",
+        "kit_comedy"
+      ],
+      "relationship": {
+        "lia": 8,
+        "vera": 9,
+        "mara": 8,
+        "juno": 8,
+        "dot": 9,
+        "tess": 9,
+        "wren": 8,
+        "rex": 9,
+        "celeste": 8,
+        "bea": 8,
+        "nell": 9,
+        "marisol": 7,
+        "kit": 9,
+        "zip": 7,
+        "sable": 6,
+        "ilsa": 6,
+        "bertha": 8
       }
     }
   ]
