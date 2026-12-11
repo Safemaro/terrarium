@@ -10891,10 +10891,7 @@ function renderFight() {
     ["rage", "Rage", "thrash with everything you have · huge effort, harder minigame", st < ACTION_COST.rage],
     ["care", "Take Care", "brace: block damage, clear vulnerability · some effort", st < ACTION_COST.care],
     ["rest", "Rest", "no minigame: catch your breath", false],
-    ["wait", "Wait", "no minigame: see her next move, gain focus · light effort", st < ACTION_COST.wait],
-    ["talk", "Talk", "", st < ACTION_COST.talk],
-    ["tease", "Tease", "", st < ACTION_COST.tease],
-    ["insult", "Insult", "", st < ACTION_COST.insult]
+    ["wait", "Wait", "", st < ACTION_COST.wait]
   ];
   for (const [id, name, sub, disabled] of acts) {
     const b = el("button", "", name);
@@ -11128,9 +11125,24 @@ async function playerAction(action) {
     f.focus = true;
     addLog([narrate("wait") + " ", { text: "Focused. You can tell what she'll do next.", cls: "good" }]);
   }
-  if (["struggle", "rage", "care", "rest", "wait"].includes(action) && Math.random() < 0.5) {
+  // Banter happens on its own: sometimes she just says something, sometimes you tease her
+  // or lose your temper and insult her, and she answers. Nothing to pick.
+  const roll = Math.random();
+  if (roll < 0.35) {
     const own = f.def.you && f.def.you[action];
     addLog([{ text: fillText(pick(own || YOU_LINES[action]).replaceAll("{enemy}", f.def.name)), cls: "you" }]);
+  } else if (roll < 0.55) {
+    const t = f.def.teased || {};
+    const mean = state.stats.health < state.max.health * 0.4 || action === "rage" ? Math.random() < 0.6 : Math.random() < 0.2;
+    const you = fillText(pick((f.def.you && f.def.you[mean ? "insult" : "tease"]) || YOU_LINES[mean ? "insult" : "tease"]).replaceAll("{enemy}", f.def.name));
+    if (mean) {
+      f.angry = Math.max(f.angry, 1);
+      addLog([{ text: you, cls: "you" }, " ", fillText(pick(t.insult || TEASE_LINES.insult).replaceAll("{enemy}", f.def.name))]);
+    } else {
+      const ok = Math.random() < 0.5;
+      if (ok) f.opening = true;
+      addLog([{ text: you, cls: "you" }, " ", fillText(pick((ok ? t.success : t.fail) || TEASE_LINES[ok ? "success" : "fail"]).replaceAll("{enemy}", f.def.name))]);
+    }
   }
   f.alert = clamp(f.alert + ALERT_CHANGE[action] * (action === "struggle" || action === "rage" ? 1 : 1), 0, 100);
   renderHud();
@@ -11186,7 +11198,7 @@ const YOU_LINES = {
 const TEASE_LINES = {
   success: ["{enemy} sputters. \"I am NOT blushing!\" She is. Her grip goes all wobbly.", "\"Sh-shut up,\" {enemy} mutters, and for a moment she forgets to squeeze at all.", "{enemy} makes a strangled little noise and loses her rhythm completely."],
   fail: ["{enemy} just laughs. \"Cute. Keep talking.\"", "\"Mm-hm,\" says {enemy}, unimpressed. \"Flattery won't get you out.\"", "{enemy} pats her belly. \"Nice try, sweetie.\""],
-  insult: ["\"EXCUSE me?!\" {enemy} roars, and the whole world shakes with her temper. She's not thinking straight anymore.", "{enemy} goes dead silent. Then: \"Oh, you are going to PAY for that.\" Her grip goes hard and jerky and careless.", "\"BORING?!\" {enemy} squeezes so hard and so clumsily that she leaves gaps everywhere."]
+  insult: ["\"EXCUSE me?!\" {enemy} roars, and the whole world shakes with her temper. She's not thinking straight anymore.", "{enemy} goes dead silent. Then: \"Oh, you are going to PAY for that.\" Her grip goes hard and jerky and careless.", "\"Say that AGAIN,\" {enemy} snarls, and squeezes so hard and so clumsily that she leaves gaps everywhere."]
 };
 const TALK_LINES = {
   you: ["\"Hey. Hey! Can we talk about this?\" you call out, as calmly as you can from inside a stomach.", "\"You know I'm crew, right? There's paperwork. So much paperwork,\" you say.", "\"Come on,\" you say, patting the wall. \"You don't really want to do this. Let me out and I'll owe you one.\"", "You try reasoning with her. It's hard to sound reasonable from in here."],
@@ -11436,7 +11448,7 @@ function renderMeal() {
   box.append(foe);
   const st = state.stats.stamina;
   const ul = el("ul", "menu");
-  for (const [id, name, sub] of [["hold", "Hold tight"], ["squeeze", "Squeeze"], ["soothe", "Soothe"], ["taunt", "Taunt"], ["rest", "Rest"]]) {
+  for (const [id, name, sub] of [["hold", "Hold tight"], ["squeeze", "Squeeze"], ["rest", "Rest"]]) {
     const b = el("button", "", name);
     b.disabled = st < MEAL_COST[id];
     b.addEventListener("click", () => mealAction(id));
@@ -11482,6 +11494,12 @@ async function mealAction(action) {
   } else {
     changeStat("stamina", 30);
     addLog([pick(MEAL_NARRATION.rest) + " ", { text: "You feel better.", cls: "good" }]);
+  }
+  if (Math.random() < 0.3) {
+    m.angry = 1;
+    m.resist = Math.max(0, m.resist - 4);
+    addLog([{ text: fillText(pick((m.def.you && m.def.you.taunt) || MEAL_TAUNTS.you).replaceAll("{prey}", m.def.name)), cls: "you" }, " ",
+      fillText(pick(m.def.taunted || MEAL_TAUNTS.her).replaceAll("{prey}", m.def.name))]);
   }
   renderHud();
   if (m.resist <= 0) { await sleep(500); return endDevour(true); }

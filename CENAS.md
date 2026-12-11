@@ -397,12 +397,14 @@ Motivo do emprego (escolhido no ônibus, cena `bus`): flags `why_money`, `why_fr
 
 ## Falas da protagonista nas brigas: `you` e `teased`
 
-Nas brigas a protagonista fala (jeito provocador e gentil). As falas padrão ficam no código (YOU_LINES, TEASE_LINES, MEAL_TAUNTS), mas cada inimigo pode ter as próprias:
+O menu das brigas só tem ações físicas (Struggle, Rage, Take Care, Rest, Wait; e Hold tight, Squeeze, Rest quando você come alguém). As falas acontecem sozinhas: às vezes a protagonista comenta, provoca (pode abrir uma brecha) ou xinga quando está mal (a predadora fica furiosa). Quando você come alguém, às vezes ela humilha a presa sozinha.
 
-- `"you": { "struggle": [...], "rage": [...], "care": [...], "rest": [...], "wait": [...], "tease": [...], "insult": [...], "win": [...] }`: o que VOCÊ diz para ela. `{enemy}` = nome dela.
-- `"teased": { "success": [...], "fail": [...], "insult": [...] }`: como ela reage.
-- Ações novas: **Tease** (provocar com charme: às vezes ela fica sem graça e abre uma brecha) e **Insult** (xingar: ela fica furiosa, bate mais forte, mas fica aberta).
-- Quando VOCÊ come alguém: ação **Taunt** (humilhar a presa: ela perde a vontade de lutar, mas pode se debater). A presa pode ter `"you": { "taunt": [...] }` e `"taunted": [...]`. `{prey}` = nome dela.
+Falas padrão no código (YOU_LINES, TEASE_LINES, MEAL_TAUNTS). Por inimigo:
+- `"you": { "struggle": [...], "rage": [...], "care": [...], "rest": [...], "wait": [...], "tease": [...], "insult": [...], "win": [...] }` (`{enemy}` = nome dela).
+- `"teased": { "success": [...], "fail": [...], "insult": [...] }`: a resposta dela.
+- Presa: `"you": { "taunt": [...] }` e `"taunted": [...]` (`{prey}` = nome dela).
+
+Discussões de verdade, com escolhas, ficam nas cenas.
 
 ## Cuidados com o JSON
 
