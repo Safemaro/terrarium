@@ -40703,7 +40703,1328 @@
     },
     "w14_final": {
       "title": "The city – late",
-      "text": "At closing time, you walk home through the city. The streets are quiet and warm, the dome overhead full of stars. From the direction of the lake, very faintly, you can hear someone singing.\n\nWeek Fourteen. A new season of Hollows and Hunger, with a little dragon who doesn't want to eat people, except when they want her to. Half a point at a pub quiz. A party at the Archive, where nobody got murdered. A night of doing absolutely nothing. A date, spied on by the entire crew, which went perfectly anyway.\n\nSomewhere ahead, the Lodge is lit up, every window, because nobody's gone to bed yet. Someone on the roof is waving at you. You wave back.\n\nEnd of Week Fourteen. To be continued...",
+      "text": "At closing time, you walk home through the city. The streets are quiet and warm, the dome overhead full of stars. From the direction of the lake, very faintly, you can hear someone singing.\n\nWeek Fourteen. A new season of Hollows and Hunger, with a little dragon who doesn't want to eat people, except when they want her to. Half a point at a pub quiz. A party at the Archive, where nobody got murdered. A night of doing absolutely nothing. A date, spied on by the entire crew, which went perfectly anyway.\n\nSomewhere ahead, the Lodge is lit up, every window, because nobody's gone to bed yet. Someone on the roof is waving at you. You wave back.\n\nEnd of Week Fourteen.",
+      "options": [
+        {
+          "text": "Begin Week Fifteen",
+          "goto": "w15_wake",
+          "effects": {
+            "next_day": "07:00",
+            "stamina": 100,
+            "health": 40,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "cozy",
+              "tired",
+              "bruised",
+              "full",
+              "woozy"
+            ]
+          }
+        }
+      ],
+      "clock": "02:00"
+    },
+    "w15_wake": {
+      "title": "The Lodge – the Crew Olympics",
+      "character": "lia",
+      "text": "Week Fifteen. You come down to breakfast and the cafeteria has been taken over. There are paper flags strung from the lamps. There's a podium made of three upturned crates, labeled GOLD, SILVER, and BRONZE in Lia's wobbly marker. There's a chalkboard with a list of events. And there's Lia, in a sweatband, with a whistle.\n\n\"THE CREW OLYMPICS,\" she announces, and blows the whistle, and Admiral Pemberton, who was asleep on the windowsill, falls off it.\n\n\"Ms. Rex said we could have the day off,\" Lia explains, \"if we did 'team building.' So I built a team.\" She points at the chalkboard. \"Two teams, actually. Red and Blue. Six events. The losers do the dishes for a month.\"\n\nThe events on the chalkboard read: Egg and Spoon Race (with real eggs, from the hatchery, unfertilized, Mara checked). Three-Legged Race. Tug of War. Pie Eating. Hide and Seek (Advanced). THE GRAND RELAY.\n\n\"What's the Grand Relay?\" asks Kit.\n\nLia's eyes gleam. \"You'll see.\"",
+      "options": [
+        {
+          "text": "Join Red team, with Lia",
+          "goto": "w15_games",
+          "effects": {
+            "set_flag": [
+              "team_red"
+            ],
+            "relationship": {
+              "lia": 1
+            }
+          }
+        },
+        {
+          "text": "Join Blue team, with Vera",
+          "goto": "w15_games",
+          "effects": {
+            "set_flag": [
+              "team_blue"
+            ],
+            "relationship": {
+              "vera": 1
+            }
+          }
+        }
+      ],
+      "clock": "07:30"
+    },
+    "w15_games": {
+      "title": "The Lodge lawn – the Crew Olympics",
+      "text": "The Olympics take over the whole Lodge lawn. The whole city turns out to watch. Bertha brings a deckchair. Big Bea runs a betting stall. Celeste and Juno sit together on a blanket, sharing a bottle of something, and cheer for opposite teams on purpose.\n\nThe Egg and Spoon Race is won by Mara, who walks so slowly and steadily that everyone else drops their egg from impatience. The Three-Legged Race is won by Tess and Zip, who have practiced, it turns out, for weeks, in secret. Tug of War is won by whichever team has Bertha, who joins in uninvited and pulls the entire other team, and the rope, into the pond.\n\nPie Eating is won, astonishingly, by Kit, who eats eleven pies in four minutes with a look of grim determination and then has to lie down for an hour.\n\nHide and Seek (Advanced) is won by Ms. Rex, who isn't playing, and isn't found, and isn't anywhere, until four hours later she's spotted on the observatory roof with a cup of tea and the cat, and claims she's been there all along.\n\nBy the afternoon, the scores are tied. Everything comes down to the Grand Relay.",
+      "options": [
+        {
+          "text": "The Grand Relay",
+          "goto": "w15_relay"
+        }
+      ],
+      "clock": "10:00",
+      "effects": {
+        "time": 360
+      },
+      "extra": [
+        {
+          "text": "Red team: you, Lia, Mara, Kit, Dot, and Tess. Lia has painted a red stripe on everyone's cheek.",
+          "if": {
+            "flags": [
+              "team_red"
+            ]
+          }
+        },
+        {
+          "text": "Blue team: you, Vera, Nell, Zip, Wren, and Ilsa. Vera has drawn up a strategy chart. Nobody reads it.",
+          "if": {
+            "flags": [
+              "team_blue"
+            ]
+          }
+        }
+      ]
+    },
+    "w15_relay": {
+      "title": "The Lodge lawn – the Grand Relay",
+      "character": "lia",
+      "text": "Lia stands on the GOLD crate and explains the Grand Relay with her whistle in her teeth.\n\n\"Each team picks a Carrier and a Cargo,\" she says. \"The Carrier swallows the Cargo. The Carrier runs the course: across the lawn, over the hay bales, through the sprinklers, around the pond, and back. First one back wins.\" She grins around the whistle. \"BUT. The other team's Cargo can try to escape, at any time. If your Cargo gets out, you have to stop and swallow them again. And if your Cargo gets out three times, you're disqualified.\"\n\nThe whole lawn is silent.\n\n\"That's the dumbest event I've ever heard of,\" says Vera.\n\n\"It's TRADITION,\" says Lia.\n\n\"You made it up this morning.\"\n\n\"It's a NEW tradition.\"",
+      "options": [
+        {
+          "text": "Be your team's Cargo",
+          "goto": "w15_cargo"
+        },
+        {
+          "text": "Be your team's Carrier",
+          "goto": "w15_carrier"
+        }
+      ],
+      "clock": "16:00"
+    },
+    "w15_carrier": {
+      "title": "The Lodge lawn – the Grand Relay",
+      "text": "You volunteer to be the Carrier. Your team cheers. You pick up your Cargo, the smallest and lightest member of your team, who looks at you with enormous trust and says \"please don't drop me.\"\n\nIt's the hardest race of your life. You run across the lawn with a whole extra person inside you, sloshing and giggling. You stagger over the hay bales. You slip in the sprinklers. Around the pond, your Cargo, cheered on by the other team, kicks, and you nearly lose them, and have to stop and hold on tight with both arms, and then keep running.\n\nBeside you, the other team's Carrier is having the same problem. You can see their Cargo thumping around inside them. Both of you are laughing too hard to run straight.\n\nYou cross the finish line at the same moment. It's a tie. Lia, on the podium, blows her whistle so hard she falls off the crate.",
+      "options": [
+        {
+          "text": "Collapse on the lawn",
+          "goto": "w15_relay_end",
+          "effects": {
+            "condition_minutes": {
+              "full": 120
+            },
+            "set_flag": [
+              "relay_carrier"
+            ]
+          }
+        }
+      ],
+      "clock": "16:30",
+      "extra": [
+        {
+          "text": "Your Cargo is Kit. She squeals the whole way round. When you fall over at the finish, she says, from inside, \"Can we do it again?\"",
+          "if": {
+            "flags": [
+              "team_red"
+            ]
+          }
+        },
+        {
+          "text": "Your Cargo is Wren. She reads a book the whole way round, or tries to. When you fall over at the finish, she says, from inside, \"I lost my page.\"",
+          "if": {
+            "flags": [
+              "team_blue"
+            ]
+          }
+        }
+      ]
+    },
+    "w15_cargo": {
+      "title": "The Lodge lawn – the starting line",
+      "append": true,
+      "text": "You volunteer to be Cargo. Your team picks their Carrier.\n\nAnd so you're standing on the starting line, and your Carrier is in front of you, cracking her knuckles, grinning. On the other side of the line, the other team's Carrier has already swallowed their Cargo and is bouncing on her toes.\n\n\"Ready?\" says your Carrier.\n\n\"No,\" you say.\n\n\"Great,\" she says, and swallows you whole.",
+      "options": [
+        {
+          "text": "Hold on",
+          "goto": "w15_cargo_ride"
+        }
+      ],
+      "clock": "16:00",
+      "extra": [
+        {
+          "text": "Your Carrier is Lia. Of course it's Lia. She made up the event.",
+          "if": {
+            "flags": [
+              "team_red"
+            ]
+          }
+        },
+        {
+          "text": "Your Carrier is Vera. She has a strategy. It involves running very fast and not stopping.",
+          "if": {
+            "flags": [
+              "team_blue"
+            ]
+          }
+        }
+      ]
+    },
+    "w15_cargo_ride": {
+      "title": "Inside your Carrier",
+      "text": "Bertha, from her deckchair, is given the whistle, and blows it so hard the ducks leave the pond. And then you're off.\n\nIt's like being in a washing machine that's laughing. You can hear the crowd roaring, muffled, from every side. You feel every hay bale, every leap, every splash through the sprinklers.\n\nAnd from somewhere across the lawn, you hear the other team chanting at you. \"ESCAPE! ESCAPE! ESCAPE!\"\n\nWait. Why is the other team chanting at YOU?\n\nOh, you realize. Because if you escape, your own team gets disqualified. And the other team knows you've escaped from everyone. And they're hoping you'll do it on instinct.",
+      "options": [
+        {
+          "text": "Stay put. Your team needs you",
+          "goto": "w15_cargo_stay",
+          "effects": {
+            "set_flag": [
+              "relay_loyal"
+            ]
+          }
+        },
+        {
+          "text": "Escape on instinct. You can't help it",
+          "goto": "w15_cargo_fight",
+          "if": {
+            "flags": [
+              "team_red"
+            ]
+          }
+        },
+        {
+          "text": "Escape on instinct. You can't help it",
+          "goto": "w15_cargo_fight_b",
+          "if": {
+            "no_flags": [
+              "team_red"
+            ]
+          }
+        }
+      ],
+      "clock": "16:05",
+      "extra": [
+        {
+          "text": "You're inside Lia, who is running flat-out, laughing, and shouting \"DON'T YOU DARE\" at her own stomach.",
+          "if": {
+            "flags": [
+              "team_red"
+            ]
+          }
+        },
+        {
+          "text": "You're inside Vera, who is running perfectly, steadily, and saying \"stay, stay, stay\" in time with her footsteps.",
+          "if": {
+            "flags": [
+              "team_blue"
+            ]
+          }
+        }
+      ]
+    },
+    "w15_cargo_stay": {
+      "title": "The Lodge lawn – the finish line",
+      "text": "You stay put. You curl up, hold on, and let yourself be carried, over the hay, through the sprinklers, around the pond, and back across the lawn to the finish line, where your Carrier collapses on the grass, panting and laughing, a full stride ahead of the other team.\n\nYour team wins. The crowd goes mad. You're let out onto the grass, damp and dizzy, and mobbed by your team, who lift you onto their shoulders.\n\n\"You didn't escape!\" your Carrier gasps. \"You've escaped from EVERYONE! And you stayed in ME!\"\n\n\"Team spirit,\" you say.",
+      "options": [
+        {
+          "text": "Climb the podium",
+          "goto": "w15_relay_end",
+          "effects": {
+            "add_condition": [
+              "slimy"
+            ],
+            "set_flag": [
+              "relay_won"
+            ]
+          }
+        }
+      ],
+      "clock": "16:30"
+    },
+    "w15_cargo_fight": {
+      "title": "Inside your Carrier",
+      "text": "It's not your fault. Three months of getting out of people. Your body just does it.",
+      "struggle": {
+        "enemy": "lia_play",
+        "intent": "play",
+        "win": "w15_cargo_out",
+        "lose": "w15_cargo_stay",
+        "restart": false,
+        "intro": "You're the Cargo in Lia's made-up Grand Relay, and your instincts are trying to get you out, which would disqualify your own team. Your body's fighting; let it, or hold still and lose on purpose.",
+        "lines": {
+          "crush": [
+            "Your Carrier dives over a hay bale and lands flat on her front. Everything goes very, very small.",
+            "Your Carrier clutches her middle with both arms as she runs. \"DON'T. YOU. DARE.\""
+          ],
+          "squeeze": [
+            "A desperate squeeze, every time you shift. \"Stay! Team spirit! TEAM SPIRIT!\"",
+            "Your Carrier hugs you tight around the pond's corner, leaning into the turn."
+          ],
+          "shake": [
+            "Through the sprinklers. Every splash shakes you from head to foot.",
+            "Your Carrier leaps the last hay bale, and for a second you're weightless, and then very, very not."
+          ],
+          "rest": [
+            "Your Carrier gulps you down a little deeper, mid-stride, for safety. \"Ballast,\" she pants.",
+            "A quick swallow on the straight. \"Stay low, Cargo, we're aerodynamic now.\""
+          ],
+          "massage": [
+            "Your Carrier pats you as she runs, hard and fast, like patting a horse. \"Good Cargo. GOOD Cargo.\"",
+            "Your Carrier slows for a second, rubs you, and says \"please,\" and runs on."
+          ],
+          "blame": [
+            "\"You're DISQUALIFYING US, you wiggly LUNATIC!\"",
+            "\"I can hear the other team cheering for you. TRAITOR.\""
+          ],
+          "distracted": [
+            "Bertha's deckchair collapses by the pond. Your Carrier turns to look, and her grip slips.",
+            "Kit, at the side, drops her eleventh pie plate. Everyone looks. Including your Carrier."
+          ]
+        },
+        "taunts": {
+          "start": [
+            "\"Cargo stowed! Hold ON!\""
+          ],
+          "tease": [
+            "\"If you get out, YOU'RE doing the dishes. ALONE. For a MONTH.\"",
+            "\"The other team thinks you'll escape. Prove them WRONG.\"",
+            "\"You're very heavy for someone so small.\""
+          ],
+          "winning": [
+            "\"Almost there! Almost there! STAY!\""
+          ],
+          "losing": [
+            "\"No! No no no! Not in the RELAY!\""
+          ]
+        },
+        "reactions": {
+          "hurt": [
+            "\"OW! My own CARGO!\"",
+            "\"Mutiny in the relay!\""
+          ],
+          "slip": [
+            "\"HA! Good Cargo!\"",
+            "\"Stay! Stay! Good!\""
+          ],
+          "stage": [
+            "\"We're nearly at the FINISH LINE!\""
+          ]
+        },
+        "you": {
+          "struggle": [
+            "\"I can't help it!\" you shout, and your elbows shove on their own.",
+            "\"It's REFLEX!\""
+          ],
+          "tease": [
+            "\"Your heart's going like a hummingbird.\"",
+            "\"Run faster and I'll stop kicking.\""
+          ],
+          "win": [
+            "You pop out onto the grass by the pond, and roll, and the other team screams with delight."
+          ]
+        },
+        "talk": {
+          "success": [
+            "\"Okay! Okay, I'll stop!\" you shout. You do. Sort of."
+          ],
+          "fail": [
+            "\"Can't hear you, RUNNING!\""
+          ]
+        },
+        "burps": [
+          "Your Carrier burps mid-leap and nearly falls over. The crowd shrieks with laughter.",
+          "A huge, breathless burp at the pond's corner. \"Sorry! Sorry! Running!\""
+        ],
+        "win_burps": [
+          "Your Carrier crosses the finish line, burps enormously, and falls flat on her back on the grass."
+        ],
+        "escape_burps": [
+          "Your Carrier burps in shock as you slide out, and then just lies down on the lawn and wails."
+        ],
+        "interludes": [
+          {
+            "text": "Your Carrier stops, just for a second, to drink from a sprinkler, and you hear the other team gaining.",
+            "minutes": 1
+          }
+        ],
+        "flavor": [
+          "The crowd is roaring. Somewhere, Lia's whistle is going.",
+          "Your Carrier's heart is pounding with the effort of running for two.",
+          "You can hear the other team chanting ESCAPE! ESCAPE!"
+        ]
+      },
+      "clock": "16:10"
+    },
+    "w15_cargo_out": {
+      "title": "The Lodge lawn – by the pond",
+      "text": "You pop out onto the grass by the pond, and roll, and lie there on your back, looking at the sky, while your Carrier stands over you, dripping and outraged.\n\n\"You,\" she says. \"You ESCAPED. From ME. In the RELAY.\"\n\n\"I couldn't help it,\" you say.\n\nThe other team crosses the finish line, triumphant. Your team groans. And then, slowly, your Carrier starts to laugh, and flops down on the grass next to you, and you're both laughing, and you can't stop.\n\n\"Dishes,\" she says. \"For a month. Together.\"\n\n\"Together,\" you agree.",
+      "options": [
+        {
+          "text": "Climb the losers' crate",
+          "goto": "w15_relay_end",
+          "effects": {
+            "add_condition": [
+              "slimy"
+            ],
+            "set_flag": [
+              "relay_lost"
+            ]
+          }
+        }
+      ],
+      "clock": "16:30"
+    },
+    "w15_relay_end": {
+      "title": "The Lodge lawn – the podium",
+      "character": "rex",
+      "text": "The medals are made of cardboard and painted gold. Ms. Rex, who has reappeared from the observatory roof, presents them, with enormous solemnity, to the winners, and then, with even more solemnity, presents a single, giant wooden spoon to the losers.\n\n\"Team building,\" she says, looking out over the lawn, where half the crew is lying in the grass, damp and laughing and stuffed with pie. \"Complete.\" She hands the clipboard to Lia. \"Next year, I'm playing.\"\n\nThe whole crew goes silent. Then Lia screams.",
+      "options": [
+        {
+          "text": "Tuesday",
+          "goto": "w15_d2_wake",
+          "effects": {
+            "time": 240,
+            "next_day": "07:30"
+          }
+        }
+      ],
+      "clock": "18:00",
+      "extra": [
+        {
+          "text": "Your team won. Your cardboard medal is the most precious thing you own.",
+          "if": {
+            "flags": [
+              "relay_won"
+            ]
+          }
+        },
+        {
+          "text": "Your team lost. You'll be doing dishes for a month. Somehow, you don't mind.",
+          "if": {
+            "flags": [
+              "relay_lost"
+            ]
+          }
+        },
+        {
+          "text": "It was a tie. Ms. Rex gives both teams the gold, and both teams the wooden spoon, and leaves before anyone can argue.",
+          "if": {
+            "flags": [
+              "relay_carrier"
+            ]
+          }
+        }
+      ]
+    },
+    "w15_d2_wake": {
+      "title": "The Lodge – cafeteria",
+      "character": "kit",
+      "text": "Tuesday. At lunch, Kit sits down across from you, very pale, and puts a piece of paper on the table between you.\n\nIt's a sign-up sheet. From the Tar Pit. OPEN MIC COMEDY NIGHT. TONIGHT. And halfway down the list, in very small letters: Kit.\n\n\"I signed up,\" she says. \"Last night. I was tipsy. On one Fresh Start. Which doesn't even have any alcohol in it.\"\n\n\"You can take your name off.\"\n\n\"I could,\" says Kit. She looks at the sheet. \"But I wrote jokes. This morning. Eleven. I think three of them are funny.\" She looks up at you. \"Will you come? And laugh? Even if it's bad?\"",
+      "options": [
+        {
+          "text": "\"I'll laugh. Even if it's bad.\"",
+          "goto": "w15_comedy",
+          "effects": {
+            "relationship": {
+              "kit": 2
+            },
+            "time": 540
+          }
+        },
+        {
+          "text": "\"Let's write some more together this afternoon.\"",
+          "goto": "w15_comedy_write",
+          "effects": {
+            "relationship": {
+              "kit": 3
+            },
+            "time": 300
+          }
+        }
+      ],
+      "clock": "12:00"
+    },
+    "w15_comedy_write": {
+      "title": "The Lodge – library",
+      "character": "kit",
+      "text": "You spend the afternoon in the Lodge library with Kit's eleven jokes. Three of them are funny. Two are very funny. Six are about her horns.\n\n\"Write about what you know,\" you suggest. \"Write about here.\"\n\nSo she does. She writes about her first day, about the bus, about Lia waving from the roof. About finding out that everyone eats everyone, and that it's a sign of affection, and that she's now been eaten by four people and is \"basically popular.\" About the snack machine on the third floor that only works if you say please.\n\nBy five o'clock she has a list, and she's laughing at her own jokes, which you take as a good sign.\n\n\"Okay,\" she says. \"Okay. I think I can do this.\" She looks at the clock. \"Oh no. I have to do this.\"",
+      "options": [
+        {
+          "text": "Go to the Tar Pit",
+          "goto": "w15_comedy",
+          "effects": {
+            "set_flag": [
+              "kit_new_jokes"
+            ],
+            "time": 240
+          }
+        }
+      ],
+      "clock": "13:00"
+    },
+    "w15_comedy": {
+      "title": "The Tar Pit – comedy night",
+      "character": "kit",
+      "text": "The Tar Pit on comedy night is packed. Juno has put a single microphone on the tiny stage under a single spotlight. There's a brick wall painted on a sheet behind it.\n\nThe first act is Zip, who tells jokes so fast nobody can follow them and leaves the stage to bewildered applause. The second act is Ilsa, who does twenty minutes on the taxonomy of ferns and is either a comic genius or completely serious; nobody can tell. The third act is Big Bea, who doesn't tell jokes, just tells stories about the Bilge, and has the whole bar crying with laughter.\n\nThen Juno, at the microphone, says, \"Next up: someone new. Be nice, or I'll eat you. Kit.\"\n\nKit walks onto the stage like she's walking to the gallows. She stands at the microphone. The spotlight hits her. She opens her mouth.\n\nNothing comes out.\n\nThe silence stretches. Somebody coughs.",
+      "options": [
+        {
+          "text": "Shout something encouraging",
+          "goto": "w15_comedy_cheer",
+          "effects": {
+            "relationship": {
+              "kit": 2
+            }
+          }
+        },
+        {
+          "text": "Laugh, loudly, at nothing, to break the silence",
+          "goto": "w15_comedy_laugh",
+          "effects": {
+            "relationship": {
+              "kit": 2
+            }
+          }
+        },
+        {
+          "text": "Catch her eye and tap twice on the table",
+          "goto": "w15_comedy_tap",
+          "effects": {
+            "relationship": {
+              "kit": 3
+            }
+          }
+        }
+      ],
+      "clock": "21:00"
+    },
+    "w15_comedy_cheer": {
+      "title": "The Tar Pit – comedy night",
+      "character": "kit",
+      "append": true,
+      "text": "\"YOU'VE GOT THIS, KIT!\" you shout, from the back.\n\nThe whole bar turns to look at you. Then Lia shouts it too. Then Dot. Then Big Bea, so loudly that a glass falls over.\n\nKit, in the spotlight, blinks. And then she says, into the microphone, very small: \"That's my trainer. She's been eaten by everyone in this room.\" The bar laughs. Kit's eyes go wide. \"Even Juno. Even Bertha. Bertha ate her and didn't wake up.\"\n\nThe bar laughs harder.\n\nKit takes a breath, and goes on.",
+      "options": [
+        {
+          "text": "Listen",
+          "goto": "w15_comedy_set"
+        }
+      ]
+    },
+    "w15_comedy_laugh": {
+      "title": "The Tar Pit – comedy night",
+      "character": "kit",
+      "append": true,
+      "text": "You laugh, loudly, at absolutely nothing. A big, honking laugh, like Celeste's. The whole bar turns to look at you.\n\nKit, in the spotlight, stares at you. \"I haven't said anything yet,\" she says into the microphone.\n\nThe bar laughs.\n\n\"She does that,\" Kit says. \"She laughs at things. It's why I like her.\" The bar laughs again. She seems to realize, all at once, that they're laughing with her. Her shoulders come down from around her ears.\n\nShe takes a breath, and goes on.",
+      "options": [
+        {
+          "text": "Listen",
+          "goto": "w15_comedy_set"
+        }
+      ]
+    },
+    "w15_comedy_tap": {
+      "title": "The Tar Pit – comedy night",
+      "character": "kit",
+      "append": true,
+      "text": "Kit's eyes find yours, across the dark bar. You lift your hand, and tap twice on the table. Slowly. Deliberately.\n\nTap twice. Let me out. I've had enough. You can stop whenever.\n\nYou see her understand it. You see her breathe. She doesn't need to tap. She's not going to stop. She knows she could, and that's all she needed.\n\nShe leans into the microphone and says, \"I have been in Terrarium for two weeks. And I have learned that the correct way to say 'I'm done, please let me out' is to knock twice on someone's stomach from the inside.\" A pause. \"I've tried it at the post office. It doesn't work.\"\n\nThe bar explodes.",
+      "options": [
+        {
+          "text": "Listen",
+          "goto": "w15_comedy_set"
+        }
+      ]
+    },
+    "w15_comedy_set": {
+      "title": "The Tar Pit – comedy night",
+      "character": "kit",
+      "text": "She does ten minutes. They're not all good. Some of them are very bad. One of them is about her horns, and it lands so flat that she says \"that one was about my horns, it's my worst one, I'll stop,\" and that gets a bigger laugh than any of the others.\n\nShe talks about the bus. About sitting in the back seat and not getting off. About Lia on the roof, waving like a lunatic. About finding out on day one that the person who would be training her had been swallowed by most of the city, and thinking \"this is a cult,\" and then on day two thinking \"this is a nice cult,\" and then on day three getting swallowed by Vera in a role-playing game and thinking \"I'll never leave.\"\n\nAnd at the end, she says: \"Two weeks ago I had a notebook with a list called THINGS I'M SCARED OF. It had forty things on it. Now I have a new list. It's called THINGS I CAN DO NOW. It has twelve things on it.\" She holds up the notebook. \"Number twelve is this.\"\n\nThe whole bar is on its feet. Juno is clapping with her hands over her head. Celeste is dabbing her eyes with a silk handkerchief. Ms. Rex, in the back corner, raises her glass, and Kit sees it, and nearly falls off the stage.",
+      "options": [
+        {
+          "text": "Wednesday",
+          "goto": "w15_d3_wake",
+          "effects": {
+            "time": 180,
+            "next_day": "08:00",
+            "set_flag": [
+              "kit_comedy"
+            ]
+          }
+        }
+      ],
+      "clock": "21:30",
+      "extra": [
+        {
+          "text": "The bit about the snack machine on the third floor gets the biggest laugh. You wrote half of it. You don't say so.",
+          "if": {
+            "flags": [
+              "kit_new_jokes"
+            ]
+          }
+        }
+      ]
+    },
+    "w15_d3_wake": {
+      "title": "The map room – Hollows and Hunger, Season Two",
+      "character": "vera",
+      "text": "Wednesday. Session two of Season Two. Vera spends the whole day in the map room with the door locked, and at lunch, Lia reports that she can hear \"dragon noises, but small ones.\"\n\nAt seven, the door opens. The table is set up with a new map: a city, built on stilts over a swamp, with a great market in the middle, full of tiny painted stalls, and a palace at the top with guards on every gate.\n\n\"Session two,\" says Vera. \"The Dragon Market.\"",
+      "options": [
+        {
+          "text": "Take your seat",
+          "goto": "w15_market"
+        }
+      ],
+      "clock": "19:00"
+    },
+    "w15_market": {
+      "title": "The map room – Hollows and Hunger, Season Two",
+      "character": "vera",
+      "text": "Fen, the little green dragon, has come with you, Vera says. She's decided she wants to be a hero. She's following you everywhere, carrying the good blanket, asking questions. \"What's that? Can I eat it? Is that a hero thing? Do heroes eat things?\"\n\n\"Only snacks,\" says Lia.\n\n\"And sometimes each other,\" says Kit, and the table laughs.\n\nThe Dragon Market is a place where dragons are bought and sold, Vera explains, and her voice goes cold. Little ones. Baby ones. Caged. The guards don't like questions. And the Market Master, at the top of the palace, has heard there's a little green dragon walking around free with a bunch of heroes.\n\n\"Guards,\" says Vera, setting down six silver figures around the party. \"Coming this way. They're looking for Fen.\"",
+      "options": [
+        {
+          "text": "Hide Fen in your cloak",
+          "goto": "w15_market_cloak"
+        },
+        {
+          "text": "Let Fen hide the party, dragon-style",
+          "goto": "w15_market_fen",
+          "effects": {
+            "relationship": {
+              "vera": 2
+            }
+          }
+        },
+        {
+          "text": "Start a fight in the market",
+          "goto": "w15_market_fight"
+        }
+      ],
+      "clock": "19:30",
+      "extra": [
+        {
+          "text": "Fen keeps close to your dragon whisperer. She holds your character's hand everywhere. Vera keeps describing it in tiny, specific details, like she's holding on to it too.",
+          "if": {
+            "flags": [
+              "s2_whisperer"
+            ]
+          }
+        }
+      ]
+    },
+    "w15_market_fen": {
+      "title": "The map room – Hollows and Hunger, Season Two",
+      "character": "vera",
+      "text": "\"Fen,\" you say, in character, kneeling down to her. \"Do you remember what your mum said? About keeping people safe?\"\n\nVera, behind the screen, goes completely still.\n\n\"Fen looks at you,\" she says slowly, \"and at the guards, and back at you. 'You mean... like mum does? On Sundays? When people want her to?'\"\n\n\"Only if we want you to,\" you say. \"And we do.\"\n\nAnd Vera, out of the blue, comes out from behind the screen. She goes round the table. She kneels down next to Kit's chair, and says, in Fen's small, wobbly voice, \"Is it okay?\" and Kit, with enormous eyes, nods. And Vera, very gently, swallows her, the smallest of the party, and sits down on the floor, round and pleased, with both hands over her.\n\n\"Fen can only fit one,\" Vera says, in her own voice. \"She's small. The rest of you get under the good blanket and hold very still.\"\n\nEveryone at the table solemnly ducks under the tablecloth. Juno grumbles the whole time. Celeste says it's the most undignified thing she's ever done, and then giggles.\n\n\"Fen,\" says Kit, from inside, muffled and delighted, \"is a HERO.\"\n\nThe guards march past, Vera narrates, from the floor. They see a little green dragon, alone, very round, holding a blanket. They don't even look twice.",
+      "options": [
+        {
+          "text": "Sneak on through the market",
+          "goto": "w15_market_palace",
+          "effects": {
+            "set_flag": [
+              "fen_hid_party"
+            ]
+          }
+        }
+      ]
+    },
+    "w15_market_cloak": {
+      "title": "The map room – Hollows and Hunger, Season Two",
+      "character": "vera",
+      "text": "You whip off your cloak and throw it over Fen. She's small, but not that small. There's a very obvious dragon-shaped lump under it, wriggling, saying \"it's dark, it's DARK, is this a hero thing?\"\n\n\"Roll stealth,\" says Vera.\n\nYou roll. It's middling. \"The guards march past,\" Vera says. \"One of them stops. Looks at the lump. Looks at you. And then... he sneezes. And the lump says 'bless you.'\"\n\nThe table howls.\n\n\"Roll again,\" says Vera, merciless.",
+      "options": [
+        {
+          "text": "Roll again",
+          "check": {
+            "stat": "agility",
+            "target": 6,
+            "pass": "w15_market_palace",
+            "fail": "w15_market_caught"
+          }
+        }
+      ]
+    },
+    "w15_market_fight": {
+      "title": "The map room – Hollows and Hunger, Season Two",
+      "character": "vera",
+      "text": "\"We fight,\" you say. \"Nobody touches Fen.\"\n\nIt's chaos. Juno's barbarian throws a fruit stall. Celeste's enchantress turns a guard into a duck, which Vera allows, because she's always wanted to. Dot's paladin sings so loudly the guards cover their ears. Tess's rogue steals the guards' keys, then apologizes, then keeps them.\n\nAnd then the Market Master arrives. Vera stands up, and walks around the table, slowly, and stops behind your chair.\n\n\"Brave,\" she says, in a cold, silken new voice. \"But foolish.\"",
+      "options": [
+        {
+          "text": "Face the Market Master",
+          "goto": "w15_market_caught"
+        }
+      ]
+    },
+    "w15_market_caught": {
+      "title": "Inside the Market Master",
+      "character": "vera",
+      "text": "The Market Master, Vera says, is not a dragon. She's something worse. A collector. She collects rare things. And she's never had a hero in her collection before.\n\n\"House rules,\" says Vera, and the whole table says it with her.\n\nShe's slow about it, and theatrical. She makes a speech, first, in the cold silken voice, about how she'll keep you in her finest cage, which happens to be herself. Then she swallows you, cloak and all, and sits back down behind her screen and folds her hands over her middle, and says, in her own voice, very satisfied: \"The party will now attempt a rescue. You've got until the end of the session.\"\n\nInside, it's warm and dark and you can hear everything. Fen, in Vera's small voice, saying \"I'll save you. I'm a hero now. I'll save you.\" And then a roar. A tiny, furious dragon roar, done by Vera, from her own throat, while you're inside it, and it rattles through you like thunder.\n\n\"Fen,\" Vera narrates, breathless, \"charges the Market Master.\"",
+      "options": [
+        {
+          "text": "Get rescued by a very small dragon",
+          "goto": "w15_market_palace",
+          "effects": {
+            "add_condition": [
+              "slimy"
+            ],
+            "set_flag": [
+              "market_master"
+            ]
+          }
+        }
+      ]
+    },
+    "w15_market_palace": {
+      "title": "The map room – Hollows and Hunger, Season Two",
+      "character": "vera",
+      "text": "The session ends at the palace gates. The party is safe. The little green dragon has done something brave. And behind the palace gates, Vera reveals, in the very last minute, in the dungeons, are a hundred other little dragons, in a hundred cages. Waiting.\n\n\"Next session,\" says Vera, and closes her notebook with a snap. The table groans as one.\n\nAfterwards, Kit stays behind to help her pack up the market stalls.\n\n\"Can I ask something?\" says Kit. \"Is Fen you?\"\n\nVera stops. Looks at her. Then looks at the little green dragon figure on the windowsill, next to Gerald.\n\n\"Fen,\" she says, after a while, \"is who I wanted to be. When I was little. When everyone was scared of me because of what I am.\" She shrugs, as if it doesn't matter, and it obviously does. \"Somebody told me once that it's the best thing. Being able to keep people safe. If they want you to.\" She glances at you, in the doorway, and away again. \"I'm still working on it.\"",
+      "options": [
+        {
+          "text": "Thursday",
+          "goto": "w15_d4_wake",
+          "effects": {
+            "time": 180,
+            "next_day": "08:00",
+            "relationship": {
+              "vera": 2
+            }
+          }
+        }
+      ],
+      "clock": "23:00",
+      "extra": [
+        {
+          "text": "Kit is still glowing from being kept by Fen. She keeps saying \"I was hidden by a hero\" to herself.",
+          "if": {
+            "flags": [
+              "fen_hid_party"
+            ]
+          }
+        },
+        {
+          "text": "You're still damp from the Market Master. Fen's roar is still rattling in your bones.",
+          "if": {
+            "flags": [
+              "market_master"
+            ]
+          }
+        }
+      ]
+    },
+    "w15_cargo_fight_b": {
+      "title": "Inside your Carrier",
+      "text": "It's not your fault. Three months of getting out of people. Your body just does it.",
+      "struggle": {
+        "enemy": "vera_play",
+        "intent": "play",
+        "win": "w15_cargo_out",
+        "lose": "w15_cargo_stay",
+        "restart": false,
+        "intro": "You're Vera's Cargo in Lia's made-up Grand Relay, and your instincts are trying to get you out, which would disqualify your own team. Vera is running like it's a military operation.",
+        "lines": {
+          "crush": [
+            "Your Carrier dives over a hay bale and lands flat on her front. Everything goes very, very small.",
+            "Your Carrier clutches her middle with both arms as she runs. \"DON'T. YOU. DARE.\""
+          ],
+          "squeeze": [
+            "A desperate squeeze, every time you shift. \"Stay! Team spirit! TEAM SPIRIT!\"",
+            "Your Carrier hugs you tight around the pond's corner, leaning into the turn."
+          ],
+          "shake": [
+            "Through the sprinklers. Every splash shakes you from head to foot.",
+            "Your Carrier leaps the last hay bale, and for a second you're weightless, and then very, very not."
+          ],
+          "rest": [
+            "Your Carrier gulps you down a little deeper, mid-stride, for safety. \"Ballast,\" she pants.",
+            "A quick swallow on the straight. \"Stay low, Cargo, we're aerodynamic now.\""
+          ],
+          "massage": [
+            "Your Carrier pats you as she runs, hard and fast, like patting a horse. \"Good Cargo. GOOD Cargo.\"",
+            "Your Carrier slows for a second, rubs you, and says \"please,\" and runs on."
+          ],
+          "blame": [
+            "\"You are sabotaging your own TEAM,\" Vera pants. \"I will never forgive you. Stop it.\"",
+            "\"The chart said you would cooperate. The chart was WRONG.\""
+          ],
+          "distracted": [
+            "Bertha's deckchair collapses by the pond. Your Carrier turns to look, and her grip slips.",
+            "Kit, at the side, drops her eleventh pie plate. Everyone looks. Including your Carrier."
+          ]
+        },
+        "taunts": {
+          "start": [
+            "\"Cargo secured. Stay. STAY.\""
+          ],
+          "tease": [
+            "\"I have a strategy chart. You are not on it as a variable.\"",
+            "\"If you get out, I'm making you read the strategy chart. Out loud.\"",
+            "\"Stop. Kicking. We are. Winning.\""
+          ],
+          "winning": [
+            "\"Final straight. Do not even THINK about it.\""
+          ],
+          "losing": [
+            "\"This is NOT in the plan!\""
+          ]
+        },
+        "reactions": {
+          "hurt": [
+            "\"OW! My own CARGO!\"",
+            "\"Mutiny in the relay!\""
+          ],
+          "slip": [
+            "\"HA! Good Cargo!\"",
+            "\"Stay! Stay! Good!\""
+          ],
+          "stage": [
+            "\"We're nearly at the FINISH LINE!\""
+          ]
+        },
+        "you": {
+          "struggle": [
+            "\"I can't help it!\" you shout, and your elbows shove on their own.",
+            "\"It's REFLEX!\""
+          ],
+          "tease": [
+            "\"You're enjoying this, Vera. I can feel you smiling.\"",
+            "\"Is THIS in the chart?\""
+          ],
+          "win": [
+            "You pop out onto the grass by the pond, and roll, and the other team screams with delight."
+          ]
+        },
+        "talk": {
+          "success": [
+            "\"Okay! Okay, I'll stop!\" you shout. You do. Sort of."
+          ],
+          "fail": [
+            "\"Can't hear you, RUNNING!\""
+          ]
+        },
+        "burps": [
+          "Vera burps mid-stride, scowls, and runs faster, as if she can outrun the embarrassment.",
+          "A short, sharp burp at the pond's corner. \"That was tactical,\" Vera says."
+        ],
+        "win_burps": [
+          "Vera crosses the line, lets out one precise burp, and says \"as planned\" before falling over."
+        ],
+        "escape_burps": [
+          "Vera burps in shock as you slide free, and then sits down on the grass and stares at her strategy chart in despair."
+        ],
+        "interludes": [
+          {
+            "text": "Your Carrier stops, just for a second, to drink from a sprinkler, and you hear the other team gaining.",
+            "minutes": 1
+          }
+        ],
+        "flavor": [
+          "The crowd is roaring. Somewhere, Lia's whistle is going.",
+          "Your Carrier's heart is pounding with the effort of running for two.",
+          "You can hear the other team chanting ESCAPE! ESCAPE!"
+        ]
+      },
+      "clock": "16:10"
+    },
+    "w15_d4_wake": {
+      "title": "The Lodge – the stairs",
+      "character": "mara",
+      "text": "Thursday. Mara meets you on the stairs at seven in the morning with flour on her nose and a look of quiet panic.\n\n\"It's Bertha's birthday,\" she says. \"Today. Nobody remembered. Bertha didn't remember. She just mentioned it at the market, very casually, while buying plums. 'Oh, it's my birthday today, I think.' And then wandered off.\"\n\n\"How old is she?\"\n\nMara looks at you. \"Nobody knows,\" she says. \"Nobody has ever known. Ms. Rex says Bertha was old when SHE was young.\" She takes a deep breath. \"We have eleven hours to throw her the best birthday party in the history of the city.\"",
+      "options": [
+        {
+          "text": "Organize the party",
+          "goto": "w15_bday_plan",
+          "effects": {
+            "relationship": {
+              "mara": 1
+            }
+          }
+        }
+      ],
+      "clock": "07:00"
+    },
+    "w15_bday_plan": {
+      "title": "The Lodge – cafeteria",
+      "text": "By eight o'clock, the whole crew is in the cafeteria, and Lia has a whiteboard.\n\n\"Okay,\" she says. \"Bertha likes: plums. Naps. Sitting in the sun. Lullabies. Hats. People. Being very gentle. Plums.\" She writes PLUMS three times. \"What does Bertha need?\"\n\n\"A party she can nap through,\" says Vera.\n\nEveryone looks at her.\n\n\"She's going to fall asleep,\" Vera says. \"She always falls asleep. So let's make a party she can fall asleep in. Where falling asleep is the point.\"\n\nLia stares at her. Then she writes on the whiteboard, very big: THE NAP PARTY. And underlines it four times.",
+      "options": [
+        {
+          "text": "Collect plums from every stall in the city",
+          "goto": "w15_bday_plums",
+          "effects": {
+            "relationship": {
+              "gwen": 1
+            }
+          }
+        },
+        {
+          "text": "Find Bertha a birthday hat",
+          "goto": "w15_bday_hat"
+        },
+        {
+          "text": "Keep Bertha busy so she doesn't find out",
+          "goto": "w15_bday_distract",
+          "effects": {
+            "relationship": {
+              "bertha": 2
+            }
+          }
+        }
+      ],
+      "clock": "08:00"
+    },
+    "w15_bday_plums": {
+      "title": "The market – plums",
+      "text": "You spend the morning going from market stall to market stall with a wheelbarrow, collecting plums. Every stall gives them for free, once you explain. Gwen, at the greengrocer, gives you an entire crate and a jar of plum jam she's been saving \"for a special occasion, thirty years ago, and here we are.\" The bakery gives you a plum cake. The ice cream cart gives you plum sorbet.\n\nBy noon, the wheelbarrow is so full you can barely push it. Zip, passing, takes pity on you and pushes it the rest of the way at a run, with you hanging on the back.",
+      "options": [
+        {
+          "text": "Set up the party",
+          "goto": "w15_bday_party",
+          "effects": {
+            "set_flag": [
+              "bday_plums"
+            ],
+            "time": 300
+          }
+        }
+      ],
+      "clock": "09:00"
+    },
+    "w15_bday_hat": {
+      "title": "Fern Street – the tailor",
+      "text": "Finding a hat for Bertha is hard, because Bertha's head is a long way up, and she's already got the best hat in the city, the one with the whole (fake) bird on it.\n\nYou end up at the tailor on Fern Street, the tiny old lady with the pincushion and the curling horns. She listens to your problem, nods, goes into the back, and comes out with a hat box covered in dust.\n\n\"I made this,\" she says, \"forty years ago. For her. She never came to pick it up.\" She opens it. Inside is an enormous hat, sky blue, with a whole flock of tiny felt birds sewn around the brim, mid-flight. \"She said she'd come back when it was a special occasion.\"\n\n\"It is,\" you say.",
+      "options": [
+        {
+          "text": "Set up the party",
+          "goto": "w15_bday_party",
+          "effects": {
+            "set_flag": [
+              "bday_hat"
+            ],
+            "time": 300
+          }
+        }
+      ],
+      "clock": "09:00"
+    },
+    "w15_bday_distract": {
+      "title": "The plaza – the fountain",
+      "character": "bertha",
+      "text": "Your job is to keep Bertha busy until four o'clock. You find her at the fountain in the plaza, feeding pigeons.\n\n\"Oh, hello, sweetheart,\" she says. \"Sit with me.\"\n\nSo you sit. And she talks. About the city, before the dome. About the founder, who she knew. About Ms. Rex at nineteen, soaking wet and furious, climbing out of her. About Vera's mother, who used to sit right here, on this fountain, and eat her lunch. About a hundred years, maybe more, of people coming and going, and staying, and leaving.\n\n\"You know,\" she says, around three, \"I think it might be my birthday today.\"\n\n\"Is it?\" you say, innocently.\n\nBertha looks at you sideways, and her eyes are very bright and very knowing for someone who seems so sleepy.\n\n\"Oh, sweetheart,\" she says. \"I'm old. I'm not daft.\" She pats your knee. \"Let's go and be surprised.\"",
+      "options": [
+        {
+          "text": "Walk her to the party",
+          "goto": "w15_bday_party",
+          "effects": {
+            "set_flag": [
+              "bday_knew"
+            ],
+            "time": 300
+          }
+        }
+      ],
+      "clock": "10:00"
+    },
+    "w15_bday_party": {
+      "title": "The big greenhouse – the Nap Party",
+      "character": "bertha",
+      "text": "The Nap Party is held in the big greenhouse, where the harvest dance was, because it's the only place big enough. The hay bales have been piled with every cushion and blanket and pillow in the city. Lanterns hang low. There's a long table of plums, in every form plums can take. The Glasshouse pianist plays lullabies, softly. Dot sings, softly. Everyone is in pajamas, which was Lia's idea, and which Celeste has interpreted as silk.\n\nWhen Bertha comes in, everyone shouts \"SURPRISE,\" very quietly, because it's a nap party.\n\nBertha stops in the doorway. She looks at everything: the cushions, the plums, the lanterns, the whole city in their pajamas. Her eyes fill with tears.\n\n\"Oh,\" she says. \"Oh, my goodness. Oh, you lovely, lovely things.\"\n\nThen she eats eleven plums, lies down in the biggest pile of cushions, and is asleep within four minutes.",
+      "options": [
+        {
+          "text": "Settle in for the nap",
+          "goto": "w15_bday_nap"
+        }
+      ],
+      "clock": "16:00",
+      "extra": [
+        {
+          "text": "She's wearing the sky-blue hat with the flock of felt birds. When she saw it, she put her hand to her mouth and whispered, \"Oh, Hetty kept it.\" Hetty, it turns out, is the tailor's name.",
+          "if": {
+            "flags": [
+              "bday_hat"
+            ]
+          }
+        },
+        {
+          "text": "The plum table groans. Gwen's jam is in pride of place. Bertha's eyes go straight to it, and she says \"Oh, Gwennie,\" very softly.",
+          "if": {
+            "flags": [
+              "bday_plums"
+            ]
+          }
+        },
+        {
+          "text": "Bertha does an absolutely magnificent job of being surprised. She even gasps. As she passes you, she winks.",
+          "if": {
+            "flags": [
+              "bday_knew"
+            ]
+          }
+        }
+      ]
+    },
+    "w15_bday_nap": {
+      "title": "The big greenhouse – the Nap Party",
+      "character": "bertha",
+      "text": "It's the strangest party you've ever been to, and one of the best. Everyone just lies around in the cushions, eating plums and talking quietly and dozing. Kit falls asleep on Mara. Lia falls asleep on Kit. Juno and Celeste share a hammock, which is the most romantic thing anyone has seen all week, and fall asleep in it holding hands. Even Ms. Rex comes, in a dressing gown, and sits in a chair by the door with the cat on her lap and her eyes closed.\n\nAnd Bertha snores, enormous and peaceful, like the sea.\n\nThen, around six, she turns over in her sleep. And one great, warm, sleepy arm reaches out, and finds you, and pulls you in close, the way a sleeping person pulls in a pillow. And her sleepy voice mumbles, \"mm... there you are... birthday present...\"\n\nThe whole greenhouse goes very still and watches.",
+      "options": [
+        {
+          "text": "Let her, gently. It's her birthday",
+          "goto": "w15_bday_kept",
+          "effects": {
+            "relationship": {
+              "bertha": 3
+            }
+          }
+        },
+        {
+          "text": "Slip out of her arms and give her a cushion instead",
+          "goto": "w15_bday_cushion",
+          "effects": {
+            "relationship": {
+              "bertha": 1
+            }
+          }
+        }
+      ],
+      "clock": "18:00"
+    },
+    "w15_bday_kept": {
+      "title": "Inside Big Bertha",
+      "character": "bertha",
+      "text": "You don't struggle. It's her birthday. You let her.\n\nIt's slow and warm and enormous, like being swallowed by a feather bed, and Bertha doesn't even wake up. She just smiles in her sleep, and swallows, slow and gentle and sleepy, and then you're inside, in a huge, quiet, warm dark that smells of plums and old flannel, and her heartbeat is slow as a grandfather clock, and every breath she takes rocks you like a cradle.\n\nIn your first week, you only knew the stories about her: the sleepwalking, the size of her, the alarm bells. Now you know her. She's the oldest person in the city. She remembers everyone. She's very gentle.\n\nThrough her, faintly, you hear Lia whisper, \"Is she okay?\" and Mara whisper, \"She's fine. They're both fine. Look at Bertha's face.\"\n\nBertha lets out a long, slow, rumbling burp in her sleep, like a far-off thunderstorm, and murmurs, \"...pardon... lovely birthday...\" and settles deeper into the cushions.\n\nYou fall asleep too. You can't help it. Nobody could.",
+      "options": [
+        {
+          "text": "Wake up hours later",
+          "goto": "w15_bday_end",
+          "effects": {
+            "add_condition": [
+              "cozy",
+              "slimy"
+            ],
+            "set_flag": [
+              "bday_kept"
+            ],
+            "relationship": {
+              "bertha": 2
+            }
+          }
+        }
+      ]
+    },
+    "w15_bday_cushion": {
+      "title": "The big greenhouse – the Nap Party",
+      "character": "bertha",
+      "append": true,
+      "text": "You wriggle, very gently, out of her sleepy arms, and push the biggest, fluffiest cushion in the greenhouse into them instead. Bertha hugs it to her chest and mumbles \"mm, lovely,\" and smiles in her sleep, and snores on.\n\nThe whole greenhouse lets out its breath. Kit gives you a thumbs-up from under Lia. Ms. Rex, by the door, opens one eye, and closes it again, and, very slightly, nods.",
+      "options": [
+        {
+          "text": "Find a cushion of your own",
+          "goto": "w15_bday_end",
+          "effects": {
+            "set_flag": [
+              "bday_cushion"
+            ]
+          }
+        }
+      ]
+    },
+    "w15_bday_end": {
+      "title": "The big greenhouse – midnight",
+      "character": "bertha",
+      "text": "The Nap Party ends at midnight, when Bertha wakes up, stretches, yawns so hugely three lanterns blow out, and says, \"Oh! Did I fall asleep? How rude of me.\" And then, looking round at the whole city, sleeping in heaps around her in their pajamas, her eyes fill with tears all over again.\n\n\"Best birthday,\" she says. \"In a hundred years. Maybe more.\" She thinks about it. \"Definitely more.\"\n\nThen she eats one more plum and goes home.",
+      "options": [
+        {
+          "text": "Friday",
+          "goto": "w15_d5_wake",
+          "effects": {
+            "time": 120,
+            "next_day": "08:30",
+            "stamina": 100
+          }
+        }
+      ],
+      "clock": "00:00",
+      "extra": [
+        {
+          "text": "You came out about four hours later, when Bertha half woke up and said \"oh, sweetheart, you're still in there, how lovely, off you go.\" You're still yawning.",
+          "if": {
+            "flags": [
+              "bday_kept"
+            ]
+          }
+        }
+      ]
+    },
+    "w15_d5_wake": {
+      "title": "The Lodge – cafeteria",
+      "character": "nell",
+      "text": "Friday. Nell comes to breakfast. Nell never comes to breakfast. She sits down, dripping, at the end of the table, and everyone goes silent.\n\n\"I'm having a party,\" Nell says. \"Tonight. On the lake.\" She looks around the table. \"On a boat.\"\n\n\"You don't have a boat,\" says Vera.\n\n\"I have a boat,\" says Nell. \"I found it. At the bottom of the lake. I fixed it. It took a year.\" She takes a piece of toast. \"It floats now. Mostly.\"\n\nEveryone stares at her. Nell eats her toast.\n\n\"Bring lanterns,\" she says, and leaves, dripping, the way she came.",
+      "options": [
+        {
+          "text": "Go to the lake party",
+          "goto": "w15_boat",
+          "effects": {
+            "time": 600
+          }
+        }
+      ],
+      "clock": "08:30"
+    },
+    "w15_boat": {
+      "title": "The lake – the lantern boat",
+      "character": "nell",
+      "text": "Nell's boat is an old paddle steamer, wide and flat and painted white, with a striped awning and a big wooden wheel at the back. It's at least a hundred years old. It's beautiful. It sits low in the water, gently creaking, tied to the old dock.\n\n\"It was the founder's,\" Nell says, as everyone gapes. \"Ms. Rex told me. It sank in a storm, thirty years ago. Everyone thought it was lost.\" She shrugs. \"I like looking at things at the bottom of the lake.\"\n\nEveryone comes. Everyone brings lanterns. By the time the sun goes down, the whole steamer is hung with them, red and gold and blue, and they shine on the black water, doubled. Big Bea brings a barrel. Juno and Celeste bring a cocktail shaker each. Dot brings Pip. Ms. Rex brings nothing at all, and stands at the bow for a long time, very still, with her hand on the old wooden rail, before anyone dares to speak to her.\n\nNell, in the water, takes a rope in her teeth, and tows the whole steamer, slowly, out into the middle of the lake.",
+      "options": [
+        {
+          "text": "Go and stand with Ms. Rex",
+          "goto": "w15_boat_rex",
+          "effects": {
+            "relationship": {
+              "rex": 2
+            }
+          }
+        },
+        {
+          "text": "Find your sweetheart on the upper deck",
+          "goto": "w15_boat_love",
+          "if": {
+            "any_flags": [
+              "dating_lia",
+              "dating_vera",
+              "dating_mara",
+              "dating_juno",
+              "dating_wren",
+              "dating_celeste"
+            ]
+          }
+        },
+        {
+          "text": "Jump in and swim with Nell",
+          "goto": "w15_boat_nell",
+          "effects": {
+            "relationship": {
+              "nell": 2
+            }
+          }
+        },
+        {
+          "text": "Join the party on the lower deck",
+          "goto": "w15_boat_party"
+        }
+      ],
+      "clock": "20:00"
+    },
+    "w15_boat_rex": {
+      "title": "The lantern boat – the bow",
+      "character": "rex",
+      "text": "You go and stand next to Ms. Rex at the bow. She doesn't look at you. The lanterns light her face, red and gold. The water laps at the hull.\n\nAfter a long time, she says: \"I was on this boat the night it sank.\"\n\nYou don't say anything.\n\n\"The founder was steering. There was a storm. Bertha swam out and got us. Got all of us, one by one, and carried us back to shore. Inside her, mostly.\" Ms. Rex's mouth moves. \"Vera's mother made a joke about it the whole way. She always made jokes.\" She runs her hand along the rail. \"The founder never came back out on the water after that. She said the lake could keep the boat. A fair trade.\"\n\n\"And now Nell found it.\"\n\n\"And now Nell found it.\" Ms. Rex finally looks at you. \"Thirty years. I never thought I'd stand here again.\" She looks back at the party, the lanterns, the crew, laughing, singing, dancing on the lower deck. \"Different crew. Same lake.\"\n\nShe doesn't say anything else. She doesn't need to.",
+      "options": [
+        {
+          "text": "Stay at the bow until midnight",
+          "goto": "w15_boat_end",
+          "effects": {
+            "set_flag": [
+              "boat_rex"
+            ],
+            "relationship": {
+              "rex": 2
+            }
+          }
+        }
+      ],
+      "clock": "21:00"
+    },
+    "w15_boat_nell": {
+      "title": "The lake – under the lanterns",
+      "character": "nell",
+      "text": "You climb up onto the rail, and everyone on deck shouts \"NO,\" and \"YES,\" and \"TAKE YOUR SHOES OFF,\" and you jump.\n\nThe lake is cool and dark and silky. You come up gasping and laughing. And Nell is there, right there, eyes gleaming in the lantern light, the tow rope still in her hand.\n\n\"Hi,\" she says.\n\n\"Hi.\"\n\nYou swim with her, around and around the steamer, under the lanterns, while the party goes on above. She's slow tonight. She stays right beside you. She points out the old things at the bottom of the lake, that she's found over the years, that you can see glinting down there when the lanterns shine through: an anchor, a bell, a bicycle, a bathtub.\n\n\"I'd like to show you,\" she says, \"properly. The bottom. Where the boat was.\" A pause. \"You'd have to be inside. It's deep. I'd go slow. You'd be safe.\"\n\nIt's the most words Nell's ever said to you in a row.",
+      "options": [
+        {
+          "text": "\"Show me.\"",
+          "goto": "w15_boat_dive",
+          "effects": {
+            "relationship": {
+              "nell": 3
+            }
+          }
+        },
+        {
+          "text": "\"Another night. Let's float.\"",
+          "goto": "w15_boat_end",
+          "effects": {
+            "set_flag": [
+              "boat_float"
+            ],
+            "relationship": {
+              "nell": 1
+            }
+          }
+        }
+      ]
+    },
+    "w15_boat_dive": {
+      "title": "Inside Nell – the bottom of the lake",
+      "character": "nell",
+      "text": "She takes you in, there in the dark water, slow and careful, the way she did in the Steam Caves. And then she dives.\n\nYou can't see, of course. But you can feel. The cool pressing in, all around her, as she goes deeper. Her heartbeat slowing, slowing, the way it does when she's underwater. The long, smooth sweep of her tail. And her voice, somehow, humming, a long, low note you feel more than hear.\n\nShe tells you about it after. What she saw, while you were inside her, at the bottom: the long dark shape in the silt where the boat lay for thirty years. The founder's old compass, still there, half-buried, which she leaves where it is, because it belongs there. The lanterns of the party far above, like stars seen through the wrong end of a telescope.\n\nWhen she surfaces, the whole boat cheers. Nell, floating on her back in the lantern light, round and pleased, lets out a small burp that bubbles up through the water, and says to the boat, very solemnly, \"I showed her the bottom.\" And then, to you, quieter: \"Thank you for coming down.\"",
+      "options": [
+        {
+          "text": "Get let out onto the deck",
+          "goto": "w15_boat_end",
+          "effects": {
+            "add_condition": [
+              "slimy",
+              "cozy"
+            ],
+            "set_flag": [
+              "boat_dive"
+            ],
+            "relationship": {
+              "nell": 2
+            }
+          }
+        }
+      ]
+    },
+    "w15_boat_love": {
+      "title": "The lantern boat – the upper deck",
+      "append": true,
+      "text": "The upper deck is quieter, with only a few lanterns and the whole sky. They're waiting for you at the rail.",
+      "options": [
+        {
+          "text": "Stay up there until midnight",
+          "goto": "w15_boat_end",
+          "effects": {
+            "set_flag": [
+              "boat_love"
+            ],
+            "add_condition": [
+              "cozy"
+            ]
+          }
+        }
+      ],
+      "clock": "21:00",
+      "extra": [
+        {
+          "text": "Lia is leaning on the rail, swinging her feet, watching the lanterns in the water. When she sees you, she lights up brighter than any of them. You stand together for a long time. Then she says, \"Can I keep you? Just till the boat turns round?\" She does. She sits on the deck with her back against the wheelhouse, both arms around her middle, and talks to you about the stars the whole time, getting every single one of them wrong.",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "Vera is sitting on a coil of rope with her notebook, writing Season Two by lantern light. She closes it when she sees you. \"Fen gets a boat,\" she says. \"Next session. A little one.\" And then, \"Sit with me.\" You do. After a while she puts her notebook down and holds out her hand, and you know what she's asking, and she keeps you, gently, the rest of the way across the lake.",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ]
+          }
+        },
+        {
+          "text": "Mara has brought a pot of soup up from the galley, and two bowls, and a blanket. You sit under it together and eat, and watch the lanterns, and say almost nothing. At some point she says, \"I'd like to keep you for the trip back.\" You say yes. She does, slowly, warm as the soup, and leans back against the rail with her hands folded over you, humming to the water.",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ]
+          }
+        },
+        {
+          "text": "Juno has stolen Celeste's cocktail shaker and is making something terrible in it. \"Taste this,\" she says. It's terrible. You both laugh. Then she says, very gruffly, \"Come here,\" and swallows you, quick and warm, and leans on the rail with you inside, pointing out the Tar Pit's lights on the far shore to you, as if you could see.",
+          "if": {
+            "flags": [
+              "dating_juno"
+            ]
+          }
+        },
+        {
+          "text": "Wren has a book about the lake. Of course she does. She reads it to you, by lantern light, sitting very close: the history of every boat, every storm, every person who ever swam here. Then she closes it and says, \"I'd like to keep you while we watch the moon come up,\" and does, and the moon comes up, and she describes it to you, very carefully, every detail.",
+          "if": {
+            "flags": [
+              "dating_wren"
+            ]
+          }
+        },
+        {
+          "text": "Celeste is alone at the far end of the deck, for once, in a long silk coat, watching the water. \"Juno's downstairs singing shanties with Bea,\" she says. \"I needed a moment.\" She looks at you. \"Keep me company, darling? From the inside?\" She keeps you, slow and elegant, and stands at the rail for an hour with her hand pressed flat over you, perfectly happy, perfectly quiet.",
+          "if": {
+            "flags": [
+              "dating_celeste"
+            ]
+          }
+        }
+      ]
+    },
+    "w15_boat_party": {
+      "title": "The lantern boat – the lower deck",
+      "text": "The lower deck is a party. Big Bea's barrel is open. Dot is singing with the Glasshouse pianist, who has, somehow, been brought onto the boat with his piano. Zip and Tess are dancing. Kit is learning to dance from Wren, who learned it from a book, which means Kit is learning a dance from 1850.\n\nJuno and Celeste have a cocktail competition, judged by Lia, who declares both of them winners and is then too tipsy to stand. Bea starts a shanty about the founder's boat, making it up on the spot. Everyone joins in on the chorus.\n\nThen, at eleven, Ilsa stands up on a barrel and says, \"SWIMMING CONTEST,\" and everyone looks at Nell, in the water, and Nell, very slowly, smiles.",
+      "options": [
+        {
+          "text": "Stay on the boat and cheer",
+          "goto": "w15_boat_end",
+          "effects": {
+            "set_flag": [
+              "boat_party"
+            ],
+            "add_condition": [
+              "tipsy"
+            ]
+          }
+        }
+      ],
+      "clock": "21:00"
+    },
+    "w15_boat_end": {
+      "title": "The lake – the old dock",
+      "character": "rex",
+      "text": "At midnight, Nell tows the steamer slowly back to the dock. The lanterns are burning low. People are sleepy and happy and damp. Someone is still singing, very softly, on the lower deck.\n\nAs the boat bumps against the old dock, Ms. Rex climbs up onto the rail, steadies herself, and, to the astonishment of everyone, says, loudly enough for the whole boat to hear: \"This boat belongs to the crew now. Nell found it. Nell fixed it. The founder would have liked that.\" She pauses. \"Same time next month.\"\n\nThe cheer goes all the way across the lake.",
+      "options": [
+        {
+          "text": "Walk home",
+          "goto": "w15_final",
+          "effects": {
+            "time": 120
+          }
+        }
+      ],
+      "clock": "00:00",
+      "extra": [
+        {
+          "text": "You stood with her all night at the bow. When she climbs down from the rail, she puts her hand on your shoulder, very briefly, and leaves it there for a second.",
+          "if": {
+            "flags": [
+              "boat_rex"
+            ]
+          }
+        },
+        {
+          "text": "You're still damp and quiet from the bottom of the lake. Nell keeps glancing at you from the water, and every time she does, she smiles.",
+          "if": {
+            "flags": [
+              "boat_dive"
+            ]
+          }
+        },
+        {
+          "text": "You floated with Nell on your back under the lanterns for an hour, saying nothing, perfectly happy.",
+          "if": {
+            "flags": [
+              "boat_float"
+            ]
+          }
+        },
+        {
+          "text": "The swimming contest was won by Nell by forty meters. Second place was Zip, who is not a swimmer, but is fast at everything, and nearly drowned.",
+          "if": {
+            "flags": [
+              "boat_party"
+            ]
+          }
+        }
+      ]
+    },
+    "w15_final": {
+      "title": "The lake path – late",
+      "text": "You walk home along the lake path in the dark. Behind you, the old steamer sits at the dock, its last lanterns glowing, creaking gently in the water. It looks like it's always been there.\n\nWeek Fifteen. Medals made of cardboard. A girl who was scared of forty things, telling jokes to a full bar. A very small dragon being brave. A birthday nobody could count, and a party everyone slept through. A boat that came back from the bottom of the lake.\n\nYou think about the founder, who said the lake could keep the boat. A fair trade, she said. You think the lake must have changed its mind. You think, maybe, it decided the boat had been waiting long enough, and it was time for someone new to come along and find it.\n\nEnd of Week Fifteen. To be continued...",
       "options": [],
       "clock": "02:00"
     }
@@ -41474,6 +42795,45 @@
         "zip": 7,
         "sable": 6,
         "ilsa": 6
+      }
+    },
+    {
+      "id": "w15",
+      "name": "Week Fifteen (single)",
+      "scene": "w15_wake",
+      "day": 98,
+      "time": "07:00",
+      "flags": [
+        "why_curious",
+        "tess_ally",
+        "met_juno",
+        "zip_stayed",
+        "met_wren",
+        "wren_friend",
+        "celeste_truce",
+        "tess_zip",
+        "w12_moss_beaten",
+        "s2_whisperer",
+        "s2_fen_friend"
+      ],
+      "relationship": {
+        "lia": 8,
+        "vera": 8,
+        "mara": 8,
+        "juno": 8,
+        "dot": 9,
+        "tess": 9,
+        "wren": 8,
+        "rex": 8,
+        "celeste": 8,
+        "bea": 8,
+        "nell": 8,
+        "marisol": 6,
+        "kit": 8,
+        "zip": 7,
+        "sable": 6,
+        "ilsa": 6,
+        "bertha": 7
       }
     }
   ]
