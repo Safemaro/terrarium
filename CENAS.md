@@ -487,3 +487,24 @@ Uma condição pode ter `duration` (minutos de jogo). Ela vai diminuindo conform
 - **Semana 11**: Soup-Off no Bilge (Mara julga), noite de cinema de terror no observatório, a Tess mestra um mistério aconchegante (acusar a pessoa errada = ela te engole; o culpado é o gato), Duets Night com a Sable, festa na ilha da Nell na noite mais longa. Fim `w11_final`.
 
 Flags novas: `paint_*`, `bday_carried`, `larp_lantern`, `helped_speech`, `booth_volunteer`, `tent_*`, `canoe_won`, `wars_champion`, `gift_*`, `soup_champion`, `tess_case_solved`, `sable_opener`.
+
+## Falas próprias de cada cena (briga ou refeição)
+
+Cada `struggle` ou `devour` pode trazer as próprias falas, para a mesma personagem nunca soar igual em duas cenas. O que não for informado usa as falas padrão da inimiga/presa (e depois as do motor).
+
+```json
+"struggle": { "enemy": "mara", "intent": "play", "win": "...", "lose": "...",
+  "intro": "Texto do começo da briga.",
+  "lines":   { "crush": [...], "squeeze": [...], "shake": [...], "rest": [...], "massage": [...], "blame": [...], "distracted": [...] },
+  "follow":  { "crush": [...] },
+  "taunts":  { "start": [...], "tease": [...], "winning": [...], "losing": [...] },
+  "reactions": { "hurt": [...], "slip": [...], "stage": [...] },
+  "you":     { "struggle": [...], "tease": [...], "win": [...] },
+  "talk":    { "success": [...], "fail": [...] },
+  "burps": [...], "win_burps": [...], "escape_burps": [...],
+  "flavor": [...] }
+```
+
+- `flavor`: frases de ambiente a cada turno (no lugar das frases genéricas de "play"/ácido).
+- Numa refeição (`devour`): `lines` usa struggle/thrash/rest/plead/tickle; `taunted` = resposta dela às suas provocações; `you.taunt` e `you.burp` = suas falas; `burps` = reação dela quando você arrota.
+- Todas as 39 brigas/refeições do jogo já têm falas próprias. Ao criar uma cena nova com briga, escreva as falas dela também.
