@@ -254,6 +254,12 @@
       "description": "Bartender at the Tar Pit, dilophosaurus · romance",
       "color": "#5f9e8f",
       "height": 174
+    },
+    "zip": {
+      "name": "Zip",
+      "description": "Delivery runner, gallimimus",
+      "color": "#d9a441",
+      "height": 170
     }
   },
   "enemies": {
@@ -10158,9 +10164,45 @@
       "append": true
     },
     "w2_d10_wake": {
-      "title": "To be continued",
-      "text": "Wednesday is coming. (Week Two continues in the next update.)",
-      "options": []
+      "title": "The Lodge – cafeteria",
+      "character": "vera",
+      "text": "Wednesday. Day ten.\n\nYou find out what Vera's thing is at breakfast, because Vera sits down across from you with a tray she doesn't touch, stares at you for a full minute, and then says, in a voice like she's confessing to a crime:\n\n\"I run a game.\"\n\n\"A game?\"\n\n\"A tabletop game. Role-playing. Dice. Characters. Maps.\" She says each word like it physically hurts. \"Every Wednesday. For four years. It's called Hollows and Hunger. I made it up. All of it. The rules, the world, everything.\" She grips her fork. \"Lia plays. Tess started playing last month. Dot plays. Ilsa plays, which is a nightmare, because she does math at me.\"\n\nShe stares into her oatmeal.\n\n\"We have an empty seat,\" she says. \"Tonight. If you want it. You don't have to. It's stupid. It's a stupid nerd game. You can say no. Actually, say no. Forget I asked.\"\n\nAcross the cafeteria, Lia is mouthing SAY YES with her whole face.",
+      "options": [
+        {
+          "text": "\"I'd love to play.\"",
+          "goto": "w2_d10_yes",
+          "effects": {
+            "relationship": {
+              "vera": 2
+            }
+          }
+        },
+        {
+          "text": "\"Vera. It's not stupid.\"",
+          "goto": "w2_d10_yes",
+          "effects": {
+            "relationship": {
+              "vera": 3
+            },
+            "set_flag": [
+              "vera_not_stupid"
+            ]
+          }
+        },
+        {
+          "text": "\"Is this why you were rolling dice through the wall last night?\"",
+          "goto": "w2_d10_yes",
+          "effects": {
+            "relationship": {
+              "vera": 1
+            },
+            "set_flag": [
+              "vera_dice_wall"
+            ]
+          }
+        }
+      ],
+      "clock": "07:30"
     },
     "w2_wake": {
       "title": "Room 3 – morning",
@@ -13390,6 +13432,921 @@
         },
         {
           "text": "Through the wall, faintly, you hear Vera muttering to herself, the rustle of paper, and the clatter of what sounds like a great many dice."
+        }
+      ]
+    },
+    "w2_d11_wake": {
+      "title": "To be continued",
+      "text": "Dot's birthday is coming. (Week Two continues in the next update.)",
+      "options": []
+    },
+    "w2_d10_yes": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Help Vera prepare for tonight",
+          "goto": "w2_d10_prep",
+          "effects": {
+            "time": 60
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "Vera looks at you like you've said something in a foreign language. \"It's... you don't think...\" She stops. Her ears go red. \"Okay. Well. Good. It's not. You're right.\" She shovels oatmeal into her mouth so she doesn't have to say anything else.",
+          "if": {
+            "flags": [
+              "vera_not_stupid"
+            ]
+          }
+        },
+        {
+          "text": "Vera goes rigid. \"The walls are thin,\" she says. \"That's not my fault. I was testing a dragon. Dragons need a lot of dice.\" She glares at you. \"You're coming tonight. Six o'clock. Don't be late, and don't tell anyone about the dragon.\"",
+          "if": {
+            "flags": [
+              "vera_dice_wall"
+            ]
+          }
+        },
+        {
+          "text": "Vera nods, sharply, like a soldier receiving orders. \"Six o'clock. Map room, top of the observatory. Bring a pencil.\" Then, almost too quietly to hear: \"...Thanks.\"",
+          "if": {
+            "no_flags": [
+              "vera_not_stupid",
+              "vera_dice_wall"
+            ]
+          }
+        },
+        {
+          "text": "Anna gives everyone the day off at noon. \"Quiet Week,\" she says. \"And besides, nobody gets any work done on a Wednesday. Vera's too nervous and everyone else is too nosy.\""
+        }
+      ]
+    },
+    "w2_d10_prep": {
+      "title": "Vera's room",
+      "character": "vera",
+      "text": "Vera's room is the same size as yours, but it looks like the inside of a wizard's tower that's been tidied by a drill sergeant. Shelves of notebooks, all labeled. Boxes of tiny painted figures, sorted by size. A map of an entire continent pinned over the bed, covered in pins and string. On the desk, a folding cardboard screen painted with a dragon.\n\n\"Don't touch anything,\" Vera says. Then: \"You can touch that. And that. Not that.\"\n\nShe needs help with three things, she says, and she's going to be honest, she doesn't actually need help, she just doesn't want to be alone with her nerves for six hours.",
+      "options": [
+        {
+          "text": "Help her paint the miniatures",
+          "goto": "w2_d10_paint",
+          "effects": {
+            "time": 120
+          }
+        },
+        {
+          "text": "Help her rehearse the dragon's voice",
+          "goto": "w2_d10_voice",
+          "effects": {
+            "time": 120
+          }
+        },
+        {
+          "text": "Ask her about the world she built",
+          "goto": "w2_d10_world",
+          "effects": {
+            "time": 120
+          }
+        }
+      ]
+    },
+    "w2_d10_paint": {
+      "append": true,
+      "text": "Vera gives you a tiny figure, a brush thinner than an eyelash, and a pot of green paint. \"Moss,\" she says. \"For the dragon's back. Just dab. Don't paint. Dab.\"\n\nYou dab. She dabs. The afternoon goes quiet and slow, the two of you hunched over the desk with your noses almost touching the table. She's incredible at it: her hands, which you've only ever seen throwing punches and darts, are completely steady, painting eyes the size of a grain of sand.\n\n\"My mom taught me,\" she says, without looking up. \"She painted these. She had a whole army.\" A pause. \"She'd have liked you.\"\n\nWhen you're done, there's a little dragon on the desk, green and gold and glaring, and one tiny figure you painted yourself, lumpy and lopsided, with a crew badge painted on its chest.\n\n\"That's you,\" says Vera. \"For tonight. You're in the game now.\"",
+      "options": [
+        {
+          "text": "Head to the observatory at six",
+          "goto": "w2_d10_evening"
+        }
+      ],
+      "effects": {
+        "relationship": {
+          "vera": 2
+        },
+        "set_flag": [
+          "vera_mini"
+        ]
+      }
+    },
+    "w2_d10_voice": {
+      "append": true,
+      "text": "\"Okay,\" says Vera, standing in the middle of her room with her eyes closed. \"Okay. The dragon. She's old. She's very old. She lives in a swamp under a ruined greenhouse. She's hungry, but she's polite about it. Like a grandmother who's going to eat you.\" She takes a breath, and when she opens her mouth again, the voice that comes out is deep and slow and dripping like a mossy cave.\n\n\"Well, well. Little morsels. Come in out of the rain, my darlings.\"\n\nYou burst out laughing. Vera's face goes scarlet. \"Shut up! Shut up, that's what she sounds like!\"\n\n\"No, no, it's good! It's really good! It's terrifying!\"\n\nShe does it again. And again. By the tenth time, she's not embarrassed anymore; she's prowling around the room, waving her hands, and you're cowering on her bed, playing the terrified adventurer, and both of you are laughing so hard that Lia bangs on the wall.",
+      "options": [
+        {
+          "text": "Head to the observatory at six",
+          "goto": "w2_d10_evening"
+        }
+      ],
+      "effects": {
+        "relationship": {
+          "vera": 2
+        },
+        "set_flag": [
+          "vera_voice"
+        ]
+      }
+    },
+    "w2_d10_world": {
+      "append": true,
+      "text": "\"You want to know about the world,\" Vera repeats, suspicious. \"Like, actually?\"\n\n\"Actually.\"\n\nSo she tells you. Slowly at first, then faster, then all at once, pacing in front of the map with a pointer she made out of a chopstick. The world is called the Hollow: a huge continent where every kingdom is built inside a giant glass dome, and nobody remembers who built them, and the domes are slowly cracking. There are knights who ride giant birds, and thieves' guilds that live in the gutters, and a church that worships an enormous sleeping dragon, and in the very middle, under the biggest dome of all, a ruined greenhouse that nobody has come back from.\n\n\"It's Terrarium,\" you say. \"It's this place. But bigger.\"\n\nVera stops pacing. She looks at the map for a long time.\n\n\"Yeah,\" she says quietly. \"I guess it is. I made it the year I got here. I was lonely. I guess I wanted a bigger version of the only place I had.\"",
+      "options": [
+        {
+          "text": "Head to the observatory at six",
+          "goto": "w2_d10_evening"
+        }
+      ],
+      "effects": {
+        "relationship": {
+          "vera": 3
+        },
+        "set_flag": [
+          "vera_world"
+        ]
+      }
+    },
+    "w2_d10_evening": {
+      "title": "The map room – Hollows and Hunger",
+      "character": "vera",
+      "text": "The map room is at the very top of the observatory, under the dome, a round room with a round table and a ceiling painted with old constellations. Tonight the table has been covered with a huge paper map, and around it sit the players.\n\nLia, already in costume, which is a green hat with a feather in it. Tess, nervously sorting a bag of dice by color. Dot, humming a warm-up scale. And Dr. Ilsa, who has brought a calculator, a notebook, and Gerald the fern, who has his own chair.\n\nAt the head of the table, behind the painted dragon screen, sits Vera. She's wearing a cloak. She looks like she would rather be eaten than be seen wearing it, but she's wearing it.\n\n\"Welcome,\" she says, in a slightly deeper voice than usual, \"to Hollows and Hunger.\"\n\nLia cheers. Dot does a little drumroll on the table.\n\n\"We have a new player tonight.\" Vera looks at you over the screen. \"Make your character. You get a choice of four. Pick fast, the dragon's hungry.\"",
+      "options": [
+        {
+          "text": "A knight, big and stubborn, with a shield",
+          "goto": "w2_rpg_1",
+          "effects": {
+            "set_flag": [
+              "rpg_knight"
+            ]
+          }
+        },
+        {
+          "text": "A thief, quick and sneaky, with too many pockets",
+          "goto": "w2_rpg_1",
+          "effects": {
+            "set_flag": [
+              "rpg_thief"
+            ]
+          }
+        },
+        {
+          "text": "A bard, charming, with a lute and no shame",
+          "goto": "w2_rpg_1",
+          "effects": {
+            "set_flag": [
+              "rpg_bard"
+            ]
+          }
+        },
+        {
+          "text": "A druid, odd and gentle, who talks to plants",
+          "goto": "w2_rpg_1",
+          "effects": {
+            "set_flag": [
+              "rpg_druid"
+            ],
+            "relationship": {
+              "ilsa": 1
+            }
+          }
+        }
+      ],
+      "clock": "18:00",
+      "extra": [
+        {
+          "text": "Your little lopsided figure is already standing on the map, waiting for you, crew badge and all.",
+          "if": {
+            "flags": [
+              "vera_mini"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_rpg_1": {
+      "append": true,
+      "text": "You introduce your character. Everyone else introduces theirs.\n\nLia is Pip-Pop, a frog wizard who is technically three frogs in a robe. Tess is Shade, a mysterious rogue whose tragic backstory is three pages long and, she admits, mostly about feeling guilty. Dot is Dame Harmonia, a paladin who can only cast spells by singing them, which Dot does, every time, at full volume. Ilsa is a gnome artificer named Professor Cogsworth whose entire character sheet is a spreadsheet.\n\nVera clears her throat, and when she speaks again, the room changes.\n\n\"Rain hammers the glass roof of the Drowned Antler, the last tavern before the Ruined Greenhouse. You sit around a table in the corner, wet, tired, and very poor. Across the room, a hooded figure is watching you. She has a scar across one eye. She has a job for you.\"\n\nIt's incredible. You'd never have guessed: Vera, who barely says three words in a row at breakfast, is a storyteller. Her voice goes low and rich, and the rain sounds real, and you can practically smell the wet wood of the tavern.\n\n\"Old Mother Moss, the dragon of the swamp, has stolen the town's bell,\" says the hooded figure, in Vera's hooded-figure voice. \"Without it, nobody can warn the town when she comes to feed. Bring it back, and you'll be paid in gold. Fail...\" A pause. \"And you'll be paid in nothing, because you'll be in her stomach.\"\n\nLia whispers, \"Oh, I love her.\"",
+      "options": [
+        {
+          "text": "\"We'll do it. But we want half the gold up front.\"",
+          "goto": "w2_rpg_2",
+          "effects": {
+            "set_flag": [
+              "rpg_haggle"
+            ]
+          }
+        },
+        {
+          "text": "\"Why did a dragon steal a bell?\"",
+          "goto": "w2_rpg_2",
+          "effects": {
+            "set_flag": [
+              "rpg_why_bell"
+            ],
+            "relationship": {
+              "vera": 1
+            }
+          }
+        },
+        {
+          "text": "Have your character dramatically stand on the table",
+          "goto": "w2_rpg_2",
+          "effects": {
+            "set_flag": [
+              "rpg_table"
+            ],
+            "relationship": {
+              "lia": 1
+            }
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "You're Sir {name} the Unbudging, a knight in dented armor with a shield bigger than a door and the patience of a mountain.",
+          "if": {
+            "flags": [
+              "rpg_knight"
+            ]
+          }
+        },
+        {
+          "text": "You're {name} Quickfingers, a thief with fourteen pockets, eleven of which contain other people's things.",
+          "if": {
+            "flags": [
+              "rpg_thief"
+            ]
+          }
+        },
+        {
+          "text": "You're {name} the Magnificent, a bard with a lute, a feathered hat, and absolutely no sense of shame.",
+          "if": {
+            "flags": [
+              "rpg_bard"
+            ]
+          }
+        },
+        {
+          "text": "You're {name} of the Ferns, a druid who talks to plants. Ilsa immediately asks if your character knows Gerald. You say yes. Ilsa nearly cries.",
+          "if": {
+            "flags": [
+              "rpg_druid"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_rpg_2": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Set off for the swamp",
+          "goto": "w2_rpg_3"
+        }
+      ],
+      "extra": [
+        {
+          "text": "Vera's hooded figure narrows her one good eye. \"Half up front? Bold.\" Vera rolls a die behind the screen. Then she grins, a real Vera grin, sharp and pleased. \"She respects that. Here.\" She slides you a handful of plastic coins across the map. \"Don't spend it all on ale.\"",
+          "if": {
+            "flags": [
+              "rpg_haggle"
+            ]
+          }
+        },
+        {
+          "text": "Vera blinks. Nobody has ever asked that before. She thinks about it for a second. Then, slowly, in the hooded figure's voice: \"...Nobody knows. Maybe she's lonely. Maybe she likes the sound.\" She looks at you over the screen, impressed and trying not to show it. \"Good question. Write it down.\"",
+          "if": {
+            "flags": [
+              "rpg_why_bell"
+            ]
+          }
+        },
+        {
+          "text": "You climb onto the table. In the game, you mean. Not in real life. Except Lia also climbs onto the real table, in solidarity, and kicks over Ilsa's dice tower, and Ilsa screams, and Vera has to call a two-minute break while everyone finds all the dice.\n\n\"The hooded figure,\" Vera says, when it's over, rubbing her temples, \"is deeply concerned about your party's mental health.\"",
+          "if": {
+            "flags": [
+              "rpg_table"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_rpg_3": {
+      "append": true,
+      "text": "\"You travel for two days,\" says Vera, moving your figures across the map, \"through the rain, until you reach the edge of the swamp. The trees here are old and twisted. The water is black. In front of you, the only way across is a rope bridge, rotten and swaying, over a pit full of something that is definitely breathing.\"\n\n\"What's in the pit?\" Tess asks, very quietly.\n\nVera smiles behind her screen. \"Roll and find out.\"\n\nEveryone looks at you. \"New player goes first,\" Lia says. \"That's the rule. I just made it up.\"",
+      "options": [
+        {
+          "text": "Cross carefully (agility roll)",
+          "check": {
+            "stat": "agility",
+            "target": 6,
+            "pass": "w2_rpg_bridge_ok",
+            "fail": "w2_rpg_bridge_fall"
+          }
+        },
+        {
+          "text": "Cross boldly, stomping (strength roll)",
+          "check": {
+            "stat": "strength",
+            "target": 6,
+            "pass": "w2_rpg_bridge_ok",
+            "fail": "w2_rpg_bridge_fall"
+          }
+        },
+        {
+          "text": "Ask Dot to sing a spell of safe crossing",
+          "goto": "w2_rpg_bridge_dot",
+          "effects": {
+            "relationship": {
+              "dot": 1
+            }
+          }
+        }
+      ]
+    },
+    "w2_rpg_bridge_ok": {
+      "append": true,
+      "text": "You roll. The die clatters across the table, bounces off Gerald's pot, and lands on a nineteen.\n\nThe whole table cheers. Vera nods slowly, approving, and describes your character crossing the bridge like a hero in a painting: one careful step after another, rain streaming, the thing in the pit breathing below, and then you're across, and you turn around and throw the rope back for everyone else.\n\n\"Show-off,\" says Lia, delighted.\n\nOne by one, the others cross. Ilsa calculates the bridge's load-bearing capacity first, out loud, for four minutes. Then it's Tess's turn, and Tess rolls a one.\n\n\"Oh no,\" says Tess.\n\n\"Oh no,\" says Vera, with enormous satisfaction.\n\nShade the rogue falls into the pit. The pit, it turns out, is full of very large, very friendly frogs, who adopt her. Pip-Pop the frog wizard is offended on behalf of her species. It takes twenty minutes to get Shade back, and by the end, Tess is laughing so hard she's crying, and she has a frog named Doug.",
+      "options": [
+        {
+          "text": "Onward, to the greenhouse",
+          "goto": "w2_rpg_pizza"
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "rpg_bridge_hero"
+        ]
+      }
+    },
+    "w2_rpg_bridge_fall": {
+      "append": true,
+      "text": "You roll. The die clatters across the table, spins on its point for an impossibly long time, and falls over on a one.\n\nThe table goes silent.\n\n\"Oh,\" says Vera, softly, with the gentle pity of a cat looking at a mouse. \"Oh, rookie.\"\n\nYour character slips. The bridge sways. And down you go, into the pit, into the dark, into... a pile of enormous, warm, friendly frogs, who look at you with huge golden eyes and croak, very gently, in unison.\n\n\"They like you,\" says Vera. \"They've decided you're their queen.\"\n\n\"WHAT,\" says Lia. Pip-Pop the frog wizard is outraged. \"I'm the frog one! I'm the frog one!\"\n\nIt takes the party twenty minutes to get you out. You leave with a frog. His name is Doug. He's the strongest member of your party by far.",
+      "options": [
+        {
+          "text": "Onward, to the greenhouse",
+          "goto": "w2_rpg_pizza"
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "rpg_doug"
+        ]
+      }
+    },
+    "w2_rpg_bridge_dot": {
+      "append": true,
+      "text": "Dot stands up. In real life. She clears her throat. Her crest gives a low, ominous hum.\n\n\"Dame Harmonia,\" she announces, \"casts Bridge of Song.\"\n\nAnd then she sings. Really sings: a made-up song about a bridge that won't fall down, to a tune that sounds suspiciously like a lullaby, in a voice that fills the whole domed room and rings off the painted stars on the ceiling.\n\nWhen she finishes, nobody says anything. Then Vera, slowly, puts down her dice.\n\n\"...The bridge,\" she says, \"is so moved that it repairs itself out of respect.\" She shakes her head. \"That's not how the spell works. I don't care. Everybody crosses.\"\n\nDot sits down, beaming, crest whistling. Lia high-fives her. Ilsa writes in her notebook: Singing = +∞ to bridges.",
+      "options": [
+        {
+          "text": "Onward, to the greenhouse",
+          "goto": "w2_rpg_pizza"
+        }
+      ]
+    },
+    "w2_rpg_pizza": {
+      "title": "The map room – Hollows and Hunger (pizza break)",
+      "character": "zip",
+      "text": "\"And that,\" says Vera, looking at her watch, \"is where we break for pizza.\"\n\nThe whole table groans and stretches. Lia flops backwards over her chair. Tess finally lets go of the dice she's been clutching for an hour.\n\nThere's a knock at the door. Then, before anyone can answer it, the door opens, and a blur of long legs comes through it at a speed that makes the paper map flutter.\n\n\"Pizza!\" says the blur, coming to a stop. She's {size:zip}, all legs and elbows, with a sweep of feathery gold hair that sticks straight back like she's permanently running into the wind, a cap that says ZIP'S – ALWAYS HOT, ALWAYS FAST, and a stack of four boxes balanced on one hand. \"Two cheese, one mushroom, one 'whatever's left,' which is anchovy and regret. Hey, Vera. Nice cape.\"\n\n\"Cloak,\" says Vera, through her teeth.\n\n\"Nice cloak.\" Zip spots you. \"Oh! You're the new one! The badge one! Everyone at the bakery's talking about you.\" She leans in, conspiratorially. \"Is it true you climbed out of a troodon with your bare hands?\"",
+      "options": [
+        {
+          "text": "\"With my bare hands, and a lot of yelling.\"",
+          "goto": "w2_rpg_pizza2",
+          "effects": {
+            "relationship": {
+              "zip": 2
+            }
+          }
+        },
+        {
+          "text": "\"It's a long story. Want a slice?\"",
+          "goto": "w2_rpg_pizza2",
+          "effects": {
+            "relationship": {
+              "zip": 1
+            },
+            "set_flag": [
+              "zip_stayed"
+            ]
+          }
+        }
+      ],
+      "clock": "20:00"
+    },
+    "w2_rpg_pizza2": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Back to the game",
+          "goto": "w2_rpg_lair",
+          "effects": {
+            "time": 30
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "Zip's eyes go huge. \"I KNEW it. I told everyone. Nobody believed me.\" She's gone again before you can blink, the door swinging shut behind her, her voice trailing down the stairs: \"Tell Juno I said hi! Everyone always tells Juno I said hi!\"",
+          "if": {
+            "no_flags": [
+              "zip_stayed"
+            ]
+          }
+        },
+        {
+          "text": "Zip hesitates. \"I've got eleven more deliveries.\" She looks at the pizza. She looks at the map. She sits down. \"Okay, one slice.\"\n\nShe eats four slices. Then she asks what the game is about. Then she asks if she can watch. Then, by the end of the break, Vera has made her a character, a messenger who runs very fast, and Zip has called the bakery to say she's sick, and coughed very unconvincingly into the phone.",
+          "if": {
+            "flags": [
+              "zip_stayed"
+            ]
+          }
+        },
+        {
+          "text": "While everyone eats, the conversation drifts out of the game. Lia talks about the first time she played, four years ago, when Vera was so nervous she read the whole first session off index cards. Tess says Wednesdays are the only night she doesn't feel like the girl who almost got everyone eaten. Dot says she's written eleven songs for Dame Harmonia and she's going to perform all of them at her birthday party tomorrow, and everyone groans, and she says \"fine, NINE songs.\"\n\nVera doesn't eat much. She just sits behind her screen, listening to everyone talk about her game, with an expression on her face you've never seen before. It takes you a while to name it. She looks happy."
+        }
+      ]
+    },
+    "w2_rpg_lair": {
+      "title": "The map room – Hollows and Hunger",
+      "character": "vera",
+      "text": "\"You reach the Ruined Greenhouse,\" Vera says, and she turns down the lamp, so the only light is the candle on the table. \"The glass roof is shattered. Vines hang down like curtains. In the middle of a black pool, coiled around the stolen bell, lies Old Mother Moss.\"\n\nShe puts the green dragon figure on the map. Everyone leans in.\n\n\"She opens one huge golden eye,\" Vera says, and then her voice changes, deep and slow and dripping like moss. \"Well, well. Little morsels. Come in out of the rain, my darlings.\"\n\nTess actually squeaks.\n\n\"She's enormous,\" Vera continues, in her own voice. \"She's old. And she's hungry. But she hasn't attacked yet. She's waiting to see what you'll do.\"",
+      "options": [
+        {
+          "text": "Attack! Charge the dragon!",
+          "goto": "w2_rpg_fight"
+        },
+        {
+          "text": "Talk to her. Ask why she took the bell.",
+          "goto": "w2_rpg_talk",
+          "if": {
+            "flags": [
+              "rpg_why_bell"
+            ]
+          }
+        },
+        {
+          "text": "Talk to her. Try to bargain.",
+          "goto": "w2_rpg_talk",
+          "if": {
+            "no_flags": [
+              "rpg_why_bell"
+            ]
+          }
+        },
+        {
+          "text": "Offer yourself as bait so the others can grab the bell",
+          "goto": "w2_rpg_bait"
+        }
+      ],
+      "extra": [
+        {
+          "text": "Doug the frog, in your pocket, croaks nervously.",
+          "if": {
+            "flags": [
+              "rpg_doug"
+            ]
+          }
+        },
+        {
+          "text": "Zip's character, the messenger, immediately tries to run away. Vera doesn't let her.",
+          "if": {
+            "flags": [
+              "zip_stayed"
+            ]
+          }
+        },
+        {
+          "text": "Vera does the voice. The voice you rehearsed. She catches your eye across the table for a fraction of a second, and you can tell she's trying not to laugh.",
+          "if": {
+            "flags": [
+              "vera_voice"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_rpg_fight": {
+      "append": true,
+      "text": "\"We attack,\" you say, and the table erupts. Dice everywhere. Dot sings a battle hymn. Lia's frog wizard casts a spell called Unreasonable Lightning, which Vera says isn't a spell, and Lia says it is now. Ilsa's gnome deploys a mechanical spider that she spent the whole pizza break designing. Tess's rogue stabs the dragon in the ankle and then apologizes to it.\n\nIt's chaos. It's wonderful. And it's going terribly.\n\nOld Mother Moss swats Dame Harmonia into a pond. She sneezes on Professor Cogsworth and his beard catches fire. And then, with a slow, satisfied rumble, she turns her huge golden eye on you.\n\n\"And you,\" says Vera, in the dragon's voice. \"You look the most delicious.\"\n\nShe rolls behind the screen. Her eyebrows go up.\n\n\"...She swallows you,\" Vera says. \"Whole. In one gulp. Your character is inside Old Mother Moss.\"\n\nThe table gasps.",
+      "options": [
+        {
+          "text": "\"Is my character dead?\"",
+          "goto": "w2_rpg_houserule"
+        }
+      ]
+    },
+    "w2_rpg_bait": {
+      "append": true,
+      "text": "\"I'll distract her,\" you say. \"Everyone else, go for the bell.\"\n\nThe table goes quiet. Lia looks at you with enormous, shining eyes. \"That's so brave,\" she whispers. \"That's so stupid. I love it.\"\n\nYour character walks right up to the edge of the black pool, arms wide. \"Hey! Old Mother Moss! Over here! I'm much tastier than a bell!\"\n\nVera looks at you over the screen for a long moment, and you can tell she's moved. Then she rolls.\n\n\"Old Mother Moss,\" she says, in the dragon's voice, \"agrees.\" And in her own voice: \"She swallows you whole. One gulp. And while she's busy...\" She looks around the table. \"...the rest of the party grabs the bell.\"\n\nThe table explodes. Tess's rogue snatches the bell. Dot's paladin sings it out of the pool. Lia's frog wizard rides it like a sled. Ilsa's gnome does math.\n\nAnd your character is inside a dragon.",
+      "options": [
+        {
+          "text": "\"Is my character dead?\"",
+          "goto": "w2_rpg_houserule"
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "rpg_hero"
+        ],
+        "relationship": {
+          "vera": 1,
+          "lia": 1,
+          "tess": 1
+        }
+      }
+    },
+    "w2_rpg_talk": {
+      "append": true,
+      "text": "You raise your hands. \"We're not here to fight. We just want to talk.\"\n\nVera blinks. Behind the screen, you see her flip frantically through a notebook. Then she looks up, and the dragon's voice comes back, slower now, curious.\n\n\"Talk? Nobody talks to me, little morsel. They scream, or they stab, or they run.\" The green figure seems to lean in. \"Why should I give you the bell?\"",
+      "options": [
+        {
+          "text": "\"Because you're lonely, and you like the sound.\"",
+          "goto": "w2_rpg_talk2",
+          "if": {
+            "flags": [
+              "rpg_why_bell"
+            ]
+          },
+          "effects": {
+            "set_flag": [
+              "rpg_lonely"
+            ],
+            "relationship": {
+              "vera": 3
+            }
+          }
+        },
+        {
+          "text": "\"Because we'll come and visit you. Every week.\"",
+          "goto": "w2_rpg_talk2",
+          "effects": {
+            "set_flag": [
+              "rpg_visit"
+            ],
+            "relationship": {
+              "vera": 2
+            }
+          }
+        },
+        {
+          "text": "\"Because if you don't, I'll let my friend Ilsa explain her spreadsheet to you.\"",
+          "goto": "w2_rpg_talk2",
+          "effects": {
+            "set_flag": [
+              "rpg_spreadsheet"
+            ],
+            "relationship": {
+              "ilsa": 1
+            }
+          }
+        }
+      ]
+    },
+    "w2_rpg_talk2": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Celebrate",
+          "goto": "w2_rpg_end"
+        }
+      ],
+      "extra": [
+        {
+          "text": "The room goes very quiet.\n\nVera stares at you. For a second, she isn't the dragon; she's just Vera, and you can see that you've hit something she didn't expect anyone to find.\n\nThen, very softly, in the dragon's voice: \"...Yes. Yes, I suppose I am.\"\n\nShe rolls nothing. She doesn't need to. \"Old Mother Moss gives you the bell,\" she says. \"She asks if you'll ring it sometimes. So she can hear it from the swamp. So she knows someone's out there.\"\n\nTess wipes her eyes. Dot is openly sobbing. Lia whispers, \"Vera, what the heck.\" Ilsa writes something in her notebook and underlines it twice.",
+          "if": {
+            "flags": [
+              "rpg_lonely"
+            ]
+          }
+        },
+        {
+          "text": "The dragon considers this for a long, rumbling moment. \"Every week?\"\n\n\"Every week. We'll bring snacks.\"\n\n\"...What kind of snacks?\"\n\nVera rolls. Then she laughs. \"Old Mother Moss gives you the bell, on the condition that you bring her pizza. Anchovy. Every Wednesday.\" She points at the leftover box. \"Which means that's canon now. That pizza's hers.\"",
+          "if": {
+            "flags": [
+              "rpg_visit"
+            ]
+          }
+        },
+        {
+          "text": "Ilsa immediately opens her notebook. \"Well, if you look at column F—\"\n\n\"NO,\" says Vera, in the dragon's voice, which cracks halfway through into her own. \"No, no, she gives you the bell, she gives you the bell! Please, just take the bell!\"\n\nThe table falls apart laughing. Ilsa looks genuinely hurt for a second, and then genuinely delighted. \"I've defeated a dragon,\" she says. \"With data.\"",
+          "if": {
+            "flags": [
+              "rpg_spreadsheet"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_rpg_houserule": {
+      "append": true,
+      "text": "\"Not dead,\" says Vera. \"Swallowed. You can still get out. But.\" She leans back in her chair, and an evil little smile spreads across her face. \"There's a house rule.\"\n\nLia groans. Tess hides her face in her hands. Dot starts giggling. Ilsa, without looking up from her notebook, says, \"Oh, she's going to do the rule.\"\n\n\"What's the rule?\"\n\n\"If your character gets swallowed,\" says Vera, \"you get swallowed. By the GM. Until your character gets out.\" She cracks her knuckles. \"It's for immersion.\"\n\n\"It's because she's a menace,\" says Lia.\n\n\"It's for immersion,\" says Vera again, and stands up, cloak and all, and walks around the table towards you.",
+      "options": [
+        {
+          "text": "Accept the house rule",
+          "goto": "w2_rpg_inside",
+          "effects": {
+            "relationship": {
+              "vera": 1
+            }
+          }
+        },
+        {
+          "text": "Try to talk your way out of the house rule",
+          "goto": "w2_rpg_inside",
+          "effects": {
+            "set_flag": [
+              "rpg_protested"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_rpg_inside": {
+      "character": "vera",
+      "append": true,
+      "text": "\"Rules are rules,\" Vera says, and she isn't smug about it. She just holds out her hands, and you take them, and she pulls you up out of your chair.\n\nIt's quick and practiced and surprisingly gentle: Vera's hands on your shoulders, the cloak swirling, a long swallow, and then the warm dark closes around you and the whole bright, noisy map room goes muffled and far away. You can hear her heart. It's beating fast. Faster than you'd expect from someone who claims this is just for immersion.\n\nYou feel her sit back down behind the screen. Her hand settles over you, briefly, and pats twice. Then she picks up her dice.\n\n\"Inside the dragon,\" says Vera's voice, everywhere around you, \"it is dark, and warm, and smells of moss and old rain. Somewhere above you, you can hear the great slow beat of the dragon's heart.\"\n\nYou can hear it, too. The real one.\n\n\"What do you do?\"",
+      "options": [
+        {
+          "text": "\"I look around for anything useful.\"",
+          "goto": "w2_rpg_inside2",
+          "effects": {
+            "set_flag": [
+              "rpg_search"
+            ]
+          }
+        },
+        {
+          "text": "\"I tickle the dragon from the inside.\"",
+          "goto": "w2_rpg_inside2",
+          "effects": {
+            "set_flag": [
+              "rpg_tickle"
+            ]
+          }
+        },
+        {
+          "text": "\"I get comfortable and wait for my friends to save me.\"",
+          "goto": "w2_rpg_inside2",
+          "effects": {
+            "set_flag": [
+              "rpg_wait"
+            ],
+            "relationship": {
+              "vera": 1
+            }
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "\"Nice try,\" Vera says, as she swallows. \"Immersion.\"",
+          "if": {
+            "flags": [
+              "rpg_protested"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_rpg_inside2": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "See how it ends",
+          "goto": "w2_rpg_end"
+        }
+      ],
+      "effects": {
+        "add_condition": [
+          "slimy"
+        ]
+      },
+      "extra": [
+        {
+          "text": "Vera rolls a die and narrates, and it's strange and wonderful to hear it from in here: the story wrapped around you like a blanket. Inside the dragon, your character finds a lost knight's sword, a diary, and a very old, very confused goose. Inside Vera, you find that if you press your ear to the right spot, you can hear her laugh before anyone else can.\n\nYou use the sword. Old Mother Moss hiccups. The goose escapes first, honking. And then, both at the table and in the game, you're out, coughed up into candlelight and cheers.",
+          "if": {
+            "flags": [
+              "rpg_search"
+            ]
+          }
+        },
+        {
+          "text": "You tickle the dragon from the inside.\n\nIn real life, you also tickle Vera from the inside.\n\nVera makes a noise you have never heard a human being make. She drops her dice. She tries to keep narrating, and gets as far as \"the dragon is unaffected by—\" before she collapses forward onto her screen, wheezing with laughter, and coughs you up into the candlelight in self-defense.\n\n\"The dragon,\" she gasps, \"spits you out. Out of pure. Spite.\" She points at you, still laughing. \"You're banned from tickling. Forever. That's a new rule.\"",
+          "if": {
+            "flags": [
+              "rpg_tickle"
+            ]
+          }
+        },
+        {
+          "text": "You curl up in the warm dark and wait.\n\nIt's lovely. You can feel the game going on outside like weather: everyone yelling, dice rattling, Dot singing a rescue song, Lia shouting \"HOLD ON, WE'RE COMING,\" and the whole time, Vera's voice telling the story, and her heart steadily slowing down from its sprint, and her hand coming back to rest over you every so often like she's checking you're still there.\n\nAt one point, between turns, she leans forward over the screen so nobody else can hear, and whispers down at you: \"You doing okay, rookie?\"\n\nYou pat her. She pats you back.\n\nWhen the party finally saves you, and Vera lets you out into the candlelight, everyone cheers, and you're so warm and drowsy you can barely sit up straight.",
+          "if": {
+            "flags": [
+              "rpg_wait"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_rpg_end": {
+      "title": "The map room – Hollows and Hunger",
+      "character": "vera",
+      "text": "\"And so,\" says Vera, as the candle burns low, \"you return to the Drowned Antler with the bell. The town celebrates. The hooded figure pays you in gold. And somewhere in the swamp, Old Mother Moss settles down to sleep, and she dreams of the next time you'll come.\"\n\nShe closes her notebook.\n\n\"End of session.\"\n\nThe whole table bursts into applause. Lia throws her feathered hat in the air. Dot sings a single, triumphant note. Tess hugs Doug the frog, who is a plastic figure, and Ilsa hugs Gerald, who is a fern.\n\nVera sits behind her screen, red to the ears, trying very hard not to smile, and failing completely.",
+      "options": [
+        {
+          "text": "Help Vera pack up",
+          "goto": "w2_rpg_after"
+        }
+      ],
+      "clock": "22:30",
+      "extra": [
+        {
+          "text": "Zip has to be physically dragged out by a bakery manager who has come looking for her. \"Same time next week!\" she yells from the stairs. \"Save my seat!\"",
+          "if": {
+            "flags": [
+              "zip_stayed"
+            ]
+          }
+        },
+        {
+          "text": "Lia holds up the bell figure, triumphant. \"BEST. SESSION. EVER.\" She points at you. \"Because of you. You threw yourself into a dragon for us!\"",
+          "if": {
+            "flags": [
+              "rpg_hero"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_rpg_after": {
+      "append": true,
+      "text": "The others leave in a noisy cluster, still arguing about the dragon. You stay. Vera doesn't ask you to, but she doesn't ask you to leave either.\n\nYou put the figures back in their boxes. She folds up the map. The candle burns down to a stub. Above you, through the open dome, the real stars are coming out over the real glass roof.\n\n\"So,\" she says, not looking at you. \"Was it stupid?\"\n\n\"Vera.\"\n\n\"It's fine if it was. I know it's a weird thing. Four years, every Wednesday, making up dragons.\" She snaps the lid shut on the box of figures. \"Nobody on the crew outside this room even knows. They think I'm in the gym.\"",
+      "options": [
+        {
+          "text": "\"It was the best night I've had in Terrarium.\"",
+          "goto": "w2_rpg_after2",
+          "effects": {
+            "relationship": {
+              "vera": 2
+            }
+          }
+        },
+        {
+          "text": "\"Your dragon voice is going to haunt my dreams.\"",
+          "goto": "w2_rpg_after2",
+          "effects": {
+            "relationship": {
+              "vera": 2
+            },
+            "set_flag": [
+              "vera_laugh"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_rpg_after2": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Kiss her",
+          "goto": "w2_rpg_kiss",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ]
+          }
+        },
+        {
+          "text": "Kiss her",
+          "goto": "w2_rpg_kiss_new",
+          "if": {
+            "no_flags": [
+              "dating_vera",
+              "dating_lia",
+              "dating_mara",
+              "dating_juno"
+            ],
+            "relationship": {
+              "vera": 7
+            }
+          }
+        },
+        {
+          "text": "\"Same time next week?\"",
+          "goto": "w2_rpg_night",
+          "effects": {
+            "relationship": {
+              "vera": 1
+            },
+            "set_flag": [
+              "rpg_regular"
+            ]
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "Vera stares at you. Then she laughs, really laughs, head thrown back, and does the voice one more time, just for you, \"Little morsel,\" and you both lose it, leaning on the table, laughing until your ribs ache.",
+          "if": {
+            "flags": [
+              "vera_laugh"
+            ]
+          }
+        },
+        {
+          "text": "Vera goes still. \"Really?\"\n\n\"Really.\"\n\nShe looks down at the table for a long moment. Then she says, so quietly you barely hear it, \"Mine too.\"",
+          "if": {
+            "no_flags": [
+              "vera_laugh"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_rpg_kiss": {
+      "append": true,
+      "text": "You lean across the folded map and kiss her. She makes a small surprised noise, and then she kisses you back, one hand fisted in your collar like she's afraid you'll float away.\n\n\"You threw yourself into my dragon,\" she mumbles against your mouth. \"Nobody's ever done that.\"\n\n\"Your dragon's very charming.\"\n\n\"My dragon,\" says Vera, \"is going to eat you every week now. You know that, right? House rule. I'm making it a house rule.\"\n\n\"Good.\"\n\nShe laughs, and pulls you down onto the floor of the map room, under the painted stars and the real ones, and the two of you lie there on the folded map of a world she built because she was lonely, and she isn't lonely now.",
+      "options": [
+        {
+          "text": "Stay under the stars",
+          "goto": "w2_rpg_night",
+          "effects": {
+            "time": 40,
+            "relationship": {
+              "vera": 3
+            },
+            "add_condition": [
+              "cozy"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_rpg_kiss_new": {
+      "append": true,
+      "text": "You lean across the folded map and kiss her.\n\nVera freezes. For a terrible second, you think you've gotten it completely wrong. Then she grabs your collar with both hands and kisses you back, hard, clumsy, like she's been thinking about it for days and didn't plan for it to actually happen.\n\nWhen she pulls away, her face is scarlet. \"That was,\" she says, \"extremely not tactical.\"\n\n\"Was it bad?\"\n\n\"No! No. It was...\" She covers her face with her hands. \"Rookie. {name}. I've been trying not to think about this all week. Since the darts. Since before the darts.\" She peeks out between her fingers. \"Is this a thing? Are we a thing? Tell me fast, before I throw myself into the dragon.\"\n\n\"We're a thing.\"\n\nVera lets out a breath that seems to come up from her boots. Then she grins, wide and sharp and dazzling, and drags you down onto the folded map under the painted stars.",
+      "options": [
+        {
+          "text": "Stay under the stars",
+          "goto": "w2_rpg_night",
+          "effects": {
+            "time": 40,
+            "relationship": {
+              "vera": 3
+            },
+            "set_flag": [
+              "dating_vera"
+            ],
+            "add_condition": [
+              "cozy"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_rpg_night": {
+      "title": "The Lodge – night",
+      "text": "You walk back down the observatory stairs late, past the sleeping Lodge, past Anna's dark desk, past the cafeteria where somebody has left a single slice of anchovy pizza on a plate with a note: FOR OLD MOTHER MOSS.\n\nTomorrow is Thursday. Dot's birthday. The party at the lake.",
+      "options": [
+        {
+          "text": "Sleep",
+          "goto": "w2_d11_wake",
+          "effects": {
+            "next_day": "08:00",
+            "stamina": 100,
+            "health": 30,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "cozy",
+              "tired",
+              "bruised"
+            ]
+          }
+        }
+      ],
+      "clock": "23:30",
+      "extra": [
+        {
+          "text": "Lia is still awake when you get back, sitting up in bed with her feathered hat on. \"Wasn't Vera amazing?\" she whispers. \"I always forget how amazing she is.\"",
+          "if": {
+            "no_flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "Lia is still awake when you get back. She doesn't say anything; she just lifts the blanket on her bed, and you climb in, and she wraps a wing around you and is asleep in about a minute.",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
         }
       ]
     }
