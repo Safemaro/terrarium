@@ -446,3 +446,15 @@ Flags úteis: `met_juno`, `juno_special`, `juno_date`, `dating_juno`, `beat_vera
 - **Dia 5**: casamento da Margo e do Dev. Fim: "End of Week Three".
 
 Engolimentos românticos são cenas normais (sem briga), com a regra "tap twice to come out".
+
+## Mapa das Semanas 4 a 8 (`w4_*` ... `w8_*`)
+
+Cada semana termina numa cena `wN_final` com a opção "Begin Week ..." para a próxima. A última semana pronta termina em "To be continued..." com `options: []`.
+
+- **Semana 4**: duelo de karaokê contra a cantora Sable (inimiga `sable`), jantar de mistério "Mossgrave", one-shot de terror no apagão, festa do pijama, Noite das Lanternas. Fim `w4_final`.
+- **Semana 5**: rota de bares (Bilge da Big Bea, Glasshouse da Celeste, Tar Pit), briga de brincadeira com a Celeste (`celeste`), campeonato de Snapjaw, campanha "Keepers" da Vera (jogam em pares: um guarda o outro), festa no telhado "Starfall", encontros de um mês. Fim `w5_final` ("End of Month One").
+- **Semana 6 (Mês 2)**: Lonely Hearts Mixer no Tar Pit (speed dating; nova personagem **Wren**, arquivista microraptor, romance `dating_wren`, inimiga de brincadeira `wren`), pôquer dos donos de bar no escritório da Ms. Rex (quem perde a última mão é guardado pelo vencedor até o amanhecer), piratas do céu mestrados pela Lia (Baleia do Céu = `lia_play`), arquivo da Wren + fogueira com verdade ou desafio no lago, Block Party e a Lantern Walk na muralha. Fim `w6_final`.
+- **Semana 7**: Swap Night (a jogadora cuida do Tar Pit; o "último banco" = alguém que precisa ser guardado; nova personagem Marisol), sala de fuga da Ilsa (o duto de ventilação), Ms. Rex mestra o Hollows and Hunger original (o Rei Faminto = `rex_play`; foto da primeira equipe), noite das flores da lua no jardim da Mara, Casino Night e a Roda. Fim `w7_final`.
+- **Semana 8**: Shanty Night e o Motim no Bilge (inimiga `bea`), Show de Talentos (mágica da assistente que some, comédia ou dueto com a Dot), o Ovo da Old Mother Moss (a mestra interpreta o filhote), maratona de "Landlords of the Dome" no dia da chuva, show da Dot num palco flutuante no lago. Fim `w8_final`.
+
+Flags úteis novas: `met_wren`, `wren_thursday`, `wren_book`, `wren_friend`, `kept_wren`, `celeste_truce`, `kept_rex`, `kept_by_rex`, `w6_poker_won`, `tess_zip`, `w7_kept_marisol`, `old_king_beaten`, `kept_mara`, `mara_moonflowers`, `talent_winner`, `bilge_captain`, `dragon_egg_token`, `dot_song_kept`.
