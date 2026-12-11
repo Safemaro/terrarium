@@ -13436,9 +13436,19 @@
       ]
     },
     "w2_d11_wake": {
-      "title": "To be continued",
-      "text": "Dot's birthday is coming. (Week Two continues in the next update.)",
-      "options": []
+      "title": "Room 3 – morning",
+      "character": "lia",
+      "text": "Thursday. Day eleven. Dot's birthday.\n\nYou know it's Dot's birthday because at six in the morning, a foghorn note rolls across the entire city, rattling the windows, and Lia sits bolt upright in bed and says \"She's up.\"\n\nThe note comes again. It's a scale, you realize. Dot is warming up. Somewhere across Terrarium, from her little house by the lake, she's doing vocal exercises through her crest at the volume of a cruise ship.\n\n\"Every year,\" Lia mumbles, falling back onto her pillow. \"Every year she gets so excited she can't sleep.\" She drags the blanket over her head. \"We need to get her a present. Did you get her a present? I forgot to get her a present. I get her a present every year and I forget every year.\"\n\nA third note. Somebody down the hall throws a shoe at the wall.",
+      "options": [
+        {
+          "text": "Go to the market for a present",
+          "goto": "w2_d11_market",
+          "effects": {
+            "time": 90
+          }
+        }
+      ],
+      "clock": "06:00"
     },
     "w2_d10_yes": {
       "append": true,
@@ -14345,6 +14355,1504 @@
           "if": {
             "flags": [
               "dating_lia"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_d12_wake": {
+      "title": "To be continued",
+      "text": "Free night is coming. (Week Two continues in the next update.)",
+      "options": []
+    },
+    "w2_d11_market": {
+      "title": "The market",
+      "text": "The market is half asleep on a Thursday of Quiet Week. Stalls are open, but lazily; vendors sit in the sun with their feet up, and nobody's shouting prices.\n\nYou have time to look properly. Three things catch your eye.\n\nAt Gwen's stall, a big pink seashell on the counter, the kind you hold to your ear. \"From the real ocean,\" Gwen says. \"My grandmother's grandmother brought it in. You can hear the waves. That poor girl's never seen the sea.\"\n\nAt a junk stall, a box of old records. One of them is a recording of an opera singer from long before Terrarium: a woman with a voice so big the label has a warning on it.\n\nAnd at the stationery stall, a little blank songbook, bound in green leather, with a ribbon.",
+      "options": [
+        {
+          "text": "Buy the seashell",
+          "goto": "w2_d11_market2",
+          "effects": {
+            "set_flag": [
+              "gift_shell"
+            ],
+            "relationship": {
+              "gwen": 1
+            }
+          }
+        },
+        {
+          "text": "Buy the record",
+          "goto": "w2_d11_market2",
+          "effects": {
+            "set_flag": [
+              "gift_record"
+            ]
+          }
+        },
+        {
+          "text": "Buy the songbook and write her a song in it",
+          "goto": "w2_d11_market2",
+          "effects": {
+            "set_flag": [
+              "gift_song"
+            ],
+            "time": 60
+          }
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "dot_birthday"
+        ]
+      }
+    },
+    "w2_d11_market2": {
+      "character": "kiki",
+      "append": true,
+      "text": "You're carrying your present back through the stalls when a small hand closes around your wrist.\n\n\"Ooh, what's that?\" says a voice by your elbow. \"Is that for me? It's for me, isn't it. You shouldn't have.\"\n\nIt's Kiki. Of course it's Kiki. She's {size:kiki}, quick and wiry, with a mop of rust-colored curls and a striped tail that never stops flicking, wearing a coat with more pockets than Ilsa's. Her eyes are already on your parcel like a cat's on a bird.\n\n\"It's for Dot,\" you say. \"It's her birthday.\"\n\n\"Dot's birthday!\" Kiki claps her hands. \"The party! At the lake! I'm going!\" A pause. \"Was I invited?\"\n\n\"...No?\"\n\n\"Then I'm definitely going.\"",
+      "options": [
+        {
+          "text": "\"Come with me, then. As my plus-one.\"",
+          "goto": "w2_d11_kiki",
+          "effects": {
+            "relationship": {
+              "kiki": 2
+            },
+            "set_flag": [
+              "kiki_plusone"
+            ]
+          }
+        },
+        {
+          "text": "\"Don't steal anything.\"",
+          "goto": "w2_d11_kiki",
+          "effects": {
+            "set_flag": [
+              "kiki_warned"
+            ]
+          }
+        },
+        {
+          "text": "Hold your present very tightly and walk away",
+          "goto": "w2_d11_kiki",
+          "effects": {
+            "set_flag": [
+              "kiki_ignored"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_d11_kiki": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Head back to the Lodge and get ready",
+          "goto": "w2_party_arrive"
+        }
+      ],
+      "extra": [
+        {
+          "text": "Kiki's whole face lights up. It's so sudden and so genuine that it catches you off guard. \"Really? Like, officially? With a name on a list?\" She hugs your arm. \"Nobody's ever plus-oned me. I'm going to be so good. I'm going to steal, like, two things. Max.\"",
+          "if": {
+            "flags": [
+              "kiki_plusone"
+            ]
+          }
+        },
+        {
+          "text": "Kiki puts her hand over her heart. \"Me? Steal? At a birthday party?\" She looks genuinely offended. \"I would never steal at a birthday party.\" A pause. \"Before the cake.\"",
+          "if": {
+            "flags": [
+              "kiki_warned"
+            ]
+          }
+        },
+        {
+          "text": "You walk away. Kiki watches you go. When you get back to the Lodge, you check your pockets. You still have your present. You no longer have your pencil, your bus ticket from day one, or one of your socks. You aren't sure how she got the sock.",
+          "if": {
+            "flags": [
+              "kiki_ignored"
+            ]
+          }
+        },
+        {
+          "text": "Back at the Lodge, everyone is getting ready. Lia has borrowed one of Dot's ribbons and tied it in a bow on her wing. Vera has put on a clean shirt, which for Vera is formalwear. Tess has baked a cake, a small, lopsided, very sincere cake, and is carrying it like a bomb. Ms. Rex is wearing her hat. Admiral Pemberton is in it."
+        }
+      ]
+    },
+    "w2_party_arrive": {
+      "title": "The lake – Dot's birthday",
+      "character": "dot",
+      "text": "By seven o'clock, the lake is on fire with light.\n\nSomebody, probably the whole crew, has strung paper lanterns between the trees along the shore, and floated hundreds of candles on little wooden boats across the water, so the lake looks like a second sky. There's a long wooden dock with a band at the end of it: two triceratops builders with fiddles and an ankylosaurus with a drum. There's a bonfire on the beach. There's a table of food so long that the stegosaurus cook is patrolling it on foot. And out in the middle of the water, on a wide floating raft draped in flowers, a big shape lounges in the shallows, waving.\n\n\"WELCOME,\" booms Nell, the lake's resident, in a voice that skips across the water like a stone. \"WELCOME TO MY LAKE. DON'T PEE IN IT.\"\n\nAnd in the middle of everything, in a dress covered in sequins that catch every lantern, crest wrapped in ribbons, stands Dot. When she sees the crew coming down the path, she lets out a hoot so loud that a flock of birds takes off from the canopy.\n\n\"You CAME,\" she says, running to meet you, and hugs all of you at once, which takes a lot of arm.",
+      "options": [
+        {
+          "text": "Dance on the dock",
+          "goto": "w2_party_dance",
+          "if": {
+            "not_visited": [
+              "w2_party_dance"
+            ]
+          },
+          "effects": {
+            "time": 25
+          }
+        },
+        {
+          "text": "Visit Juno's pop-up bar",
+          "goto": "w2_party_juno",
+          "if": {
+            "not_visited": [
+              "w2_party_juno"
+            ]
+          },
+          "effects": {
+            "time": 20
+          }
+        },
+        {
+          "text": "Give Dot your present",
+          "goto": "w2_party_gift",
+          "if": {
+            "not_visited": [
+              "w2_party_gift"
+            ]
+          },
+          "effects": {
+            "time": 20
+          }
+        },
+        {
+          "text": "Swim out to Nell's raft",
+          "goto": "w2_party_nell",
+          "if": {
+            "not_visited": [
+              "w2_party_nell"
+            ]
+          },
+          "effects": {
+            "time": 30
+          }
+        },
+        {
+          "text": "Find out who's watching from the reeds",
+          "goto": "w2_party_rook",
+          "if": {
+            "not_visited": [
+              "w2_party_rook"
+            ]
+          },
+          "effects": {
+            "time": 20
+          }
+        },
+        {
+          "text": "Play Truth or Gulp by the bonfire",
+          "goto": "w2_party_bonfire",
+          "if": {
+            "not_visited": [
+              "w2_party_bonfire"
+            ]
+          },
+          "effects": {
+            "time": 30
+          }
+        },
+        {
+          "text": "Dot's concert is starting",
+          "goto": "w2_party_concert",
+          "if": {
+            "any_visited": [
+              "w2_party_dance",
+              "w2_party_juno",
+              "w2_party_gift",
+              "w2_party_nell",
+              "w2_party_rook",
+              "w2_party_bonfire"
+            ]
+          }
+        }
+      ],
+      "clock": "19:00",
+      "extra": [
+        {
+          "text": "Kiki is clinging to your arm like a proud date, waving at everyone. \"I'm her plus-one,\" she tells each person you pass. \"Officially.\"",
+          "if": {
+            "flags": [
+              "kiki_plusone"
+            ]
+          }
+        },
+        {
+          "text": "Out of the corner of your eye you see a rust-colored mop of curls vanish behind the gift table. Kiki is here. Nobody invited her.",
+          "if": {
+            "no_flags": [
+              "kiki_plusone"
+            ]
+          }
+        },
+        {
+          "text": "Juno has set up a little bar under a willow, made of two barrels and a plank, and is already pouring drinks. Her frill lifts when she sees you.",
+          "if": {
+            "flags": [
+              "met_juno"
+            ]
+          }
+        },
+        {
+          "text": "Zip blurs past carrying a stack of pizza boxes. \"Not working!\" she shouts. \"Guest! I'm a guest! These are a gift!\"",
+          "if": {
+            "flags": [
+              "zip_stayed"
+            ]
+          }
+        },
+        {
+          "text": "Big Bertha is here, sitting at the very back of the beach so she doesn't block anyone's view, with Pip the birdwatcher perched on her shoulder, both of them waving."
+        }
+      ]
+    },
+    "w2_party_hub": {
+      "title": "The lake – Dot's birthday",
+      "text": "The party rolls on around you. The fiddles play. The lanterns bob. Somebody falls off the dock and gets fished out by Nell. From the bonfire comes a burst of laughter, and from the willow tree, the clink of glasses.",
+      "options": [
+        {
+          "text": "Dance on the dock",
+          "goto": "w2_party_dance",
+          "if": {
+            "not_visited": [
+              "w2_party_dance"
+            ]
+          },
+          "effects": {
+            "time": 25
+          }
+        },
+        {
+          "text": "Visit Juno's pop-up bar",
+          "goto": "w2_party_juno",
+          "if": {
+            "not_visited": [
+              "w2_party_juno"
+            ]
+          },
+          "effects": {
+            "time": 20
+          }
+        },
+        {
+          "text": "Give Dot your present",
+          "goto": "w2_party_gift",
+          "if": {
+            "not_visited": [
+              "w2_party_gift"
+            ]
+          },
+          "effects": {
+            "time": 20
+          }
+        },
+        {
+          "text": "Swim out to Nell's raft",
+          "goto": "w2_party_nell",
+          "if": {
+            "not_visited": [
+              "w2_party_nell"
+            ]
+          },
+          "effects": {
+            "time": 30
+          }
+        },
+        {
+          "text": "Find out who's watching from the reeds",
+          "goto": "w2_party_rook",
+          "if": {
+            "not_visited": [
+              "w2_party_rook"
+            ]
+          },
+          "effects": {
+            "time": 20
+          }
+        },
+        {
+          "text": "Play Truth or Gulp by the bonfire",
+          "goto": "w2_party_bonfire",
+          "if": {
+            "not_visited": [
+              "w2_party_bonfire"
+            ]
+          },
+          "effects": {
+            "time": 30
+          }
+        },
+        {
+          "text": "Dot's concert is starting",
+          "goto": "w2_party_concert",
+          "if": {
+            "any_visited": [
+              "w2_party_dance",
+              "w2_party_juno",
+              "w2_party_gift",
+              "w2_party_nell",
+              "w2_party_rook",
+              "w2_party_bonfire"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_party_dance": {
+      "title": "The lake – the dock",
+      "append": false,
+      "text": "The band strikes up a reel, fast and stamping, and the dock fills with dancers. The whole thing bounces under your feet like a trampoline.",
+      "options": [
+        {
+          "text": "Dance with Lia",
+          "goto": "w2_party_dance_lia",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "Dance with Vera",
+          "goto": "w2_party_dance_vera",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ]
+          }
+        },
+        {
+          "text": "Dance with Mara, who has just arrived",
+          "goto": "w2_party_dance_mara",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ]
+          }
+        },
+        {
+          "text": "Dance with Dot",
+          "goto": "w2_party_dance_dot",
+          "effects": {
+            "relationship": {
+              "dot": 2
+            }
+          }
+        },
+        {
+          "text": "Dance with Kiki",
+          "goto": "w2_party_dance_kiki",
+          "if": {
+            "flags": [
+              "kiki_plusone"
+            ]
+          },
+          "effects": {
+            "relationship": {
+              "kiki": 2
+            }
+          }
+        }
+      ]
+    },
+    "w2_party_dance_lia": {
+      "character": "lia",
+      "append": true,
+      "text": "Lia grabs both your hands and spins you around and around until the lanterns blur. She's still a terrible dancer. She's getting worse, if anything, because she's laughing too hard to look where she's going.\n\nOn the third spin, she spins you right off the end of the dock.\n\nYou both go into the lake with an enormous splash. You come up sputtering, among the floating candles, and Lia comes up next to you with a lily pad on her head, and the whole dock cheers like you did it on purpose.\n\n\"Oops,\" she says, and kisses you, in the water, with the lily pad still on her head.",
+      "options": [
+        {
+          "text": "Climb out, dripping",
+          "goto": "w2_party_hub",
+          "effects": {
+            "relationship": {
+              "lia": 2
+            },
+            "add_condition": [
+              "slimy"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_party_dance_vera": {
+      "character": "vera",
+      "append": true,
+      "text": "Vera refuses to dance. She says this firmly, several times, with her arms crossed, while you drag her onto the dock.\n\nThen the band starts a new song, and it turns out Vera can dance. Of course she can. She does it the way she does everything else, precise and fast and fierce, and she leads, and she doesn't step on your feet once, and by the end of the reel the dancers around you have stopped to watch.\n\n\"My mom,\" she says, breathless, red in the face, when the song ends. \"She made me take lessons.\" She glares at the crowd. \"Nobody tell anyone.\"\n\nEveryone tells everyone.",
+      "options": [
+        {
+          "text": "Back to the party",
+          "goto": "w2_party_hub",
+          "effects": {
+            "relationship": {
+              "vera": 2
+            }
+          }
+        }
+      ]
+    },
+    "w2_party_dance_mara": {
+      "character": "mara",
+      "append": true,
+      "text": "Mara strolls down the beach like she owns it, and the crowd on the dock clears a space for her without being asked.\n\n\"I don't dance,\" she says.\n\n\"You do now.\"\n\nShe does. Slowly. She doesn't really dance so much as sway, enormous and warm, with you pulled close against her and her arms looped around you, while the fiddles play something fast and you both completely ignore the tempo.\n\n\"Everyone's staring,\" she murmurs into your hair.\n\n\"Let them.\"\n\n\"Mm.\" She tightens her arms. \"You're getting brave, little crew star. I like it.\"",
+      "options": [
+        {
+          "text": "Back to the party",
+          "goto": "w2_party_hub",
+          "effects": {
+            "relationship": {
+              "mara": 2
+            }
+          }
+        }
+      ]
+    },
+    "w2_party_dance_dot": {
+      "character": "dot",
+      "append": true,
+      "text": "Dot dances like she sings: with her whole body, at full volume, with absolutely no fear. She spins, she twirls, she does a high kick that nearly takes off a builder's hat. Her sequins throw spots of light across the whole lake.\n\n\"Birthday girl's choice!\" she shouts to the band, and they launch into the lighthouse song, the one from the Tar Pit, and the whole dock groans and then sings along.\n\nDot grabs your hands. \"Sailor voice!\" she yells. \"Do the sailor voice!\"",
+      "options": [
+        {
+          "text": "Do the sailor voice",
+          "goto": "w2_party_hub",
+          "effects": {
+            "relationship": {
+              "dot": 1
+            }
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "You do the sailor voice. You've had practice. The dock goes absolutely wild.",
+          "if": {
+            "flags": [
+              "karaoke_sailor"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_party_dance_kiki": {
+      "character": "kiki",
+      "append": true,
+      "text": "Kiki dances like a squirrel on espresso, darting in and out of the other dancers, spinning you, ducking under arms, popping up on the other side of the dock. It's exhausting. It's also, somehow, the most fun you've had all night.\n\nAt the end of the song, she's breathless and beaming. \"That was so fun,\" she says. \"Nobody ever dances with me. They think I'll pick their pockets.\"\n\n\"Did you pick anyone's pockets?\"\n\nKiki looks shifty. \"...Not yours,\" she says, which you decide to take as a compliment.",
+      "options": [
+        {
+          "text": "Back to the party",
+          "goto": "w2_party_hub",
+          "effects": {
+            "relationship": {
+              "kiki": 1
+            }
+          }
+        }
+      ]
+    },
+    "w2_party_juno": {
+      "title": "The lake – the willow bar",
+      "character": "juno",
+      "text": "Juno's bar under the willow is two barrels, a plank, a lantern, and an astonishing number of bottles. She's wearing a flower behind her ear, which you suspect Dot made her wear, and which she seems to have forgotten about.\n\n\"Crew girl,\" she says. \"Special tonight's the Lake Monster. Blue. Fizzy. Tastes like summer and poor decisions.\"",
+      "options": [
+        {
+          "text": "\"One Lake Monster, please.\"",
+          "goto": "w2_party_juno2",
+          "effects": {
+            "relationship": {
+              "juno": 1
+            },
+            "add_condition": [
+              "tipsy"
+            ]
+          }
+        },
+        {
+          "text": "\"Just a soda. And the flower suits you.\"",
+          "goto": "w2_party_juno2",
+          "effects": {
+            "relationship": {
+              "juno": 2
+            },
+            "set_flag": [
+              "juno_flower"
+            ]
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "Her voice goes softer when she says it, and her frill is all the way open. She hasn't forgotten Monday night. Neither have you.",
+          "if": {
+            "flags": [
+              "juno_special"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_party_juno2": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Walk with her to the end of the pier",
+          "goto": "w2_party_juno_pier",
+          "if": {
+            "any_flags": [
+              "juno_special",
+              "juno_later"
+            ]
+          }
+        },
+        {
+          "text": "Back to the party",
+          "goto": "w2_party_hub",
+          "effects": {
+            "time": 10
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "Juno touches the flower, startled. Her freckles go pink. \"Dot,\" she says, by way of explanation. \"Dot made everyone wear one.\" A pause. \"...It suits me?\"\n\n\"It suits you.\"\n\nShe looks away, toward the lake, and smiles at nothing.",
+          "if": {
+            "flags": [
+              "juno_flower"
+            ]
+          }
+        },
+        {
+          "text": "She makes you the drink. It's very blue. It fizzes. It tastes, as promised, like summer and poor decisions, and it goes straight to your head.",
+          "if": {
+            "no_flags": [
+              "juno_flower"
+            ]
+          }
+        },
+        {
+          "text": "Then she leans on the plank, closer, and lowers her voice. \"Hey. I get a break in ten minutes. Walk me to the end of the pier?\"",
+          "if": {
+            "any_flags": [
+              "juno_special",
+              "juno_later"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_party_juno_pier": {
+      "title": "The lake – the far pier",
+      "character": "juno",
+      "text": "The far pier is quiet, away from the music, and the floating candles drift around its posts like fireflies on the water. Juno sits on the edge with her boots dangling over the lake. You sit next to her.\n\n\"So,\" she says. \"Friday's tomorrow.\"\n\n\"It is.\"\n\n\"Free night.\" She picks at a splinter in the wood. \"Lia's been telling the whole city that everybody pairs off.\" A long pause. \"I've never been asked to a free night. Not once. Bartender. I'm always working.\"\n\n\"Are you working tomorrow?\"\n\n\"I closed the bar.\" She says it fast, like ripping off a bandage. \"For the first time in six years. Just in case. In case somebody wanted to come by when it's quiet.\" She finally looks at you. \"Somebody.\"",
+      "options": [
+        {
+          "text": "\"Then I'll come by. It's a date.\"",
+          "goto": "w2_party_juno_yes",
+          "effects": {
+            "relationship": {
+              "juno": 3
+            },
+            "set_flag": [
+              "juno_date"
+            ]
+          }
+        },
+        {
+          "text": "\"Juno, I'm sorry. I'm already with someone.\"",
+          "goto": "w2_party_juno_no",
+          "if": {
+            "any_flags": [
+              "dating_lia",
+              "dating_vera",
+              "dating_mara"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_party_juno_yes": {
+      "append": true,
+      "text": "Juno's frill flares out so fast that it makes a little snap, like a fan opening. She claps a hand over the back of her neck. It doesn't help.\n\n\"Okay,\" she says. \"Okay. Good. Great. That's... yes. Good.\" She takes a breath. \"I'm going to go back to work now, before I say something stupid.\"\n\nShe stands up. Then she bends down, quick, and kisses you, and it tastes like lime and blue fizz, and then she's walking back up the pier very fast without looking back, and the flower has fallen out from behind her ear into your lap.",
+      "options": [
+        {
+          "text": "Keep the flower",
+          "goto": "w2_party_hub",
+          "effects": {
+            "time": 10,
+            "set_flag": [
+              "juno_flower_kept"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_party_juno_no": {
+      "append": true,
+      "text": "Juno is quiet for a moment. Then she nods, slowly, and her frill settles back against her neck.\n\n\"Yeah,\" she says. \"Yeah, I figured. I see you two at the Tar Pit.\" She bumps your shoulder with hers, gently. \"They're lucky. Tell them I said so.\"\n\n\"Juno...\"\n\n\"Hey. It's fine. Really.\" And she smiles, and it's a real one, if a little crooked. \"I'll make you both something new tomorrow. On the house. That's a better deal than most people get from me.\"",
+      "options": [
+        {
+          "text": "Back to the party",
+          "goto": "w2_party_hub",
+          "effects": {
+            "time": 10,
+            "relationship": {
+              "juno": 1
+            },
+            "set_flag": [
+              "juno_friends"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_party_gift": {
+      "title": "The lake – the presents",
+      "character": "dot",
+      "text": "The present table is a mountain. Dot is sitting cross-legged in front of it, opening things one by one, with a crowd watching and cheering every wrapper.\n\nWhen it's your turn, she takes the parcel from you with both hands, like it's precious. Her crest gives a hopeful little whistle.",
+      "options": [
+        {
+          "text": "Back to the party",
+          "goto": "w2_party_kiki_theft"
+        }
+      ],
+      "extra": [
+        {
+          "text": "She opens the seashell. She stares at it. Then, slowly, she lifts it to her ear.\n\nHer face changes. She goes completely still, the way people go still in church.\n\n\"Is that...\" she whispers. \"Is that the sea?\"\n\n\"Gwen says it's from the real ocean.\"\n\nDot doesn't say anything. She just holds the shell to her ear with her eyes closed, listening, while tears run silently down her cheeks and drip off her chin onto her sequins, and the whole crowd goes quiet with her. When she finally opens her eyes, she throws her arms around you and doesn't let go for a long time.",
+          "if": {
+            "flags": [
+              "gift_shell"
+            ]
+          }
+        },
+        {
+          "text": "She opens the record. She reads the label. She reads the warning on the label. Her eyes go huge.\n\n\"Is this her? Is this really her? I've only ever heard about her. My mom used to tell me about her voice.\" She clutches the record to her chest. \"Juno! JUNO! Does your jukebox play records?\"\n\n\"It plays whatever it wants,\" says Juno, from the willow. \"But I'll ask nicely.\"\n\nDot hugs you so hard your spine pops.",
+          "if": {
+            "flags": [
+              "gift_record"
+            ]
+          }
+        },
+        {
+          "text": "She opens the songbook. She turns to the first page, where you've written a song. It's not a very good song. You wrote it in an hour on a bench in the market. It's about a girl with a voice like a lighthouse, who sings so the ships can find their way home.\n\nDot reads it twice. Then, very quietly, she starts to sing it, making up the tune as she goes. Her voice turns your clumsy little words into something that sounds like it's been sung for a hundred years.\n\nWhen she finishes, nobody claps. Everyone is too busy wiping their eyes. Then Dot says, in a small, wobbly voice, \"Can I sing this tonight? At the concert? Can it be the last song?\"",
+          "if": {
+            "flags": [
+              "gift_song"
+            ]
+          }
+        }
+      ],
+      "effects": {
+        "relationship": {
+          "dot": 3
+        }
+      }
+    },
+    "w2_party_kiki_theft": {
+      "append": true,
+      "text": "As you turn away from the table, something catches your eye: a rust-colored flicker, a striped tail, and a gap in the present pile where a big gold-wrapped box used to be.\n\nKiki.\n\nShe's already halfway up the beach, sprinting for the trees with the box under her arm.",
+      "options": [
+        {
+          "text": "Chase her",
+          "check": {
+            "stat": "agility",
+            "target": 7,
+            "pass": "w2_party_kiki_caught",
+            "fail": "w2_party_kiki_lost"
+          }
+        },
+        {
+          "text": "Let her go and quietly tell Ms. Rex",
+          "goto": "w2_party_kiki_rex",
+          "effects": {
+            "relationship": {
+              "rex": 1
+            }
+          }
+        }
+      ]
+    },
+    "w2_party_kiki_caught": {
+      "title": "The lake – the treeline",
+      "character": "kiki",
+      "text": "You catch her at the edge of the trees, with a flying tackle that sends you both rolling into the ferns. The box goes flying. Kiki goes \"oof.\"\n\n\"Okay,\" she says, from underneath you, \"okay, okay, in my defense, I wasn't stealing it.\"\n\n\"You were running away with it.\"\n\n\"I was running away with it to put my present inside it.\" She points. In her other hand is a small, crumpled parcel. \"It's a hair ribbon. I stole it. From a shop. For Dot. But it looked so small next to all the other presents, so I thought, if I put it in a big box...\" She trails off. \"I didn't think anybody would notice.\"\n\nYou look at the box. Then at the crumpled ribbon. Then at Kiki, who is not meeting your eyes.",
+      "options": [
+        {
+          "text": "Help her wrap the ribbon properly and give it to Dot herself",
+          "goto": "w2_party_kiki_gift",
+          "effects": {
+            "relationship": {
+              "kiki": 3,
+              "dot": 1
+            },
+            "set_flag": [
+              "kiki_gift"
+            ]
+          }
+        },
+        {
+          "text": "Swallow her until she promises to return the ribbon to the shop",
+          "goto": "w2_party_kiki_eat"
+        }
+      ]
+    },
+    "w2_party_kiki_lost": {
+      "title": "The lake – the treeline",
+      "character": "mara",
+      "text": "You chase her up the beach, through the ferns, around a tree, and directly into Mara, who was coming down the path to the party and is now holding Kiki up by the back of her coat like a kitten.\n\n\"This yours?\" Mara asks.\n\nKiki dangles, box clutched to her chest. \"Hi, Mara. Big fan. Love the vibe.\"\n\nIt turns out Kiki wasn't stealing the box. She was stealing it to put her own present inside: a stolen hair ribbon, crumpled and small, that she was too embarrassed to give to Dot on its own. Mara listens to the whole explanation with a completely blank face.\n\nThen she sets Kiki down, takes the ribbon, smooths it flat between two enormous fingers, and hands it back. \"Give it to her yourself,\" she says. \"Like a person.\" Kiki goes red to the roots of her hair, and does.",
+      "options": [
+        {
+          "text": "Back to the party",
+          "goto": "w2_party_hub",
+          "effects": {
+            "relationship": {
+              "kiki": 1,
+              "mara": 1
+            }
+          }
+        }
+      ]
+    },
+    "w2_party_kiki_rex": {
+      "title": "The lake – Dot's birthday",
+      "character": "rex",
+      "text": "You find Ms. Rex at the food table and murmur in her ear. She doesn't turn around. She doesn't hurry. She just finishes her sandwich, hands Admiral Pemberton to you, and walks up the beach into the trees.\n\nTwo minutes later, she walks back down, slightly rounder, with the gold box under one arm. She puts it back on the present table. Then she sits down on a log, folds her hands over her stomach, and says, to nobody in particular, \"She'll be out after the concert. She's learning about consequences.\"\n\nFrom somewhere inside Ms. Rex, a small voice says, \"It was for Dot! I was putting my present inside it!\"\n\nMs. Rex pauses. \"...Ah,\" she says. Then: \"She'll be out after the first song.\"",
+      "options": [
+        {
+          "text": "Back to the party",
+          "goto": "w2_party_hub",
+          "effects": {
+            "relationship": {
+              "kiki": -1
+            }
+          }
+        }
+      ]
+    },
+    "w2_party_kiki_gift": {
+      "character": "dot",
+      "append": true,
+      "text": "You sit with her in the ferns and wrap the ribbon properly, in a page torn from your notebook, with a bow made from a bit of string. It's not much. But it looks like a present now.\n\nKiki walks it down to Dot herself, with you a step behind her in case she bolts. She holds it out with both hands, staring at the ground.\n\n\"It's not much,\" she mumbles. \"Happy birthday.\"\n\nDot opens it. It's a ribbon, deep red, the exact color of Dot's crest. Dot gasps, and ties it on immediately, and then grabs Kiki and hugs her, and Kiki makes a noise like a stepped-on squeaky toy and doesn't wriggle away.",
+      "options": [
+        {
+          "text": "Back to the party",
+          "goto": "w2_party_hub"
+        }
+      ]
+    },
+    "w2_party_kiki_eat": {
+      "append": true,
+      "text": "\"Hey, wait, wait, no—\" Kiki says, but it's too late. She's small and quick, and you're quicker, and she goes down in a wriggling, protesting bundle, tail last.\n\n\"This is so unfair,\" says a muffled voice from your middle. \"I was doing a nice thing. A nice stolen thing.\"\n\nYou sit down on a log and pat your stomach. \"Promise to pay for the ribbon.\"\n\n\"Never.\"\n\n\"Okay. I'll just sit here. Listening to the music. For a few songs.\"\n\nThree songs later, a small voice says, \"Fine. Fine! I'll pay for the ribbon! With money! My own money! That I earned!\" A pause. \"...Mostly earned.\"\n\nYou let her out. She's damp and furious and very, very sincere. And then she gives Dot the ribbon herself, and Dot cries, and Kiki pretends she isn't crying too.",
+      "options": [
+        {
+          "text": "Back to the party",
+          "goto": "w2_party_hub",
+          "effects": {
+            "relationship": {
+              "kiki": 1,
+              "dot": 1
+            },
+            "set_flag": [
+              "ate_kiki_party"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_party_nell": {
+      "title": "The lake – Nell's raft",
+      "character": "nell",
+      "text": "The water is warm from the day's sun. You swim out past the floating candles, past the reeds, toward the big flowered raft in the middle of the lake, and as you get close, Nell lifts her head and grins at you.\n\nShe's {size:nell}, long and lean, with a tall, fin-like sail rising from her back, sunburnt shoulders, and a wild tangle of dark hair braided with river weed. She's floating on her back, half in the water, with a crown of water lilies that Dot must have made her.\n\n\"THE NEW ONE,\" she bellows. Then, remembering herself, more quietly: \"The new one. Hello. Come up. Come float.\"\n\nYou climb onto the raft. It's quieter out here; the music from the dock comes across the water faint and sweet. The lanterns on the shore look like a necklace.\n\n\"I don't go to parties,\" Nell says. \"Too much land. But Dot said she'd cry if I didn't come, so I came, and now the party has to come to me.\" She stretches, and the raft rocks. \"You look tired. Are you tired? Crew is always tired.\"",
+      "options": [
+        {
+          "text": "\"A little.\"",
+          "goto": "w2_party_nell2",
+          "effects": {
+            "relationship": {
+              "nell": 1
+            }
+          }
+        },
+        {
+          "text": "\"Not tired. Just happy.\"",
+          "goto": "w2_party_nell2",
+          "effects": {
+            "relationship": {
+              "nell": 1
+            }
+          }
+        }
+      ]
+    },
+    "w2_party_nell2": {
+      "append": true,
+      "text": "Nell considers you for a long moment, with the slow, deep attention of something that lives in water.\n\n\"When I was little,\" she says, \"my mother used to carry me around the lake. Inside. When I was sad, or tired, or scared of thunder. She'd swim, and sing, and I'd listen to the water going by.\" She smiles. \"Best place in the world. I can't describe it. Do you want to see?\"\n\nIt's not hungry, the way she says it. It's an offer, like a blanket, or a cup of tea.",
+      "options": [
+        {
+          "text": "\"Yes. Show me.\"",
+          "goto": "w2_party_nell_inside",
+          "effects": {
+            "relationship": {
+              "nell": 2
+            }
+          }
+        },
+        {
+          "text": "\"Maybe next time. Can we just float?\"",
+          "goto": "w2_party_nell_float",
+          "effects": {
+            "relationship": {
+              "nell": 1
+            }
+          }
+        }
+      ]
+    },
+    "w2_party_nell_float": {
+      "append": true,
+      "text": "\"We can just float,\" Nell agrees, and you lie back on the raft side by side, looking up at the glass roof and the stars beyond it, while the lake rocks you gently and the music drifts across the water.\n\nAfter a while, Nell starts to hum. It's an old tune, low and slow, and it seems to come up through the raft from the water itself. You don't know when you close your eyes. You only know that when you open them again, the candles on the lake have moved, and there's a water lily tucked behind your ear.",
+      "options": [
+        {
+          "text": "Swim back to the party",
+          "goto": "w2_party_hub",
+          "effects": {
+            "time": 20,
+            "stamina": 30
+          }
+        }
+      ]
+    },
+    "w2_party_nell_inside": {
+      "character": "nell",
+      "append": true,
+      "text": "\"Hold your breath,\" Nell says, kindly. \"Only for a second.\"\n\nShe slides into the water and takes you with her, and the world goes cool and green and then warm and dark, all in one long, smooth motion, like falling asleep. Then you're curled up inside her, and it's quiet. So quiet. The party is gone. The music is gone. There's only Nell's heartbeat, deep and slow as a tide, and the soft rush of water sliding past outside as she swims.\n\nShe's swimming. You can feel it: the long, lazy push of her tail, the gentle sway, the way the world turns in slow circles around you. And then, faintly, through the walls and the water, you hear her start to sing.\n\nIt's the same old tune from the raft. But in here, it isn't a sound. It's everywhere. It's in the warmth and the dark and the slow rocking and your own heartbeat, which has slowed down to match hers without you noticing.\n\nYou understand, now, what she couldn't describe. You curl up tighter, and let the lake carry you.",
+      "options": [
+        {
+          "text": "Let her carry you around the lake",
+          "goto": "w2_party_nell_inside2",
+          "effects": {
+            "time": 40
+          }
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "nell_carried"
+        ]
+      }
+    },
+    "w2_party_nell_inside2": {
+      "append": true,
+      "text": "You don't know how long she swims. Once, you feel her surface, and hear, muffled and far away, the party: a cheer, the fiddles, someone calling Nell's name, and Nell's voice rumbling \"busy.\" Once, she stops and floats, and you feel her hand rest over you, and she hums a few notes just for you, very softly.\n\nWhen she finally brings you back to the raft and lets you out, gently, into the warm night air, you're so relaxed you can barely lift your head. The lanterns swim. The music sounds like it's coming from a dream.\n\n\"There,\" says Nell, satisfied, laying you on the raft and draping a water lily over you like a blanket. \"Now you know.\"\n\n\"Now I know,\" you agree, dreamily.\n\n\"Don't tell the others,\" she adds. \"They'll all want a turn, and I only have one stomach.\"",
+      "options": [
+        {
+          "text": "Float back to shore",
+          "goto": "w2_party_hub",
+          "effects": {
+            "time": 15,
+            "stamina": 50,
+            "add_condition": [
+              "slimy",
+              "cozy"
+            ],
+            "relationship": {
+              "nell": 3
+            }
+          }
+        }
+      ]
+    },
+    "w2_party_rook": {
+      "title": "The lake – the reeds",
+      "character": "rook",
+      "text": "At the edge of the party, where the lantern light runs out and the reeds begin, a pair of yellow eyes is watching.\n\nYou walk over. The eyes don't move.\n\n\"Rook,\" you say.\n\nRook rises out of the reeds, slow and dripping. She's {size:rook}, rangy and sharp-shouldered, with a crest of dark spikes running down her spine and black hair plastered flat from the water. She's got a long scar on her forearm. She's not wearing a party hat. She's not invited.\n\n\"Crew girl,\" she says. Her voice is flat. \"Nice party. Lot of easy meals out there, wobbling around on that dock.\"",
+      "options": [
+        {
+          "text": "\"Come and join it. Dot won't mind.\"",
+          "goto": "w2_party_rook_invite",
+          "effects": {
+            "relationship": {
+              "rook": 2
+            }
+          }
+        },
+        {
+          "text": "\"Don't even think about it.\"",
+          "goto": "w2_party_rook_challenge"
+        },
+        {
+          "text": "\"You came for the cake, didn't you.\"",
+          "goto": "w2_party_rook_invite",
+          "effects": {
+            "relationship": {
+              "rook": 1
+            },
+            "set_flag": [
+              "rook_cake"
+            ]
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "Her mouth twitches, like the beginning of a smile she's not going to allow. You've fought before. She remembers.",
+          "if": {
+            "flags": [
+              "rook_rival"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_party_rook_invite": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Back to the party, with Rook in tow",
+          "goto": "w2_party_hub",
+          "effects": {
+            "time": 10,
+            "set_flag": [
+              "rook_party"
+            ]
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "Rook's eyes narrow. \"...What kind of cake?\"\n\n\"Chocolate. Four layers. Tess made a second one.\"\n\nA long silence. Then Rook steps out of the reeds, shakes herself off like a dog, and walks past you toward the food table without a word. When you look back five minutes later, she's sitting on the end of the dock with a plate of cake on her knees, glaring at anyone who comes near, and eating very, very slowly, like she wants it to last.",
+          "if": {
+            "flags": [
+              "rook_cake"
+            ]
+          }
+        },
+        {
+          "text": "Rook looks at you like you've suggested she take up knitting. \"Join it.\"\n\n\"Sure. There's cake. There's music. Dot loves everyone. She'd love you too.\"\n\nRook stares at the party for a long, long moment. The lanterns. The dancing. Dot in her sequins.\n\n\"...Five minutes,\" she says finally. \"And if anyone tries to talk to me, I'm eating them.\"\n\nShe stays for two hours. Somebody, at some point, puts a party hat on her. She lets them.",
+          "if": {
+            "no_flags": [
+              "rook_cake"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_party_rook_challenge": {
+      "append": true,
+      "text": "Rook's eyes light up. Not with hunger. With something worse. Interest.\n\n\"Oh,\" she says. \"Oh, good. You're fun again.\" She rolls her shoulders. \"Tell you what. Since it's a party. I won't eat anybody off that dock. Not tonight.\" She grins, all teeth. \"If you can get out of me before the concert starts.\"\n\n\"That's not a deal. That's just you eating me.\"\n\n\"It's a party game,\" says Rook. \"I'm being festive.\"",
+      "options": [
+        {
+          "text": "Accept the challenge",
+          "goto": "w2_party_rook_eaten"
+        },
+        {
+          "text": "\"Fine. But it's a game. No digesting.\"",
+          "goto": "w2_party_rook_eaten",
+          "effects": {
+            "set_flag": [
+              "rook_rules"
+            ],
+            "relationship": {
+              "rook": 1
+            }
+          }
+        }
+      ]
+    },
+    "w2_party_rook_eaten": {
+      "character": "rook",
+      "append": true,
+      "text": "Rook doesn't waste time. She never does. One second she's in the reeds; the next she has you, and the lake is a dark blur, and then you're in the dark, the tight, hot, thrashing dark of a hunter who's very pleased with herself.\n\n\"Concert starts in twenty minutes,\" says her voice, smug and close. \"Tick tock, crew girl.\"",
+      "struggle": {
+        "enemy": "rook",
+        "intent": "play",
+        "win": "w2_party_rook_win",
+        "lose": "w2_party_rook_lose",
+        "restart": false
+      },
+      "extra": [
+        {
+          "text": "\"No digesting,\" she adds. \"I heard. I'm not an animal.\" A pause. \"Mostly.\"",
+          "if": {
+            "flags": [
+              "rook_rules"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_party_rook_win": {
+      "title": "The lake – the reeds",
+      "character": "rook",
+      "text": "You burst out of Rook in a wave of lake water and land on the beach on your back, gasping, under the lanterns.\n\nRook sits in the shallows, coughing, and then, to your complete astonishment, laughs. A real laugh, rough and short, like a bark.\n\n\"Fine,\" she says. \"Fine. Nobody from the dock. Deal's a deal.\" She stands, dripping. Then she looks over at the party, at the cake table, and back at you.\n\n\"...Is there cake?\"",
+      "options": [
+        {
+          "text": "\"Come on. I'll get you a slice.\"",
+          "goto": "w2_party_hub",
+          "effects": {
+            "time": 10,
+            "relationship": {
+              "rook": 3
+            },
+            "set_flag": [
+              "rook_party"
+            ],
+            "add_condition": [
+              "slimy"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_party_rook_lose": {
+      "title": "The lake – the back of the crowd",
+      "character": "rook",
+      "text": "The concert starts. You can hear it, muffled, from inside: Dot's voice, and cheering, and Rook's heartbeat, steady and smug.\n\nRook keeps you through the whole first song. Then, to your surprise, she wades out of the reeds and sits down at the very back of the crowd, in the dark, and listens to the second song too, with one hand resting on her stomach.\n\nAfter the third song, she lets you out, quietly, onto the sand next to her.\n\n\"Good singer,\" she mutters, not looking at you. \"Don't tell anyone I stayed.\"",
+      "options": [
+        {
+          "text": "Stay and watch the concert with her",
+          "goto": "w2_party_concert",
+          "effects": {
+            "relationship": {
+              "rook": 2
+            },
+            "set_flag": [
+              "rook_party"
+            ],
+            "add_condition": [
+              "slimy"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_party_bonfire": {
+      "title": "The lake – the bonfire",
+      "character": "lia",
+      "text": "Around the bonfire, a game is underway. The whole circle is lit orange and gold, and everyone is a little bit flushed and a little bit loud.\n\n\"Truth or Gulp!\" Lia announces, as you sit down. \"Same rules as Gulp or Gossip, but outdoors, so it's classier.\"\n\n\"It's not classier,\" says Vera.\n\n\"It's under the stars, Vera.\"\n\nTess goes first and asks one of the twins whether she's ever been in love. The twin chooses Gulp rather than answer, which tells everyone everything. Dot gets asked what her birthday wish is, and blushes so hard her crest whistles, and chooses Gulp, and Juno, who has wandered over from the willow bar, does the honors, very politely, and spends the next round with a round middle and a sequined lump humming happily inside her.\n\nThen the question comes around to you.\n\n\"{name},\" says Lia, grinning wickedly in the firelight. \"Truth or Gulp. Who in this circle do you think is the cutest?\"",
+      "options": [
+        {
+          "text": "Tell the truth",
+          "goto": "w2_party_bonfire_truth"
+        },
+        {
+          "text": "\"Gulp.\"",
+          "goto": "w2_party_bonfire_gulp"
+        }
+      ]
+    },
+    "w2_party_bonfire_truth": {
+      "append": true,
+      "text": "The whole circle leans in.",
+      "options": [
+        {
+          "text": "Back to the party",
+          "goto": "w2_party_hub",
+          "effects": {
+            "time": 10
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "You look straight at Lia. \"You. Obviously.\"\n\nLia, who asked the question specifically to embarrass you, goes bright red from her collar to her hair, and pulls her wings over her face, and the circle whoops so loudly that Nell shouts \"WHAT HAPPENED\" from the middle of the lake.",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "You look straight at Vera. \"Her.\"\n\nVera, who has been sitting with her arms crossed pretending not to care about the game, freezes. Then she says \"Shut up,\" very quietly, and the circle howls, and she throws a marshmallow at you, and doesn't stop smiling for an hour.",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ],
+            "no_flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "You say \"Mara,\" and the circle groans because Mara isn't in the circle, and you say \"she's in my heart, though,\" and the circle groans so much louder.\n\nFrom the dark beyond the fire, a low, amused voice says, \"Heard that.\"",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ],
+            "no_flags": [
+              "dating_lia",
+              "dating_vera"
+            ]
+          }
+        },
+        {
+          "text": "You look across the fire at Juno, whose frill snaps open so fast it makes a sound. The circle erupts. Juno puts her face in her hands and says, muffled, \"I'm going back to work,\" and doesn't move.",
+          "if": {
+            "flags": [
+              "juno_date"
+            ],
+            "no_flags": [
+              "dating_lia",
+              "dating_vera",
+              "dating_mara"
+            ]
+          }
+        },
+        {
+          "text": "You say \"Doug the frog,\" with a straight face, and refuse to elaborate. Half the circle doesn't get it. The other half, the Wednesday half, laughs so hard Tess falls off her log.",
+          "if": {
+            "no_flags": [
+              "dating_lia",
+              "dating_vera",
+              "dating_mara",
+              "juno_date"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_party_bonfire_gulp": {
+      "append": true,
+      "text": "\"Gulp,\" you say, and the whole circle goes \"OOOOOH.\"\n\n\"Coward,\" says Lia happily. \"Okay. Who does the honors?\" She looks around the circle with a showman's flourish.",
+      "options": [
+        {
+          "text": "Let Lia do it",
+          "goto": "w2_party_bonfire_lia",
+          "effects": {
+            "relationship": {
+              "lia": 1
+            }
+          }
+        },
+        {
+          "text": "Let Vera do it",
+          "goto": "w2_party_bonfire_vera",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ]
+          },
+          "effects": {
+            "relationship": {
+              "vera": 1
+            }
+          }
+        },
+        {
+          "text": "Let Tess do it",
+          "goto": "w2_party_bonfire_tess",
+          "effects": {
+            "relationship": {
+              "tess": 1
+            }
+          }
+        }
+      ]
+    },
+    "w2_party_bonfire_lia": {
+      "character": "lia",
+      "append": true,
+      "text": "\"Me! Obviously me! It was my question!\" Lia scrambles around the fire, and you go down warm and quick, and the circle cheers.\n\nLia sits back down, round and smug, and pats her stomach. \"Now,\" she says, \"I'll answer for her.\" And she leans in. \"She thinks I'm the cutest. I can tell. I can feel it.\"\n\nYou kick her. Gently. The circle loses it.\n\nShe lets you out a few rounds later, damp and rumpled, into her lap, where you stay, because the fire is warm and it's a long way back to your log.",
+      "options": [
+        {
+          "text": "Back to the party",
+          "goto": "w2_party_hub",
+          "effects": {
+            "time": 15,
+            "relationship": {
+              "lia": 2
+            },
+            "add_condition": [
+              "slimy"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_party_bonfire_vera": {
+      "character": "vera",
+      "append": true,
+      "text": "Vera is already standing up. \"I'll do it,\" she says, too fast, and the circle \"ooooh\"s even louder, and she glares at them all. \"What? Somebody has to.\"\n\nShe sits back down with you tucked away inside, warm and close, and for the rest of the game she plays with one arm wrapped around her middle and a slight, unconscious smile she doesn't seem to know she's wearing.\n\n\"You okay?\" she murmurs, under the noise of the next round.\n\nYou pat her from the inside. She pats you back. Neither of you tells the circle.",
+      "options": [
+        {
+          "text": "Back to the party",
+          "goto": "w2_party_hub",
+          "effects": {
+            "time": 15,
+            "relationship": {
+              "vera": 2
+            },
+            "add_condition": [
+              "slimy",
+              "cozy"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_party_bonfire_tess": {
+      "character": "tess",
+      "append": true,
+      "text": "Tess is so startled to be chosen that she drops her marshmallow in the fire. \"Me? Again? Okay. Okay!\"\n\nShe's not nervous at all this time. Or barely. She swallows you smoothly, warmly, in front of everyone, and sits back on her log with a look of quiet pride, and when one of the twins says \"nice form,\" Tess actually says \"thanks,\" instead of apologizing.\n\nIt's a small thing. But you can feel her heartbeat while she says it, steady and calm. It's not a small thing at all.",
+      "options": [
+        {
+          "text": "Back to the party",
+          "goto": "w2_party_hub",
+          "effects": {
+            "time": 15,
+            "relationship": {
+              "tess": 2
+            },
+            "add_condition": [
+              "slimy"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_party_concert": {
+      "title": "The lake – the concert",
+      "character": "dot",
+      "text": "At ten o'clock, Nell pushes her flowered raft to the end of the dock with her nose, and Dot climbs onto it, and the whole party falls silent.\n\nThe raft drifts a little way out onto the lake. All around it, the floating candles bob and glow. Dot stands in the middle of them in her sequins, crest wrapped in ribbons, and takes a breath that seems to go on forever.\n\nAnd then she sings.\n\nYou've heard her sing before: at the Tar Pit, in the map room, at the gift table. But not like this. Not out on the water, with the whole city listening. Her voice rolls out across the lake and comes back off the glass roof, and the crest hums underneath it like a second voice, and the candles flicker in time.\n\nShe sings nine Dame Harmonia songs. Nobody groans. She sings a song about the lake, and Nell sings along, badly. She sings the lighthouse song, and the crew sings along, worse.\n\nThen she stops, and looks out over the water, and finds you in the crowd.",
+      "options": [
+        {
+          "text": "Listen",
+          "goto": "w2_party_concert2"
+        }
+      ],
+      "clock": "22:00",
+      "extra": [
+        {
+          "text": "Rook is sitting at the back of the crowd, in a party hat, very still.",
+          "if": {
+            "flags": [
+              "rook_party"
+            ]
+          }
+        },
+        {
+          "text": "Kiki is in the front row, wearing Dot's red ribbon around her own wrist, because Dot tied a matching one on her.",
+          "if": {
+            "flags": [
+              "kiki_gift"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_party_concert2": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Swim out to the raft",
+          "goto": "w2_party_dot_raft",
+          "if": {
+            "relationship": {
+              "dot": 6
+            }
+          }
+        },
+        {
+          "text": "Stay on the shore and listen",
+          "goto": "w2_party_fireworks"
+        }
+      ],
+      "extra": [
+        {
+          "text": "\"This last one,\" she says, into the hush, \"was a birthday present. Somebody wrote it for me this morning.\" She holds up a little green songbook. \"It's about a lighthouse.\"\n\nAnd she sings your song. The clumsy little song you wrote on a bench. And it isn't clumsy anymore. Under the glass roof, over the lake, with three hundred candles floating around her, it's the most beautiful thing you've ever heard.",
+          "if": {
+            "flags": [
+              "gift_song"
+            ]
+          }
+        },
+        {
+          "text": "\"This last one,\" she says, into the hush, \"is for everyone who came. Even the ones I didn't invite.\" A pause. \"Especially them.\"\n\nShe sings something soft and slow, without words, just her voice and her crest, and the whole lake holds its breath.",
+          "if": {
+            "no_flags": [
+              "gift_song"
+            ]
+          }
+        },
+        {
+          "text": "When it ends, she looks right at you across the water, and her crest gives a tiny, nervous whistle, and she beckons.",
+          "if": {
+            "relationship": {
+              "dot": 6
+            }
+          }
+        }
+      ]
+    },
+    "w2_party_dot_raft": {
+      "title": "The lake – Dot's raft",
+      "character": "dot",
+      "text": "You wade in, and swim out through the floating candles, and Dot pulls you up onto the raft, dripping, while the whole party watches from the shore.\n\n\"Hi,\" she whispers. Her hands are shaking. \"Sorry. I'm sorry. This is so embarrassing.\"\n\n\"What is?\"\n\n\"I'm scared of the fireworks.\" She laughs, shakily. \"I'm a foghorn. I'm the loudest person in Terrarium. And I'm scared of the fireworks. Every year, I hide under a table.\" She looks at you. \"But this year I thought, if I had someone to hold onto, maybe...\"\n\nShe trails off. Her crest whistles.\n\n\"Can I keep you?\" she says. \"Just for the fireworks. I'll be really gentle. I'll sing the whole time. You can say no.\"",
+      "options": [
+        {
+          "text": "\"Yes. Keep me.\"",
+          "goto": "w2_party_dot_keep",
+          "effects": {
+            "relationship": {
+              "dot": 3
+            }
+          }
+        },
+        {
+          "text": "\"How about I just hold your hand?\"",
+          "goto": "w2_party_dot_hand",
+          "effects": {
+            "relationship": {
+              "dot": 2
+            }
+          }
+        }
+      ]
+    },
+    "w2_party_dot_hand": {
+      "append": true,
+      "text": "Dot looks at your hand. Then she takes it, and squeezes so hard your knuckles pop.\n\nThe first firework goes up. Dot flinches so hard the raft rocks. But she doesn't hide. She stands there on the raft in her sequins, holding your hand, staring up at the sky with tears in her eyes, while the fireworks burst gold and green and red over the glass roof, and the lake lights up like a mirror.\n\n\"It's pretty,\" she whispers, in the middle of it, sounding astonished. \"I never saw it before. It's so pretty.\"",
+      "options": [
+        {
+          "text": "Watch until the last one fades",
+          "goto": "w2_party_end",
+          "effects": {
+            "time": 30
+          }
+        }
+      ]
+    },
+    "w2_party_dot_keep": {
+      "character": "dot",
+      "append": true,
+      "text": "Dot lets out a breath like a sob and a laugh at once. Then she kneels down on the raft, and gathers you into her arms, and she's so careful. Slow and soft and careful, humming the whole time, a low note in her crest that you can feel in your teeth, and then, without any fuss at all, you're inside, curled up in the warm, sequined dark.\n\nAnd she's still humming. From in here, it's enormous. It's like being inside a cello.\n\nThe first firework goes up. You feel Dot jump, a big full-body flinch. Then her hand comes down over you, and presses, gently, and her humming wobbles and then steadies.\n\n\"Okay,\" she whispers. \"Okay. I've got you. I've got you.\"\n\nYou realize she isn't saying it to you. She's saying it to herself.\n\nSo you put your palm flat against the warm wall, right where her hand is. And you stay very still and very warm and let her hold on. Outside, faintly, you can hear the fireworks bursting, and the crowd going \"ooooh,\" and under all of it, Dot, singing, softly, for the first time ever, all the way through the fireworks.",
+      "options": [
+        {
+          "text": "Stay with her until the last one fades",
+          "goto": "w2_party_dot_keep2",
+          "effects": {
+            "time": 30
+          }
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "dot_kept"
+        ]
+      }
+    },
+    "w2_party_dot_keep2": {
+      "append": true,
+      "text": "When the last firework fades, she lets you out the same way she took you in, slow and gentle, and you end up sitting on the raft in her lap, damp and dazed, with sequins stuck to your arms.\n\nDot's face is wet. She's smiling so hard it looks like it hurts.\n\n\"I watched them,\" she says. \"I watched them all. I've never watched them all.\" She hugs you, hard. \"Best birthday. Best birthday ever. You're the best birthday ever.\"\n\nFrom the shore, the whole party is cheering. You're not sure if it's for the fireworks or for Dot. Probably both.",
+      "options": [
+        {
+          "text": "Swim back to shore together",
+          "goto": "w2_party_end",
+          "effects": {
+            "relationship": {
+              "dot": 2
+            },
+            "add_condition": [
+              "slimy",
+              "cozy"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_party_fireworks": {
+      "title": "The lake – fireworks",
+      "text": "At midnight, the fireworks go up over the lake.\n\nThey burst gold and green and red against the glass roof, and the reflection lights up the whole lake, every candle, every lantern, every face on the shore turned up to the sky. Out on her raft, Dot has disappeared under a pile of flowers. Lia whoops at every single one. Vera says \"they're fine\" in a voice that means they're amazing.",
+      "options": [
+        {
+          "text": "Watch until the last one fades",
+          "goto": "w2_party_end",
+          "effects": {
+            "time": 30
+          }
+        }
+      ],
+      "clock": "23:30",
+      "extra": [
+        {
+          "text": "Lia finds your hand in the dark, and doesn't let go.",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "Vera stands beside you, arms crossed, shoulder pressed against yours.",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ]
+          }
+        },
+        {
+          "text": "A big warm arm settles around your shoulders from behind. Mara. She rests her chin on top of your head and watches the sky.",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ]
+          }
+        }
+      ]
+    },
+    "w2_party_end": {
+      "title": "The road home – night",
+      "text": "The party winds down slowly, the way the best ones do. The band plays one last song. The candles burn out one by one on the water. People drift home in twos and threes, arms around shoulders, carrying sleeping friends, carrying leftover cake.\n\nYou walk back to the Lodge through the dark city with your crew. Everyone is quiet. Not tired-quiet. Full-quiet. The kind that comes after something good.\n\nTomorrow is Friday. Free night.",
+      "options": [
+        {
+          "text": "Sleep",
+          "goto": "w2_d12_wake",
+          "effects": {
+            "next_day": "08:00",
+            "stamina": 100,
+            "health": 30,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "cozy",
+              "tired",
+              "bruised"
+            ]
+          }
+        }
+      ],
+      "clock": "23:59",
+      "extra": [
+        {
+          "text": "Juno's flower is still in your pocket. You keep touching it to make sure.",
+          "if": {
+            "flags": [
+              "juno_flower_kept"
+            ]
+          }
+        },
+        {
+          "text": "Behind you, on the shore, Kiki and Rook are sitting on the end of the dock, sharing the last slice of cake. Neither of them is talking. Both of them look like they're having a very good night.",
+          "if": {
+            "flags": [
+              "rook_party",
+              "kiki_gift"
+            ]
+          }
+        },
+        {
+          "text": "You're still humming the song Nell sang under the water. You think you'll be humming it for a long time.",
+          "if": {
+            "flags": [
+              "nell_carried"
             ]
           }
         }
