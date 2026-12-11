@@ -296,6 +296,12 @@
       "description": "City archivist, microraptor · romance",
       "color": "#5a7d9a",
       "height": 156
+    },
+    "marisol": {
+      "name": "Marisol",
+      "description": "New barback at the Tar Pit, stegosaurus",
+      "color": "#a0785a",
+      "height": 177
     }
   },
   "enemies": {
@@ -2047,6 +2053,93 @@
         ],
         "stage": [
           "\"You're nearly out, aren't you. Hm.\""
+        ]
+      }
+    },
+    "bea": {
+      "name": "Big Bea",
+      "character": "bea",
+      "intent": "play",
+      "grip": 95,
+      "power": 8,
+      "rest_heal": 10,
+      "arrows": 6,
+      "bored_after": 8,
+      "moves": {
+        "crush": 2,
+        "squeeze": 3,
+        "shake": 3,
+        "rest": 2,
+        "massage": 1,
+        "blame": 1,
+        "distracted": 2
+      },
+      "lines": {
+        "crush": [
+          "Big Bea flexes. Just flexes. Everything gets very small.",
+          "Bea leans on the bar with her whole considerable weight, laughing."
+        ],
+        "squeeze": [
+          "A bear hug. From the inside. Somehow.",
+          "Bea crosses her big arms over her middle and squeezes, cheerfully, like she's wringing out a mop."
+        ],
+        "shake": [
+          "Bea stomps along to the shanty. STOMP. STOMP. STOMP.",
+          "Bea spins around to high-five somebody, and the whole world sloshes."
+        ],
+        "rest": [
+          "Bea gulps, loud and satisfied, like the last spoonful of soup.",
+          "\"Not done yet, sweetheart,\" Bea booms, and swallows."
+        ],
+        "massage": [
+          "Bea pats her belly like a drum, keeping time with the shanty. It's weirdly relaxing."
+        ],
+        "blame": [
+          "\"OI. That was my good apron.\""
+        ],
+        "distracted": [
+          "Somebody yells that the soup's boiling over, and Bea forgets everything.",
+          "Bea starts a new verse and gets so into it she loosens her grip."
+        ]
+      },
+      "taunts": {
+        "start": [
+          "\"HA! Into the hold with you!\""
+        ],
+        "tease": [
+          "\"Kick harder! I can't even feel it!\"",
+          "\"You call that a mutiny? I've had heartburn tougher than you!\""
+        ],
+        "winning": [
+          "\"Settle in, sweetheart. Long voyage.\""
+        ],
+        "losing": [
+          "\"Oof! Okay, okay, you've got a kick on you!\""
+        ]
+      },
+      "talk": {
+        "success": [
+          "\"Fair! Fair. Out you come, you've earned a bowl.\""
+        ],
+        "fail": [
+          "\"Ha! Nice try!\""
+        ]
+      },
+      "interludes": [
+        {
+          "text": "Big Bea leads the whole Bilge in a twelve-verse shanty about a sailor who fell in love with a soup pot. You're inside the soloist. You feel every verse.",
+          "minutes": 10
+        }
+      ],
+      "reactions": {
+        "hurt": [
+          "\"HA! Good one!\""
+        ],
+        "slip": [
+          "\"Whoops, slippery!\""
+        ],
+        "stage": [
+          "\"Don't you dare escape before the chorus!\""
         ]
       }
     }
@@ -27718,8 +27811,25 @@
     },
     "w7_final": {
       "title": "The Lodge – your room",
-      "text": "Saturday. You sleep until ten, and then lie in bed for another hour, listening to the Lodge wake up slowly around you.\n\nSeven weeks. A bar you ran for one night. A woman named Marisol who's staying. A vent, a riddle, and Gerald's disappointment. A dungeon older than anyone at the table, and a photograph of three young women laughing. A garden full of moonflowers that breathe. A Wheel, and a last dance.\n\nDownstairs, someone's making pancakes. Someone else is arguing about whether pancakes count as a game. You get up.\n\nEnd of Week Seven. To be continued...",
-      "options": [],
+      "text": "Saturday. You sleep until ten, and then lie in bed for another hour, listening to the Lodge wake up slowly around you.\n\nSeven weeks. A bar you ran for one night. A woman named Marisol who's staying. A vent, a riddle, and Gerald's disappointment. A dungeon older than anyone at the table, and a photograph of three young women laughing. A garden full of moonflowers that breathe. A Wheel, and a last dance.\n\nDownstairs, someone's making pancakes. Someone else is arguing about whether pancakes count as a game. You get up.\n\nEnd of Week Seven.",
+      "options": [
+        {
+          "text": "Begin Week Eight",
+          "goto": "w8_wake",
+          "effects": {
+            "next_day": "07:00",
+            "stamina": 100,
+            "health": 40,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "cozy",
+              "tired",
+              "bruised"
+            ]
+          }
+        }
+      ],
       "clock": "10:00",
       "extra": [
         {
@@ -27744,6 +27854,1112 @@
           "if": {
             "flags": [
               "w7_skywhale"
+            ]
+          }
+        }
+      ]
+    },
+    "w8_wake": {
+      "title": "The Lodge – cafeteria",
+      "character": "rex",
+      "text": "Week Eight. At breakfast, Ms. Rex reads out the jobs, and then, unexpectedly, a letter.\n\n\"From Big Bea,\" she says, holding it at arm's length. The paper is greasy. Some of the words are in soup. \"'Dear Crew. You have been to the Tar Pit a hundred times. You have been to the fancy one. You have been to the Bilge ONCE.'\" Ms. Rex looks up. \"That word is underlined nine times. 'Tonight is SHANTY NIGHT. Come and sing. First bowl free. Second bowl also free. Don't be cowards. Love, Bea.'\" She folds the letter. \"There's a drawing of a ship. And what I think is a heart. Or a potato.\"\n\nLia is already standing on her chair. \"SHANTY NIGHT!\"\n\n\"Sit down,\" says Ms. Rex.\n\nLia sits down. She's still vibrating.",
+      "options": [
+        {
+          "text": "Work your shift, then head for the canal",
+          "goto": "w8_bilge",
+          "effects": {
+            "time": 690
+          }
+        }
+      ],
+      "clock": "07:30"
+    },
+    "w8_bilge": {
+      "title": "The Bilge – Shanty Night",
+      "character": "bea",
+      "text": "The Bilge is a low, steamy, cheerful cave of a place, built into the old canal wall, with round windows like portholes and fishing nets on the ceiling. It smells like soup and salt and wet wood. The tables are barrels. The chairs are smaller barrels. There's a big iron pot bubbling on a stove in the corner, and a bell hanging over the bar with a rope you're very clearly not supposed to pull.\n\nTonight it's packed. Canal folk, dock workers, a gaggle of residents from the lake side, and a whole wall of big, cheerful women who look like they could each lift a boat. And in the middle of it all, standing on the bar in a striped shirt and a captain's hat, is Big Bea.\n\n\"THE CREW!\" she roars, when you come in. The whole Bilge turns and cheers. \"THEY CAME! I TOLD YOU THEY'D COME!\"\n\nShe jumps off the bar (the floor shakes), and hugs you, and then hugs everyone else, and then hands everybody a bowl of soup the size of a hubcap. \"Rules of Shanty Night,\" she announces. \"Everybody sings. Nobody's allowed to be good at it. And at the end...\" She grins. \"The Mutiny.\"\n\n\"What's the Mutiny?\" asks Tess, nervously.\n\n\"You'll see,\" says Bea, and she rings the bell.",
+      "options": [
+        {
+          "text": "Sing",
+          "goto": "w8_bilge_sing"
+        }
+      ],
+      "clock": "19:00"
+    },
+    "w8_bilge_sing": {
+      "title": "The Bilge – Shanty Night",
+      "character": "bea",
+      "text": "The shanties start, and they don't stop. Big Bea leads, booming, stomping, and the whole Bilge thunders back the chorus. Lia knows every word of every song somehow, and sings them all at the top of her lungs. Vera refuses to sing for the first three songs, and then, on the fourth, a slow sad one about a sailor and the moon, joins in quietly, and turns out to have a beautiful low voice, and goes bright red when everybody notices.\n\nThere's a shanty about a whale that swallowed a ship and found it had a nice view. A shanty about a girl who fell in love with a lighthouse. A shanty about soup, which Bea wrote herself, which has thirty-one verses, all about soup.\n\nAnd then Bea points at you. \"Your turn! Solo! New blood sings a verse!\"\n\nThe whole Bilge goes quiet, grinning, waiting.",
+      "options": [
+        {
+          "text": "Belt out a verse about the crew",
+          "goto": "w8_bilge_solo",
+          "effects": {
+            "set_flag": [
+              "w8_solo_crew"
+            ]
+          }
+        },
+        {
+          "text": "Make up a verse about Big Bea",
+          "goto": "w8_bilge_solo",
+          "effects": {
+            "set_flag": [
+              "w8_solo_bea"
+            ],
+            "relationship": {
+              "bea": 2
+            }
+          }
+        },
+        {
+          "text": "Sing a soft verse about someone special",
+          "goto": "w8_bilge_solo",
+          "effects": {
+            "set_flag": [
+              "w8_solo_love"
+            ]
+          }
+        }
+      ]
+    },
+    "w8_bilge_solo": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Wait for the Mutiny",
+          "goto": "w8_mutiny"
+        }
+      ],
+      "extra": [
+        {
+          "text": "You climb up on a barrel and make it up as you go: a verse about a crew that fixes broken doors and lost visitors and runaway carts, a crew that eats lunch together and fights about board games and keeps each other safe at night. It doesn't rhyme very well. It doesn't matter. By the last line, Lia and Tess and Vera are all on barrels too, arms around each other, bellowing it back at you, and the Bilge is roaring.",
+          "if": {
+            "flags": [
+              "w8_solo_crew"
+            ]
+          }
+        },
+        {
+          "text": "You climb up on a barrel and sing about a captain called Big Bea, with arms like anchors and a laugh like a storm, who makes the best soup on seven seas and once ate a health inspector by mistake. The Bilge loses its mind. Big Bea laughs so hard she has to sit down on the floor, wiping her eyes, and when you finish, she grabs you and lifts you over her head like a trophy.",
+          "if": {
+            "flags": [
+              "w8_solo_bea"
+            ]
+          }
+        },
+        {
+          "text": "You don't climb on anything. You just stand there, in the middle of the steamy Bilge, and sing something slow, about someone with a warm heart who keeps you close when the nights get long. The whole room goes quiet. Even Bea. When you finish, there's a silence, and then a soft, rumbling cheer, and somewhere near the back, a dock worker blows her nose very loudly.",
+          "if": {
+            "flags": [
+              "w8_solo_love"
+            ]
+          }
+        },
+        {
+          "text": "Lia, by the window, has both hands over her mouth. Her wings are trembling.",
+          "if": {
+            "flags": [
+              "w8_solo_love",
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "Vera, by the bar, is staring at her soup very hard. Her ears are crimson.",
+          "if": {
+            "flags": [
+              "w8_solo_love",
+              "dating_vera"
+            ]
+          }
+        },
+        {
+          "text": "Juno, who came in late and is standing by the door, has her frill all the way open.",
+          "if": {
+            "flags": [
+              "w8_solo_love",
+              "dating_juno"
+            ]
+          }
+        },
+        {
+          "text": "Wren, half-hidden in a corner barrel, has pulled her cardigan over her face, but she's peeking through the buttonholes.",
+          "if": {
+            "flags": [
+              "w8_solo_love",
+              "dating_wren"
+            ]
+          }
+        },
+        {
+          "text": "Mara, who doesn't come to bars, is sitting by the porthole, because you asked her to. She's smiling slowly, the way the sun comes up.",
+          "if": {
+            "flags": [
+              "w8_solo_love",
+              "dating_mara"
+            ]
+          }
+        }
+      ]
+    },
+    "w8_mutiny": {
+      "title": "The Bilge – the Mutiny",
+      "character": "bea",
+      "text": "At eleven o'clock, Big Bea climbs back onto the bar and rings the bell three times.\n\n\"MUTINY!\" she bellows. \"Every Shanty Night, the captain gets one sailor in the hold! And the sailor has to mutiny their way out before the last song's over! If they make it, they're captain next month!\" She points around the room. Everyone shrinks back, laughing. \"And this month's sailor...\"\n\nHer finger lands on you. Of course it does.\n\n\"The new blood!\" she roars. \"INTO THE HOLD!\"",
+      "options": [
+        {
+          "text": "\"Bring it on, Captain.\"",
+          "goto": "w8_mutiny_go"
+        },
+        {
+          "text": "\"Wait, I need a moment to finish my soup.\"",
+          "goto": "w8_mutiny_soup"
+        }
+      ],
+      "clock": "23:00"
+    },
+    "w8_mutiny_soup": {
+      "append": true,
+      "text": "\"Finish your soup,\" Bea agrees, magnanimously. The whole Bilge waits while you finish your soup. It takes a while; it's a lot of soup. When you put the bowl down, everyone cheers.\n\n\"Good,\" says Bea. \"Now you're seasoned.\"",
+      "options": [
+        {
+          "text": "Into the hold",
+          "goto": "w8_mutiny_go"
+        }
+      ]
+    },
+    "w8_mutiny_go": {
+      "title": "The Bilge – the hold of Captain Bea",
+      "character": "bea",
+      "text": "Big Bea scoops you up off your barrel like a sack of potatoes. \"Deep breath, sailor!\" And in two big, cheerful, echoing gulps, you're inside her, curled up in the hold of the captain herself, while the whole Bilge stamps and cheers.\n\nIt's hot in there. Hot and loud and soup-scented, and her laugh shakes everything. Then the last song starts, the band strikes up, and Bea starts stomping to the beat, and the hold turns into a rolling ship in a storm.\n\n\"Mutiny before the last chorus,\" she booms, patting you, \"or you're my first mate till morning! Heave ho!\"",
+      "struggle": {
+        "enemy": "bea",
+        "intent": "play",
+        "win": "w8_mutiny_win",
+        "lose": "w8_mutiny_lose",
+        "restart": false
+      },
+      "effects": {
+        "add_condition": [
+          "slimy"
+        ]
+      }
+    },
+    "w8_mutiny_win": {
+      "title": "The Bilge – the new captain",
+      "character": "bea",
+      "text": "You heave and shove and wriggle, while the whole Bilge chants \"MU-TI-NY! MU-TI-NY!\" and Bea laughs so hard she has to grab the bar. And just as the band hits the last chorus, you come spilling out onto the floorboards in a heap, steaming, triumphant.\n\nThe Bilge explodes. Bea takes off her captain's hat and puts it on your head, where it falls over your eyes, it's so big.\n\n\"CAPTAIN!\" she roars. \"We have a NEW CAPTAIN!\" She lifts you onto her shoulders and parades you around the room, while everybody bangs their soup bowls on the barrels. \"Next month,\" she tells you, very seriously, \"you pick the shanties. And you pick the sailor for the hold. Choose wisely.\"",
+      "options": [
+        {
+          "text": "Stay till closing",
+          "goto": "w8_bilge_close",
+          "effects": {
+            "time": 60,
+            "relationship": {
+              "bea": 4
+            },
+            "set_flag": [
+              "bilge_captain"
+            ]
+          }
+        }
+      ]
+    },
+    "w8_mutiny_lose": {
+      "title": "The Bilge – the hold, till morning",
+      "character": "bea",
+      "text": "The last chorus ends. You're still inside. Big Bea throws back her head and roars with laughter, and the whole Bilge cheers.\n\n\"FIRST MATE!\" she bellows. \"Till morning! Long live the captain!\"\n\nYou spend the rest of the night inside Big Bea while she cleans up the Bilge, sings to herself, stacks the barrels, scrubs the giant soup pot, and tells you the entire history of every shanty she knows. It's very hot, and very loud, and very cozy. She talks to you the whole time, like an old friend. Around two in the morning, she sits down in a big chair by the stove, pats her belly, and says, quieter than you've ever heard her: \"Glad you came. Really glad.\"\n\nShe falls asleep. So do you.",
+      "options": [
+        {
+          "text": "Wake up at dawn",
+          "goto": "w8_d2_wake",
+          "effects": {
+            "time": 360,
+            "relationship": {
+              "bea": 3
+            },
+            "add_condition": [
+              "cozy"
+            ],
+            "next_day": "08:00"
+          }
+        }
+      ]
+    },
+    "w8_bilge_close": {
+      "append": true,
+      "text": "At closing, Big Bea walks you all back to the Lodge, singing the soup song all the way, with your captain's hat on her head because it keeps falling off yours. At the Lodge door, she gives everyone a hug. Yours is last, and longest.\n\n\"Come back,\" she says. \"Every month. Captain.\"",
+      "options": [
+        {
+          "text": "Tuesday",
+          "goto": "w8_d2_wake",
+          "effects": {
+            "time": 30,
+            "next_day": "07:30"
+          }
+        }
+      ]
+    },
+    "w8_d2_wake": {
+      "title": "The Tar Pit – afternoon",
+      "character": "marisol",
+      "text": "Tuesday. A new flyer has appeared on the cafeteria door. Then on every door in the Lodge. Then, according to Zip, on every lamppost in the city.\n\nTHE TERRARIUM TALENT SHOW. TONIGHT AT THE TAR PIT. ACTS OF ALL KINDS. JUDGES: JUNO, CELESTE, MS. REX (UNDER PROTEST). PRIZE: YOUR NAME ON THE WALL OF THE TAR PIT, FOREVER.\n\nAt the Tar Pit when you drop by after lunch, there's a new face behind the bar: a tall woman in a borrowed apron, with a row of small rounded plates running down the back of her neck and along her tail, and a careful, shy smile. You recognize her after a moment. The last stool. The bad week.\n\n\"Marisol,\" she says, holding out her hand. \"I'm the new barback. Juno hired me.\" She glances at Juno, who's at the other end of the bar wrestling with the jukebox. \"I'm terrible at it. She says I'm getting better.\" Then, quieter: \"Thank you. For that night.\"\n\nJuno looks up. \"Are you entering the talent show? You should. Everybody is. Lia's entering four times.\"",
+      "options": [
+        {
+          "text": "\"I'm in. Sign me up.\"",
+          "goto": "w8_talent_pick"
+        },
+        {
+          "text": "\"I'll just watch.\"",
+          "goto": "w8_talent_watch"
+        }
+      ],
+      "clock": "13:00",
+      "extra": [
+        {
+          "text": "You remember the weight of her, warm and quiet, asleep inside you while you poured drinks. She seems to remember it too. She blushes, and looks at the counter.",
+          "if": {
+            "flags": [
+              "w7_kept_marisol"
+            ]
+          }
+        },
+        {
+          "text": "You remember the look on Juno's face, at the end of the bar, as she kept this woman on the stool next to her own counter.",
+          "if": {
+            "flags": [
+              "w7_juno_marisol"
+            ]
+          }
+        }
+      ]
+    },
+    "w8_talent_pick": {
+      "append": true,
+      "text": "Juno hands you the sign-up sheet. You scan it. Lia: juggling, then interpretive dance, then \"a surprise,\" then juggling again. Vera: \"a demonstration of combat forms.\" Dot: singing, obviously, but she's written \"NOT A CONTEST, I JUST WANT TO\" next to it. Ilsa and Gerald: \"a scientific lecture with demonstrations.\" Zip: \"running.\" Just \"running.\"\n\nWhat's your act?",
+      "options": [
+        {
+          "text": "A magic trick: \"The Vanishing Assistant\"",
+          "goto": "w8_talent_magic"
+        },
+        {
+          "text": "Stand-up comedy about the crew",
+          "goto": "w8_talent_comedy"
+        },
+        {
+          "text": "A duet with Dot",
+          "goto": "w8_talent_duet"
+        }
+      ]
+    },
+    "w8_talent_watch": {
+      "append": true,
+      "text": "\"Coward,\" says Juno, fondly, and writes your name on the judges' helper list instead. \"You can hold the scorecards.\"",
+      "options": [
+        {
+          "text": "Head to the show",
+          "goto": "w8_talent_show",
+          "effects": {
+            "time": 360,
+            "set_flag": [
+              "w8_watcher"
+            ]
+          }
+        }
+      ]
+    },
+    "w8_talent_magic": {
+      "append": true,
+      "text": "The magic trick needs an assistant. You find one.",
+      "options": [
+        {
+          "text": "Recruit Lia",
+          "goto": "w8_talent_show",
+          "effects": {
+            "time": 360,
+            "set_flag": [
+              "w8_magic",
+              "w8_asst_lia"
+            ]
+          }
+        },
+        {
+          "text": "Recruit Wren",
+          "goto": "w8_talent_show",
+          "if": {
+            "any_flags": [
+              "met_wren"
+            ]
+          },
+          "effects": {
+            "time": 360,
+            "set_flag": [
+              "w8_magic",
+              "w8_asst_wren"
+            ]
+          }
+        },
+        {
+          "text": "Recruit Marisol",
+          "goto": "w8_talent_show",
+          "effects": {
+            "time": 360,
+            "set_flag": [
+              "w8_magic",
+              "w8_asst_marisol"
+            ]
+          }
+        }
+      ]
+    },
+    "w8_talent_comedy": {
+      "append": true,
+      "text": "You spend the afternoon on the Lodge roof with a notebook, writing jokes about the crew. Ms. Rex's eyebrows. Lia's flying. Vera's dice. Ilsa's pigeon. The time Big Bea got stuck in a vent. By six, you have eleven minutes of material, and you're very nervous about at least four of them.",
+      "options": [
+        {
+          "text": "Head to the show",
+          "goto": "w8_talent_show",
+          "effects": {
+            "time": 300,
+            "set_flag": [
+              "w8_comedy"
+            ]
+          }
+        }
+      ]
+    },
+    "w8_talent_duet": {
+      "append": true,
+      "text": "You find Dot at the lake, warming up on her dock. When you ask, her crest whistles a delighted little note. \"A duet? With me? Oh, I know the perfect one. The lighthouse song. You do the keeper. I'll do the sea.\"\n\nYou practice all afternoon. Nell surfaces halfway through to listen, and hums the low harmony, and Dot nearly cries.",
+      "options": [
+        {
+          "text": "Head to the show",
+          "goto": "w8_talent_show",
+          "effects": {
+            "time": 300,
+            "set_flag": [
+              "w8_duet"
+            ],
+            "relationship": {
+              "dot": 3
+            }
+          }
+        }
+      ]
+    },
+    "w8_talent_show": {
+      "title": "The Tar Pit – Talent Show",
+      "character": "juno",
+      "text": "The Tar Pit is packed to the stairs. A little stage has been built at one end out of beer crates and a door. The judges sit at a table at the front: Juno with a clipboard, Celeste with opera glasses, and Ms. Rex with her arms folded and the expression of a woman serving a prison sentence.\n\nThe acts are wonderful and terrible. Lia juggles three oranges, then four, then drops all of them on Ms. Rex. Vera does a demonstration of combat forms so intense and precise that the room goes completely silent, and then she bows, stiffly, and the room explodes. Ilsa and Gerald give a lecture on the aerodynamics of pigeons, during which Gerald flies a perfect loop around the room and lands on Celeste's head. Zip runs. Just runs, around the bar, for one minute, very fast. She gets a standing ovation.\n\nThen Juno looks at her clipboard, and looks up, and calls your name.",
+      "options": [
+        {
+          "text": "Take the stage",
+          "goto": "w8_talent_act",
+          "if": {
+            "no_flags": [
+              "w8_watcher"
+            ]
+          }
+        },
+        {
+          "text": "Hold up the scorecards",
+          "goto": "w8_talent_judge",
+          "if": {
+            "flags": [
+              "w8_watcher"
+            ]
+          }
+        }
+      ],
+      "clock": "19:00"
+    },
+    "w8_talent_act": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Wait for the scores",
+          "goto": "w8_talent_scores"
+        }
+      ],
+      "extra": [
+        {
+          "text": "You step up onto the beer crates with your assistant. \"Ladies, gentlemen, dinosaurs,\" you announce, \"I present: THE VANISHING ASSISTANT.\" You wave a tablecloth in front of them. You say a magic word. You whip the tablecloth away. And they're gone. Vanished. The room gasps. Then everyone notices you're suddenly a little rounder in the middle, and that your middle is waving. The room howls. You take a bow, and then, with another wave and a \"TA-DA,\" you make them reappear. Damp, and grinning.",
+          "if": {
+            "flags": [
+              "w8_magic"
+            ]
+          }
+        },
+        {
+          "text": "Lia, from inside you, during the bow, shouts \"I'M IN HERE! IT'S A TRICK! IT'S A GREAT TRICK!\" which ruins it, and makes it much better.",
+          "if": {
+            "flags": [
+              "w8_asst_lia"
+            ]
+          }
+        },
+        {
+          "text": "Wren, when she reappears, is pink from her ears to her collar, and immediately hides behind you. But she's smiling so hard her face must hurt. \"That was terrifying,\" she whispers. \"Let's do it again. Next year. Every year.\"",
+          "if": {
+            "flags": [
+              "w8_asst_wren"
+            ]
+          }
+        },
+        {
+          "text": "Marisol, when she reappears, is laughing so hard she can barely stand. A week ago she walked into this bar alone with nowhere to go. Now she's in the middle of the stage, damp and laughing, with the whole Tar Pit cheering for her. Behind the judges' table, Juno is clapping with her hands over her head.",
+          "if": {
+            "flags": [
+              "w8_asst_marisol"
+            ]
+          }
+        },
+        {
+          "text": "You step up onto the beer crates, tap the microphone, and look out at the whole crew. \"So,\" you say. \"I work at the Lodge.\" And for eleven minutes, you roast them. Ms. Rex's eyebrows, which have their own weather system. Vera, who once tried to arrest a door. Lia, who has never once used the stairs. Ilsa, who loves her pigeon more than any of us. Big Bea, who got stuck in a vent for twenty minutes and said it was \"cozy.\" The room is dying. Lia falls off her stool. And at the judges' table, for one moment, during the eyebrow bit, Ms. Rex's mouth twitches.",
+          "if": {
+            "flags": [
+              "w8_comedy"
+            ]
+          }
+        },
+        {
+          "text": "Dot steps up beside you, her crest gleaming, and gives you a nod. You start. The keeper's verse, alone on the island, waiting for a ship that never comes. Your voice wobbles at first, and then steadies. Then Dot comes in, the voice of the sea, enormous and soft at once, and the whole Tar Pit goes silent. By the last verse, when the keeper and the sea sing together, half the room is crying. Juno has given up on her clipboard entirely. Even Celeste has lowered her opera glasses.",
+          "if": {
+            "flags": [
+              "w8_duet"
+            ]
+          }
+        }
+      ]
+    },
+    "w8_talent_judge": {
+      "append": true,
+      "text": "You climb up next to the judges' table and hold up the scorecards for every act, and it turns out to be the best seat in the house. You get to see Ms. Rex's face when Lia drops the oranges on her. You get to see Celeste try, very elegantly, to remove a pigeon from her hair. You get to see Juno quietly give every single act a ten, and then get told off by Ms. Rex, and change them all to nines.\n\nAnd at the end, Juno leans over and whispers, \"Next year, you're on stage. That's an order from the judges.\"",
+      "options": [
+        {
+          "text": "Wait for the scores",
+          "goto": "w8_talent_scores"
+        }
+      ]
+    },
+    "w8_talent_scores": {
+      "append": true,
+      "text": "The judges confer. It takes a long time. Celeste and Ms. Rex argue in whispers. Juno keeps trying to add points to things.\n\nFinally, Ms. Rex stands up. The room goes quiet.\n\n\"The winner of the first Terrarium Talent Show,\" she says, \"is...\"",
+      "options": [
+        {
+          "text": "Hear the result",
+          "goto": "w8_talent_win",
+          "if": {
+            "any_flags": [
+              "w8_magic",
+              "w8_comedy",
+              "w8_duet"
+            ]
+          }
+        },
+        {
+          "text": "Hear the result",
+          "goto": "w8_talent_zip",
+          "if": {
+            "flags": [
+              "w8_watcher"
+            ]
+          }
+        }
+      ]
+    },
+    "w8_talent_win": {
+      "title": "The Tar Pit – the winner",
+      "text": "Ms. Rex says your name.\n\nThe Tar Pit erupts. Lia tackles you off the stage. Big Bea lifts you onto her shoulders. Juno comes around the judges' table with a piece of chalk and writes your name on the wall behind the bar, big, in the place of honor, right under the old dinosaur skull.\n\nLater, when the crowd thins out, Ms. Rex finds you by the bar. She looks at you for a long moment.\n\n\"The eyebrows,\" she says, finally.\n\nYou wait.\n\n\"Have their own weather system.\" The corner of her mouth twitches. \"That was funny.\" And she leaves.",
+      "options": [
+        {
+          "text": "Celebrate till closing",
+          "goto": "w8_talent_party",
+          "effects": {
+            "time": 90,
+            "set_flag": [
+              "talent_winner"
+            ]
+          }
+        }
+      ]
+    },
+    "w8_talent_zip": {
+      "title": "The Tar Pit – the winner",
+      "character": "zip",
+      "text": "\"...Zip,\" says Ms. Rex. \"For running.\"\n\nThe room goes wild. Zip is so astonished she stands perfectly still for nearly four seconds, a personal record. Then she runs a victory lap around the bar so fast she knocks over three chairs and Gerald. Juno writes her name on the wall behind the bar, under the old skull, and Zip stares at it with tears in her eyes.\n\n\"I've never won anything,\" she says. \"I've never been anywhere long enough to win anything.\" She looks at Tess, who is crying into a napkin. \"I'm staying. Forever. I'm never leaving.\"",
+      "options": [
+        {
+          "text": "Celebrate till closing",
+          "goto": "w8_talent_party",
+          "effects": {
+            "time": 90,
+            "relationship": {
+              "zip": 2
+            }
+          }
+        }
+      ]
+    },
+    "w8_talent_party": {
+      "title": "The Tar Pit – late",
+      "text": "The party after the talent show goes late. The jukebox plays whatever it wants. Marisol, behind the bar, drops only two glasses all night and gets a round of applause for each one. Lia does her surprise act, which turns out to be a song she wrote about the crew, very badly, on a ukulele with three strings.\n\nAnd at the end of the night, when you're sitting on the edge of the beer-crate stage with your feet dangling, someone sits down next to you.",
+      "options": [
+        {
+          "text": "Look",
+          "goto": "w8_talent_night"
+        }
+      ],
+      "clock": "23:30"
+    },
+    "w8_talent_night": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Wednesday",
+          "goto": "w8_d3_wake",
+          "effects": {
+            "time": 90,
+            "next_day": "07:30"
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "It's Lia. She leans her head on your shoulder. \"You know what my surprise was going to be?\" she says. \"Before the ukulele?\" She takes your hand. \"I was going to ask you if I could keep you on stage. In front of everyone. Like a magic trick.\" A pause. \"I chickened out.\" You don't let her chicken out. You climb back up on the stage with her, in the nearly empty bar, and she takes you in under the one remaining spotlight, and does a little bow, and Juno and Marisol give her a standing ovation.",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "It's Vera. She doesn't say anything for a while. Then: \"The combat forms. That was my mom's routine. She did it at every party.\" She looks at her hands. \"I've never done it in front of anyone before.\" You put your arm around her. She leans into you. Later, walking home, she pulls you into an alley and takes you in, right there, quick and fierce and shaking a little, and carries you home that way, and doesn't explain. She doesn't have to.",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ]
+          }
+        },
+        {
+          "text": "It's Juno, finished for the night, apron off. She leans against you. \"Best night this bar's ever had,\" she says. \"And I didn't even work it. Marisol did.\" She looks over at her new barback, laughing with Zip. \"You did that,\" she says. \"You kept her. That night. And now look.\" Then she takes you in, slow, right there on the edge of the stage, and lies down on the beer crates, and hums, and Marisol turns off the lights for you on her way out.",
+          "if": {
+            "flags": [
+              "dating_juno"
+            ]
+          }
+        },
+        {
+          "text": "It's Wren, with a cup of tea she brought from home, because she doesn't trust bar tea. \"That was very loud,\" she says. \"All of it. I loved it.\" She offers you the tea. \"Will you walk me home? The long way? I want to keep you on the way. If that's okay. I want to tell you about the book I'm going to write. It's about a talent show.\" She looks at her tea. \"It's about you.\"",
+          "if": {
+            "flags": [
+              "dating_wren"
+            ]
+          }
+        },
+        {
+          "text": "It's Mara, who came all the way down from the garden for the talent show, and sat in the very back, and didn't say anything. \"You were wonderful,\" she rumbles. \"I'm not good with crowds.\" She stands, and holds out her big hand. \"Let me carry you home. Inside. Where it's quiet.\" She takes you in at the bottom of the stairs, slow and warm, and walks home through the dark city, humming the lighthouse song.",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ]
+          }
+        },
+        {
+          "text": "It's Marisol, still in her apron, holding two cups of cherry juice. She hands you one. \"A week ago, I almost didn't get off the bus,\" she says. \"I sat there at the gate for an hour. The driver had to ask me to leave.\" She clinks her cup against yours. \"I'm glad I got off.\" You sit together for a while, saying nothing much, until Juno flips the lights.",
+          "if": {
+            "no_flags": [
+              "dating_lia",
+              "dating_vera",
+              "dating_juno",
+              "dating_wren",
+              "dating_mara"
+            ]
+          }
+        }
+      ]
+    },
+    "w8_d3_wake": {
+      "title": "The Lodge – cafeteria",
+      "character": "vera",
+      "text": "Wednesday. Vera has been up since four again; you can tell, because there's a new painted miniature drying on every flat surface of the cafeteria. Little knights. Little witches. And, in the middle of the table, on a nest of real moss, a single round green egg the size of a walnut, painted with tiny gold speckles.\n\n\"Don't touch it,\" says Vera, without looking up from her coffee. \"It's still wet.\"\n\n\"Is that...?\"\n\n\"Old Mother Moss,\" says Vera, \"had an egg.\" She looks up, and there's something new in her face: a sort of brightness. Since Ms. Rex's game, she's been different. Lighter. \"I'm starting the new arc tonight. The Egg of Old Mother Moss. The party has to protect it, and hatch it, and...\" She stops, and goes faintly pink. \"And raise it. It's a baby dragon. It needs looking after. It'll be very hungry.\"\n\nLia, at the next table, slowly puts down her spoon. \"Vera,\" she says. \"Vera. Is the house rule...\"\n\n\"The house rule stands,\" says Vera, primly. \"The GM plays the hatchling.\"",
+      "options": [
+        {
+          "text": "Count the hours until six",
+          "goto": "w8_egg",
+          "effects": {
+            "time": 630
+          }
+        }
+      ],
+      "clock": "07:30"
+    },
+    "w8_egg": {
+      "title": "The map room – the Egg of Old Mother Moss",
+      "character": "vera",
+      "text": "The map room tonight is a swamp. Vera has outdone herself: green sheets, a bubbling kettle for atmosphere, the moss nest in the middle of the map with the gold-speckled egg sitting in it like a jewel. Everyone is here. Lia, Tess, Dot, Ilsa, Zip, and, at the end of the table, in his old chair, Ms. Rex, who has apparently decided to come every week now and is playing a grumpy old knight named Sir Bastion.\n\n\"Old Mother Moss is gone,\" says Vera, in her storyteller voice. \"Flown away over the mountains, to rest, after a thousand years. But she left something behind, in the ruined greenhouse. And she left it to you.\" She looks around the table. \"Her egg. And a note, in her great clawed handwriting: Keep it warm. Keep it safe. Keep it close.\"\n\nShe taps the egg. \"It needs to be kept warm for three days and three nights before it hatches. By someone the party trusts. Inside.\"\n\n\"Inside the egg?\" asks Zip.\n\n\"Inside YOU,\" says Lia, and the whole table looks at you.",
+      "options": [
+        {
+          "text": "\"I'll keep the egg warm.\"",
+          "goto": "w8_egg_keep"
+        },
+        {
+          "text": "\"Ms. Rex's knight should do it. He's the sturdiest.\"",
+          "goto": "w8_egg_rex"
+        }
+      ],
+      "clock": "18:00"
+    },
+    "w8_egg_rex": {
+      "append": true,
+      "text": "Ms. Rex looks at you over her character sheet. \"Sir Bastion,\" she says gravely, \"is a knight of the old order. He is sworn to protect the innocent.\" She looks down at the tiny painted egg. \"He will do it.\" And she tucks the little painted figure of an egg into the breast pocket of her shirt, with enormous care.\n\nThree days pass, in the game. You fight off egg thieves, and a hungry heron, and a very confused tax collector. Sir Bastion refuses to take part in any fights, because he is \"incubating.\" And then, on the third night, Vera dims the lamp.\n\n\"The egg,\" she says, \"begins to crack.\"",
+      "options": [
+        {
+          "text": "Gather round the knight",
+          "goto": "w8_egg_hatch"
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "egg_rex"
+        ]
+      }
+    },
+    "w8_egg_keep": {
+      "append": true,
+      "text": "\"In character,\" says Vera, carefully, \"your character swallows the egg. Gently. To keep it warm.\" She hands you the little painted egg. \"Hold onto that. That's your egg now.\"\n\nYou hold onto it. Three days pass, in the game, and you take your incubating very seriously. You refuse to run. You refuse to climb. When a gang of egg thieves attacks the party in the swamp, your character sits on a log with both arms wrapped around her middle and shouts encouragement while everyone else fights. Lia's character, a wild swamp witch, builds you a little nest. Ms. Rex's knight stands guard over you all night, in the rain, without being asked.\n\n\"You're a very good mother,\" says Ilsa, solemnly. Gerald coos.\n\nAnd then, on the third night, Vera dims the lamp, and her voice goes soft.\n\n\"Your character feels something,\" she says. \"Inside. A tiny tap. And then another.\" She looks at you. \"Tap tap.\"\n\nThe whole table goes \"awwwww.\"",
+      "options": [
+        {
+          "text": "\"I let it out. Gently.\"",
+          "goto": "w8_egg_hatch"
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "egg_you"
+        ]
+      }
+    },
+    "w8_egg_hatch": {
+      "title": "The map room – the hatching",
+      "character": "vera",
+      "text": "The egg hatches.\n\nVera doesn't use a figure for the hatchling. She just changes her voice: high and small and squeaky, a voice nobody has ever heard come out of Vera before. \"Mama?\" she squeaks. \"MAMA? Hungry. Hungry hungry hungry.\"\n\nLia makes a sound like a balloon deflating. Zip falls off her chair. Ms. Rex covers her face with one hand, and her shoulders are shaking.\n\n\"The hatchling,\" says Vera, in her own voice, slightly red, \"is about the size of a cat. She's green. She has a little crown of moss on her head. And she's looking at...\" She looks around the table. Her eyes land on you. \"Her mama.\"\n\n\"Me?\" you say.\n\n\"You,\" says Vera. And then, in the squeaky voice: \"MAMA. Name me.\"",
+      "options": [
+        {
+          "text": "\"Sprout.\"",
+          "goto": "w8_egg_name",
+          "effects": {
+            "set_flag": [
+              "dragon_sprout"
+            ]
+          }
+        },
+        {
+          "text": "\"Pickle.\"",
+          "goto": "w8_egg_name",
+          "effects": {
+            "set_flag": [
+              "dragon_pickle"
+            ]
+          }
+        },
+        {
+          "text": "\"Little Moss.\"",
+          "goto": "w8_egg_name",
+          "effects": {
+            "set_flag": [
+              "dragon_moss"
+            ]
+          }
+        }
+      ]
+    },
+    "w8_egg_name": {
+      "append": true,
+      "text": "Vera writes it down in her notebook, very carefully, and underlines it twice.\n\nAnd then the hatchling does what hatchlings do. She is very hungry, and very small, and very determined, and she has decided that the warmest, safest place in the world is the place she came from. \"MAMA,\" squeaks Vera, standing, coming around the table. \"Mama warm. Want back in. Want IN.\"\n\n\"Vera,\" says Lia, faintly. \"Vera, you're GMing. Can the GM...\"\n\n\"The hatchling,\" says Vera, with great dignity, \"is a non-player character. And the house rule is the house rule.\" She stops in front of your chair. She's flushed to the ears, but her eyes are bright. \"But it's backwards this time. The hatchling wants to be kept. So.\" She takes a breath. \"Mama keeps the baby.\"",
+      "options": [
+        {
+          "text": "Keep the hatchling (keep Vera)",
+          "goto": "w8_egg_keepvera"
+        },
+        {
+          "text": "\"Baby dragons eat their mamas, actually.\" Let her keep you.",
+          "goto": "w8_egg_keptbyvera"
+        }
+      ]
+    },
+    "w8_egg_keepvera": {
+      "title": "The map room – the GM inside",
+      "character": "vera",
+      "text": "You open your arms. \"Come here, baby.\"\n\nVera squeaks, in character, a happy little dragon squeak, and climbs into your lap, and the table loses its mind. And then, for the rest of the session, the GM runs the game from inside you.\n\nIt's the strangest session anyone has ever played. Vera's voice comes muffled from your middle, switching between her narrator voice and the squeaky hatchling: \"The party travels to the village. MAMA, I'M HUNGRY. The village elder greets you. MAMA, IS THAT FOOD?\" Every so often, she wriggles, and the whole table laughs. Lia narrates the dice rolls out loud. Ms. Rex takes over as the village elder, without being asked, and does a very good voice.\n\nAnd near the end, when the party has found the hatchling a home in the old greenhouse, with a nest and a bell and a whole town to look after her, the squeaky voice goes quiet. Then, in her own voice, very soft, Vera says: \"She'll be okay. She has a mama now. She won't ever be lonely.\"\n\nYou have a feeling she isn't only talking about the dragon.",
+      "options": [
+        {
+          "text": "End the session",
+          "goto": "w8_egg_end",
+          "effects": {
+            "relationship": {
+              "vera": 4
+            },
+            "add_condition": [
+              "cozy"
+            ],
+            "set_flag": [
+              "kept_vera"
+            ]
+          }
+        }
+      ]
+    },
+    "w8_egg_keptbyvera": {
+      "title": "The map room – inside the hatchling",
+      "character": "vera",
+      "text": "Vera blinks. Then a slow, wicked smile spreads across her face, the one from the very first game. \"Do they,\" she says. \"Do they really.\"\n\n\"It's in the Monster Manual,\" says Ilsa, who has no idea.\n\n\"Well,\" says Vera. \"If it's in the Manual.\" And she switches back to the squeaky voice: \"MAMA. MAMA IN TUMMY. MAMA SAFE.\" And she takes you in, right there by the table, quick and squeaky and giggling, which you've never heard Vera do, and sits back down behind her screen with a satisfied little \"mm.\"\n\nThe rest of the session is run with you inside the GM. You can hear everything: the dice, the laughing, Lia trying to bribe the hatchling with imaginary fish, Ms. Rex's knight solemnly asking the baby dragon to return his comrade. And through it all, Vera's hand rests over you, warm and steady, and every so often her thumb rubs a small, slow circle, and the squeaky voice says \"mine,\" very quietly, just for you.",
+      "options": [
+        {
+          "text": "End the session",
+          "goto": "w8_egg_end",
+          "effects": {
+            "relationship": {
+              "vera": 4
+            },
+            "add_condition": [
+              "cozy",
+              "slimy"
+            ]
+          }
+        }
+      ]
+    },
+    "w8_egg_end": {
+      "title": "The map room – after the game",
+      "character": "vera",
+      "text": "After the session, while everyone else is packing up, Vera picks up the little painted egg from the map and puts it into your hand, and folds your fingers over it.\n\n\"Keep this,\" she says. \"It's yours. You hatched her.\"\n\nMs. Rex, on her way out with Admiral Pemberton under her arm, pauses at the door. \"Your mother,\" she says to Vera, \"would have liked that one.\" And she's gone before Vera can answer.\n\nVera stands very still for a moment. Then she wipes her eyes, quickly, with the back of her hand, and laughs, and starts stacking dice.",
+      "options": [
+        {
+          "text": "Thursday",
+          "goto": "w8_d4_wake",
+          "effects": {
+            "time": 60,
+            "next_day": "07:30",
+            "set_flag": [
+              "dragon_egg_token"
+            ]
+          }
+        }
+      ],
+      "clock": "22:00"
+    },
+    "w8_d4_wake": {
+      "title": "The Lodge – cafeteria",
+      "character": "lia",
+      "text": "Thursday, the misting system breaks.\n\nNot broken-off. Broken-on. At six in the morning, every sprinkler in the dome turns on at once, full blast, and stays on. The whole city is drenched in warm, heavy rain. The streets are rivers. The garden is a swamp. Mara, according to reports, is delighted.\n\nMs. Rex stands at the window of the cafeteria, watching water cascade down the glass. \"Engineering says six hours to fix it,\" she says. \"Maybe twelve. Nobody's going anywhere.\" She turns around. \"Everybody's on standby. In the Lodge. All day.\"\n\nThere's a long silence. Then Lia stands up, very slowly, and goes to the big cupboard at the back of the cafeteria, and opens it, and takes out a battered box the size of a suitcase.\n\n\"Landlords of the Dome,\" she says reverently.\n\nHalf the crew groans. The other half cheers. Vera goes pale. \"No,\" she says. \"No. The last time we played that, it took fourteen hours and Tess cried.\"\n\n\"I didn't cry,\" says Tess. \"I had something in my eye. For fourteen hours.\"",
+      "options": [
+        {
+          "text": "\"Deal me in.\"",
+          "goto": "w8_landlords"
+        },
+        {
+          "text": "\"I'll make snacks and watch.\"",
+          "goto": "w8_landlords",
+          "effects": {
+            "set_flag": [
+              "ll_snacks"
+            ]
+          }
+        }
+      ],
+      "clock": "07:30"
+    },
+    "w8_landlords": {
+      "title": "The Lodge – Landlords of the Dome",
+      "text": "Landlords of the Dome is an ancient, enormous, hideously complicated board game about buying property in Terrarium. The board is a map of the city. There are little wooden houses. There are cards with names like TAR PIT LICENSE and FLOOD INSURANCE and A RESIDENT HAS EATEN YOUR TENANT. There is a rulebook that is forty pages long, half of which has been crossed out and rewritten in at least four different handwritings.\n\nIt's a game for the whole day. Rain hammers on the windows. Someone puts on a pot of cocoa. The board takes up two tables pushed together, and the whole crew crowds around it in blankets and pajamas.\n\nBy noon, Vera owns half the waterfront and is ruthlessly, joylessly winning. Lia has gone bankrupt twice and been bailed out by a card called PITY OF THE FOUNDER. Ilsa has been trying to buy the research wing all morning and keeps landing on the canal. Ms. Rex, who said she wasn't playing, has been sitting in the corner pretending to read for three hours, and is now openly advising Tess.\n\nAnd there's a card on your turn. You turn it over. It says: HOSTILE TAKEOVER. Choose another player. Swallow them. They miss three turns, but collect rent on your behalf.",
+      "options": [
+        {
+          "text": "Take over Vera, who's winning",
+          "goto": "w8_ll_vera",
+          "if": {
+            "no_flags": [
+              "ll_snacks"
+            ]
+          }
+        },
+        {
+          "text": "Take over Lia, as a mercy",
+          "goto": "w8_ll_lia",
+          "if": {
+            "no_flags": [
+              "ll_snacks"
+            ]
+          }
+        },
+        {
+          "text": "Bring the snacks around instead",
+          "goto": "w8_ll_snacks",
+          "if": {
+            "flags": [
+              "ll_snacks"
+            ]
+          }
+        }
+      ],
+      "clock": "12:00"
+    },
+    "w8_ll_vera": {
+      "append": true,
+      "text": "The whole table turns to look at Vera. Vera, surrounded by little wooden houses and a towering stack of paper money, narrows her eyes.\n\n\"That card,\" she says, \"was banned. In the last game. By unanimous vote.\"\n\n\"It's in the deck,\" says Lia, delighted. \"It's in the deck, Vera.\"\n\nVera looks at the card. Then at you. Then, with enormous dignity, she pushes back her chair, stands, and walks around the table. \"Fine,\" she says. \"But I'm collecting rent from in there. Somebody write down my rolls.\"\n\nYou take her in, right there by the board, in your pajamas, with the rain hammering on the glass, and she settles inside you with a grumble that turns into a sigh. For the next three turns, the most ruthless landlord in the dome narrates her rent collections from inside your stomach, muffled but precise: \"Tess, that's fifty for the bakery. Ilsa, a hundred and twenty for the canal, you know what you did.\"\n\nBy the time her three turns are up, she's stopped collecting rent. She's fallen asleep. You decide not to wake her. The game goes on without her. Lia wins her first property in four hours, and cries.",
+      "options": [
+        {
+          "text": "Keep playing into the evening",
+          "goto": "w8_ll_end",
+          "effects": {
+            "relationship": {
+              "vera": 2,
+              "lia": 1
+            },
+            "add_condition": [
+              "cozy"
+            ]
+          }
+        }
+      ]
+    },
+    "w8_ll_lia": {
+      "append": true,
+      "text": "\"Lia,\" you say. \"Come here.\"\n\nLia, who has seven dollars and a deed to a public toilet, bursts into tears of gratitude. \"Yes,\" she says. \"Yes, please, take me, end my suffering.\" She climbs over the table, scattering little houses, and lands in your lap, and you take her in with a laugh while Vera protests about the houses.\n\nFrom inside you, Lia collects rent. She is terrible at it. \"Tess, that's... nothing, you're nice. Ilsa, that's... can I have a hug instead?\" For three turns, she gives away every bit of rent she's owed. And somehow, because the game is ancient and the rules are insane, this triggers a card called KINDNESS OF STRANGERS, which doubles every gift she's given, and on her fourth turn she climbs out of you damp and blinking and owns the entire bakery district.\n\nVera stares at the board. \"That's not possible,\" she says. \"That's not POSSIBLE.\"\n\n\"It's in the rulebook,\" says Ms. Rex, from the corner, without looking up. \"Page thirty-one. I wrote it.\"",
+      "options": [
+        {
+          "text": "Keep playing into the evening",
+          "goto": "w8_ll_end",
+          "effects": {
+            "relationship": {
+              "lia": 3
+            },
+            "add_condition": [
+              "slimy"
+            ]
+          }
+        }
+      ]
+    },
+    "w8_ll_snacks": {
+      "append": true,
+      "text": "You spend the day as the snack runner: cocoa, toast, a vat of popcorn, a plate of cheese that Gerald steals one cube at a time. You see all of it from the outside: Vera's ruthless dominance, Lia's tragic bankruptcies, the moment someone draws a HOSTILE TAKEOVER card and swallows Ilsa, who collects rent from inside Tess while explaining the economics of it.\n\nIt's the coziest day you've ever had. Around four, Tess falls asleep on the couch. Around five, Lia falls asleep on top of Tess. Around six, Ms. Rex takes over Tess's position and destroys everybody.",
+      "options": [
+        {
+          "text": "Keep watching into the evening",
+          "goto": "w8_ll_end"
+        }
+      ]
+    },
+    "w8_ll_end": {
+      "title": "The Lodge – the cafeteria floor",
+      "text": "At seven o'clock, the rain stops. The misting system shudders, gurgles, and goes quiet. Through the dripping glass, the city glitters like it's been dipped in diamonds.\n\nNobody gets up. The game isn't finished. Landlords of the Dome is never finished. It just stops, eventually, when everyone's too tired or too happy to keep going. Tonight it stops at eleven, with Ms. Rex owning everything and pretending she doesn't care, and the whole crew asleep in a pile of blankets on the cafeteria floor around the board.\n\nYou lie there in the pile, warm, listening to everyone breathing, and the last drips of the rain.",
+      "options": [
+        {
+          "text": "Friday",
+          "goto": "w8_d5_wake",
+          "effects": {
+            "time": 240,
+            "next_day": "08:00"
+          }
+        }
+      ],
+      "clock": "23:00"
+    },
+    "w8_d5_wake": {
+      "title": "The Lodge – cafeteria",
+      "text": "Friday morning, a postcard comes for the crew. On the front, a picture of a glittering city on the coast. On the back, in big loopy handwriting:\n\nCOMING HOME TONIGHT!!! Tour was AMAZING and SCARY and I sang for 2000 people and threw up twice. Doing a show on the lake. FLOATING STAGE. Nell is helping. Please come please come please come. Front row is RESERVED. —Dot. P.S. Bring a towel.\n\n\"A floating stage,\" says Vera. \"On the lake. At night.\" She frowns. \"That's a safety hazard.\"\n\n\"That's a party,\" says Lia.",
+      "options": [
+        {
+          "text": "Head to the lake at sunset",
+          "goto": "w8_concert",
+          "effects": {
+            "time": 600
+          }
+        }
+      ],
+      "clock": "08:00"
+    },
+    "w8_concert": {
+      "title": "The lake – the floating stage",
+      "character": "dot",
+      "text": "The lake at sunset is full of boats. Little rowboats and canoes and rafts made of barrels, crowded together on the water, bobbing gently, strung with lanterns. Half the city is out there. The other half is on the shore, on blankets, with picnic baskets.\n\nIn the middle of the lake floats the stage: a big wooden raft with a lantern on each corner, and Dot standing in the middle of it in a long blue dress, her crest gleaming. And holding the raft steady, half-submerged beneath it, her sail-crest just breaking the water, is Nell.\n\nYou row out with the crew in a battered old boat that Big Bea lent you. The front row, it turns out, is a little raft tied right up against the stage, with a hand-painted sign: RESERVED FOR THE FRONT ROW.\n\nDot sees you. Her crest whistles a single high note of pure joy that echoes across the whole lake, and the crowd laughs. Then she lifts her chin, and the lanterns dim, and she sings.",
+      "options": [
+        {
+          "text": "Listen",
+          "goto": "w8_concert2"
+        }
+      ],
+      "clock": "19:30"
+    },
+    "w8_concert2": {
+      "append": true,
+      "text": "She sings for two hours. The lighthouse song. Dame Harmonia's nine songs. A sea shanty, for Big Bea, who roars along from her rowboat. New songs, from the tour, about cities and trains and being scared on a stage in front of thousands of strangers. And a song about a girl in the front row, which she sings looking straight at you.\n\nUnder the stage, Nell hums the low parts, and the whole lake vibrates with it.\n\nThen, at the end, Dot lowers the microphone, and speaks to the crowd. \"This last one,\" she says, \"is going to be a little different. I wrote it on the tour, when I was lonely. It's about being kept.\" She looks at the front row. \"And I need someone to help.\"",
+      "options": [
+        {
+          "text": "Climb up onto the stage",
+          "goto": "w8_concert_stage"
+        },
+        {
+          "text": "Stay in the front row and cheer",
+          "goto": "w8_concert_cheer"
+        }
+      ]
+    },
+    "w8_concert_stage": {
+      "title": "The floating stage",
+      "character": "dot",
+      "text": "You climb up onto the floating stage. The raft dips under you, and Nell, below, steadies it with a low rumble. The whole lake goes quiet.\n\n\"Hi,\" says Dot, softly, not into the microphone. Her eyes are wet. \"I missed you. Every night.\" She takes your hands. \"Will you help me with the last song? From inside? I want to sing it with you in there. So the song is true.\"\n\nYou nod. She takes you in, on the floating stage, in front of the whole city, slow and soft and humming, and the crowd on the boats goes \"ohhh\" all at once, like a wave.\n\nAnd then she sings.\n\nInside her, you feel it before you hear it: her whole body humming, resonating, the great hollow crest above you singing like an organ pipe. The song is about a girl alone on a stage in a city of strangers, with a warm memory to hold onto. It's about coming home. It's about being kept, and keeping someone, and how they're the same thing, really. You can feel every note. You can feel her heart, racing and then slowing as the song goes on.\n\nWhen she finishes, there's a long silence over the lake. And then the whole city cheers, boats and shore and all, so loud it echoes off the glass of the dome.",
+      "options": [
+        {
+          "text": "Ride out the encore inside her",
+          "goto": "w8_concert_after",
+          "effects": {
+            "relationship": {
+              "dot": 5
+            },
+            "add_condition": [
+              "cozy"
+            ],
+            "set_flag": [
+              "dot_song_kept"
+            ]
+          }
+        }
+      ],
+      "clock": "21:30"
+    },
+    "w8_concert_cheer": {
+      "title": "The lake – the front row",
+      "character": "dot",
+      "text": "You stay in the front row and cheer, and Dot smiles at you, and turns to the crowd. \"Anybody?\" she asks. \"One volunteer?\"\n\nAnd from under the stage, slowly, Nell rises out of the water. \"Me,\" she rumbles. \"I've kept a thousand people. Nobody's ever kept me.\"\n\nDot stares at her. Then she laughs, delighted, and kneels down at the edge of the raft. It takes a while. Nell is much bigger, and it takes patience and a lot of laughing and the whole lake cheering encouragement. But then the old queen of the lake is curled up inside the singer, and Dot stands up, round and glowing and astonished, and sings the last song with Nell inside her.\n\nNell hums along from within. The whole raft vibrates. You've never heard anything like it.",
+      "options": [
+        {
+          "text": "Stay for the encore",
+          "goto": "w8_concert_after",
+          "effects": {
+            "relationship": {
+              "dot": 3,
+              "nell": 3
+            }
+          }
+        }
+      ],
+      "clock": "21:30"
+    },
+    "w8_concert_after": {
+      "title": "The lake – the flotilla",
+      "text": "After the concert, nobody goes home. The boats tie themselves together into one huge floating raft-party in the middle of the lake. Someone passes around cocoa. Someone else starts a game of who-can-push-who-into-the-water, which Big Bea wins every round. Zip swims laps around the whole flotilla. Lia flies overhead, dropping flowers.\n\nAnd around midnight, it gets quieter. People settle into their boats in pairs, under blankets, under lanterns, rocking gently on the dark water.",
+      "options": [
+        {
+          "text": "Find someone to share a boat with",
+          "goto": "w8_raft"
+        }
+      ],
+      "clock": "23:30"
+    },
+    "w8_raft": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Drift until dawn",
+          "goto": "w8_final",
+          "effects": {
+            "time": 420,
+            "add_condition": [
+              "cozy"
+            ],
+            "next_day": "09:00"
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "Lia climbs into your rowboat, pulls a blanket over both of you, and lies back to look at the stars through the glass. \"Keep me?\" she asks. \"On the water? I want to fall asleep inside you, rocking.\" You keep her. The boat rocks. She hums a shanty until she drifts off, and so do you, floating in the middle of the lake under the lanterns.",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "Vera rows over in her own boat, very precisely, and ties it to yours with a perfect knot. Then she climbs in. \"I've been thinking,\" she says. \"About my mom. About what she'd think of all this.\" She looks at you. \"She'd like you.\" Then she takes you in, slow, in the bottom of the boat, and lies back on the blankets with both hands over you, and tells you stories about her mom until dawn.",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ]
+          }
+        },
+        {
+          "text": "Juno's at the shore, apron off for once, and she wades in up to her knees and climbs into your boat dripping. \"Marisol's running the bar,\" she says. \"By herself. I'm terrified.\" She curls up against you. \"Keep me till morning? I want to not think about the bar.\" You keep her, and she sleeps the whole night through for the first time in weeks.",
+          "if": {
+            "flags": [
+              "dating_juno"
+            ]
+          }
+        },
+        {
+          "text": "Wren is on the shore, wrapped in three blankets, too scared to get in a boat. You row back for her. She gets in very carefully, and then sees the lanterns on the water, and gasps. \"I want to be kept,\" she says. \"Out here. In the middle. Where it's dark and safe.\" You keep her, and she reads to you from memory, the lighthouse book, until her voice gets slow and she falls asleep.",
+          "if": {
+            "flags": [
+              "dating_wren"
+            ]
+          }
+        },
+        {
+          "text": "Mara has come down to the shore for the first time, and is standing in the shallows, enormous and calm, like a lighthouse herself. She wades out to your boat, and the water comes up to her chest, and she rests her chin on the side. \"I can't fit in the boat,\" she says. \"But you can fit in me.\" She takes you in, there in the lake, and stands in the warm dark water all night, humming, with you inside her and the lanterns all around.",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ]
+          }
+        },
+        {
+          "text": "You share a boat with Dot, who is too wired to sleep, and talks for hours about the tour: the trains, the crowds, the stage fright, the city by the sea. Nell drifts beside your boat, listening, her crest glowing in the dark. Around four, Dot falls asleep mid-sentence, with her head on your shoulder.",
+          "if": {
+            "no_flags": [
+              "dating_lia",
+              "dating_vera",
+              "dating_mara",
+              "dating_juno",
+              "dating_wren"
+            ]
+          }
+        }
+      ]
+    },
+    "w8_final": {
+      "title": "The lake – the far shore",
+      "text": "Dawn on the lake. The flotilla has drifted, overnight, all the way to the far shore, and it's beached on the sand in a tangle of boats and blankets and sleeping people. The lanterns have burned out. The water is gold.\n\nEight weeks. A shanty in a soup-scented cave. A talent show with your name on the wall, or someone else's. A dragon egg that tapped twice. A rainy day that lasted forever. A singer who came home.\n\nSomeone is already up, making cocoa on a little stove on the sand. Someone else is laughing. The dome glitters. Terrarium wakes up.\n\nEnd of Week Eight. To be continued...",
+      "options": [],
+      "clock": "09:00",
+      "extra": [
+        {
+          "text": "Your name is on the wall of the Tar Pit, under the old skull. You walk past it on the way home just to look.",
+          "if": {
+            "flags": [
+              "talent_winner"
+            ]
+          }
+        },
+        {
+          "text": "In your pocket, a tiny painted egg, gold-speckled. You turn it over in your fingers and smile.",
+          "if": {
+            "flags": [
+              "dragon_egg_token"
+            ]
+          }
+        },
+        {
+          "text": "Big Bea's captain's hat is hanging on your bedpost. Next month, you pick the shanties.",
+          "if": {
+            "flags": [
+              "bilge_captain"
             ]
           }
         }
@@ -28247,6 +29463,38 @@
         "celeste": 5,
         "bea": 4,
         "nell": 3
+      }
+    },
+    {
+      "id": "w8",
+      "name": "Week Eight (single)",
+      "scene": "w8_wake",
+      "day": 49,
+      "time": "07:00",
+      "flags": [
+        "why_curious",
+        "tess_ally",
+        "met_juno",
+        "zip_stayed",
+        "met_wren",
+        "wren_friend",
+        "celeste_truce",
+        "tess_zip",
+        "old_king_beaten",
+        "w7_kept_marisol"
+      ],
+      "relationship": {
+        "lia": 8,
+        "vera": 7,
+        "mara": 6,
+        "juno": 7,
+        "dot": 7,
+        "tess": 8,
+        "wren": 6,
+        "rex": 7,
+        "celeste": 6,
+        "bea": 6,
+        "nell": 4
       }
     }
   ]
