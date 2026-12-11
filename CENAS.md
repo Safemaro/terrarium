@@ -479,3 +479,11 @@ Uma condição pode ter `duration` (minutos de jogo). Ela vai diminuindo conform
 
 - Inimigo: campo opcional `"burps": [ ... ]` (linhas com `{enemy}`); sem ele, usa as frases padrão. Ela arrota às vezes durante a briga (mais quando descansa ou massageia), ao ganhar e quando você escapa. Provocações (`taunts`) aparecem com mais frequência.
 - Quando você come alguém: você arrota e provoca sozinha de vez em quando; presa pode ter `"burps": [ ... ]` com a reação dela (`{prey}`).
+
+## Mapa das Semanas 9 a 11
+
+- **Semana 9 (fim do Mês 2)**: Paint and Pour na Glasshouse (pintar a Celeste ou alguém em segredo), festa surpresa de aniversário da Juno (tirar ela do bar por 3 horas), LARP no jardim com a Mara como Guardiã da Floresta (`mara` em modo play), Noite dos Fundadores no observatório (discurso da Ms. Rex), Feira de Verão (Keeping Booth da Marisol, tanque de mergulho na Nell, roda-gigante). Fim `w9_final`.
+- **Semana 10 (Mês 3)**: acampamento no Wild Quarter (corrida de canoa, história da Hollow Mother, barracas, caça ao tesouro com segredos), clube do livro da Wren (o livro é sobre a equipe), Bar Wars (Tar Pit x Glasshouse x Bilge, o drinque "The First Night"), aniversário da Lia no telhado. Fim `w10_final`.
+- **Semana 11**: Soup-Off no Bilge (Mara julga), noite de cinema de terror no observatório, a Tess mestra um mistério aconchegante (acusar a pessoa errada = ela te engole; o culpado é o gato), Duets Night com a Sable, festa na ilha da Nell na noite mais longa. Fim `w11_final`.
+
+Flags novas: `paint_*`, `bday_carried`, `larp_lantern`, `helped_speech`, `booth_volunteer`, `tent_*`, `canoe_won`, `wars_champion`, `gift_*`, `soup_champion`, `tess_case_solved`, `sable_opener`.
