@@ -19680,7 +19680,194 @@
         ]
       }
     }
-  }
+  },
+  "chapters": [
+    {
+      "id": "w2",
+      "name": "Week Two (single)",
+      "scene": "w2_wake",
+      "day": 8,
+      "time": "07:30",
+      "flags": [
+        "why_curious",
+        "tess_ally",
+        "met_kiki",
+        "met_gwen_jam"
+      ],
+      "relationship": {
+        "lia": 5,
+        "vera": 4,
+        "mara": 3,
+        "anna": 3,
+        "rex": 3,
+        "dot": 3,
+        "tess": 3,
+        "gwen": 2,
+        "nell": 2
+      }
+    },
+    {
+      "id": "w2_lia",
+      "name": "Week Two (dating Lia)",
+      "scene": "w2_wake",
+      "day": 8,
+      "time": "07:30",
+      "flags": [
+        "why_curious",
+        "tess_ally",
+        "met_kiki",
+        "met_gwen_jam",
+        "dating_lia"
+      ],
+      "relationship": {
+        "lia": 8,
+        "vera": 4,
+        "mara": 3,
+        "anna": 3,
+        "rex": 3,
+        "dot": 3,
+        "tess": 3,
+        "gwen": 2,
+        "nell": 2
+      }
+    },
+    {
+      "id": "w2_vera",
+      "name": "Week Two (dating Vera)",
+      "scene": "w2_wake",
+      "day": 8,
+      "time": "07:30",
+      "flags": [
+        "why_curious",
+        "tess_ally",
+        "met_kiki",
+        "met_gwen_jam",
+        "dating_vera"
+      ],
+      "relationship": {
+        "lia": 5,
+        "vera": 8,
+        "mara": 3,
+        "anna": 3,
+        "rex": 3,
+        "dot": 3,
+        "tess": 3,
+        "gwen": 2,
+        "nell": 2
+      }
+    },
+    {
+      "id": "w2_mara",
+      "name": "Week Two (dating Mara)",
+      "scene": "w2_wake",
+      "day": 8,
+      "time": "07:30",
+      "flags": [
+        "why_curious",
+        "tess_ally",
+        "met_kiki",
+        "met_gwen_jam",
+        "dating_mara"
+      ],
+      "relationship": {
+        "lia": 5,
+        "vera": 4,
+        "mara": 8,
+        "anna": 3,
+        "rex": 3,
+        "dot": 3,
+        "tess": 3,
+        "gwen": 2,
+        "nell": 2
+      }
+    },
+    {
+      "id": "w3",
+      "name": "Week Three (single)",
+      "scene": "w3_wake",
+      "day": 14,
+      "time": "07:00",
+      "flags": [
+        "why_curious",
+        "tess_ally",
+        "met_kiki",
+        "met_gwen_jam",
+        "met_juno",
+        "zip_stayed",
+        "rook_party"
+      ],
+      "relationship": {
+        "lia": 5,
+        "vera": 4,
+        "mara": 3,
+        "anna": 3,
+        "rex": 3,
+        "dot": 3,
+        "tess": 3,
+        "gwen": 2,
+        "nell": 2,
+        "juno": 4
+      }
+    },
+    {
+      "id": "w3_juno",
+      "name": "Week Three (dating Juno)",
+      "scene": "w3_wake",
+      "day": 14,
+      "time": "07:00",
+      "flags": [
+        "why_curious",
+        "tess_ally",
+        "met_kiki",
+        "met_gwen_jam",
+        "met_juno",
+        "zip_stayed",
+        "dating_juno",
+        "juno_special",
+        "kept_by_juno"
+      ],
+      "relationship": {
+        "lia": 5,
+        "vera": 4,
+        "mara": 3,
+        "anna": 3,
+        "rex": 3,
+        "dot": 3,
+        "tess": 3,
+        "gwen": 2,
+        "nell": 2,
+        "juno": 9
+      }
+    },
+    {
+      "id": "w3_lia",
+      "name": "Week Three (dating Lia)",
+      "scene": "w3_wake",
+      "day": 14,
+      "time": "07:00",
+      "flags": [
+        "why_curious",
+        "tess_ally",
+        "met_kiki",
+        "met_gwen_jam",
+        "met_juno",
+        "zip_stayed",
+        "dating_lia"
+      ],
+      "relationship": {
+        "lia": 9,
+        "vera": 4,
+        "mara": 3,
+        "anna": 3,
+        "rex": 3,
+        "dot": 3,
+        "tess": 3,
+        "gwen": 2,
+        "nell": 2,
+        "juno": 3
+      }
+    }
+  ]
 }
 </script>
 
@@ -19882,6 +20069,9 @@
     </label>
     <label class="field"><span>Arrow minigame difficulty</span>
       <select id="set-diff"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select>
+    </label>
+    <label class="field"><span>New game starts at (for testing)</span>
+      <select id="set-chapter"><option value="start">The beginning</option></select>
     </label>
     <ul class="menu">
       <li><button data-action="open-map">Scene map (for writers)</button></li>
@@ -20134,17 +20324,17 @@ function newState() {
 function toMinutes(hhmm) { const [h, m] = String(hhmm).split(":").map(Number); return (h * 60 + m) || 0; }
 
 const SETTINGS_KEY = "terrarium.settings";
-const settings = Object.assign({ theme: "dark", font: "18", speed: "15", diff: "normal" }, loadSettings());
+const settings = Object.assign({ theme: "dark", font: "18", speed: "15", diff: "normal", chapter: "start" }, loadSettings());
 function loadSettings() { try { return JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {}; } catch { return {}; } }
 function saveSettings() { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch { /* storage blocked */ } }
-const SETTING_FIELDS = [["set-theme", "theme"], ["set-font", "font"], ["set-diff", "diff"]];
+const SETTING_FIELDS = [["set-theme", "theme"], ["set-font", "font"], ["set-diff", "diff"], ["set-chapter", "chapter"]];
 function applySettings() {
   document.body.classList.toggle("light", settings.theme === "light");
   document.documentElement.style.setProperty("--font-size", settings.font + "px");
   for (const [id, key] of SETTING_FIELDS) {
     const s = $(id);
     s.value = settings[key];
-    if (s.selectedIndex < 0) { s.selectedIndex = 1; settings[key] = s.value; }
+    if (s.selectedIndex < 0) { s.selectedIndex = key === "chapter" ? 0 : 1; settings[key] = s.value; }
   }
 }
 
@@ -20405,6 +20595,16 @@ function startGame() {
   state.stats = s;
   state.max = { health: s.health, stamina: s.stamina };
   $("story").textContent = "";
+  // "chapters": optional shortcut (Settings) to start a new game later in the story
+  const ch = (R.chapters || []).find((x) => x.id === settings.chapter);
+  if (ch && R.scenes[ch.scene]) {
+    if (ch.day) state.day = Number(ch.day);
+    if (ch.time) state.minutes = toMinutes(ch.time);
+    for (const f of ch.flags || []) if (!state.flags.includes(f)) state.flags.push(f);
+    Object.assign(state.rel, ch.relationship || {});
+    goTo(ch.scene);
+    return;
+  }
   goTo(R.start_scene);
 }
 
@@ -21625,6 +21825,7 @@ if (errors.length) {
 }
 renderOptions("species-list", R.species, "species");
 renderOptions("aptitude-list", R.aptitudes, "aptitude");
+for (const ch of R.chapters || []) { const o = document.createElement("option"); o.value = ch.id; o.textContent = ch.name; $("set-chapter").append(o); }
 applySettings();
 updateCreate();
 }
