@@ -395,6 +395,15 @@ Cada espécie (em `species`) e cada personagem (em `characters`) tem `"height"` 
 
 Motivo do emprego (escolhido no ônibus, cena `bus`): flags `why_money`, `why_fresh`, `why_curious`, `why_protect`. Use em `extra` para a protagonista lembrar por que veio.
 
+## Falas da protagonista nas brigas: `you` e `teased`
+
+Nas brigas a protagonista fala (jeito provocador e gentil). As falas padrão ficam no código (YOU_LINES, TEASE_LINES, MEAL_TAUNTS), mas cada inimigo pode ter as próprias:
+
+- `"you": { "struggle": [...], "rage": [...], "care": [...], "rest": [...], "wait": [...], "tease": [...], "insult": [...], "win": [...] }`: o que VOCÊ diz para ela. `{enemy}` = nome dela.
+- `"teased": { "success": [...], "fail": [...], "insult": [...] }`: como ela reage.
+- Ações novas: **Tease** (provocar com charme: às vezes ela fica sem graça e abre uma brecha) e **Insult** (xingar: ela fica furiosa, bate mais forte, mas fica aberta).
+- Quando VOCÊ come alguém: ação **Taunt** (humilhar a presa: ela perde a vontade de lutar, mas pode se debater). A presa pode ter `"you": { "taunt": [...] }` e `"taunted": [...]`. `{prey}` = nome dela.
+
 ## Cuidados com o JSON
 
 - Itens separados por vírgula, mas **sem** vírgula depois do último.

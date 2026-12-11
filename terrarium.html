@@ -1719,6 +1719,10 @@
               "mara": 1
             }
           }
+        },
+        {
+          "text": "Stand over her and gloat",
+          "goto": "garden_gloat"
         }
       ]
     },
@@ -1994,6 +1998,18 @@
           "effects": {
             "relationship": {
               "vera": 1
+            }
+          }
+        },
+        {
+          "text": "\"Five years on the crew and you're still giving tours? Cute.\"",
+          "goto": "day2_breakfast_snipe",
+          "effects": {
+            "set_flag": [
+              "sniped_vera"
+            ],
+            "relationship": {
+              "vera": -1
             }
           }
         },
@@ -3613,6 +3629,10 @@
           }
         },
         {
+          "text": "Make her say please. Then sorry. Then thank you.",
+          "goto": "d4_tess_grovel"
+        },
+        {
           "text": "Keep her until the job's done",
           "goto": "d4_lake_end",
           "effects": {
@@ -4144,6 +4164,10 @@
           "effects": {
             "set_flag": "ate_ilsa"
           }
+        },
+        {
+          "text": "Keep her. Let her see how her test subjects feel.",
+          "goto": "d4_ilsa_kept"
         }
       ]
     },
@@ -7999,6 +8023,10 @@
       "character": "rex",
       "options": [
         {
+          "text": "Have her dictate a confession. From where she is.",
+          "goto": "d6_quill_confess"
+        },
+        {
           "text": "Get comfortable. It's a long night.",
           "goto": "day7_wake",
           "effects": {
@@ -9630,6 +9658,123 @@
           "text": "It takes you a long time to find a way to lie on your plates that doesn't crunch. When you do, you're asleep in seconds."
         }
       ]
+    },
+    "garden_gloat": {
+      "title": "Garden path",
+      "text": "You don't go anywhere. You plant your boots on either side of her tail, drip all over her, and smile down at her very sweetly.\n\n\"Too much work? Mara. Honey. You couldn't keep a new hire down for ten minutes.\" You pat her on the head, twice, like a dog. \"Maybe stick to visitors. They're more your level.\"\n\nMara opens one eye. For a second you think she's going to eat you again. Then something in her face changes, slow and interested, like a cat that's just noticed the mouse has teeth.\n\n\"Oh,\" she says softly. \"You're mean. I didn't know you were mean.\" She smiles. \"I like mean.\"",
+      "character": "mara",
+      "options": [
+        {
+          "text": "Saunter off to the observatory",
+          "goto": "observatory",
+          "effects": {
+            "add_condition": [
+              "slimy"
+            ],
+            "time": 15,
+            "set_flag": [
+              "beat_mara",
+              "gloated_mara"
+            ],
+            "relationship": {
+              "mara": 2
+            }
+          }
+        }
+      ],
+      "append": true
+    },
+    "day2_breakfast_snipe": {
+      "title": "Cafeteria",
+      "text": "The whole table goes quiet. Somebody's fork stops halfway to their mouth.\n\nVera's tail stops tapping. She looks at you for a long, flat moment, and you smile back, perfectly pleasant, and take a slow bite of pancake.\n\n\"Careful, rookie,\" she says at last, very quietly. \"Mouths like that get swallowed first.\"\n\n\"Promise?\"\n\nShe turns on her heel and stalks off. Lia, across the table, has both hands over her mouth. \"Oh my GOSH,\" she whispers. \"She's going to make your life a nightmare. That was amazing.\"",
+      "options": [
+        {
+          "text": "Finish breakfast and head to the gates",
+          "goto": "day2_tour",
+          "effects": {
+            "time": 25
+          }
+        }
+      ],
+      "append": true
+    },
+    "d4_tess_grovel": {
+      "title": "The lake",
+      "text": "You sit down on the end of the pier, cross your legs, and pat your belly like a well-fed cat.\n\n\"Here's how this works, Tess. You're going to say please. Nicely. Then you're going to apologize for 'kind of sad, honestly.' Then you're going to thank me for not keeping you until lunch.\"\n\n\"You can't be SERIOUS.\"\n\nYou lean back on your hands and wait. Your belly gurgles. Tess yelps.\n\nIt takes four minutes. The please is sulky, the sorry is strangled, and the thank you sounds like it physically hurts her. Vera, a few steps away, has turned her back and her shoulders are shaking. She might be laughing. She might be horrified. Possibly both.\n\n\"Good girl,\" you say sweetly, and Tess makes a noise like a kettle.",
+      "character": "tess",
+      "options": [
+        {
+          "text": "Let her out on the pier",
+          "goto": "d4_tess_release",
+          "effects": {
+            "relationship": {
+              "vera": 1,
+              "tess": -2
+            },
+            "set_flag": [
+              "tess_grudge"
+            ]
+          }
+        },
+        {
+          "text": "Keep her anyway",
+          "goto": "d4_lake_end",
+          "effects": {
+            "set_flag": [
+              "ate_tess",
+              "tess_grudge"
+            ],
+            "relationship": {
+              "tess": -3
+            },
+            "stamina": -20
+          }
+        }
+      ],
+      "append": true
+    },
+    "d4_ilsa_kept": {
+      "title": "Research Center",
+      "text": "\"Oh, no, Doctor. You're not getting out yet.\" You sit down in her desk chair, put your feet up on her notes and fold your hands over your belly. \"You wanted data. Let's get you lots of data.\"\n\n\"I— well. Yes. Technically. But—\"\n\n\"Subject fourteen, wasn't it?\" You hum. \"Let's see. How long did you leave me inside that allosaurus? Twenty minutes? Thirty? I'll round up.\"\n\nA long silence from your stomach. Then, very small: \"...I have a dentist appointment at nine.\"\n\n\"Reschedule it.\"\n\nYou read her logs with your feet on her desk while she sulks in the dark. It's the most relaxing half hour you've had all week. When you finally let her out, she's damp, quiet and, for once in her life, says nothing about science at all.",
+      "options": [
+        {
+          "text": "Read the logs",
+          "goto": "d4_lab_logs",
+          "effects": {
+            "set_flag": [
+              "ate_ilsa",
+              "humbled_ilsa"
+            ],
+            "relationship": {
+              "ilsa": -2
+            },
+            "time": 30
+          }
+        }
+      ],
+      "append": true
+    },
+    "d6_quill_confess": {
+      "title": "Ms. Rex's office",
+      "text": "Ms. Rex hands you a notepad without a word. You sit down in her armchair, belly first, and uncap the pen.\n\n\"From the top, Ms. Quill. Name, title, and everything you did this week. Take your time. You've got all night, and I've got nowhere to be.\"\n\n\"I will NOT be interrogated by an employee's digestive tract.\"\n\nYou give your belly a slow, firm squeeze, the way you'd wring out a sponge. A long pause.\n\n\"...Quill, Rosalind. Department of Efficiency,\" says a muffled, very dignified voice.\n\nBy midnight you have four pages, signed with a squiggle you made her approve by tapping twice. Ms. Rex reads every word, puts the notepad in her safe, and looks at you for a long moment with an expression you can't read.\n\n\"Remind me,\" she says, \"never to get on your bad side.\"",
+      "character": "rex",
+      "options": [
+        {
+          "text": "Get comfortable. It's a long night.",
+          "goto": "day7_wake",
+          "effects": {
+            "stamina": 40,
+            "next_day": "07:00",
+            "relationship": {
+              "rex": 3
+            },
+            "set_flag": [
+              "quill_confessed"
+            ]
+          }
+        }
+      ],
+      "append": true
     }
   },
   "prey": {
@@ -9888,6 +10033,7 @@
   .block.log { font-size: .9em; margin-bottom: .5em; }
   .block.log .good { color: var(--accent); }
   .block.log .bad { color: var(--danger); }
+  .block.log .you { font-style: italic; }
   .side { display: grid; grid-template-rows: minmax(160px, 34%) minmax(0, 1fr); gap: 12px; min-height: 0; }
   .portrait { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 10px; }
   .portrait .pic { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
@@ -10660,7 +10806,7 @@ function renderChoices(scene) {
  * The time window depends on the difficulty setting and on Agility,
  * and shrinks when you are Exhausted.
  * ========================================================= */
-const ACTION_COST = { struggle: 20, rage: 35, care: 10, rest: 5, wait: 5, talk: 5 };
+const ACTION_COST = { struggle: 20, rage: 35, care: 10, rest: 5, wait: 5, talk: 5, tease: 5, insult: 5 };
 const DIFF = { easy: 950, normal: 680, hard: 470 };
 const RATINGS = [
   { name: "Perfect!", mult: 1.5, cls: "good" },
@@ -10746,11 +10892,12 @@ function renderFight() {
     ["care", "Take Care", "brace: block damage, clear vulnerability · some effort", st < ACTION_COST.care],
     ["rest", "Rest", "no minigame: catch your breath", false],
     ["wait", "Wait", "no minigame: see her next move, gain focus · light effort", st < ACTION_COST.wait],
-    ["talk", "Talk", "no minigame: talk her into letting you go · works better if she likes you", st < ACTION_COST.talk]
+    ["talk", "Talk", "", st < ACTION_COST.talk],
+    ["tease", "Tease", "", st < ACTION_COST.tease],
+    ["insult", "Insult", "", st < ACTION_COST.insult]
   ];
   for (const [id, name, sub, disabled] of acts) {
     const b = el("button", "", name);
-    b.append(el("span", "sub", sub));
     b.disabled = disabled;
     b.addEventListener("click", () => playerAction(id));
     const li = el("li"); li.append(b); ul.append(li);
@@ -10767,7 +10914,7 @@ function renderFight() {
  * Counters: brace well against a Crush or Squeeze and she overextends (opening).
  *   Struggle while she Gulps and you resist the pull. Rest while she attacks and you get hit harder.
  */
-const ALERT_CHANGE = { struggle: 25, rage: 40, care: -10, rest: -20, wait: -25, talk: -15 };
+const ALERT_CHANGE = { struggle: 25, rage: 40, care: -10, rest: -20, wait: -25, talk: -15, tease: -15, insult: 15 };
 const REPEAT_MULT = [1, 0.7, 0.4, 0.2];
 const ALERT_NAMES = [[25, "Calm"], [50, "Wary"], [75, "Alert"], [101, "On guard"]];
 const alertName = (v) => ALERT_NAMES.find(([max]) => v < max)[1];
@@ -10895,7 +11042,7 @@ async function playerAction(action) {
   if (!f || f.busy) return;
   f.busy = true;
   let rating = null;
-  if (action !== "wait" && action !== "rest" && action !== "talk") {
+  if (!["wait", "rest", "talk", "tease", "insult"].includes(action)) {
     const fatigue = staminaState(state.stats.stamina, state.max.stamina);
     const pops = (Number(f.def.arrows) || 6) + (f.drowsy ? 2 : 0) + (action === "rage" ? 2 : 0)
       + (fatigue === "Tired" ? 1 : 0) + (fatigue === "Exhausted" || fatigue === "Spent" ? 2 : 0);
@@ -10962,9 +11109,28 @@ async function playerAction(action) {
     }
     f.calmed = true;
     addLog([fillText(pick(t.you || TALK_LINES.you)) + repNote + " ", fillText(pick(t.fail || TALK_LINES.fail).replaceAll("{enemy}", f.def.name)) + " ", { text: "She relaxes a little.", cls: "good" }]);
+  } else if (action === "tease" || action === "insult") {
+    // Tease: playful. Often flusters her (an opening, and she calms down). Insult: mean.
+    // Always makes her angry (she hits harder, you hit harder) and leaves her sloppy.
+    const t = f.def.teased || {};
+    const you = fillText(pick((f.def.you && f.def.you[action]) || YOU_LINES[action]).replaceAll("{enemy}", f.def.name));
+    if (action === "tease") {
+      const ok = Math.random() < clamp(0.55 - f.repeat * 0.2 + (f.intent === "play" ? 0.1 : 0), 0.1, 0.8);
+      if (ok) f.opening = true;
+      addLog([you + " ", fillText(pick((ok ? t.success : t.fail) || TEASE_LINES[ok ? "success" : "fail"]).replaceAll("{enemy}", f.def.name)) + " ",
+        ok ? { text: "She's flustered: opening!", cls: "good" } : { text: "It doesn't land.", cls: "bad" }]);
+    } else {
+      f.angry = 2; f.opening = true;
+      addLog([you + " ", fillText(pick(t.insult || TEASE_LINES.insult).replaceAll("{enemy}", f.def.name)) + " ",
+        { text: "She's furious: she'll hit harder, but she's wide open.", cls: "bad" }]);
+    }
   } else {
     f.focus = true;
     addLog([narrate("wait") + " ", { text: "Focused. You can tell what she'll do next.", cls: "good" }]);
+  }
+  if (["struggle", "rage", "care", "rest", "wait"].includes(action) && Math.random() < 0.5) {
+    const own = f.def.you && f.def.you[action];
+    addLog([{ text: fillText(pick(own || YOU_LINES[action]).replaceAll("{enemy}", f.def.name)), cls: "you" }]);
   }
   f.alert = clamp(f.alert + ALERT_CHANGE[action] * (action === "struggle" || action === "rage" ? 1 : 1), 0, 100);
   renderHud();
@@ -11004,6 +11170,23 @@ const ACID_LINES = {
   Stinging: ["The acid is starting to sting now, a sharp itch along your arms and tail. Every minute in here costs you something.", "The walls are slick and warm and getting warmer. Your eyes water. Your skin stings wherever it touches anything, which is everywhere.", "A slow, prickling heat is creeping in. You're starting to understand why everyone in Terrarium is so careful around lunchtime."],
   Burning: ["The acid is burning now. It's hard to focus on anything but the heat, the closeness, the way the air itself seems to press against you. You need to get out.", "Your skin feels raw and the air is thick enough to chew. Thinking straight is getting harder with every breath.", "It's hot, so hot, and the heat isn't going away anymore. It's settled in. So, apparently, have you, and that's the problem."],
   Searing: ["The acid is searing. Every second in here hurts. Your thoughts come slow and heavy, and a small, frightened part of you whispers that it might be nice to just stop fighting.", "You can't stay in here much longer. The heat is everywhere: in your skin, in your lungs, in your head. Get out. Get out now.", "The world has shrunk to heat and darkness and the slow, endless heartbeat. If you don't escape soon, you won't escape at all."]
+};
+/* What YOU say during a fight. Override per enemy with "you": { "struggle": [...], "tease": [...], ... }.
+ * Her answers to Tease/Insult: enemy field "teased": { "success", "fail", "insult" }. */
+const YOU_LINES = {
+  struggle: ["\"Sorry, sweetheart, I'm not staying for dinner,\" you grunt, and push.", "\"Excuse me. Coming through. Mind the elbows,\" you mutter.", "\"You know, for someone so pushy, you're really bad at keeping people in,\" you pant.", "\"Up we go. Don't wait up for me.\""],
+  rage: ["\"That's IT,\" you snap. \"Eviction notice!\"", "\"You want a fight? Fine. Have a fight!\"", "\"I am NOT,\" kick, \"your BREAKFAST!\""],
+  care: ["\"Easy, easy,\" you murmur, to yourself as much as to her. \"Nobody's panicking in here.\"", "\"Go on, squeeze. I've had firmer hugs from my grandmother.\"", "\"Mm, cozy. Don't get used to it.\""],
+  rest: ["\"Give me a minute,\" you sigh. \"Then I'm leaving. Rudely.\"", "\"Nice place you've got. Terrible service.\"", "\"Don't get excited. I'm just resting my eyes.\""],
+  wait: ["\"Go ahead. Show me what you've got,\" you say, very sweetly.", "\"Take your time, {enemy}. I'll be right here. Plotting.\""],
+  tease: ["\"Aww, are you blushing? I can feel you blushing, {enemy}. It's adorable.\"", "\"You know you're squeezing me like a teddy bear, right? Do you need a hug? You can just ask.\"", "\"Is this how you flirt with everyone, {enemy}? Swallow first, dinner later?\"", "\"Your heart's racing. Is that for me? That's so sweet.\""],
+  insult: ["\"You know what you are, {enemy}? A walking lunchbox with an attitude problem.\"", "\"Honestly? I've been in roomier broom cupboards. Have you considered a smaller ego?\"", "\"Wow. Even your STOMACH is boring.\"", "\"You're going to regret this. Everyone in the Lodge is going to hear about how bad you taste from the inside.\""],
+  win: ["\"Thanks for having me,\" you say, wiping your face, \"but I've seen better.\"", "You straighten your jacket, sticky but smug. \"Better luck next time, sweetheart.\"", "\"There. Was that so hard?\" You pat her belly on your way past. \"Don't sulk.\""]
+};
+const TEASE_LINES = {
+  success: ["{enemy} sputters. \"I am NOT blushing!\" She is. Her grip goes all wobbly.", "\"Sh-shut up,\" {enemy} mutters, and for a moment she forgets to squeeze at all.", "{enemy} makes a strangled little noise and loses her rhythm completely."],
+  fail: ["{enemy} just laughs. \"Cute. Keep talking.\"", "\"Mm-hm,\" says {enemy}, unimpressed. \"Flattery won't get you out.\"", "{enemy} pats her belly. \"Nice try, sweetie.\""],
+  insult: ["\"EXCUSE me?!\" {enemy} roars, and the whole world shakes with her temper. She's not thinking straight anymore.", "{enemy} goes dead silent. Then: \"Oh, you are going to PAY for that.\" Her grip goes hard and jerky and careless.", "\"BORING?!\" {enemy} squeezes so hard and so clumsily that she leaves gaps everywhere."]
 };
 const TALK_LINES = {
   you: ["\"Hey. Hey! Can we talk about this?\" you call out, as calmly as you can from inside a stomach.", "\"You know I'm crew, right? There's paperwork. So much paperwork,\" you say.", "\"Come on,\" you say, patting the wall. \"You don't really want to do this. Let me out and I'll owe you one.\"", "You try reasoning with her. It's hard to sound reasonable from in here."],
@@ -11147,6 +11330,7 @@ function endStruggle(won, talked) {
     const li = el("li"); li.append(b); ul.append(li); box.append(ul);
     return;
   }
+  if (won && !talked) addLog([{ text: fillText(pick((f.def.you && f.def.you.win) || YOU_LINES.win).replaceAll("{enemy}", f.def.name)), cls: "you" }]);
   addLog([won ? { text: talked ? `${f.def.name} lets you go.` : `You broke free from ${f.def.name}!`, cls: "good" }
     : { text: f.intent === "play" ? `You give up. ${f.def.name} has won, and she knows it.` : "Everything goes dark...", cls: "bad" }]);
   // consequences: "on_win" / "on_lose" on the enemy and on the scene's struggle (both apply)
@@ -11178,7 +11362,7 @@ function endStruggle(won, talked) {
  * Species mod "hold" makes you better at holding on.
  * ========================================================= */
 let meal = null;
-const MEAL_COST = { hold: 10, squeeze: 15, soothe: 5, rest: 0 };
+const MEAL_COST = { taunt: 5,  hold: 10, squeeze: 15, soothe: 5, rest: 0 };
 const ENEMY_FOLLOW = {
   crush: ["Your ribs creak. Your ears pop. For a moment you can't tell where you end and the walls begin.", "The pressure squeezes a gasp out of you, and it takes a while to get it back.", "Everything goes tight and hot and very, very small."],
   squeeze: ["It's not violent, just relentless, and it leaves you a little softer and a little easier to hold.", "You feel your guard slipping, your limbs pinned where she wants them.", "It's like being hugged by a mattress that has opinions."],
@@ -11205,6 +11389,10 @@ const MEAL_NARRATION = {
   rest: ["You sit down, lean back and catch your breath. Your belly keeps squirming, round and heavy, but you let it squirm for a moment.", "You take a moment to rest. It's surprisingly hard work, holding on to someone from the inside. You breathe deep and let your strength come back."]
 };
 
+const MEAL_TAUNTS = {
+  you: ["You pat your belly, slow and smug. \"Comfy down there, {prey}? Get used to it. You're mine until I say otherwise.\"", "\"Shh, shh. Nobody's coming for you, {prey}. Nobody even noticed you're gone.\"", "You lean back and stretch, making a show of it. \"Mm. You know, you're much nicer like this. Quiet. Round. Useful.\"", "\"Beg a little louder, {prey}. I can barely hear you over my lunch settling.\""],
+  her: ["{prey} goes quiet for a long, humiliated moment.", "\"You're the WORST,\" {prey} says, muffled and furious, and kicks.", "{prey} sniffles. Then she starts kicking again, angrier and sloppier."]
+};
 const PREY_FOLLOW = {
   struggle: ["Your belly stretches with every push.", "You feel her get a little closer to the top."],
   thrash: ["It takes everything you have just to stay standing.", "You hiccup, and she nearly makes it out."],
@@ -11248,9 +11436,8 @@ function renderMeal() {
   box.append(foe);
   const st = state.stats.stamina;
   const ul = el("ul", "menu");
-  for (const [id, name, sub] of [["hold", "Hold tight", "keep her from climbing"], ["squeeze", "Squeeze", "wear her down"], ["soothe", "Soothe", "no minigame: calm her"], ["rest", "Rest", "no minigame: catch your breath"]]) {
+  for (const [id, name, sub] of [["hold", "Hold tight"], ["squeeze", "Squeeze"], ["soothe", "Soothe"], ["taunt", "Taunt"], ["rest", "Rest"]]) {
     const b = el("button", "", name);
-    b.append(el("span", "sub", sub));
     b.disabled = st < MEAL_COST[id];
     b.addEventListener("click", () => mealAction(id));
     const li = el("li"); li.append(b); ul.append(li);
@@ -11279,6 +11466,15 @@ async function mealAction(action) {
     const d = Math.round((8 + state.stats.strength * 1.5) * rating.mult * mod("hold"));
     m.resist = Math.max(0, m.resist - d);
     addLog([...rt, pick(MEAL_NARRATION.squeeze[outcome]) + " ", { text: d >= 15 ? "She's weakening fast." : d > 0 ? "She's getting tired." : "She barely notices.", cls: d > 0 ? "good" : "bad" }]);
+  } else if (action === "taunt") {
+    // Mean: rub it in. Wears her spirit down, but she may lash out.
+    m.taunted = (m.taunted || 0) + 1;
+    const d = Math.round(12 / m.taunted);
+    m.resist = Math.max(0, m.resist - d);
+    m.angry = 1;
+    addLog([fillText(pick((m.def.you && m.def.you.taunt) || MEAL_TAUNTS.you).replaceAll("{prey}", m.def.name)) + " ",
+      fillText(pick((m.def.taunted) || MEAL_TAUNTS.her).replaceAll("{prey}", m.def.name)) + " ",
+      { text: d >= 8 ? "Her spirit sags." : "She's getting used to it.", cls: "good" }]);
   } else if (action === "soothe") {
     m.calm = 2;
     m.resist = Math.max(0, m.resist - 4);
@@ -11293,6 +11489,7 @@ async function mealAction(action) {
   if (meal !== m) return;
   // her move
   const weights = Object.assign({ struggle: 3, thrash: 2, rest: 2, plead: 1, tickle: 1 }, m.def.moves || {});
+  if (m.angry) { weights.thrash = (weights.thrash || 0) + 3; m.angry = 0; }
   if (m.calm) { weights.rest = (weights.rest || 0) + 3; weights.plead = (weights.plead || 0) + 2; weights.thrash = Math.max(0, (weights.thrash || 0) - 2); m.calm--; }
   const list = Object.entries(weights).filter(([, w]) => w > 0);
   let roll = Math.random() * list.reduce((a, [, w]) => a + w, 0), move = list[0][0];
