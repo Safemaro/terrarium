@@ -520,3 +520,32 @@ Cada `struggle` ou `devour` pode trazer as próprias falas, para a mesma persona
 - Numa refeição, `narration` usa hold/squeeze/soothe/rest, e `follow` usa struggle/thrash/rest/plead/tickle.
 - IMPORTANTE: o motor não usa mais textos genéricos de reserva para falas, provocações, insultos, conversa e comentários depois dos golpes. O que a cena não tiver simplesmente não aparece. Por isso, toda briga nova precisa do bloco completo acima, com textos que só fazem sentido naquela cena.
 - Todas as 39 brigas e 8 refeições do jogo já têm esse bloco completo.
+
+## Resposta da escolha: `reply`
+
+Uma opção pode ter `"reply": "texto"`. Esse texto aparece no começo da próxima cena, antes do `text` dela. Serve para cada escolha ter consequência própria mesmo quando duas opções levam à mesma cena.
+
+```json
+{ "text": "Take the long way", "goto": "w3_d2_wake", "reply": "You take the long way. It goes on forever." }
+```
+
+## Trecho condicional dentro do texto: `{?flag|se tiver|se não tiver}`
+
+Dentro de qualquer texto: `{?gone_kiki|Lia throws a pillow|Kiki throws a pillow}`. Se a protagonista tem a marca `gone_kiki`, aparece o primeiro trecho; se não, o segundo. Um dos lados pode ficar vazio. Não use `{`, `}` nem `|` dentro dos trechos.
+
+## Quem é comida e não volta (`gone_<id>`)
+
+Regra do jogo:
+- Se OUTRA personagem come alguém e não solta, essa pessoa pode voltar depois dizendo que escapou.
+- Se a PROTAGONISTA come alguém, ou a pessoa foge, ou some de vez. Some de vez = marca `gone_<id>` (ex.: `gone_kiki`, `gone_quill`, `gone_silt`, `gone_vex`, `gone_hesper`). Toda cena posterior com essa personagem precisa checar a marca (`no_flags`, `extra` ou `{?gone_id|...|...}`).
+- Tess e Ilsa (Dia 4) tentam ser digeridas e fogem (`tess_fled`, `ilsa_fled`).
+
+## Perigo à noite (Semanas 2 a 14)
+
+Voltas para casa com escolha de caminho: o caminho longo é seguro mas cansa; o atalho sorteia um encontro; pedir companhia custa ou rende relacionamento. Predadoras que digerem de verdade (perder = digerida e o dia recomeça):
+- Semana 2: desafio da Rook "sem regras" na festa da Dot (`w2_party_rook_hunt`).
+- Semana 3: Silt, pescadora do canal, nos Drowned Steps (`w3_way`).
+- Semana 5: Vex, que segue gente bêbada dos bares, nas Old Panes (`w5_way`).
+- Semana 10: Hesper, velha vigia do túnel da Linha 2 (`w10_way`).
+- Semana 13: Vex volta (`w13_way`). Semana 14: Silt volta, no cais do Bilge (`w14_way`).
+Escapando, dá para fugir, denunciar ou engolir de volta (soltar ou ficar com ela: `gone_<id>`).
