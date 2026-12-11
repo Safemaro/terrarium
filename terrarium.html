@@ -22168,9 +22168,24 @@
       ]
     },
     "w5_d3_wake": {
-      "title": "To be continued",
-      "text": "Wednesday is coming. (Week Five continues in the next update.)",
-      "options": []
+      "title": "The Lodge – cafeteria",
+      "character": "vera",
+      "text": "Wednesday. Vera has been up since four, by the sound of the dice through the wall. At breakfast, she hands out new character sheets with her jaw set and her ears pink.\n\n\"New campaign,\" she says. \"The Glass Kingdoms. I've been writing it for a month.\" She hesitates. \"It's different. It's... softer. I don't know if it's good.\"\n\nYou look at the sheet. Across the top, in Vera's neat handwriting: THE KEEPERS.\n\nUnderneath, the rules. In the Glass Kingdoms, the roads between the domes are deadly: storms of broken glass, hungry wolves made of light, wastelands where nobody can survive alone. So travelers hire Keepers: guardians who carry them safely through the wild. Inside. Close to their heart. Every Keeper has one Traveler. Every Traveler trusts one Keeper with their life.\n\n\"So,\" says Vera, not looking at anyone. \"You play in pairs. One Keeper, one Traveler.\" A pause. \"And there's a house rule.\"\n\n\"Oh no,\" says Lia, delighted.\n\n\"If your character is keeping someone,\" says Vera, \"you keep them. For real. The whole session.\" She folds her arms. \"It's for immersion.\"",
+      "options": [
+        {
+          "text": "Head to the map room at six",
+          "goto": "w5_rpg",
+          "effects": {
+            "time": 540
+          }
+        }
+      ],
+      "clock": "07:30",
+      "effects": {
+        "set_flag": [
+          "w5_keepers"
+        ]
+      }
     },
     "w5_wake": {
       "title": "The Lodge – cafeteria",
@@ -23036,6 +23051,1117 @@
               "cozy",
               "tired",
               "bruised"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_rpg": {
+      "title": "The map room – The Glass Kingdoms",
+      "character": "vera",
+      "text": "The map room tonight has a new map: a vast desert of glittering glass, with domed cities scattered across it like soap bubbles. Vera sits behind a new screen, painted with a road vanishing into a sunset.\n\nEveryone is here. Lia, Tess, Dot, Ilsa and Gerald, Zip. And the pairs have to be picked.\n\n\"Dot and Ilsa,\" Vera announces, consulting a list. \"Dot keeps. Ilsa travels.\" Ilsa gasps with delight and grabs her notebook. \"Zip and Tess. Tess keeps.\" Tess goes pink and nods. \"Zip, you'll have to sit still.\" Zip looks like she's been sentenced to death.\n\nVera looks at you. \"Which leaves you.\"",
+      "options": [
+        {
+          "text": "Pair with Lia",
+          "goto": "w5_rpg_pair",
+          "effects": {
+            "set_flag": [
+              "w5_pair_lia"
+            ]
+          }
+        },
+        {
+          "text": "Pair with Vera, as the GM's own character",
+          "goto": "w5_rpg_pair",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ]
+          },
+          "effects": {
+            "set_flag": [
+              "w5_pair_vera"
+            ]
+          }
+        },
+        {
+          "text": "Pair with Juno, who just walked in",
+          "goto": "w5_rpg_pair",
+          "if": {
+            "flags": [
+              "dating_juno"
+            ]
+          },
+          "effects": {
+            "set_flag": [
+              "w5_pair_juno"
+            ]
+          }
+        }
+      ],
+      "clock": "18:00"
+    },
+    "w5_rpg_pair": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Be the Keeper",
+          "goto": "w5_rpg_keeper",
+          "effects": {
+            "set_flag": [
+              "w5_you_keeper"
+            ]
+          }
+        },
+        {
+          "text": "Be the Traveler",
+          "goto": "w5_rpg_traveler",
+          "effects": {
+            "set_flag": [
+              "w5_you_traveler"
+            ]
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "Lia's whole face lights up. \"Roomie team! Roomie team!\" She looks at her sheet. \"Okay. Okay. Who's keeping who?\"",
+          "if": {
+            "flags": [
+              "w5_pair_lia"
+            ]
+          }
+        },
+        {
+          "text": "Vera goes very still. \"I don't... the GM doesn't usually...\" She looks at the table. The table looks back at her. Lia mouths do it. Vera takes a breath. \"Fine. I'll run a character. Just this once. Captain Ash, a Keeper. Or a Traveler. Your choice.\"",
+          "if": {
+            "flags": [
+              "w5_pair_vera"
+            ]
+          }
+        },
+        {
+          "text": "Juno, at the door, still in her apron, freezes. \"I just came to drop off the pizza from Zip's shift. Zip asked me to cover.\" She looks at you. She looks at the character sheet. Her frill opens. \"...I'm closing the bar early again, aren't I.\"",
+          "if": {
+            "flags": [
+              "w5_pair_juno"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_rpg_keeper": {
+      "append": true,
+      "text": "You're the Keeper. Your partner is the Traveler.\n\n\"Before the journey begins,\" Vera says, in her storyteller voice, \"the Keepers take their Travelers in. It's a ritual, in the Glass Kingdoms. It's done slowly, with care, at the gates of the city. Because once you leave the dome, there's no stopping.\"\n\nAround the table, the pairs do it. Dot takes Ilsa in with a hum, and Ilsa starts taking notes from inside her about \"the resonance.\" Tess takes Zip in, very carefully, and Zip immediately says \"this is so BORING\" and then, about ninety seconds later, falls asleep.\n\nThen it's your turn.",
+      "options": [
+        {
+          "text": "Take your Traveler in",
+          "goto": "w5_rpg_journey_k"
+        }
+      ]
+    },
+    "w5_rpg_traveler": {
+      "append": true,
+      "text": "You're the Traveler. Your partner is the Keeper.\n\n\"Before the journey begins,\" Vera says, in her storyteller voice, \"the Keepers take their Travelers in. It's a ritual, in the Glass Kingdoms. It's done slowly, with care, at the gates of the city. Because once you leave the dome, there's no stopping.\"\n\nAround the table, the pairs do it. Dot takes Ilsa in with a hum. Tess takes Zip in, very carefully, and Zip immediately says \"this is so BORING\" and then, about ninety seconds later, falls asleep.\n\nThen it's your turn.",
+      "options": [
+        {
+          "text": "Let your Keeper take you in",
+          "goto": "w5_rpg_journey_t"
+        }
+      ]
+    },
+    "w5_rpg_journey_k": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Begin the journey",
+          "goto": "w5_rpg_storm"
+        }
+      ],
+      "effects": {
+        "add_condition": [
+          "cozy"
+        ]
+      },
+      "extra": [
+        {
+          "text": "Lia climbs into your lap, giggling, and then stops giggling, and looks at you very seriously. \"Keeper,\" she says, in character. \"I trust you with my life.\" Then she grins. \"And also my snacks. I have snacks in my pockets.\" You take her in, slow and warm, and she settles inside you with a happy sigh, and you feel her pat you twice: ready.",
+          "if": {
+            "flags": [
+              "w5_pair_lia"
+            ]
+          }
+        },
+        {
+          "text": "Vera stands, and comes around the table, and doesn't say anything. In character, Captain Ash is a soldier who has never trusted anyone. Out of character, Vera is red to the ears. She puts her hands on your shoulders, and closes her eyes, and lets you take her in, and the second she's inside, you feel her let out a long, long breath. \"Okay,\" she says, muffled, in her own voice. \"Okay. I'll run the game from in here. Somebody read me the dice.\"",
+          "if": {
+            "flags": [
+              "w5_pair_vera"
+            ]
+          }
+        },
+        {
+          "text": "Juno looks at you across the table. \"I've never been anybody's Traveler,\" she says. \"Except once. Last week. In my own bar.\" Her frill trembles. \"Keep me safe, Keeper.\" You take her in, slow and careful, and she sinks into you with a sound like a sigh, and the whole table \"awww\"s, and she says \"shut up\" from inside you, and you can hear her smiling.",
+          "if": {
+            "flags": [
+              "w5_pair_juno"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_rpg_journey_t": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Begin the journey",
+          "goto": "w5_rpg_storm"
+        }
+      ],
+      "effects": {
+        "add_condition": [
+          "cozy"
+        ]
+      },
+      "extra": [
+        {
+          "text": "Lia takes both your hands. \"Traveler,\" she says, in character, very solemn. \"I'll carry you across the glass. I won't let anything happen to you.\" Then she breaks character and grins. \"I'm going to narrate everything I see. You'll hate it.\" She takes you in, careful and warm, wings folding around her middle, and you curl up in the dark and listen to her heart, and to her voice: \"Okay, we're leaving the gates now. It's very sparkly out here. There's a cactus. Hi, cactus.\"",
+          "if": {
+            "flags": [
+              "w5_pair_lia"
+            ]
+          }
+        },
+        {
+          "text": "Vera stands, and comes around the table, and holds out her hands. \"Captain Ash,\" she says, \"has carried a hundred Travelers. She's never lost one.\" A pause. \"She doesn't intend to start now.\" She takes you in, sure and steady, and sits back down behind her screen with one hand resting over you. And then she runs the whole session like that, narrating with you inside her, and you can feel her heart steady and proud every time the table gasps.",
+          "if": {
+            "flags": [
+              "w5_pair_vera"
+            ]
+          }
+        },
+        {
+          "text": "Juno looks at you. \"Keeper,\" she says, a little uncertain, reading off the sheet. \"I'm the Keeper. Okay. I can do that. I do that every night.\" She takes you in, smooth and practiced and so, so gentle, and leans back in her chair with her hand over you, and says, \"Best room in the Glass Kingdoms, folks. Let's go.\"",
+          "if": {
+            "flags": [
+              "w5_pair_juno"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_rpg_storm": {
+      "append": true,
+      "text": "\"You leave the dome at dawn,\" says Vera. \"Three Keepers. Three Travelers. Ahead of you: the Shardlands. Forty miles of broken glass, singing in the wind.\"\n\nIt's beautiful, the way she describes it. The desert glittering in every color. The wind making music through the shards. Distant domes on the horizon, glowing like lanterns. And the strange, quiet intimacy of the journey: the Keepers walking, the Travelers inside them, talking, telling stories to pass the miles.\n\nIn real life, the map room has gone quiet and cozy. Dot is humming, with Ilsa inside her murmuring measurements. Tess is sitting very still so as not to wake Zip. And around the table, the game goes on, gentle and slow.\n\nThen Vera blows out a candle.\n\n\"On the second night,\" she says, \"the storm comes.\"",
+      "options": [
+        {
+          "text": "Face the storm",
+          "goto": "w5_rpg_storm2"
+        }
+      ]
+    },
+    "w5_rpg_storm2": {
+      "append": true,
+      "text": "\"Glass rain,\" says Vera. \"Shards falling from the sky like knives. And under it, coming out of the dark, the light-wolves. Hungry. They can smell Travelers.\" She leans forward. \"Keepers. Your Travelers are safe inside you, as long as you stay on your feet. The wolves will try to knock you down. Roll to stand your ground.\"",
+      "options": [
+        {
+          "text": "Stand your ground",
+          "check": {
+            "stat": "strength",
+            "target": 6,
+            "pass": "w5_rpg_stand",
+            "fail": "w5_rpg_fall"
+          }
+        },
+        {
+          "text": "Tell your partner a story to keep them calm while the others fight",
+          "goto": "w5_rpg_story",
+          "effects": {
+            "set_flag": [
+              "w5_rpg_story"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_rpg_stand": {
+      "append": true,
+      "text": "The dice come up high. Vera describes it like a painting: the Keepers standing back to back in the glass rain, Dot singing a shield of sound over them, Tess's quick feet dodging every wolf, and you, planted like a tree, not moving an inch, while the wolves break against you like waves on a rock.\n\nAnd inside, the Travelers safe. Warm. Untouched.\n\nWhen the storm passes and the sun comes up, Vera narrates the moment the Keepers finally sit down in the sand, exhausted, and put their hands over their Travelers, and feel them pat back.\n\nIn real life, in the map room, everyone does it at the same time. And it's quiet for a moment. And it's lovely.",
+      "options": [
+        {
+          "text": "Finish the session",
+          "goto": "w5_rpg_end"
+        }
+      ],
+      "effects": {
+        "relationship": {
+          "vera": 2
+        }
+      }
+    },
+    "w5_rpg_fall": {
+      "append": true,
+      "text": "The dice come up low. \"A wolf hits you from the side,\" says Vera. \"You stagger. You fall to one knee. The wolves close in.\"\n\nThe table goes silent.\n\n\"But,\" says Vera, and her voice softens. \"A Keeper doesn't fall alone.\" She turns to Dot. \"Dame Harmonia...\" She catches herself. \"Sorry, wrong campaign. Dot. Your Keeper sees you fall.\"\n\nDot stands up in real life, Ilsa and all. \"I sing,\" she says. \"I sing a wall.\" And she does, a single deep note through her crest that shakes the candles, and Vera describes the wolves scattering, and Tess's Keeper pulling you to your feet, and all three Keepers walking out of the storm together, arm in arm, Travelers safe.",
+      "options": [
+        {
+          "text": "Finish the session",
+          "goto": "w5_rpg_end"
+        }
+      ],
+      "effects": {
+        "relationship": {
+          "dot": 2,
+          "tess": 1
+        }
+      }
+    },
+    "w5_rpg_story": {
+      "append": true,
+      "text": "While the dice fly and the others fight off the wolves, you sit very still and quiet, and tell your partner a story. In the game, it's a story your character tells her Traveler to keep her calm in the storm. In real life, it's the same story.\n\nYou tell the story of a girl on a bus with a fogged window, who didn't know what she'd signed up for. Who fell over a root and got eaten in a garden on her very first day. Who kept getting back up. Who found a crew, and a city, and someone to hold onto in the storm.\n\nBy the time you finish, the storm in the game is over. The table has gone quiet, listening. Vera has stopped rolling dice.\n\n\"...That's not in the module,\" Vera says, finally, her voice thick. \"That's better than the module.\"",
+      "options": [
+        {
+          "text": "Finish the session",
+          "goto": "w5_rpg_end"
+        }
+      ],
+      "effects": {
+        "relationship": {
+          "vera": 2,
+          "lia": 1
+        }
+      }
+    },
+    "w5_rpg_end": {
+      "title": "The map room – end of session",
+      "character": "vera",
+      "text": "\"And at the end of the Shardlands,\" says Vera, as the last candle burns down, \"the Keepers see it: the next dome, glowing on the horizon. Safe. Warm. Home, for now.\" She closes her notebook. \"End of session one.\"\n\nOne by one, the Keepers let their Travelers out, and there's a lot of blinking and stretching and damp hair and sleepy smiles. Zip wakes up and says \"did I miss it?\" and everyone laughs. Ilsa emerges from Dot with eleven pages of notes.\n\n\"Same time next week?\" says Lia, yawning.\n\n\"Same time next week,\" says Vera. And she's smiling, really smiling, the kind she doesn't hide.",
+      "options": [
+        {
+          "text": "Go to bed",
+          "goto": "w5_d4_wake",
+          "effects": {
+            "next_day": "07:00",
+            "stamina": 100,
+            "health": 30,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "cozy",
+              "tired",
+              "bruised"
+            ]
+          }
+        }
+      ],
+      "clock": "22:30"
+    },
+    "w5_d4_wake": {
+      "title": "The Lodge – stairs",
+      "character": "lia",
+      "text": "Thursday. Dr. Ilsa has been running around the Lodge all day shouting \"PERSEIDS\" at people, which turns out to mean a meteor shower. Tonight. The biggest in ten years.\n\n\"Rooftop party!\" Lia translates, catching you on the stairs. \"Observatory roof. Blankets. Snacks. Everyone. Ilsa's opening the dome. You can see shooting stars through the glass roof of the city, if it's clear.\" She clasps her hands. \"And you make a wish on every one. Every single one.\"",
+      "options": [
+        {
+          "text": "Head up to the roof at dusk",
+          "goto": "w5_star",
+          "effects": {
+            "time": 600
+          }
+        }
+      ],
+      "clock": "08:00"
+    },
+    "w5_star": {
+      "title": "The observatory roof – Starfall",
+      "text": "The observatory roof is covered in blankets, pillows, and people. The dome is open. The great brass telescope has been swung out to point at the sky. Above, through the glass roof of the city, the stars are coming out, more of them than you've ever seen, a river of light from one side of Terrarium to the other.\n\nThe whole crew is here, and half the city. Big Bea has brought fried fish. Celeste has brought champagne, and is sharing it with Juno, which nobody saw coming. Rook is lying on her back on the edge of the roof, arms behind her head, staring up. Sable is tuning a guitar. Pip is setting up his binoculars next to Bertha, who is lying down on the lawn below the observatory with her head resting on the roof's edge, like a giant cat at a windowsill, so she can see too.\n\n\"Two hours till the peak,\" Dr. Ilsa announces, through a megaphone she does not need. \"Get comfortable!\"",
+      "options": [
+        {
+          "text": "Look through the telescope with Dr. Ilsa",
+          "goto": "w5_star_scope",
+          "if": {
+            "not_visited": [
+              "w5_star_scope"
+            ]
+          },
+          "effects": {
+            "time": 20
+          }
+        },
+        {
+          "text": "Play Never Have I Ever",
+          "goto": "w5_star_never",
+          "if": {
+            "not_visited": [
+              "w5_star_never"
+            ]
+          },
+          "effects": {
+            "time": 30
+          }
+        },
+        {
+          "text": "Listen to Dot and Sable's acoustic set",
+          "goto": "w5_star_music",
+          "if": {
+            "not_visited": [
+              "w5_star_music"
+            ]
+          },
+          "effects": {
+            "time": 20
+          }
+        },
+        {
+          "text": "Find out why Ms. Rex and Anna are dancing",
+          "goto": "w5_star_dance",
+          "if": {
+            "not_visited": [
+              "w5_star_dance"
+            ]
+          },
+          "effects": {
+            "time": 15
+          }
+        },
+        {
+          "text": "The meteor shower is starting",
+          "goto": "w5_star_shower",
+          "if": {
+            "any_visited": [
+              "w5_star_scope",
+              "w5_star_never",
+              "w5_star_music",
+              "w5_star_dance"
+            ]
+          }
+        }
+      ],
+      "clock": "20:00"
+    },
+    "w5_star_hub": {
+      "title": "The observatory roof – Starfall",
+      "text": "Above, the stars wheel slowly. Around you, the roof party hums: laughter, guitar, the clink of glasses, Ilsa counting under her breath.",
+      "options": [
+        {
+          "text": "Look through the telescope with Dr. Ilsa",
+          "goto": "w5_star_scope",
+          "if": {
+            "not_visited": [
+              "w5_star_scope"
+            ]
+          },
+          "effects": {
+            "time": 20
+          }
+        },
+        {
+          "text": "Play Never Have I Ever",
+          "goto": "w5_star_never",
+          "if": {
+            "not_visited": [
+              "w5_star_never"
+            ]
+          },
+          "effects": {
+            "time": 30
+          }
+        },
+        {
+          "text": "Listen to Dot and Sable's acoustic set",
+          "goto": "w5_star_music",
+          "if": {
+            "not_visited": [
+              "w5_star_music"
+            ]
+          },
+          "effects": {
+            "time": 20
+          }
+        },
+        {
+          "text": "Find out why Ms. Rex and Anna are dancing",
+          "goto": "w5_star_dance",
+          "if": {
+            "not_visited": [
+              "w5_star_dance"
+            ]
+          },
+          "effects": {
+            "time": 15
+          }
+        },
+        {
+          "text": "The meteor shower is starting",
+          "goto": "w5_star_shower",
+          "if": {
+            "any_visited": [
+              "w5_star_scope",
+              "w5_star_never",
+              "w5_star_music",
+              "w5_star_dance"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_star_scope": {
+      "title": "The observatory – the telescope",
+      "character": "ilsa",
+      "text": "Dr. Ilsa lets you look through the big brass telescope. Through the eyepiece, a single star becomes a cloud of light, and then, as she adjusts the focus, a swirl, a whole galaxy, spinning slowly in the dark.\n\n\"Two hundred billion stars,\" Ilsa says softly, beside you. Her plumes are flat for once, and she isn't talking fast. \"In that one smudge. And it's one of two trillion smudges.\" She pushes her glasses up. \"When I was young, it made me feel very small. Now it makes me feel very lucky. Out of all of that, I'm here. With Gerald. And all of you.\"\n\nShe clears her throat. \"That was very unscientific. Please forget it.\"",
+      "options": [
+        {
+          "text": "\"I won't forget it.\"",
+          "goto": "w5_star_hub",
+          "effects": {
+            "relationship": {
+              "ilsa": 3
+            }
+          }
+        }
+      ]
+    },
+    "w5_star_never": {
+      "title": "The roof – Never Have I Ever",
+      "character": "kiki",
+      "text": "A circle has formed on a pile of blankets: Lia, Zip, Kiki, Tess, the twins, Rook (reluctantly), and Celeste (enthusiastically). Everyone holds up ten fingers.\n\n\"Never have I ever,\" says Lia, \"been eaten by Mara.\"\n\nEverybody puts a finger down. Including Celeste. \"She was very rude about it,\" Celeste says.\n\n\"Never have I ever,\" says Zip, \"been eaten by Big Bertha.\"\n\nThree people put fingers down. One of them is Pip, from below the roof, who isn't even playing.\n\n\"Never have I ever,\" says Kiki, with a wicked look at you, \"eaten an auditor.\"\n\nEvery head turns to you.",
+      "options": [
+        {
+          "text": "Put a finger down, proudly",
+          "goto": "w5_star_never2",
+          "if": {
+            "flags": [
+              "ate_quill"
+            ]
+          }
+        },
+        {
+          "text": "Keep your fingers up and look innocent",
+          "goto": "w5_star_never2"
+        }
+      ]
+    },
+    "w5_star_never2": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Keep playing",
+          "goto": "w5_star_never3"
+        }
+      ],
+      "extra": [
+        {
+          "text": "You put a finger down. The circle cheers like you've scored a goal. Rook, very slowly, puts her hand on her heart.",
+          "if": {
+            "flags": [
+              "ate_quill"
+            ]
+          }
+        },
+        {
+          "text": "You keep your fingers up. \"I let her go at the gates,\" you say. \"Someone else got her.\" The circle is mildly disappointed.",
+          "if": {
+            "no_flags": [
+              "ate_quill"
+            ]
+          }
+        },
+        {
+          "text": "It goes round and round. You learn that Tess has eaten seven people, \"all of them nicely.\" You learn that Rook has never once been eaten, by anyone, ever, and is very proud of it. You learn that Celeste has never been inside anyone in her life, and when Lia offers, very sweetly, to change that, Celeste says \"absolutely not, darling,\" and then, ten minutes later, quietly, \"...maybe later.\""
+        }
+      ]
+    },
+    "w5_star_never3": {
+      "append": true,
+      "text": "Then it's your turn. Everyone looks at you.",
+      "options": [
+        {
+          "text": "\"Never have I ever said no to being kept.\"",
+          "goto": "w5_star_hub",
+          "effects": {
+            "time": 10,
+            "set_flag": [
+              "w5_never_kept"
+            ]
+          }
+        },
+        {
+          "text": "\"Never have I ever beaten Anna at cards... wait, yes I have.\"",
+          "goto": "w5_star_hub",
+          "if": {
+            "flags": [
+              "beat_anna"
+            ]
+          },
+          "effects": {
+            "time": 10
+          }
+        },
+        {
+          "text": "\"Never have I ever seen the real sky.\"",
+          "goto": "w5_star_hub",
+          "effects": {
+            "time": 10,
+            "set_flag": [
+              "w5_never_sky"
+            ]
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "Nobody puts a finger down. Then, slowly, everyone does. Lia first, then Tess, then Rook, who stares at the stars and says, \"Well. Not lately.\"",
+          "if": {
+            "flags": [
+              "w5_never_sky"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_star_music": {
+      "title": "The roof – acoustic set",
+      "character": "dot",
+      "text": "In a corner of the roof, Sable is playing guitar, and Dot is singing with her. Not the big foghorn Dot, not the stage Dot. Soft. A harmony so quiet you have to lean in.\n\nIt's an old song, slow and sweet, about the stars. People drift over and lie down on the blankets around them, listening, looking up.\n\n\"We're going on tour,\" Dot tells you, between songs, her eyes shining. \"Next month. Me and Sable. The outside. Real stages.\" Her crest whistles, nervous. \"I'm scared. But I'm going.\"\n\nSable winks at you. \"She's ready,\" she says. \"She just needed someone to hold her hand first.\"",
+      "options": [
+        {
+          "text": "\"I'll miss you, Dot.\"",
+          "goto": "w5_star_hub",
+          "effects": {
+            "relationship": {
+              "dot": 3,
+              "sable": 1
+            },
+            "set_flag": [
+              "w5_dot_tour"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_star_dance": {
+      "title": "The roof – the dance",
+      "character": "anna",
+      "text": "In the middle of the roof, Ms. Rex and Anna are dancing. Slowly. To Sable's guitar. Ms. Rex is a full head and a half taller, and has to stoop, and Anna has her hand on Ms. Rex's shoulder and is talking the whole time, and Ms. Rex is listening with an expression you've never seen on her face before.\n\nYou stare. Lia, beside you, stares. Half the roof is staring.\n\n\"Thirty years,\" says Big Bea, appearing at your elbow with a plate of fish. \"They do this every Starfall. One dance. Then they go back to pretending they're just colleagues.\" She bites a fish. \"Everybody knows. Nobody says anything.\"\n\n\"Why not?\"\n\nBea shrugs. \"Because it's theirs.\"\n\nWhen the song ends, Ms. Rex bows, and Anna curtseys, and they go back to their separate chairs as if nothing happened. But Ms. Rex's hat is slightly crooked, and Anna is humming.",
+      "options": [
+        {
+          "text": "Leave them their secret",
+          "goto": "w5_star_hub",
+          "effects": {
+            "set_flag": [
+              "w5_rex_anna"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_star_shower": {
+      "title": "The observatory roof – Starfall",
+      "text": "At ten o'clock, Ilsa lowers her megaphone, and whispers, for once: \"Now.\"\n\nAnd the sky starts to fall.\n\nOne. Then three. Then ten. Then too many to count: streaks of light across the black, silver and gold and green, every one of them sliding past the glass roof of Terrarium like tears on a window. The whole roof goes silent. Even Zip. Even Kiki. Below, Big Bertha lets out a long, soft, cello-deep \"ohhh.\"\n\nYou lie back on the blankets and watch them fall.",
+      "options": [
+        {
+          "text": "Watch with Lia",
+          "goto": "w5_star_lia",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "Watch with Vera",
+          "goto": "w5_star_vera",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ]
+          }
+        },
+        {
+          "text": "Watch with Mara",
+          "goto": "w5_star_mara",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ]
+          }
+        },
+        {
+          "text": "Watch with Juno",
+          "goto": "w5_star_juno",
+          "if": {
+            "flags": [
+              "dating_juno"
+            ]
+          }
+        },
+        {
+          "text": "Watch with Rook, at the edge of the roof",
+          "goto": "w5_star_rook",
+          "effects": {
+            "relationship": {
+              "rook": 2
+            }
+          }
+        },
+        {
+          "text": "Watch alone, and make a wish on every one",
+          "goto": "w5_star_alone"
+        }
+      ],
+      "clock": "22:00"
+    },
+    "w5_star_lia": {
+      "character": "lia",
+      "append": true,
+      "text": "Lia is lying on her back with her wings spread out like a blanket, and when you lie down next to her, she folds one over you without a word.\n\n\"Make a wish,\" she whispers, as the first big one streaks over.\n\n\"I did.\"\n\n\"What was it?\"\n\n\"Can't tell you. It won't come true.\"\n\nLia turns her head, and looks at you, and says, very quietly: \"Mine was that you'd keep me. Right now. Under the stars. While they fall.\" She bites her lip. \"So if you do it, it'll come true. That's how wishes work. Probably.\"\n\nYou take her in, slow and warm, there on the blankets under the falling sky. She curls up inside you with a long, shaky, happy sigh. You put both arms around yourself, around her, and lie back, and tell her about every single meteor you see, one by one, all night long.\n\n\"Wish granted,\" she mumbles, sometime after midnight. \"Best wish ever.\"",
+      "options": [
+        {
+          "text": "Stay until the last star falls",
+          "goto": "w5_star_end",
+          "effects": {
+            "time": 90,
+            "relationship": {
+              "lia": 3
+            },
+            "add_condition": [
+              "cozy"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_star_vera": {
+      "character": "vera",
+      "append": true,
+      "text": "Vera is sitting up on the edge of the roof, arms around her knees, watching the meteors with an expression of pure, open wonder you've never seen on her face. She doesn't hide it when you sit down next to her.\n\n\"My mom used to take me out for these,\" she says. \"Every year. Lie on the grass. Count them.\" She's quiet for a long moment. \"I haven't watched one since she died.\"\n\nYou don't say anything. You just lean against her.\n\nAfter a while, she says: \"Would you... I want to watch it from inside. The way I watch everything now, when it's too big.\" She swallows. \"Is that weird? To want to watch the sky from inside you?\"\n\n\"Not weird.\"\n\nShe lets you take her in, slow and sure, there on the edge of the roof. And then you lie back, and you tell her about the meteors as they fall, and she listens, warm and still inside you, and every so often you feel her pat you, twice, which you've learned means thank you, and also, I love you, and also, keep going.",
+      "options": [
+        {
+          "text": "Stay until the last star falls",
+          "goto": "w5_star_end",
+          "effects": {
+            "time": 90,
+            "relationship": {
+              "vera": 3
+            },
+            "add_condition": [
+              "cozy"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_star_mara": {
+      "character": "mara",
+      "append": true,
+      "text": "Mara came up the outside of the observatory, of course, and has claimed the highest point on the roof, the curve of the dome itself, where she's lying on her back like a cat on a warm car.\n\n\"Up here,\" she rumbles. \"Best view.\"\n\nYou climb up. It's precarious and wonderful. She pulls you onto her chest, and you lie there together, watching the sky fall, her heartbeat slow and huge under your ear.\n\n\"Know what I want?\" she says, after the hundredth meteor. \"I want to keep you while you watch. So I can feel you watching. Every time you gasp.\" She grins up at the sky. \"Selfish, right?\"\n\nShe takes you in, warm and slow, and then she lies back on the dome with her hands folded over her middle, and every time a big meteor streaks across the glass, you gasp, and she feels it, and laughs, low and delighted, and the laugh rolls all the way through you.",
+      "options": [
+        {
+          "text": "Stay until the last star falls",
+          "goto": "w5_star_end",
+          "effects": {
+            "time": 90,
+            "relationship": {
+              "mara": 3
+            },
+            "add_condition": [
+              "cozy"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_star_juno": {
+      "character": "juno",
+      "append": true,
+      "text": "Juno abandons Celeste and the champagne the second she sees you, and drags you to a quiet corner of the roof behind the telescope, where it's just you and the stars.\n\n\"I've never watched a meteor shower,\" she says. \"Bar's always open. Grandma never closed, not once.\" She lies back on the blankets. \"This is my fourth night off in a month. Celeste says I've gone soft.\" Her frill opens. \"Celeste is right.\"\n\nYou lie down next to her. The meteors fall. She finds your hand.\n\n\"You know what I want?\" she says. \"I want to be the one inside, tonight. Like last week. Like in my bar.\" She turns her head. \"I want to watch it through you. Is that allowed?\"\n\nYou take her in, gently, the way she taught you. And then you lie on your back under the falling stars and tell her about every one, and she listens from the warm dark, humming, and somewhere around the two-hundredth meteor, she says, muffled and sleepy: \"This is my favorite room now. Don't tell my grandma.\"",
+      "options": [
+        {
+          "text": "Stay until the last star falls",
+          "goto": "w5_star_end",
+          "effects": {
+            "time": 90,
+            "relationship": {
+              "juno": 3
+            },
+            "add_condition": [
+              "cozy"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_star_rook": {
+      "character": "rook",
+      "append": true,
+      "text": "Rook is lying on the very edge of the roof, arms behind her head, one boot dangling over the drop. She doesn't look at you when you lie down next to her. But she doesn't tell you to leave either.\n\nThe meteors fall. Neither of you says anything for a long time.\n\n\"I used to think,\" Rook says eventually, \"that everybody in this city was either food or competition.\" She watches a big green meteor streak across the glass. \"Aunt Bea said I'd grow out of it. I didn't. Then you showed up.\"\n\n\"Food or competition?\"\n\n\"Couldn't decide.\" Rook's mouth twitches. \"Still can't. Doesn't matter.\" She's quiet for a moment. \"You're the first friend I've had since I was a kid. Don't make it weird.\"\n\nYou don't. You just lie there next to her, watching the sky, and after a while, Rook's shoulder bumps against yours, and stays.",
+      "options": [
+        {
+          "text": "Watch until the last star falls",
+          "goto": "w5_star_end",
+          "effects": {
+            "time": 90,
+            "relationship": {
+              "rook": 3
+            },
+            "set_flag": [
+              "w5_rook_friend"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_star_alone": {
+      "append": true,
+      "text": "You lie on your back on a blanket at the edge of the party and make a wish on every single meteor.\n\nYou wish for the crew. You wish for Dot on her tour. You wish for Juno's bar and Bea's bar and even Celeste's. You wish for Tess, and for Rook, and for Vera's mom's dragon. You wish for Anna and Ms. Rex, and their one dance a year. You wish for the bus driver who brought you here, wherever she is. You run out of wishes around meteor two hundred, and then you just watch.\n\nAt some point, someone lies down next to you, and someone else, and someone else, and you don't even look to see who. It doesn't matter. You're all watching the same sky.",
+      "options": [
+        {
+          "text": "Watch until the last star falls",
+          "goto": "w5_star_end",
+          "effects": {
+            "time": 90
+          }
+        }
+      ]
+    },
+    "w5_star_end": {
+      "title": "The observatory roof – late",
+      "text": "Around two in the morning, the last meteor falls. The roof is a field of sleeping people under blankets. Dr. Ilsa is asleep at the telescope, still holding her megaphone. Below, Big Bertha is snoring softly on the lawn with Pip asleep on her nose.\n\nTomorrow is Friday. Free night again. And, you realize, counting on your fingers, it's been a month. Exactly one month since the bus.",
+      "options": [
+        {
+          "text": "Sleep under the stars",
+          "goto": "w5_d5_wake",
+          "effects": {
+            "next_day": "09:00",
+            "stamina": 100,
+            "health": 30,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "tired",
+              "bruised"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_d5_wake": {
+      "title": "The observatory roof – morning",
+      "text": "Friday. One month in Terrarium.\n\nYou wake up on the observatory roof, stiff and cold and happy, with a blanket over you that wasn't there when you fell asleep. Folded on top of it is a note in Anna's handwriting: HAPPY ONE MONTH, DEAR. YOU'RE OFFICIALLY A LOCAL. And underneath, in a much bigger, carved-looking hand: -R.\n\nDown in the Lodge, there's a cake on your chair at breakfast. Of course there is.",
+      "options": [
+        {
+          "text": "Find out what tonight holds",
+          "goto": "w5_month"
+        }
+      ],
+      "clock": "09:00",
+      "extra": [
+        {
+          "text": "Lia is already awake, sitting on the edge of the roof, watching you. \"One month,\" she says. \"I've got plans. Big plans. Don't make plans.\"",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "There's a second note, tucked under Anna's, in a sharp, neat hand: TONIGHT. GYM. 8PM. WEAR SOMETHING NICE. DON'T ASK. -V",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ]
+          }
+        },
+        {
+          "text": "There's a fig on your pillow when you get back to Room 3. You know exactly what it means.",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ]
+          }
+        },
+        {
+          "text": "A runner from the bakery brings a note at lunch: Bar's closed tonight. Fifth time this month. Knock twice. -J",
+          "if": {
+            "flags": [
+              "dating_juno"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_month": {
+      "title": "Terrarium – one month",
+      "text": "The day goes by in a happy blur. Everyone you meet seems to know it's your one-month mark. Gwen gives you a pie. Big Bea gives you a fish. Kiki gives you back a pencil, a sock and a bus ticket from day one, wrapped in a bow. Rook nods at you twice in the street, which from Rook is a parade. Celeste sends a bouquet of flowers to the Lodge with a card that says FOR THE CREW'S FINEST, DO COME BY. Juno, apparently, threw it in the canal.\n\nBy evening, the sky over the glass roof is gold and pink.",
+      "options": [
+        {
+          "text": "Lia's big plans",
+          "goto": "w5_month_lia",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "The gym at eight",
+          "goto": "w5_month_vera",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ]
+          }
+        },
+        {
+          "text": "The garden, and the fig tree",
+          "goto": "w5_month_mara",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ]
+          }
+        },
+        {
+          "text": "Knock twice at the Tar Pit",
+          "goto": "w5_month_juno",
+          "if": {
+            "flags": [
+              "dating_juno"
+            ]
+          }
+        },
+        {
+          "text": "Spend the evening with Dot before her tour",
+          "goto": "w5_month_dot"
+        }
+      ],
+      "clock": "18:00"
+    },
+    "w5_month_lia": {
+      "title": "The sky room – sunset",
+      "character": "lia",
+      "text": "Lia's big plan turns out to be a picnic. In the sky room. At sunset.\n\nShe's carried everything up the ladder herself: a blanket, a basket, two pillows, a jar of fireflies she borrowed from the garden (with Mara's permission, she says, which you don't believe), and a cake, which is lopsided and says HAPPY 1 MONTH ROOMIE in blue icing that's run.\n\n\"I made it,\" she says. \"Don't look at it too hard.\"\n\nYou eat cake on the edge of the platform with your legs dangling over a hundred feet of jungle, while the sun goes down over the glass and the city lights come on below, one by one.\n\n\"So,\" says Lia. \"One month.\" She swings her feet. \"Can I tell you something? I've been thinking about it all week.\"\n\n\"Always.\"\n\n\"I want to stay like this,\" she says. \"Not like this, here, on a platform, I'd get hungry. Like this. You and me. Roomies. More than roomies.\" She's going red. \"For a long time. Like, a really long time. Like, years.\"",
+      "options": [
+        {
+          "text": "\"Years. Lots of them.\"",
+          "goto": "w5_month_lia2",
+          "effects": {
+            "relationship": {
+              "lia": 3
+            }
+          }
+        }
+      ]
+    },
+    "w5_month_lia2": {
+      "append": true,
+      "text": "Lia lets out a breath like she's been holding it since the bus.\n\nThen she grins, wide and wild, and tackles you onto the blanket, and kisses you, and the fireflies get out of the jar, and fill the sky room with little drifting lights.\n\nLater, when it's dark, she asks you to keep her, and you do, curled up together on the blanket in the sky room, her warm and safe inside you, fireflies drifting overhead. She tells you everything she wants to do in the next year. The next five. The next twenty. You listen to all of it.\n\nEvery single plan has you in it.",
+      "options": [
+        {
+          "text": "One month down",
+          "goto": "w5_final",
+          "effects": {
+            "time": 120,
+            "relationship": {
+              "lia": 3
+            },
+            "add_condition": [
+              "cozy"
+            ],
+            "next_day": "08:00"
+          }
+        }
+      ]
+    },
+    "w5_month_vera": {
+      "title": "The old gym – candlelight",
+      "character": "vera",
+      "text": "The old gym has been transformed. The mats have been pushed against the walls. There are candles on every surface. In the middle of the floor is a small table, two chairs, a tablecloth that is clearly a bedsheet, and two plates of spaghetti.\n\nVera is standing next to it in a shirt with a collar and a tie she has clearly tied herself, badly. Her hair is combed. She looks like she's about to go into battle.\n\n\"I made dinner,\" she says. \"I can't cook. I asked the cook. She helped. She did most of it. She did all of it.\" She pulls out your chair, stiffly. \"Sit. Please. Before I lose my nerve.\"\n\nYou sit. She sits. You eat spaghetti by candlelight in an old gym that smells like sweat and floor wax, and it's the most romantic thing that has ever happened to you.\n\nHalfway through, she puts her fork down.\n\n\"One month,\" she says. \"I've never... I've never had a one month. With anyone.\" Her ears are scarlet. \"I wanted to do it right.\"",
+      "options": [
+        {
+          "text": "\"You did it perfectly.\"",
+          "goto": "w5_month_vera2",
+          "effects": {
+            "relationship": {
+              "vera": 3
+            }
+          }
+        }
+      ]
+    },
+    "w5_month_vera2": {
+      "append": true,
+      "text": "Vera looks at you for a long moment. Then her whole face cracks open into the biggest smile you've ever seen on it.\n\nAfter dinner, she puts on a record, one of her mom's, scratchy and old, and you dance on the gym floor among the candles, slow and close. She leads. She doesn't step on your feet once.\n\nAnd later, when the record ends, she asks you to keep her. She doesn't stammer this time, or blush, or say tactically. She just asks. And you do, there on the mats, with the candles burning down, and she settles inside you with a long, deep, easy sigh, like someone coming home.\n\n\"One month,\" she says, muffled, sleepy. \"Ask me again in a year.\" A pause. \"Ask me in every year.\"",
+      "options": [
+        {
+          "text": "One month down",
+          "goto": "w5_final",
+          "effects": {
+            "time": 120,
+            "relationship": {
+              "vera": 3
+            },
+            "add_condition": [
+              "cozy"
+            ],
+            "next_day": "08:00"
+          }
+        }
+      ]
+    },
+    "w5_month_mara": {
+      "title": "The garden – the fig tree",
+      "character": "mara",
+      "text": "The garden at sunset is gold and green and full of the smell of figs. Mara is waiting under the fig tree, in her nest, which she has decorated. Badly. With a lot of flowers, some of which still have roots on.\n\n\"Lia said you do things for one-month,\" she says, a bit defensively. \"Flowers. So.\" She gestures at the nest. \"Flowers.\"\n\n\"They're beautiful.\"\n\n\"They're weeds, mostly. I panicked.\" She lifts the blanket. \"Get in.\"\n\nYou get in. She wraps around you. And you lie together under the fig tree and watch the sun go down over the glass roof, and the fireflies come out over the flowers, like they did that very first night, a month ago, when she ate you on the garden path and you climbed out furious and she grinned.\n\n\"One month,\" she says. \"You know what I thought, that first day? I thought: that one's going to be trouble.\" She pulls you closer. \"I was right. Best trouble I ever had.\"",
+      "options": [
+        {
+          "text": "\"Keep me tonight. Like the first night. But nicer.\"",
+          "goto": "w5_month_mara2",
+          "effects": {
+            "relationship": {
+              "mara": 3
+            }
+          }
+        }
+      ]
+    },
+    "w5_month_mara2": {
+      "append": true,
+      "text": "Mara laughs, low and warm. \"The first night,\" she says. \"You punched me in the stomach. From the inside.\"\n\n\"You deserved it.\"\n\n\"I did.\" She takes you in, slow and gentle, nothing like that first night, and settles back into her flower-strewn nest with both arms wrapped around her middle, and rumbles, and the fireflies drift over her like stars.\n\n\"One month,\" she murmurs, to you, to herself, to the garden. \"Let's do a hundred more.\"",
+      "options": [
+        {
+          "text": "One month down",
+          "goto": "w5_final",
+          "effects": {
+            "time": 120,
+            "relationship": {
+              "mara": 3
+            },
+            "add_condition": [
+              "cozy"
+            ],
+            "next_day": "08:00"
+          }
+        }
+      ]
+    },
+    "w5_month_juno": {
+      "title": "The Tar Pit – one month",
+      "character": "juno",
+      "text": "You knock twice. The door opens before your hand drops, just like the first time.\n\nInside, the Tar Pit has been transformed. Every amber lamp is lit. The bones on the walls have been dusted. And on the chalkboard behind the bar, in Juno's careful lettering, under your drink, it says: ONE MONTH.\n\nJuno is behind the bar in the green shirt and the silver earring. She's made you something new. It's in two glasses, and when she slides them across, you see they're the same drink: gold at the bottom, blue at the top, silver in the middle, and a little frill drawn in the foam of one and a crew badge in the foam of the other.\n\n\"It's called Us,\" she says, very fast. \"It's terrible. The name, not the drink. The drink's great. Drink it.\"",
+      "options": [
+        {
+          "text": "Drink it",
+          "goto": "w5_month_juno2",
+          "effects": {
+            "relationship": {
+              "juno": 3
+            }
+          }
+        }
+      ]
+    },
+    "w5_month_juno2": {
+      "append": true,
+      "text": "It's the best thing she's ever made. You tell her so. Her frill opens so wide it knocks a glass off the shelf, and she doesn't even notice.\n\nLater, she closes the bar properly, and turns down the lamps, and puts the jukebox on, and it plays, unprompted, the song in the language you don't know. And she tells you, finally, what it means.\n\n\"It's a song about a bartender,\" she says, \"who pours drinks for everyone in the world, and never has one herself. And then one day someone pours her a drink.\" She smiles, crooked. \"Grandma used to sing it. I never understood it until you.\"\n\nAnd then she asks to be kept. Not to keep you, tonight. To be kept. In her own bar, on her own stool, at the quiet end, by you. And you do, gently, the way she taught you, and she settles inside you, and you sit with her in the lamplight while the jukebox plays the song all the way to the end.",
+      "options": [
+        {
+          "text": "One month down",
+          "goto": "w5_final",
+          "effects": {
+            "time": 120,
+            "relationship": {
+              "juno": 3
+            },
+            "add_condition": [
+              "cozy"
+            ],
+            "next_day": "08:00"
+          }
+        }
+      ]
+    },
+    "w5_month_dot": {
+      "title": "Dot's dock – sunset",
+      "character": "dot",
+      "text": "Dot asked you, at breakfast, if you'd spend the evening with her. \"Before the tour,\" she said. \"Before I go. I want one more lake night.\"\n\nSo you sit together on the end of her dock as the sun sets, feet in the water, while Nell floats lazily nearby and pretends not to listen. Dot has the seashell, or the record, or the green songbook, whichever you gave her, in her lap.\n\n\"I'm scared,\" she says. \"Of the outside. Of the stages. Of not being good enough.\" She looks at the water. \"I'm scared of not having you in the front row.\"\n\n\"I'll be in the front row. Every show you play here.\"\n\nDot sniffs. Then she laughs. \"Okay. Okay.\" Her crest whistles, small. \"Can I ask something? Like the fireworks? One more time before I go. So I can remember it, on the tour, when I'm scared.\"",
+      "options": [
+        {
+          "text": "\"Keep me as long as you want.\"",
+          "goto": "w5_month_dot2",
+          "effects": {
+            "relationship": {
+              "dot": 3
+            }
+          }
+        }
+      ]
+    },
+    "w5_month_dot2": {
+      "append": true,
+      "text": "Dot takes you in on the end of her dock, as the sun goes down, slow and soft and humming. And then she lies back on the warm boards, with you curled up inside her, and sings.\n\nNot to an audience. Not for a contest. Just to you, and to the lake, and to the first stars coming out over the glass. Every song she knows. The lighthouse song. Dame Harmonia's nine songs. The song Nell sang under the water. And at the end, very softly, a new one, one you've never heard, about a girl who sat in the front row.\n\nOut in the lake, Nell hums along.\n\nWhen Dot finally lets you out, it's full dark, and she's crying, and smiling, and she hugs you so tight your ribs creak.\n\n\"I'll come back,\" she says. \"I'll always come back. Keep my seat.\"",
+      "options": [
+        {
+          "text": "One month down",
+          "goto": "w5_final",
+          "effects": {
+            "time": 120,
+            "relationship": {
+              "dot": 3
+            },
+            "add_condition": [
+              "cozy"
+            ],
+            "next_day": "08:00"
+          }
+        }
+      ]
+    },
+    "w5_final": {
+      "title": "The Lodge – back porch",
+      "text": "The next morning, you stand on the Lodge's back porch with a cup of coffee and look out over Terrarium.\n\nOne month. One month since the bus, and the fogged window, and the gates, and the root on the garden path. You've learned the names of the streets and the residents and the drinks on the Tar Pit's board. You know which stomachs are warmest and which ones snore. You know that a tap-tap means thank you and I love you and keep going. You know that in this city, being swallowed can mean a hundred different things, and the best of them all mean the same thing: stay close.\n\nSomewhere below, the bus is grinding up the road to the gates, full of new faces pressed against the glass. Somebody on it is about to have the strangest month of their life.\n\nYou finish your coffee. It's time for your shift.\n\nEnd of Month One. To be continued...",
+      "options": [],
+      "clock": "08:00",
+      "extra": [
+        {
+          "text": "Lia lands on the porch railing next to you, steals your coffee, and leans her head on your shoulder.",
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          }
+        },
+        {
+          "text": "Vera jogs past on her morning run, and this time she stops, and comes up the steps, and kisses you good morning in front of everyone.",
+          "if": {
+            "flags": [
+              "dating_vera"
+            ]
+          }
+        },
+        {
+          "text": "From the garden, faintly, you hear a low, contented rumble. Mara, waking up in her nest of weeds and flowers.",
+          "if": {
+            "flags": [
+              "dating_mara"
+            ]
+          }
+        },
+        {
+          "text": "On the chalkboard at the Tar Pit, Juno has added a new line under your drink: and Us.",
+          "if": {
+            "flags": [
+              "dating_juno"
+            ]
+          }
+        },
+        {
+          "text": "From somewhere far away, carried on the wind, comes a single foghorn note. Dot, warming up for the road.",
+          "if": {
+            "flags": [
+              "w5_dot_tour"
             ]
           }
         }
