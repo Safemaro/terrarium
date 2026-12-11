@@ -272,6 +272,12 @@
       "description": "Visitor, groom, human",
       "color": "#8fa7c9",
       "height": 178
+    },
+    "sable": {
+      "name": "Sable",
+      "description": "Touring singer, pachycephalosaurus",
+      "color": "#6b5b95",
+      "height": 171
     }
   },
   "enemies": {
@@ -1761,6 +1767,93 @@
         ],
         "stage": [
           "\"Interesting.\""
+        ]
+      }
+    },
+    "sable": {
+      "name": "Sable",
+      "character": "sable",
+      "intent": "play",
+      "grip": 75,
+      "power": 6,
+      "rest_heal": 8,
+      "arrows": 5,
+      "bored_after": 9,
+      "moves": {
+        "crush": 1,
+        "squeeze": 2,
+        "shake": 3,
+        "rest": 2,
+        "massage": 2,
+        "blame": 1,
+        "distracted": 3
+      },
+      "lines": {
+        "crush": [
+          "Sable hits a power note and every muscle in her body tightens with it.",
+          "Sable flexes, mid-song. The walls squeeze in time with the drum."
+        ],
+        "squeeze": [
+          "Sable hugs her middle like she's hugging a microphone stand."
+        ],
+        "shake": [
+          "Sable headbangs. Enthusiastically. For a long time.",
+          "Sable does a little spin on her heel, and you spin with her."
+        ],
+        "rest": [
+          "Sable swallows between verses, smooth as a breath.",
+          "\"Encore,\" Sable purrs, and gulps."
+        ],
+        "massage": [
+          "Sable taps the beat on her stomach with two fingers. It's hypnotic.",
+          "Sable hums a low harmony. You feel it in your bones."
+        ],
+        "blame": [
+          "\"You kicked me on the high note! On the HIGH NOTE!\""
+        ],
+        "distracted": [
+          "A fan in the front row shouts Sable's name, and she turns to wave.",
+          "Sable forgets the second verse and has to think about it."
+        ]
+      },
+      "taunts": {
+        "start": [
+          "\"Every great performer needs a hype girl. You're my hype girl now. You're in my hype tummy.\""
+        ],
+        "tease": [
+          "\"Kick in time with the music, at least.\"",
+          "\"You're my best audience. Captive audience.\""
+        ],
+        "winning": [
+          "\"Shh, shh. Listen. This is the good part.\""
+        ],
+        "losing": [
+          "\"No, no, no, I haven't finished my set!\""
+        ]
+      },
+      "talk": {
+        "success": [
+          "\"Okay, okay, you've got a point. You can't vote for me from in there.\" Sable lets you go."
+        ],
+        "fail": [
+          "\"Mm-hm. Save it for the judges, sweetheart.\""
+        ]
+      },
+      "interludes": [
+        {
+          "text": "Sable finishes her song with you inside. The crowd goes wild. She bows, very carefully, holding her stomach. \"Thank you, thank you, I'd like to thank my backup singer.\"",
+          "minutes": 5
+        }
+      ],
+      "reactions": {
+        "hurt": [
+          "\"Ow! Okay, you've got a kick on you.\""
+        ],
+        "slip": [
+          "\"Ha!\""
+        ],
+        "stage": [
+          "\"Hold on, hold ON—\""
         ]
       }
     }
@@ -19479,8 +19572,25 @@
     },
     "w3_wedding_end": {
       "title": "The gates – night",
-      "text": "You dance until the lanterns burn low. Then Margo and Dev leave in a little electric cart with cans tied to the back, waving, and the whole reception runs after them to the gates, cheering, throwing flowers.\n\nAt the gates, Margo turns around in her seat and shouts back at you across the crowd: \"NEXT YEAR! SAME TIME! KEEP NUMBER SEVEN WARM!\"\n\nAnd then they're gone, down the road, into the dark, and the gates swing shut, and it's just the crew and the residents under the fig tree, in the warm night, among the fallen flowers.\n\nThree weeks. You've been here three weeks. You've been eaten by a predator in a garden, by a dragon in a story, by a phantom at a ball. You've been kept by people who love you during a thunderstorm. You've held a bride inside you at a bar, and a groom at his own wedding, and sung a song about a lighthouse more times than you can count.\n\nIt's a weird job. It's a weird city.\n\nEnd of Week Three. To be continued...",
-      "options": [],
+      "text": "You dance until the lanterns burn low. Then Margo and Dev leave in a little electric cart with cans tied to the back, waving, and the whole reception runs after them to the gates, cheering, throwing flowers.\n\nAt the gates, Margo turns around in her seat and shouts back at you across the crowd: \"NEXT YEAR! SAME TIME! KEEP NUMBER SEVEN WARM!\"\n\nAnd then they're gone, down the road, into the dark, and the gates swing shut, and it's just the crew and the residents under the fig tree, in the warm night, among the fallen flowers.\n\nThree weeks. You've been here three weeks. You've been eaten by a predator in a garden, by a dragon in a story, by a phantom at a ball. You've been kept by people who love you during a thunderstorm. You've held a bride inside you at a bar, and a groom at his own wedding, and sung a song about a lighthouse more times than you can count.\n\nIt's a weird job. It's a weird city.\n\nEnd of Week Three.",
+      "options": [
+        {
+          "text": "Begin Week Four",
+          "goto": "w4_wake",
+          "effects": {
+            "next_day": "07:00",
+            "stamina": 100,
+            "health": 40,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "cozy",
+              "tired",
+              "bruised"
+            ]
+          }
+        }
+      ],
       "clock": "23:30",
       "extra": [
         {
@@ -19522,6 +19632,916 @@
             "any_flags": [
               "w3_phantom_solved",
               "w3_phantom_secret"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_d3_wake": {
+      "title": "To be continued",
+      "text": "Wednesday is coming. (Week Four continues in the next update.)",
+      "options": []
+    },
+    "w4_wake": {
+      "title": "Room 3 – morning",
+      "character": "lia",
+      "text": "A lazy weekend later, Monday comes around again, and with it a poster.\n\nIt's taped to the door of Room 3 when you wake up. It's taped to every door in the Lodge. It's taped, Lia reports breathlessly, to every lamppost in the city, and also to one of the triceratops twins, who fell asleep in the cafeteria.\n\nTHE TAR PIT PRESENTS: THE GREAT TERRARIUM SING-OFF. TONIGHT. GRAND PRIZE: A GOLDEN MICROPHONE AND ETERNAL GLORY. SPECIAL GUEST JUDGE: SABLE (YES, THAT SABLE).\n\n\"Sable,\" says Lia, clutching the poster to her chest. \"SABLE. Do you know who Sable is?\"\n\n\"No?\"\n\nLia makes a sound like a deflating balloon. \"She's the most famous singer who ever came out of Terrarium! She left when she was twenty and toured the whole outside world! She has three albums! I have all three albums! I have one of them twice!\" She grabs your shoulders. \"And Dot's entering. Dot's entering the sing-off. In front of SABLE.\"\n\nDown the hall, faintly, you can hear Dot warming up. It sounds like a foghorn having a panic attack.",
+      "options": [
+        {
+          "text": "Go check on Dot",
+          "goto": "w4_dot_nerves"
+        }
+      ],
+      "clock": "07:00",
+      "effects": {
+        "set_flag": [
+          "week4"
+        ]
+      }
+    },
+    "w4_dot_nerves": {
+      "title": "The laundry room",
+      "character": "dot",
+      "text": "Dot is in the laundry room, sitting on top of the dryer with her knees pulled up to her chin, crest wrapped in a towel to muffle it.\n\n\"I can't do it,\" she says, the second you open the door. \"I signed up. I was so excited. And then I found out Sable's judging and I can't do it. She's my hero. She's the reason I sing. If she hears me and thinks I'm bad...\" She buries her face in her knees. \"I'll have to move to the bottom of the lake and live with Nell.\"",
+      "options": [
+        {
+          "text": "\"You were incredible at your birthday. The whole city heard you.\"",
+          "goto": "w4_dot_nerves2",
+          "effects": {
+            "relationship": {
+              "dot": 2
+            }
+          }
+        },
+        {
+          "text": "\"Then let's practice. All day. I'll be your audience.\"",
+          "goto": "w4_dot_nerves2",
+          "effects": {
+            "relationship": {
+              "dot": 3
+            },
+            "set_flag": [
+              "w4_dot_practice"
+            ]
+          }
+        },
+        {
+          "text": "\"Want me to enter too? So you're not alone up there?\"",
+          "goto": "w4_dot_nerves2",
+          "effects": {
+            "relationship": {
+              "dot": 2
+            },
+            "set_flag": [
+              "w4_entered"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_dot_nerves2": {
+      "append": true,
+      "text": "Dot looks up. Her eyes are wet. The towel slips off her crest, and it gives a small, hopeful whistle.",
+      "options": [
+        {
+          "text": "Get through the day",
+          "goto": "w4_singoff",
+          "effects": {
+            "time": 600
+          }
+        }
+      ],
+      "extra": [
+        {
+          "text": "You spend the whole day with her in the laundry room, because the acoustics are good and nobody else goes in there. She sings. You listen. She stops halfway through every song to ask if it was bad. You tell her it wasn't, every time, because it wasn't. By four o'clock she sings a whole song all the way through without stopping, and at the end she just sits there on the dryer, breathing hard, looking surprised at herself.",
+          "if": {
+            "flags": [
+              "w4_dot_practice"
+            ]
+          }
+        },
+        {
+          "text": "Dot stares at you. \"You'd do that?\" She launches herself off the dryer and hugs you so hard you both fall into a basket of towels. \"Okay. Okay. A duet. No, wait, we each have to sing alone, those are the rules. But you'll be there. Backstage. Right?\"\n\n\"Right.\"\n\nShe spends the rest of the day helping you pick a song. You end up with the lighthouse song, because of course you do.",
+          "if": {
+            "flags": [
+              "w4_entered"
+            ]
+          }
+        },
+        {
+          "text": "\"The whole city heard me,\" she repeats slowly, like she's trying it on. \"The whole city.\" She sniffs, and wipes her nose on the towel, and straightens up. \"Okay. Okay. I'll go. But you have to sit in the front row. Where I can see you. Promise?\"",
+          "if": {
+            "no_flags": [
+              "w4_dot_practice",
+              "w4_entered"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_singoff": {
+      "title": "The Tar Pit – the Sing-off",
+      "character": "sable",
+      "text": "The Tar Pit has never been this full. People are sitting on the stairs. People are sitting on the bar. A sauropod is watching through the skylight, her enormous eye filling the whole frame of glass. Juno has hired two extra bartenders and is still pouring drinks with both hands.\n\nOn the little stage sits a judges' table: Ms. Rex (who was asked and could not think of a reason to say no), Anna (who volunteered), and in the middle, Sable.\n\nShe's {size:sable}, with a thick dome of a skull hidden under an undercut of silver-dyed hair, and a black leather jacket covered in band patches. She has a voice like smoke even when she's just saying hello. When she walked in, the whole bar went silent, and then Lia screamed, and then everybody screamed.\n\n\"Welcome to the Great Terrarium Sing-off,\" says Juno, into the microphone. \"Twelve singers. One golden mic. And one rule.\" She looks around the room. \"No eating the competition. I mean it this time. Builders.\"\n\nThe builders look innocent.",
+      "options": [
+        {
+          "text": "Watch the first singers",
+          "goto": "w4_singoff2"
+        }
+      ],
+      "clock": "20:00",
+      "extra": [
+        {
+          "text": "You're on the list, ninth. Dot is tenth. She's holding your hand so hard you can't feel your fingers.",
+          "if": {
+            "flags": [
+              "w4_entered"
+            ]
+          }
+        },
+        {
+          "text": "You're in the front row, like you promised. Dot is backstage. Every few minutes, her crest peeks around the curtain to make sure you're still there.",
+          "if": {
+            "no_flags": [
+              "w4_entered"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_singoff2": {
+      "append": true,
+      "text": "The first singers are a mix. A builder sings a sea shanty and is surprisingly good. An ankylosaurus sister sings opera and is surprisingly bad. Zip sings a song so fast nobody can understand the words, and Sable gives her a seven \"for cardio.\"\n\nThen Rook gets up.\n\nThe bar goes quiet. Rook, in her usual scowl, walks to the microphone, doesn't look at anyone, and sings a slow, low, old lake song in a voice so rough and so sad that Gwen starts crying in the second verse. When she finishes, she walks off the stage without bowing and sits back down in her corner.\n\nSable stares after her. \"...Nine,\" she says. \"Who is that? Somebody get me that woman's name.\"",
+      "options": [
+        {
+          "text": "Wait for your turn",
+          "goto": "w4_you_sing",
+          "if": {
+            "flags": [
+              "w4_entered"
+            ]
+          }
+        },
+        {
+          "text": "Wait for Dot's turn",
+          "goto": "w4_dot_sings",
+          "if": {
+            "no_flags": [
+              "w4_entered"
+            ]
+          }
+        }
+      ],
+      "effects": {
+        "relationship": {
+          "rook": 1
+        }
+      }
+    },
+    "w4_you_sing": {
+      "title": "The Tar Pit – the stage",
+      "text": "\"Ninth,\" says Juno. \"Our newest crew member.\" Her frill flicks. \"Be nice to her. Or else.\"\n\nYou walk up onto the stage. The lights are hot. The room is a sea of faces. Somewhere in the middle of it is Lia, waving both arms, and Vera with her arms crossed, and Mara looming at the back, and Juno behind the bar, and Dot, peeking around the curtain, mouthing you can do it.\n\nYou open your mouth, and sing the lighthouse song.",
+      "options": [
+        {
+          "text": "Sing it straight, with your whole heart",
+          "goto": "w4_you_sing2",
+          "effects": {
+            "set_flag": [
+              "w4_sang_heart"
+            ]
+          }
+        },
+        {
+          "text": "Do the sailor voice",
+          "goto": "w4_you_sing2",
+          "effects": {
+            "set_flag": [
+              "w4_sang_sailor"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_you_sing2": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Get off the stage before Dot faints",
+          "goto": "w4_dot_sings"
+        }
+      ],
+      "extra": [
+        {
+          "text": "Your voice shakes on the first line. Then it steadies. You're not a great singer. You know that. But you think about the lake, and the candles, and Dot on her raft, and you sing it like you mean it, and it turns out that's most of what singing is.\n\nWhen you finish, there's a second of silence, and then the Tar Pit roars. Sable leans back in her chair and looks at you for a long moment.\n\n\"Six,\" she says. \"For the voice.\" A pause. \"Ten for the heart. Call it eight.\"",
+          "if": {
+            "flags": [
+              "w4_sang_heart"
+            ]
+          }
+        },
+        {
+          "text": "You do the sailor voice. All of it. Gravelly and terrible, with an imaginary pipe and a limp. Halfway through the first verse, the bar is singing along. By the chorus, the builders are on the tables. Lia is crying with laughter.\n\nSable has her head down on the judges' table, shoulders shaking. When she finally comes up for air, she says, \"Four. Four for singing. And I'm giving you a special award for being the funniest thing I've seen since I came home.\" She points at you. \"Arr.\"",
+          "if": {
+            "flags": [
+              "w4_sang_sailor"
+            ]
+          }
+        }
+      ],
+      "effects": {
+        "relationship": {
+          "sable": 2
+        }
+      }
+    },
+    "w4_dot_sings": {
+      "title": "The Tar Pit – the stage",
+      "character": "dot",
+      "text": "\"Tenth,\" says Juno. \"Our birthday girl. Dot.\"\n\nDot walks out onto the stage. Her knees are shaking. Her crest is whistling, faintly, nervously. She looks out at the crowd, and then at the judges' table, at Sable, and you see her freeze.\n\nOne second. Two. The silence goes on too long. Someone coughs.\n\nDot's eyes search the crowd, desperate. And then they find you.",
+      "options": [
+        {
+          "text": "Mouth the first line of the lighthouse song at her",
+          "goto": "w4_dot_sings2",
+          "effects": {
+            "relationship": {
+              "dot": 2
+            }
+          }
+        },
+        {
+          "text": "Stand up on your chair and cheer as loud as you can",
+          "goto": "w4_dot_sings2",
+          "effects": {
+            "relationship": {
+              "dot": 2
+            },
+            "set_flag": [
+              "w4_cheered"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_dot_sings2": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Wait for the results",
+          "goto": "w4_results"
+        }
+      ],
+      "extra": [
+        {
+          "text": "You stand on your chair and cheer. Lia joins you. Then Vera, who would rather die, climbs onto her chair too and yells \"GO, DOT!\" with her fists in the air, and then the whole crew is up, and then the whole bar, a wall of noise and stamping feet, and Dot laughs, startled, and the freeze breaks.",
+          "if": {
+            "flags": [
+              "w4_cheered"
+            ]
+          }
+        },
+        {
+          "text": "You mouth the first line, slowly, so she can read it. Dot watches your lips. And then she takes a breath, and sings it with you, and the freeze breaks.",
+          "if": {
+            "no_flags": [
+              "w4_cheered"
+            ]
+          }
+        },
+        {
+          "text": "She sings the lighthouse song. Of course she does.\n\nAnd it's the best she's ever sung it. Better than at the Tar Pit, better than at the lake. Her crest opens up under her voice like a second singer, and the bones on the wall seem to hum, and the sauropod watching through the skylight closes her enormous eye and sways. When Dot hits the last note and holds it, and holds it, and holds it, three glasses behind the bar crack at once, and Juno doesn't even complain.\n\nThe silence afterwards is total.\n\nThen Sable stands up. Slowly. And starts to clap."
+        }
+      ]
+    },
+    "w4_results": {
+      "character": "sable",
+      "append": true,
+      "text": "\"Results,\" says Juno, as the bar finally calms down. She hands an envelope to Sable.\n\nSable doesn't open it. She just stands up, walks to the edge of the stage, and looks at Dot.\n\n\"I left Terrarium when I was twenty,\" she says, \"because I thought there was nobody here to sing with.\" She holds out the golden microphone. \"I was wrong. I just left too early.\"\n\nDot takes the microphone. She looks at it like it's made of stars. And then she bursts into tears, and Sable, with a laugh like smoke, pulls her into a hug.\n\nThe Tar Pit loses its mind.",
+      "options": [
+        {
+          "text": "Celebrate",
+          "goto": "w4_after"
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "w4_dot_won"
+        ],
+        "relationship": {
+          "dot": 2
+        }
+      }
+    },
+    "w4_after": {
+      "title": "The Tar Pit – after-party",
+      "character": "sable",
+      "text": "The after-party goes until late. Dot is passed around the bar on people's shoulders. Rook is cornered by Sable, who wants her to sing on her next album, and looks like she'd rather be eaten. Ms. Rex and Anna split a bottle of something at the judges' table and argue about whether a sea shanty counts as art.\n\nAt some point, Sable finds you at the bar.\n\n\"You,\" she says. \"The front-row girl. Dot told me what you did today.\" She leans on the bar next to you, jacket creaking. \"She'd have bolted without you. I've seen it a hundred times. Great voices, no nerve.\" She studies you. \"You've got a gift for that. Making people brave.\"",
+      "options": [
+        {
+          "text": "\"She's the brave one. I just sat in a chair.\"",
+          "goto": "w4_sable_talk",
+          "effects": {
+            "relationship": {
+              "sable": 2
+            }
+          }
+        },
+        {
+          "text": "\"Want to know a secret? I'm scared of you too.\"",
+          "goto": "w4_sable_talk",
+          "effects": {
+            "relationship": {
+              "sable": 1
+            },
+            "set_flag": [
+              "w4_scared_sable"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_sable_talk": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "\"Wait, what?\"",
+          "goto": "w4_sable_hug"
+        }
+      ],
+      "extra": [
+        {
+          "text": "Sable laughs, that smoky laugh, and claps you on the shoulder. \"Nobody's scared of me. Not really. I'm a big softie with a hard head.\" She knocks on her own skull, and it makes a solid, wooden sound. \"Pachycephalosaurus. Built to headbutt. Never headbutted anyone in my life.\"",
+          "if": {
+            "flags": [
+              "w4_scared_sable"
+            ]
+          }
+        },
+        {
+          "text": "Sable snorts. \"Sitting in a chair is half of everything.\" She looks out at the bar. \"When I was starting out, my girlfriend at the time used to stand at the side of the stage before every show and hold me. Inside, I mean. Five minutes. Just so I could hear her heart and remember I was a person, not a voice.\"",
+          "if": {
+            "no_flags": [
+              "w4_scared_sable"
+            ]
+          }
+        },
+        {
+          "text": "She glances at you sideways, eyes glinting. \"I'm about to do one last song, for the crowd. And I haven't been on a stage in Terrarium in fifteen years.\" She grins. \"I could use a hype girl. Inside. If you're up for it. Strictly professional.\""
+        }
+      ]
+    },
+    "w4_sable_hug": {
+      "append": true,
+      "text": "\"Five minutes,\" Sable says. \"Hold on tight. I'm going to be moving around.\"",
+      "options": [
+        {
+          "text": "\"Okay. Strictly professional.\"",
+          "goto": "w4_sable_inside",
+          "effects": {
+            "relationship": {
+              "sable": 2
+            }
+          }
+        },
+        {
+          "text": "\"Make me work for my backstage pass.\"",
+          "goto": "w4_sable_fight"
+        },
+        {
+          "text": "\"I'll cheer from out here, thanks.\"",
+          "goto": "w4_night",
+          "effects": {
+            "relationship": {
+              "sable": 1
+            }
+          }
+        }
+      ]
+    },
+    "w4_sable_inside": {
+      "character": "sable",
+      "append": true,
+      "text": "Sable takes you in smooth and quick, like a breath before a big note, and then you're inside, in the warm dark, and you can feel her walk up onto the stage, and the whole bar goes quiet.\n\nAnd then she sings.\n\nYou've never felt anything like it. Her voice starts deep down, right next to you, a low rumble that fills the whole dark like warm water, and rises, and rises, and you're inside it, rising with it. You can feel every breath she takes. You can feel her heart, quick and excited and alive. You can feel the crowd through her, the stamping, the cheering, the whole Tar Pit shaking.\n\nHalfway through, she puts her hand over you, and keeps it there, the whole rest of the song.\n\nWhen it ends, the noise is like the sky falling. Sable bows, very carefully. Then she lets you out backstage, damp and dizzy and grinning like an idiot.\n\n\"Best hype girl I've ever had,\" she says. \"Don't tell my ex.\"",
+      "options": [
+        {
+          "text": "Head home, still buzzing",
+          "goto": "w4_night",
+          "effects": {
+            "time": 20,
+            "add_condition": [
+              "slimy",
+              "cozy"
+            ],
+            "relationship": {
+              "sable": 2
+            },
+            "set_flag": [
+              "w4_sable_hype"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_sable_fight": {
+      "character": "sable",
+      "append": true,
+      "text": "Sable grins wide. \"Oh, I like you.\" And down you go, and she's already walking onto the stage, and you're bouncing along inside, and the music is starting.\n\n\"Get out before the last chorus,\" she says, all around you, \"and I'll put you on the guest list for my next tour.\"",
+      "struggle": {
+        "enemy": "sable",
+        "intent": "play",
+        "win": "w4_sable_win",
+        "lose": "w4_sable_lose",
+        "restart": false
+      }
+    },
+    "w4_sable_win": {
+      "title": "The Tar Pit – the stage",
+      "character": "sable",
+      "text": "You burst out right on the last chorus, and land on the stage at Sable's feet, and the crowd, who think it's part of the show, goes completely wild.\n\nSable stares down at you. Then she hauls you up and raises your arm in the air like a boxer. \"MY HYPE GIRL, EVERYBODY!\"\n\nThe guest list, she tells you later, is a real thing. She writes your name on it in silver pen.",
+      "options": [
+        {
+          "text": "Head home, still buzzing",
+          "goto": "w4_night",
+          "effects": {
+            "time": 20,
+            "add_condition": [
+              "slimy"
+            ],
+            "relationship": {
+              "sable": 3
+            },
+            "set_flag": [
+              "w4_sable_hype"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_sable_lose": {
+      "title": "The Tar Pit – backstage",
+      "character": "sable",
+      "text": "Sable finishes the whole song with you inside, bows to the roaring crowd, and lets you out backstage, damp and dizzy.\n\n\"Next time,\" she says, ruffling your hair. \"You'll get the guest list next time.\" She winks. \"I'll be back next month. I think I'm going to be back a lot.\"",
+      "options": [
+        {
+          "text": "Head home, still buzzing",
+          "goto": "w4_night",
+          "effects": {
+            "time": 20,
+            "add_condition": [
+              "slimy"
+            ],
+            "relationship": {
+              "sable": 2
+            }
+          }
+        }
+      ]
+    },
+    "w4_night": {
+      "title": "The road home – night",
+      "text": "You walk home late, under the glass roof, with your ears ringing. Ahead of you, Dot is walking with the golden microphone held up over her head like a torch, and the crew is singing the lighthouse song behind her, badly, all the way home.\n\nTomorrow, Anna has announced, is a dinner party. A very special dinner party. She refused to say anything else, except: \"Dress for murder.\"",
+      "options": [
+        {
+          "text": "Sleep",
+          "goto": "w4_d2_wake",
+          "effects": {
+            "next_day": "07:00",
+            "stamina": 100,
+            "health": 30,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "cozy",
+              "tired",
+              "bruised"
+            ]
+          }
+        }
+      ],
+      "clock": "23:45",
+      "extra": [
+        {
+          "text": "Juno catches you at the top of the Tar Pit stairs. \"You were in Sable,\" she says. \"Sable. The Sable.\" She narrows her eyes. \"Was it better than mine?\" \"Nothing's better than yours.\" \"Correct answer,\" she says, and kisses you, and goes back down to close up.",
+          "if": {
+            "flags": [
+              "dating_juno",
+              "w4_sable_hype"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_d2_wake": {
+      "title": "The Lodge – cafeteria",
+      "character": "lia",
+      "text": "Tuesday. At breakfast, every crew member finds an envelope next to their plate, sealed with red wax. Inside yours is a card, in Anna's handwriting.\n\nYOU ARE INVITED TO DINNER AT MOSSGRAVE MANOR. TONIGHT, SEVEN O'CLOCK. THE GREAT HALL. YOUR CHARACTER IS: THE GARDENER. YOU KNOW MORE THAN YOU SAY. ONE OF THE GUESTS IS A MURDERER. DO NOT TRUST ANYONE.\n\n\"A murder mystery dinner,\" says Lia, reading hers with shining eyes. \"Anna does one every year. Somebody gets 'murdered' and everyone has to figure out who did it.\" She flips the card over. \"I'm the Butler! The butler never did it! That's suspicious, actually. That's very suspicious.\"\n\n\"How does somebody get 'murdered'?\" you ask.\n\nLia grins. \"How do you think?\"",
+      "options": [
+        {
+          "text": "Get through the day and dress for murder",
+          "goto": "w4_manor",
+          "effects": {
+            "time": 600
+          }
+        }
+      ],
+      "clock": "07:00"
+    },
+    "w4_manor": {
+      "title": "Mossgrave Manor – the dining room",
+      "text": "The great hall has been transformed again, this time into the dining room of a crumbling old mansion: candelabras, a long table with a white cloth, portraits on the walls that turn out, on closer inspection, to be paintings of the crew with mustaches drawn on.\n\nEveryone is in costume. Ms. Rex is the Duchess, in a tiara and a fur stole, looking exactly as regal as you'd expect and exactly as thrilled. Lia is the Butler, in a tailcoat with a towel over her arm. Vera is the Colonel, with a fake mustache she keeps having to stick back on. Dot is the Opera Singer, in a feathered hat. Dr. Ilsa is the Mad Scientist, which she says is \"lazy casting.\" Tess is the Maid. You are the Gardener, in overalls with a trowel.\n\nAnd at the head of the table, in a long black dress and a veil, sits Anna. The Host. Lady Mossgrave.\n\n\"Welcome, my dear guests,\" she says, in a voice dripping with drama. \"To my humble home. I'm so glad you could all come to dinner. Especially as I've just changed my will.\" She raises a glass. \"To my heirs.\"\n\nEveryone drinks. The lights go out.\n\nThere's a scream, a thump, a very loud gulp, and when the lights come back on, Anna's chair is empty. And the Mad Scientist, Dr. Ilsa, is sitting next to it, looking completely bewildered, with a suspiciously round middle.\n\n\"I didn't do it!\" Ilsa says. \"I don't know what happened! Somebody pushed her into my lap and I panicked!\"\n\nFrom inside Ilsa, a muffled voice says: \"I have been murdered. Somebody solve it, please, it's very warm in here.\"",
+      "options": [
+        {
+          "text": "Question the Duchess (Ms. Rex)",
+          "goto": "w4_q_rex",
+          "if": {
+            "not_visited": [
+              "w4_q_rex"
+            ]
+          },
+          "effects": {
+            "time": 15
+          }
+        },
+        {
+          "text": "Question the Butler (Lia)",
+          "goto": "w4_q_lia",
+          "if": {
+            "not_visited": [
+              "w4_q_lia"
+            ]
+          },
+          "effects": {
+            "time": 15
+          }
+        },
+        {
+          "text": "Question the Colonel (Vera)",
+          "goto": "w4_q_vera",
+          "if": {
+            "not_visited": [
+              "w4_q_vera"
+            ]
+          },
+          "effects": {
+            "time": 15
+          }
+        },
+        {
+          "text": "Question the Opera Singer (Dot)",
+          "goto": "w4_q_dot",
+          "if": {
+            "not_visited": [
+              "w4_q_dot"
+            ]
+          },
+          "effects": {
+            "time": 15
+          }
+        },
+        {
+          "text": "Search the library",
+          "goto": "w4_search",
+          "if": {
+            "not_visited": [
+              "w4_search"
+            ]
+          },
+          "effects": {
+            "time": 20
+          }
+        },
+        {
+          "text": "Make your accusation",
+          "goto": "w4_accuse",
+          "if": {
+            "visited": [
+              "w4_search"
+            ]
+          }
+        }
+      ],
+      "clock": "19:00"
+    },
+    "w4_manor_hub": {
+      "title": "Mossgrave Manor",
+      "text": "The candles flicker. Lady Mossgrave hums to herself from inside the Mad Scientist. The guests eye each other suspiciously across the table.",
+      "options": [
+        {
+          "text": "Question the Duchess (Ms. Rex)",
+          "goto": "w4_q_rex",
+          "if": {
+            "not_visited": [
+              "w4_q_rex"
+            ]
+          },
+          "effects": {
+            "time": 15
+          }
+        },
+        {
+          "text": "Question the Butler (Lia)",
+          "goto": "w4_q_lia",
+          "if": {
+            "not_visited": [
+              "w4_q_lia"
+            ]
+          },
+          "effects": {
+            "time": 15
+          }
+        },
+        {
+          "text": "Question the Colonel (Vera)",
+          "goto": "w4_q_vera",
+          "if": {
+            "not_visited": [
+              "w4_q_vera"
+            ]
+          },
+          "effects": {
+            "time": 15
+          }
+        },
+        {
+          "text": "Question the Opera Singer (Dot)",
+          "goto": "w4_q_dot",
+          "if": {
+            "not_visited": [
+              "w4_q_dot"
+            ]
+          },
+          "effects": {
+            "time": 15
+          }
+        },
+        {
+          "text": "Search the library",
+          "goto": "w4_search",
+          "if": {
+            "not_visited": [
+              "w4_search"
+            ]
+          },
+          "effects": {
+            "time": 20
+          }
+        },
+        {
+          "text": "Make your accusation",
+          "goto": "w4_accuse",
+          "if": {
+            "visited": [
+              "w4_search"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_q_rex": {
+      "title": "Mossgrave Manor",
+      "character": "rex",
+      "text": "The Duchess looks down at you through a pair of opera glasses she has absolutely brought from home.\n\n\"I was sitting at the end of the table,\" she says, in a flat voice that is somehow also a very good aristocratic accent. \"When the lights went out, I heard someone get up. Someone light on their feet.\" She lowers the glasses. \"And I smelled roses.\"\n\n\"Roses?\"\n\n\"The Opera Singer wears rose perfume.\" A pause. \"So does the Butler, tonight. She borrowed it.\"",
+      "options": [
+        {
+          "text": "Back to the table",
+          "goto": "w4_manor_hub",
+          "effects": {
+            "set_flag": [
+              "w4_clue_roses"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_q_lia": {
+      "title": "Mossgrave Manor",
+      "character": "lia",
+      "text": "The Butler is polishing a spoon with extreme intensity.\n\n\"I didn't do it,\" she says, before you ask. \"Butlers never do it. That's a rule. Everybody knows that.\" She polishes faster. \"And I was in the kitchen. Getting the soup. When the lights went out. The soup can vouch for me.\"\n\nYou look at her hands. There's a smudge of something on her wingtip. Something white and powdery.\n\n\"Is that flour?\"\n\nLia looks at her wing. \"...It's from the soup.\"\n\n\"Soup doesn't have flour.\"\n\n\"This soup does,\" says Lia, with total confidence, and you can see her sweating.",
+      "options": [
+        {
+          "text": "Back to the table",
+          "goto": "w4_manor_hub",
+          "effects": {
+            "set_flag": [
+              "w4_clue_flour"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_q_vera": {
+      "title": "Mossgrave Manor",
+      "character": "vera",
+      "text": "The Colonel's mustache has fallen off again. She sticks it back on with grim determination.\n\n\"I'll tell you what I saw,\" she says, in a gruff military voice that is terrible and that she is clearly very proud of. \"When the lights went out, somebody grabbed Lady Mossgrave from behind and shoved her right into the Mad Scientist's lap. Too strong to be the Opera Singer. Too short to be the Duchess.\" She twirls the mustache. \"And whoever it was, they were wearing gloves. Gardening gloves.\"\n\nShe looks pointedly at your hands. Which are in gardening gloves. Because you're the Gardener.\n\n\"...Hm,\" says the Colonel.",
+      "options": [
+        {
+          "text": "\"Anyone could borrow gloves!\"",
+          "goto": "w4_manor_hub",
+          "effects": {
+            "set_flag": [
+              "w4_clue_gloves"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_q_dot": {
+      "title": "Mossgrave Manor",
+      "character": "dot",
+      "text": "The Opera Singer is dabbing her eyes with a handkerchief. \"Poor, poor Lady Mossgrave,\" she says, in a quavering stage voice. \"Taken from us so young. Well. So suddenly.\" She leans in and whispers. \"I know who did it.\"\n\n\"Who?\"\n\n\"I don't know their name. But I heard them.\" Dot's crest whistles dramatically. \"In the dark. Right before the gulp. Somebody said 'sorry, sorry.' Twice.\"\n\nYou turn slowly to look down the table at the Maid. Tess. Who is very, very carefully pouring water into every glass on the table and not looking at anyone.\n\n\"But,\" Dot adds, \"that's what everyone says before they eat someone at the Lodge now. Tess made it a trend.\"",
+      "options": [
+        {
+          "text": "Back to the table",
+          "goto": "w4_manor_hub",
+          "effects": {
+            "set_flag": [
+              "w4_clue_sorry"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_search": {
+      "title": "Mossgrave Manor – the library",
+      "text": "You slip away from the table and into the \"library,\" which is the side room where the crew keeps the spare mops, decorated with fake books.\n\nYou search. Under a cushion, you find a pair of gardening gloves. Not yours. Yours are on your hands. These are smaller, with flour on the fingertips.\n\nAnd tucked into one of the fake books, a page torn from Anna's script. In her neat handwriting, at the top: THE MURDERER IS... and the rest has been torn off.\n\nYou turn the page over. On the back, in different handwriting, messy and excited, someone has written: I'M GOING TO GET AWAY WITH IT!!! :) :) :)\n\nThere's a little drawing next to it. A bird. With very big wings.",
+      "options": [
+        {
+          "text": "Return to the table, triumphant",
+          "goto": "w4_manor_hub",
+          "effects": {
+            "set_flag": [
+              "w4_clue_page"
+            ]
+          }
+        }
+      ]
+    },
+    "w4_accuse": {
+      "append": true,
+      "text": "You stand up and tap your glass. The table goes quiet. From inside Ilsa, Anna says, \"Oh, good, somebody's doing the accusation, I'm getting very sleepy.\"\n\n\"The murderer,\" you say, \"is...\"",
+      "options": [
+        {
+          "text": "\"...the Butler. Lia.\"",
+          "goto": "w4_accuse_lia"
+        },
+        {
+          "text": "\"...the Maid. Tess.\"",
+          "goto": "w4_accuse_wrong",
+          "effects": {
+            "set_flag": [
+              "w4_wrong_tess"
+            ]
+          }
+        },
+        {
+          "text": "\"...the Colonel. Vera.\"",
+          "goto": "w4_accuse_wrong",
+          "effects": {
+            "set_flag": [
+              "w4_wrong_vera"
+            ]
+          }
+        },
+        {
+          "text": "\"...me. The Gardener did it.\"",
+          "goto": "w4_accuse_self"
+        }
+      ]
+    },
+    "w4_accuse_lia": {
+      "append": true,
+      "text": "Every head turns to look at the Butler.\n\nLia freezes, spoon in hand. Then she drops it, throws her arms in the air, and yells, \"THE BUTLER DID IT! FIRST TIME IN HISTORY! THE BUTLER ACTUALLY DID IT!\"\n\nThe table erupts. Vera's mustache falls in her soup. Dot faints dramatically into Ms. Rex, who catches her without looking.\n\nIlsa lets Anna out, slightly damp and very pleased, and she stands at the head of the table and claps. \"Well done, Gardener! Well done! The flour from the kitchen, the borrowed gloves, the confession note.\" She beams at Lia. \"And Butler, you were magnificent. Nobody ever suspects the butler, because nobody ever writes the butler as the murderer. That's why I did.\"\n\nLia is so proud of herself she can barely sit still. \"I pushed Anna into Ilsa! In the dark! It was so hard! Ilsa's really bony!\"\n\n\"I am NOT bony,\" says Ilsa.",
+      "options": [
+        {
+          "text": "Claim your prize",
+          "goto": "w4_prize"
+        }
+      ],
+      "effects": {
+        "set_flag": [
+          "w4_solved"
+        ],
+        "relationship": {
+          "anna": 2,
+          "lia": 1
+        }
+      }
+    },
+    "w4_accuse_wrong": {
+      "append": true,
+      "text": "",
+      "options": [
+        {
+          "text": "Face the consequences",
+          "goto": "w4_wrong_punish"
+        }
+      ],
+      "extra": [
+        {
+          "text": "Tess drops the water jug. \"Me? It's not me! I only said sorry because I spilled the soup!\" She bursts into tears. \"I have an alibi! I was in the kitchen with the Butler!\" She stops. Her eyes go wide. \"...The Butler. Who had flour on her wing. In the kitchen. Before the soup.\" Every head turns to look at Lia, who is trying very hard to hide behind the candelabra.",
+          "if": {
+            "flags": [
+              "w4_wrong_tess"
+            ]
+          }
+        },
+        {
+          "text": "Vera's mustache falls off. \"ME? I'm a decorated war hero!\" She slams her fist on the table. \"I'll have you know I was standing right next to the Butler when the lights went out! And the Butler wasn't there! The Butler was...\" She trails off. Slowly, everyone turns to look at Lia, who is trying very hard to hide behind the candelabra.",
+          "if": {
+            "flags": [
+              "w4_wrong_vera"
+            ]
+          }
+        },
+        {
+          "text": "\"THE BUTLER DID IT!\" Lia finally screams, unable to hold it in any longer. \"IT WAS ME! I DID IT! NOBODY EVER SUSPECTS THE BUTLER!\" She's thrilled. She's so thrilled."
+        }
+      ]
+    },
+    "w4_accuse_self": {
+      "append": true,
+      "text": "The table goes dead silent.\n\n\"...You?\" says Anna, from inside Ilsa.\n\n\"Me,\" you say, gravely. \"The Gardener. I know more than I say. It's on my card.\"\n\n\"That's not...\" Anna starts. Then she stops. You can hear her thinking. \"...Actually, that's very dramatic. I like that.\"\n\n\"IT WASN'T HER!\" Lia screams, leaping to her feet. \"IT WAS ME! I'M THE MURDERER! THE BUTLER DID IT! DON'T YOU DARE TAKE THIS FROM ME!\"\n\nThe table loses it completely.",
+      "options": [
+        {
+          "text": "Face the consequences",
+          "goto": "w4_wrong_punish",
+          "effects": {
+            "relationship": {
+              "lia": 1
+            }
+          }
+        }
+      ]
+    },
+    "w4_wrong_punish": {
+      "character": "anna",
+      "append": true,
+      "text": "Ilsa lets Anna out. Anna smooths her veil, sits down at the head of the table, and smiles her sweet, terrible smile.\n\n\"Well,\" she says. \"The rules of Mossgrave Manor are clear. A detective who accuses the wrong guest...\" She sips her tea. \"...is murdered next.\"\n\n\"By who?\" you ask.\n\nAnna looks around the table. \"By the real murderer, of course.\"\n\nLia, still glowing with triumph, turns to you with a gleeful, wicked grin.",
+      "options": [
+        {
+          "text": "Accept your murder",
+          "goto": "w4_murdered"
+        }
+      ]
+    },
+    "w4_murdered": {
+      "character": "lia",
+      "append": true,
+      "text": "\"Sorry, Gardener,\" says Lia, in her best butler voice, which is just her normal voice but posher. \"You knew too much.\"\n\nAnd then she's on you, laughing so hard she can barely manage it, and down you go, warm and squirming, into the dark, while the whole table cheers and Vera's mustache finally gets lost forever in the soup.\n\n\"Murdered,\" Lia announces, patting her round middle with great satisfaction. \"Second victim. Very sad. Somebody pass the bread.\"\n\nYou spend the rest of the dinner inside her, listening to the murder mystery wrap up from the dark. It's surprisingly nice. Lia keeps sneaking you bread, which she then eats, which doesn't help you at all, but it's the thought that counts.",
+      "options": [
+        {
+          "text": "Get let out for dessert",
+          "goto": "w4_prize",
+          "effects": {
+            "time": 40,
+            "add_condition": [
+              "slimy"
+            ],
+            "relationship": {
+              "lia": 2
+            }
+          }
+        }
+      ]
+    },
+    "w4_prize": {
+      "title": "Mossgrave Manor – dessert",
+      "text": "Dessert is a cake shaped like Mossgrave Manor, which the stegosaurus cook has been building for three days, and which everyone destroys in about four minutes.\n\nAnna hands out prizes: a little golden magnifying glass for the detective, a little golden spoon for the murderer, and a little golden pillow for Dr. Ilsa, \"for her service as a crime scene.\"\n\nAfter dessert, the crew stays up late around the long table, candles burning down, playing the whole mystery back, arguing about who should have guessed what. Lia is still glowing. \"The butler did it,\" she keeps saying, to nobody. \"The butler actually did it.\"",
+      "options": [
+        {
+          "text": "Go to bed",
+          "goto": "w4_d3_wake",
+          "effects": {
+            "next_day": "07:00",
+            "stamina": 100,
+            "health": 30,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "cozy",
+              "tired",
+              "bruised"
+            ]
+          }
+        }
+      ],
+      "clock": "23:00",
+      "extra": [
+        {
+          "text": "The golden magnifying glass is yours. You put it on your nightstand next to your badge.",
+          "if": {
+            "flags": [
+              "w4_solved"
+            ]
+          }
+        },
+        {
+          "text": "You didn't get the magnifying glass. But Lia, at the end of the night, gives you her golden spoon. \"For being the best victim,\" she says. \"Five stars.\"",
+          "if": {
+            "no_flags": [
+              "w4_solved"
             ]
           }
         }
@@ -19865,6 +20885,32 @@
         "gwen": 2,
         "nell": 2,
         "juno": 3
+      }
+    },
+    {
+      "id": "w4",
+      "name": "Week Four (single)",
+      "scene": "w4_wake",
+      "day": 21,
+      "time": "07:00",
+      "flags": [
+        "why_curious",
+        "tess_ally",
+        "met_kiki",
+        "met_juno",
+        "zip_stayed",
+        "rook_party",
+        "w3_phantom_solved"
+      ],
+      "relationship": {
+        "lia": 5,
+        "vera": 5,
+        "mara": 3,
+        "juno": 4,
+        "dot": 5,
+        "tess": 6,
+        "anna": 3,
+        "rex": 4
       }
     }
   ]
