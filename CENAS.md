@@ -605,3 +605,19 @@ Presas novas: `mara`, `vera`, `anna`.
 - **Nenhum engolimento é 100% seguro**, nem os de "tap twice". Todos têm uma escolha mais cuidadosa (risco de 7–15%) e outra mais solta (25–45%).
   - A briga `d5_demo_mara` agora tem `keep` com chance 0.2 ("I lied").
   - Use `"keep": false` só se o Samuel pedir.
+
+### Mara, Nell e o tom dos engolimentos (Samuel, 2026-12-11 23h)
+
+- **Mara é predadora absoluta. Ninguém come a Mara.**
+  - Toda opção de "ir pra cima dela" leva a uma cena `_try` (`w2_bar_mara_try`, `w2_sard_mara_try`, `w2_mara_nest_try`, `w3_pool_try`). Você chega no máximo aos ombros dela, ela ri, todo mundo acha loucura, e ela te come.
+  - Em `w4_horror_mara_ate`, `w4_sl_mara_ate` e `w4_wheel_mara_ate` o texto agora conta a virada.
+  - A presa `mara` foi removida. Nunca criar cena em que a protagonista come a Mara.
+- **Nell é glutona.**
+  - Está sempre digerindo ou soltando alguém.
+  - Tem três amigas: Dot, Bertha e Gerald, a truta. "Everybody else is lunch, eventually."
+  - Exceção à regra de uma pessoa por estômago: a Nell cabe dois.
+- **Dia 2, lago:**
+  - Pip é adulto (24 anos).
+  - Caminhos novos: ela come o Pip mesmo com a sua ajuda (`day2_pip_gone`), e vocês dois dentro dela (`day2_both`). A partir daí você pode empurrar o Pip pra fora, lutar junto ou esperar a Vera.
+  - Se a Nell fica com o Pip, ele aparece no jantar dizendo que escapou.
+- **Comer gente é normal em Terrarium.** Quem é comido resmunga porque perdeu, não porque foi ofensa ("I had you", "rematch", "nice try"). Nada de "humiliated", "insane" ou "assault".

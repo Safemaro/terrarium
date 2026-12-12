@@ -258,7 +258,7 @@
     },
     "mara": {
       "name": "Mara",
-      "description": "Resident, allosaurus · romance",
+      "description": "Resident, allosaurus · apex predator · romance",
       "color": "#9b6b9e",
       "height": 190
     },
@@ -270,13 +270,13 @@
     },
     "nell": {
       "name": "Nell",
-      "description": "Resident of the lake, spinosaurus",
+      "description": "Resident of the lake, spinosaurus, glutton",
       "color": "#4f8a8b",
       "height": 186
     },
     "pip": {
       "name": "Pip",
-      "description": "Visitor, birdwatcher, human",
+      "description": "Visitor, birdwatcher, human, 24",
       "color": "#c9a227",
       "height": 176
     },
@@ -3027,7 +3027,7 @@
     "day2_tour": {
       "title": "Terrarium gates – the tour",
       "character": "pip",
-      "text": "The tour bus unloads twenty-two visitors: families with cameras, a birdwatching club in matching hats, an old man with binoculars who keeps saying \"magnificent\" to nobody.\n\nVera takes the front of the group. You take the back.\n\nThe tour goes well at first. The visitors gasp at the brachiosaurus hanging flower baskets without a ladder, laugh at the raptors arguing over the newspaper, and take a hundred photos of the monorail.\n\nThen you count heads. Twenty-one.\n\nPip is missing: a lanky young man from the birdwatching club, {size:pip}, with a mop of sandy hair, a yellow raincoat two sizes too big, binoculars bouncing on his chest and a notebook already half full of ducks. You remember him because he asked, at the gate, whether the residents counted as birds. You spot him at the edge of the path, already halfway down the slope toward the lake, following a duck.",
+      "text": "The tour bus unloads twenty-two visitors: families with cameras, a birdwatching club in matching hats, an old man with binoculars who keeps saying \"magnificent\" to nobody.\n\nVera takes the front of the group. You take the back.\n\nThe tour goes well at first. The visitors gasp at the brachiosaurus hanging flower baskets without a ladder, laugh at the raptors arguing over the newspaper, and take a hundred photos of the monorail.\n\nThen you count heads. Twenty-one.\n\nPip is missing: a lanky twenty-four-year-old grad student from the birdwatching club, {size:pip}, with a mop of sandy hair, a yellow raincoat two sizes too big, binoculars bouncing on his chest and a notebook already half full of ducks. You remember him because he asked, at the gate, whether the residents counted as birds. You spot him at the edge of the path, already halfway down the slope toward the lake, following a duck.",
       "options": [
         {
           "text": "Run after him",
@@ -3064,7 +3064,7 @@
     "day2_lake": {
       "title": "The lake",
       "character": "nell",
-      "text": "The lake is still and green, ringed with reeds. An old wooden dock juts out over the water, and at the very end of it, Pip, in his yellow raincoat, is crouching down to look at a duck.\n\nThe water under the dock moves.\n\nA sail rises just beneath the surface, slow and silent, striped orange and teal. Then a head of wet dark hair, and two bright, delighted eyes.\n\nA spinosaurus girl stands up in the shallows, {size:nell}, freckled, with reeds braided into her hair. When she smiles up at Pip, it's a lot of very neat teeth.\n\n\"Well, hello,\" she purrs. \"Did you come to feed the ducks? Or the Nell?\"",
+      "text": "The lake is still and green, ringed with reeds. An old wooden dock juts out over the water, and at the very end of it, Pip, in his yellow raincoat, is crouching down to look at a duck.\n\nThe water under the dock moves.\n\nA sail rises just beneath the surface, slow and silent, striped orange and teal. Then a head of wet dark hair, and two bright, delighted eyes.\n\nA spinosaurus girl stands up in the shallows, {size:nell}, freckled, with reeds braided into her hair. When she smiles up at Pip, it's a lot of very neat teeth.\n\n\"Well, hello,\" she purrs. \"Did you come to feed the ducks? Or the Nell?\"\n\nShe's only just finished with somebody. A soggy raptor girl is crawling up the far bank, wringing out her tail and muttering, and Nell hasn't even looked at her. Nell is already looking at the next thing. Nell, you will learn, is always looking at the next thing.",
       "options": [
         {
           "text": "Dive for Pip and pull him back",
@@ -3072,7 +3072,16 @@
             "stat": "agility",
             "target": 6,
             "pass": "day2_rescue",
-            "fail": "day2_swallowed"
+            "fail": "day2_lake_dive_fail"
+          }
+        },
+        {
+          "text": "Grab his raincoat and haul him back",
+          "check": {
+            "stat": "strength",
+            "target": 6,
+            "pass": "day2_rescue",
+            "fail": "day2_pip_gone"
           }
         },
         {
@@ -3086,12 +3095,22 @@
         },
         {
           "text": "Step onto the dock between them",
-          "goto": "day2_swallowed",
           "effects": {
             "set_flag": [
-              "took_the_bite"
+              "took_the_bite",
+              "both_step"
             ]
-          }
+          },
+          "random": [
+            {
+              "goto": "day2_swallowed",
+              "weight": 2
+            },
+            {
+              "goto": "day2_both",
+              "weight": 1
+            }
+          ]
         }
       ]
     },
@@ -3359,7 +3378,7 @@
     "day2_back": {
       "title": "The garden path",
       "character": "vera",
-      "text": "Vera is waiting at the top of the slope, arms crossed. She looks at Pip, then at you, then at the lake.\n\n\"You went to the dock.\"\n\n\"I got him back.\"\n\n\"You got lucky.\" But she takes Pip's hand and leads him back to his club, and when she passes you, she mutters, \"...Nice catch.\"",
+      "text": "Vera is waiting at the top of the slope, arms crossed. She looks at Pip, then at you, then at the lake.\n\n\"You went to the dock.\"\n\n\"I got him back.\"\n\n\"You got lucky.\" But she steers Pip back to his club by the elbow, and when she passes you, she mutters, \"...Nice catch.\"",
       "options": [
         {
           "text": "Finish the tour",
@@ -3387,7 +3406,25 @@
           "goto": "day2_anna"
         }
       ],
-      "clock": "19:00"
+      "clock": "19:00",
+      "extra": [
+        {
+          "if": {
+            "flags": [
+              "pip_eaten"
+            ]
+          },
+          "text": "Halfway through dinner, Pip walks up the porch steps, soaked to the skin, wrapped in a beach towel, with a water lily on his head. The whole crew turns to stare.\n\n\"She let me out on the far shore,\" he says, cheerfully. \"Eventually. She told me all about fish.\" He sits down next to you and takes a skewer. \"I escaped. Sort of. She burped me into the reeds.\" He beams. \"Best holiday ever. I'm coming back next year.\""
+        },
+        {
+          "if": {
+            "flags": [
+              "both_in_nell"
+            ]
+          },
+          "text": "Every so often, somebody walks past you and says \"BOTH of you?\" and then just keeps walking, shaking their head."
+        }
+      ]
     },
     "day2_rumor": {
       "append": true,
@@ -5173,7 +5210,7 @@
     },
     "d4_tess_escaped": {
       "title": "The pier",
-      "text": "Tess braces her feet, shoves, and pops out of your jaws like a cork. She lands on the pier, soaked and furious.\n\n\"YOU'RE INSANE,\" she shrieks, and runs off into the fog.\n\nVera watches her go. \"Well. She won't bother you again.\"",
+      "text": "Tess braces her feet, shoves, and pops out of your jaws like a cork. She lands on the pier, soaked and furious.\n\n\"NICE TRY, NEWBIE,\" she shrieks, delighted, and runs off into the fog.\n\nVera watches her go. \"Well. She won't bother you again.\"",
       "character": "vera",
       "options": [
         {
@@ -9505,7 +9542,7 @@
     },
     "d6_lake": {
       "title": "The lakeside bleachers",
-      "text": "The bleachers by the lake are packed with visitors in sun hats and rain ponchos. The ponchos were a good idea. Nell has been warming up for twenty minutes, which mostly means splashing.\n\nAt ten sharp, she surfaces in front of the crowd in a wave that soaks the first four rows, and the crowd screams with delight.\n\n\"Hello, Terrarium!\" Nell sings. \"Who wants to see how a spinosaurus catches lunch?\" She grins at the crowd. \"I'll need a volunteer...\"",
+      "text": "The bleachers by the lake are packed with visitors in sun hats and rain ponchos. The ponchos were a good idea. Nell has been warming up for twenty minutes, which mostly means splashing.\n\nAt ten sharp, she surfaces in front of the crowd in a wave that soaks the first four rows, and the crowd screams with delight.\n\nShe's already round. Somebody in a sun hat is waving cheerfully from inside her. \"Early volunteer,\" Nell explains, and burps him onto the bleachers to wild applause. \"Hello, Terrarium!\" Nell sings. \"Who wants to see how a spinosaurus catches lunch?\" She grins at the crowd. \"I'll need a volunteer...\"",
       "character": "nell",
       "options": [
         {
@@ -13385,7 +13422,7 @@
     },
     "d5_nell_visit": {
       "title": "The lake – afternoon",
-      "text": "Nell is floating in the middle of the lake on her back, belly up to the sun, eyes closed. When she hears you on the pier, she rolls over and paddles closer until only her eyes and the top of her head show above the water.\n\n\"Crew girl!\" she gurgles. \"Did you come to visit? Nobody visits. They come to the lake for the ducks.\"\n\nShe rests her chin on the end of the pier and looks up at you with big, hopeful eyes.\n\n\"You know what's lonely? Being the tallest thing in a lake. The fish are scared of you. The ducks just use you as a boat. Everyone on the shore points and says, 'Don't stand on the dock.'\" A long, bubbly sigh. \"Want to come for a float? Just a float. A little one. I'll keep you warm and tell you about fish and let you out before dinner. Promise on the lake.\"",
+      "text": "Nell is floating in the middle of the lake on her back, belly up to the sun, eyes closed. When she hears you on the pier, she rolls over and paddles closer until only her eyes and the top of her head show above the water.\n\n\"Crew girl!\" she gurgles. \"Did you come to visit? Nobody visits. Funny, that.\" Her middle is round and wobbling; somebody in there is humming, resigned, like a person waiting for a bus. \"Oh, that's Marco. From the bakery. He fell in. I'm letting him out at four.\"\n\nShe rests her chin on the end of the pier and looks up at you with big, hopeful eyes.\n\n\"I have three friends,\" she says. \"Dot, because she sings to me. Bertha, because she's too big. And Gerald the trout, because I can't catch him. Everybody else is lunch, eventually.\" She considers you. \"Want to be friend number four? I only eat my friends on weekends. Mostly.\" A long, bubbly sigh. \"Want to come for a float? Just a float. A little one. I'll keep you warm and tell you about fish and let you out before dinner. Promise on the lake.\"",
       "character": "nell",
       "options": [
         {
@@ -13400,7 +13437,7 @@
     },
     "d5_nell_float": {
       "title": "Inside Nell",
-      "text": "\"YAY,\" says Nell, and you're in.\n\nIt's warm, and dark, and slowly rocking, like a hammock on a boat. Through her, you hear the lake: the lap of water, the ducks, the far-off murmur of the city.\n\nNell keeps her promise. She tells you about fish. All of them. The one that got away in her first year. The trout she's been trying to catch for a decade, whom she has named Gerald, after Dr. Ilsa's fern, out of spite. She tells you about the lake in winter, when the glass fogs over and nobody comes, and how she counts the days until the buses come back.\n\n\"Thanks for floating with me,\" she says at the end, very quietly. \"It's nice. Having someone in here who's listening.\"\n\nShe lets you out on the pier just before dinner, as promised. You're damp, warm and, surprisingly, very relaxed.",
+      "text": "\"YAY,\" says Nell. She burps Marco from the bakery onto the pier to make room, and he says \"oh, thank god,\" and runs, and then you're in.\n\nIt's warm, and dark, and slowly rocking, like a hammock on a boat. Through her, you hear the lake: the lap of water, the ducks, the far-off murmur of the city.\n\nNell keeps her promise. She tells you about fish. All of them. The one that got away in her first year. The trout she's been trying to catch for a decade, whom she has named Gerald, after Dr. Ilsa's fern, out of spite. She tells you about the lake in winter, when the glass fogs over and nobody comes, and how she counts the days until the buses come back.\n\n\"Thanks for floating with me,\" she says at the end, very quietly. \"It's nice. Having someone in here who's listening.\"\n\nShe lets you out on the pier just before dinner, as promised. You're damp, warm and, surprisingly, very relaxed.",
       "character": "nell",
       "options": [
         {
@@ -14788,7 +14825,7 @@
     },
     "w2_bar_darts_eat": {
       "title": "The Tar Pit – dartboard",
-      "text": "Vera stops fighting at exactly one minute fifty. You know, because Lia is holding up a stopwatch and screaming the numbers.\n\n\"Two minutes,\" Lia announces. \"TWO MINUTES.\"\n\nThe bar erupts. You're sitting heavily on a stool, one hand on your stomach, which is very full and very warm and, from the feel of it, crossing its arms.\n\nA muffled voice: \"...This is so humiliating.\"\n\n\"You kicked over three drinks.\"\n\n\"Four,\" says Vera. \"I'm proud of the fourth one.\"",
+      "text": "Vera stops fighting at exactly one minute fifty. You know, because Lia is holding up a stopwatch and screaming the numbers.\n\n\"Two minutes,\" Lia announces. \"TWO MINUTES.\"\n\nThe bar erupts. You're sitting heavily on a stool, one hand on your stomach, which is very full and very warm and, from the feel of it, crossing its arms.\n\nA muffled voice: \"...I had you. I HAD you.\"\n\n\"You kicked over three drinks.\"\n\n\"Four,\" says Vera. \"I'm proud of the fourth one.\"",
       "options": [
         {
           "text": "Pat your belly and say something nice",
@@ -15337,7 +15374,7 @@
           "check": {
             "stat": "strength",
             "target": 7,
-            "pass": "w2_bar_mara_gulp",
+            "pass": "w2_bar_mara_try",
             "fail": "w2_bar_mara_caught"
           }
         },
@@ -16502,7 +16539,7 @@
           "check": {
             "stat": "strength",
             "target": 7,
-            "pass": "w2_sard_mara_ate",
+            "pass": "w2_sard_mara_try",
             "fail": "w2_sard_mara_caught"
           }
         },
@@ -18353,7 +18390,7 @@
     "w2_party_nell": {
       "title": "The lake – Nell's raft",
       "character": "nell",
-      "text": "The water is warm from the day's sun. You swim out past the floating candles, past the reeds, toward the big flowered raft in the middle of the lake, and as you get close, Nell lifts her head and grins at you.\n\nShe's {size:nell}, long and lean, with a tall, fin-like sail rising from her back, sunburnt shoulders, and a wild tangle of dark hair braided with river weed. She's floating on her back, half in the water, with a crown of water lilies that Dot must have made her.\n\n\"THE NEW ONE,\" she bellows. Then, remembering herself, more quietly: \"The new one. Hello. Come up. Come float.\"\n\nYou climb onto the raft. It's quieter out here; the music from the dock comes across the water faint and sweet. The lanterns on the shore look like a necklace.\n\n\"I don't go to parties,\" Nell says. \"Too much land. But Dot said she'd cry if I didn't come, so I came, and now the party has to come to me.\" She stretches, and the raft rocks. \"You look tired. Are you tired? Crew is always tired.\"",
+      "text": "The water is warm from the day's sun. You swim out past the floating candles, past the reeds, toward the big flowered raft in the middle of the lake, and as you get close, Nell lifts her head and grins at you.\n\nShe's {size:nell}, long and lean, with a tall, fin-like sail rising from her back, sunburnt shoulders, and a wild tangle of dark hair braided with river weed. She's floating on her back, half in the water, with a crown of water lilies that Dot must have made her. She's also very round. Somebody in there is singing along to the music from the dock, badly. \"Party guest,\" Nell says. \"He fell in. Twice. I'm letting him out after cake.\"\n\n\"THE NEW ONE,\" she bellows. Then, remembering herself, more quietly: \"The new one. Hello. Come up. Come float.\"\n\nYou climb onto the raft. It's quieter out here; the music from the dock comes across the water faint and sweet. The lanterns on the shore look like a necklace.\n\n\"I don't go to parties,\" Nell says. \"Too much land. But Dot said she'd cry if I didn't come, so I came, and now the party has to come to me.\" She stretches, and the raft rocks. \"You look tired. Are you tired? Crew is always tired.\"",
       "options": [
         {
           "text": "\"A little.\"",
@@ -18379,7 +18416,7 @@
     },
     "w2_party_nell2": {
       "append": true,
-      "text": "Nell considers you for a long moment, with the slow, deep attention of something that lives in water.\n\n\"When I was little,\" she says, \"my mother used to carry me around the lake. Inside. When I was sad, or tired, or scared of thunder. She'd swim, and sing, and I'd listen to the water going by.\" She smiles. \"Best place in the world. I can't describe it. Do you want to see?\"\n\nIt's not hungry, the way she says it. It's an offer, like a blanket, or a cup of tea.",
+      "text": "Nell considers you for a long moment, with the slow, deep attention of something that lives in water.\n\n\"When I was little,\" she says, \"my mother used to carry me around the lake. Inside. When I was sad, or tired, or scared of thunder. She'd swim, and sing, and I'd listen to the water going by.\" She smiles. \"Best place in the world. I can't describe it. Do you want to see?\"\n\nIt's hungry, the way she says it. With Nell, everything is. But it's an offer too, like a blanket, or a cup of tea. She's already burped the party guest out onto the raft to make room, and he's lying there in the lily pads, waving weakly.",
       "options": [
         {
           "text": "\"Yes. Show me.\"",
@@ -18463,7 +18500,7 @@
     },
     "w2_party_nell_inside2": {
       "append": true,
-      "text": "You don't know how long she swims. Once, you feel her surface, and hear, muffled and far away, the party: a cheer, the fiddles, someone calling Nell's name, and Nell's voice rumbling \"busy.\" Once, she stops and floats, and you feel her hand rest over you, and she hums a few notes just for you, very softly.\n\nWhen she finally brings you back to the raft and lets you out, gently, into the warm night air, you're so relaxed you can barely lift your head. The lanterns swim. The music sounds like it's coming from a dream.\n\n\"There,\" says Nell, satisfied, laying you on the raft and draping a water lily over you like a blanket. \"Now you know.\"\n\n\"Now I know,\" you agree, dreamily.\n\n\"Don't tell the others,\" she adds. \"They'll all want a turn, and I only have one stomach.\"",
+      "text": "You don't know how long she swims. Once, you feel her surface, and hear, muffled and far away, the party: a cheer, the fiddles, someone calling Nell's name, and Nell's voice rumbling \"busy.\" Once, she stops and floats, and you feel her hand rest over you, and she hums a few notes just for you, very softly.\n\nWhen she finally brings you back to the raft and lets you out, gently, into the warm night air, you're so relaxed you can barely lift your head. The lanterns swim. The music sounds like it's coming from a dream.\n\n\"There,\" says Nell, satisfied, laying you on the raft and draping a water lily over you like a blanket. \"Now you know.\"\n\n\"Now I know,\" you agree, dreamily.\n\n\"Don't tell the others,\" she adds. \"They'll all want a turn, and I'd say yes to every single one of them.\"",
       "options": [
         {
           "text": "Float back to shore",
@@ -19489,11 +19526,12 @@
       "clock": "20:00",
       "extra": [
         {
-          "text": "You've caught her already this week. She hasn't forgotten. She's been sharpening for this.",
+          "text": "You've nearly had her once already this week, or she's nearly had you. She hasn't forgotten. She's been sharpening for this.",
           "if": {
             "any_flags": [
-              "ate_mara_1",
-              "ate_mara_2"
+              "ate_mara_half",
+              "mara_escaped_you",
+              "mara_sard_escaped"
             ]
           }
         },
@@ -21743,7 +21781,7 @@
           "check": {
             "stat": "strength",
             "target": 7,
-            "pass": "w3_pool_ate",
+            "pass": "w3_pool_try",
             "fail": "w3_pool_caught"
           }
         },
@@ -22731,7 +22769,7 @@
     "w3_dev_nell": {
       "title": "The canal by the gates",
       "character": "nell",
-      "text": "You walk Dev down to the canal, where Nell is lounging in the water by the gates in her bow tie, and he goes white.\n\n\"THE GROOM,\" Nell booms. Then, seeing his face, much more quietly: \"Hello, the groom. Congratulations on your wedding.\"\n\n\"Th-thank you.\"\n\n\"Do you swim?\"\n\nHe does, it turns out. Badly. But Nell is patient, and the canal is shallow and warm, and after twenty minutes, Dev is floating on his back in the water next to the biggest resident in the lake, listening to her explain the life cycle of a water lily, and he isn't scared at all. Then Nell offers to show him the best place in the world, like she did for you, and to your amazement, he says yes.\n\nHe comes back up ten minutes later, dripping, glasses fogged, with a water lily on his head and a look on his face like he's seen the inside of a cathedral.",
+      "text": "You walk Dev down to the canal, where Nell is lounging in the water by the gates in her bow tie, and he goes white.\n\nShe's just let the best man out. He's sitting on the canal steps, dripping, staring into the middle distance. \"THE GROOM,\" Nell booms. Then, seeing his face, much more quietly: \"Hello, the groom. Congratulations on your wedding.\"\n\n\"Th-thank you.\"\n\n\"Do you swim?\"\n\nHe does, it turns out. Badly. But Nell is patient, and the canal is shallow and warm, and after twenty minutes, Dev is floating on his back in the water next to the biggest resident in the lake, listening to her explain the life cycle of a water lily, and he isn't scared at all. Then Nell offers to show him the best place in the world, like she did for you, and to your amazement, he says yes.\n\nHe comes back up ten minutes later, dripping, glasses fogged, with a water lily on his head and a look on his face like he's seen the inside of a cathedral.",
       "options": [
         {
           "text": "Dance at the reception",
@@ -24279,12 +24317,7 @@
               "mara_game2"
             ]
           },
-          "check": {
-            "stat": "strength",
-            "target": 7,
-            "pass": "w4_horror_mara_ate",
-            "fail": "w4_horror_mara"
-          }
+          "goto": "w4_horror_mara_ate"
         },
         {
           "text": "Hold onto Juno",
@@ -25200,12 +25233,7 @@
       "options": [
         {
           "text": "Go for her, silently",
-          "check": {
-            "stat": "strength",
-            "target": 7,
-            "pass": "w4_sl_mara_ate",
-            "fail": "w4_sl_mara_kept"
-          }
+          "goto": "w4_sl_mara_ate"
         },
         {
           "text": "Kiss her, very quietly",
@@ -25534,7 +25562,7 @@
     "w4_fest_food": {
       "title": "The market – food stalls",
       "character": "nell",
-      "text": "The food stalls go on forever. You eat a skewer of something grilled that Lia swears is mushrooms. You eat a swamp dumpling, which Margo would be proud of. You eat a slice of Gwen's pie, and then a second slice, because Gwen makes you. You eat a fried thing on a stick that nobody can identify, but which is delicious. You eat a lantern cookie, shaped like a lantern, glowing faintly because Dr. Ilsa made it and she won't tell anyone how.\n\nBy the end of the row, you're so full you have to sit down on the edge of the canal.\n\nNell's head pops up out of the water beside you. \"You look full,\" she says. \"Very full. Like a person who has eaten a whole festival.\" She considers you. \"Want a ride down the canal? You don't have to walk. I'll carry you. On top, this time.\"",
+      "text": "The food stalls go on forever. You eat a skewer of something grilled that Lia swears is mushrooms. You eat a swamp dumpling, which Margo would be proud of. You eat a slice of Gwen's pie, and then a second slice, because Gwen makes you. You eat a fried thing on a stick that nobody can identify, but which is delicious. You eat a lantern cookie, shaped like a lantern, glowing faintly because Dr. Ilsa made it and she won't tell anyone how.\n\nBy the end of the row, you're so full you have to sit down on the edge of the canal.\n\nNell's head pops up out of the water beside you. She's round as a barrel; whoever's in there is loudly reviewing the festival food from the inside. \"You look full,\" she says. \"Very full. Like a person who has eaten a whole festival.\" She considers you. \"Want a ride down the canal? You don't have to walk. I'll carry you. On top, this time.\"",
       "options": [
         {
           "text": "Ride on Nell's back down the canal",
@@ -25754,12 +25782,7 @@
       "options": [
         {
           "text": "Rock the gondola and go for her while she grabs the rail",
-          "check": {
-            "stat": "agility",
-            "target": 6,
-            "pass": "w4_wheel_mara_ate",
-            "fail": "w4_wheel_mara_kept"
-          }
+          "goto": "w4_wheel_mara_ate"
         },
         {
           "text": "Kiss her at the top of the world",
@@ -29401,7 +29424,7 @@
         {
           "text": "Let her out and warn her off",
           "goto": "w5_d2_wake",
-          "reply": "You let her out onto the tiles, and stand over her. \"Not in my city,\" you say. \"Not anyone. Not ever.\" Vex looks up at you, soaked and humiliated, and for once she doesn't have a comeback. She just goes, fast, into the dark.",
+          "reply": "You let her out onto the tiles, and stand over her. \"Not in my city,\" you say. \"Not anyone. Not ever.\" Vex looks up at you, soaked and beaten, and for once she doesn't have a comeback. She just goes, fast, into the dark.",
           "effects": {
             "next_day": "07:00",
             "stamina": 80,
@@ -29767,7 +29790,7 @@
           "check": {
             "stat": "strength",
             "target": 6,
-            "pass": "w2_bar_mara_gulp",
+            "pass": "w2_bar_mara_try",
             "fail": "w2_bar_mara_caught"
           }
         },
@@ -30064,169 +30087,6 @@
         }
       ],
       "clock": "02:00"
-    },
-    "w2_bar_mara_gulp": {
-      "title": "The Tar Pit – back booth",
-      "text": "You go for her.\n\nMara is big, bigger than you, and she's lounging, and she never in a million years expected the new girl to try. Her eyes go wide. \"Wait—what are you—you can't—\" and then her head and shoulders are gone, and the rest of her is going, slowly, in big, stubborn gulps, long legs kicking, tail lashing the booth seat, while the whole Tar Pit turns round to stare.\n\nIt's the hardest thing you've ever done. You're stretched so far you can barely breathe. But the last of her tail slides in, and you're slumped in the booth, enormous, with the scariest girl in Terrarium inside you.\n\nFor one second, she's completely silent. Then she starts to fight.",
-      "devour": {
-        "prey": "mara",
-        "win": "w2_bar_mara_ate",
-        "lose": "w2_bar_mara_burst",
-        "intro": "You swallowed Mara in her own booth. She's bigger than you and she is NOT used to being on this side of things. Hold on until she gives up.",
-        "lines": {
-          "struggle": [
-            "Mara shoves upward with both long arms, and your whole middle lurches.",
-            "Mara braces her feet and pushes, slow and enormous. \"Excuse ME.\""
-          ],
-          "thrash": [
-            "Mara rolls over inside you like a big cat in a too-small basket.",
-            "Mara's tail lashes, and the whole booth rocks."
-          ],
-          "rest": [
-            "Mara goes still and starts, unbelievably, to laugh.",
-            "Mara stops pushing and just breathes, warm and heavy."
-          ],
-          "plead": [
-            "\"Okay. Okay. You win this round. Let me out and I'll buy you a drink.\"",
-            "\"Crew star. Darling. Light of my life. OUT.\""
-          ],
-          "tickle": [
-            "Mara finds the one spot under your ribs that makes you squeak, and pokes it, again and again.",
-            "Mara drums her claws, no, her fingertips, very lightly, exactly where it tickles."
-          ]
-        },
-        "taunted": [
-          "\"Nobody's ever done this to me,\" Mara says, muffled and outraged. \"NOBODY.\"",
-          "\"I'm too big for you. You KNOW I'm too big for you.\""
-        ],
-        "you": {
-          "taunt": [
-            "\"Who's in whose den now, Mara?\"",
-            "You pat your belly. \"Round one to me.\""
-          ],
-          "burp": [
-            "You burp, loud. A strand of plum-colored hair comes up with it. The booth next door applauds.",
-            "A big, round burp. From inside, Mara says \"RUDE.\""
-          ]
-        },
-        "burps": [
-          "\"Did you just BURP on me?\"",
-          "\"Unbelievable. Absolutely unbelievable.\""
-        ],
-        "narration": {
-          "hold": [
-            "You wrap both arms round your huge, heaving middle and hold on.",
-            "You brace your back against the booth and hold."
-          ],
-          "squeeze": [
-            "You squeeze, and Mara's protests go breathless.",
-            "You tense up round her, and her kicking slows."
-          ],
-          "soothe": [
-            "You hum the song on the jukebox, and pat her.",
-            "You rub slow circles over her, the way she did to you on day one."
-          ],
-          "rest": [
-            "You slump in the booth and catch your breath. Mara is very, very heavy."
-          ]
-        },
-        "follow": {
-          "struggle": [
-            "She's huge. You're stretched to the limit."
-          ],
-          "thrash": [
-            "The table rattles."
-          ],
-          "rest": [
-            "She's plotting. You can feel her plotting."
-          ],
-          "plead": [
-            "Her voice has gone soft."
-          ],
-          "tickle": [
-            "You squeak. The whole bar turns round."
-          ]
-        }
-      }
-    },
-    "w2_bar_mara_ate": {
-      "title": "The Tar Pit – back booth",
-      "text": "Mara stops pushing.\n\nFor a long time she's just a huge, warm, heaving weight, and you sit in her booth with both arms round her and try to remember how breathing works.\n\nThen, muffled, very quietly: \"...Huh.\"\n\n\"Huh?\"\n\n\"Nobody's ever,\" she says. A pause. \"It's warm in here. You're warm.\" Another pause, longer. \"This is so embarrassing. I'm the apex predator of the garden.\"\n\n\"You're the apex predator of my stomach.\"\n\nA low, helpless laugh rolls through you. And then, so quietly you almost miss it: \"...Don't let anyone else in here. Ever. That's mine now.\"",
-      "options": [
-        {
-          "text": "Let her out before closing",
-          "goto": "w2_bar_hub",
-          "reply": "You let her out in the booth just before last call. She sits up slowly, hair everywhere, flushed to the ears, and doesn't say a word. She just looks at you like she's seeing you for the first time. Then she gets up, kisses the top of your head, and walks out the back door without looking back. Her tail is swishing.",
-          "effects": {
-            "set_flag": [
-              "ate_mara_1"
-            ],
-            "relationship": {
-              "mara": 3
-            },
-            "condition_minutes": {
-              "full": 180
-            }
-          }
-        },
-        {
-          "text": "Keep her till closing. Let her see how it feels.",
-          "goto": "w2_bar_mara_ate_long",
-          "effects": {
-            "set_flag": [
-              "ate_mara_1",
-              "kept_mara_bar"
-            ],
-            "relationship": {
-              "mara": 2
-            }
-          }
-        }
-      ]
-    },
-    "w2_bar_mara_ate_long": {
-      "title": "The Lodge porch",
-      "character": "mara",
-      "text": "You keep her.\n\nYou keep her through last call, round and heavy and smug in the back booth, while the crew stares and Juno brings you a glass of water with an expression that says she's seen everything now. You keep her while Mara grumbles, and then sulks, and then, around midnight, goes very quiet and very warm and starts, unmistakably, to purr.\n\n\"Don't tell anyone,\" she mumbles, when you finally let her out on the Lodge porch. She's damp and rumpled and won't meet your eyes. \"Don't tell ANYONE I purred.\"\n\n\"I won't.\"\n\n\"Four more days,\" she says. But it doesn't sound like a threat anymore. It sounds like a promise.",
-      "options": [
-        {
-          "text": "Go to bed, very full",
-          "goto": "w2_d8_night",
-          "effects": {
-            "time": 150,
-            "condition_minutes": {
-              "full": 300
-            },
-            "add_condition": [
-              "tired"
-            ]
-          }
-        }
-      ],
-      "clock": "01:30"
-    },
-    "w2_bar_mara_burst": {
-      "title": "The Tar Pit – back booth",
-      "character": "mara",
-      "text": "Mara braces, and heaves, and you can't hold her. She comes out of you in a long, slippery rush and lands on the booth seat, and before you can blink she's on top of you, pinning your wrists to the leather, hair dripping in your face, breathing hard.\n\n\"Nice try,\" she pants. She's grinning so wide it must hurt. \"Really. That was a really, really nice try.\"\n\nShe leans down until her nose touches yours. You can't move. You're not sure you want to.\n\n\"My turn,\" she whispers.\n\nAnd then Juno rings the last call bell, very loudly, right next to the booth, and says, \"Not in my bar, ladies,\" and Mara groans and lets you up.",
-      "options": [
-        {
-          "text": "Escape while Juno's watching",
-          "goto": "w2_bar_hub",
-          "effects": {
-            "set_flag": [
-              "mara_escaped_you"
-            ],
-            "relationship": {
-              "mara": 2,
-              "juno": 1
-            },
-            "add_condition": [
-              "slimy"
-            ]
-          }
-        }
-      ]
     },
     "w2_d10_mara": {
       "title": "The Lodge courtyard",
@@ -30535,12 +30395,8 @@
       "options": [
         {
           "text": "Go for her",
-          "check": {
-            "stat": "strength",
-            "target": 6,
-            "pass": "w2_party_mara_ate",
-            "fail": "w2_party_mara_got"
-          }
+          "goto": "w2_party_mara_got",
+          "reply": "You go for her the moment she steps into the willows. You get your arms round her. You get your mouth open. And Mara, in her good red dress, just looks down at you, enormously amused, and doesn't budge an inch. \"Oh, sweetheart,\" she says. \"Nobody's that crazy. Except you, apparently.\""
         },
         {
           "text": "Kiss her instead",
@@ -30551,29 +30407,6 @@
             ],
             "relationship": {
               "mara": 3
-            }
-          }
-        }
-      ]
-    },
-    "w2_party_mara_ate": {
-      "title": "The lake – under the willows",
-      "character": "mara",
-      "text": "You go for her, and this time you've had practice, and she's in a dress she can't kick in.\n\nIt's still a fight. She's still enormous. But you get her, inch by inch, under the willows, while she grumbles the whole way down, and then you're sitting on the big root with your back against the tree and your arms full of her, heavy and warm and humiliated.\n\n\"In my good dress,\" she says, muffled. \"In my GOOD dress.\"\n\n\"It's a lovely dress.\"\n\nA long silence. Then, very grudgingly: \"...Thank you.\"\n\nYou keep her through Dot's concert. She hums along to every song from inside you, and once, during the lighthouse song, you feel her pat you, twice. You let her out at the last chorus, and she lies down next to you on the grass, and you watch the fireworks start together.\n\n\"Tomorrow night,\" she says. \"My nest. Last round. And I'm not wearing a dress.\"",
-      "options": [
-        {
-          "text": "Watch the fireworks",
-          "goto": "w2_party_fireworks",
-          "effects": {
-            "set_flag": [
-              "ate_mara_2",
-              "mara_finale_date"
-            ],
-            "relationship": {
-              "mara": 3
-            },
-            "condition_minutes": {
-              "full": 180
             }
           }
         }
@@ -30608,7 +30441,7 @@
           "check": {
             "stat": "strength",
             "target": 7,
-            "pass": "w2_mara_nest_eat",
+            "pass": "w2_mara_nest_try",
             "fail": "w2_mara_caught_rain"
           }
         },
@@ -30639,7 +30472,7 @@
       "options": [
         {
           "text": "Drop on her",
-          "goto": "w2_mara_nest_eat",
+          "goto": "w2_mara_nest_try",
           "effects": {
             "set_flag": [
               "mara_ambushed"
@@ -30670,7 +30503,7 @@
           "check": {
             "stat": "agility",
             "target": 7,
-            "pass": "w2_mara_nest_eat",
+            "pass": "w2_mara_nest_try",
             "fail": "w2_mara_caught_rain"
           }
         },
@@ -30679,7 +30512,7 @@
           "check": {
             "stat": "strength",
             "target": 7,
-            "pass": "w2_mara_nest_eat",
+            "pass": "w2_mara_nest_try",
             "fail": "w2_mara_caught_rain"
           }
         }
@@ -30703,8 +30536,8 @@
           }
         },
         {
-          "text": "\"Then you're mine tonight.\" Swallow her, slow.",
-          "goto": "w2_mara_nest_gentle",
+          "text": "\"Then you're mine tonight.\" Try it.",
+          "goto": "w2_mara_nest_try",
           "effects": {
             "relationship": {
               "mara": 3
@@ -30955,178 +30788,30 @@
     "w2_mara_won_rain": {
       "title": "The garden – Mara's nest",
       "character": "mara",
-      "text": "You come out of her in a long, slippery rush into the blankets and roll, and come up on your knees, soaked and triumphant, and Mara is lying on her back in the nest staring up at the tarp.\n\n\"You got out,\" she says. \"In the last round. In my nest.\"\n\n\"I did.\"\n\n\"Then,\" she says, and turns her head, and looks at you, and her voice goes very small, \"then you win. Then you keep.\"\n\nShe doesn't move. She just lies there in the blankets, waiting, and you realize she means it. The scariest girl in the garden is lying in her own nest with her arms at her sides, waiting to be eaten.",
+      "text": "You come out of her in a long, slippery rush into the blankets and roll, and come up on your knees, soaked and triumphant, and Mara is lying on her back in the nest staring up at the tarp.\n\n\"You got out,\" she says. \"In the last round. In my nest.\" A long breath. \"Nobody's ever done that. Nobody's ever tried to eat me AND got out of me in the same night.\"\n\n\"Does that mean I win?\"\n\n\"It means you win the hunt.\" She turns her head and looks at you, rain on her eyelashes, grinning. \"It doesn't mean you get to keep me. Nobody keeps me.\" A pause, softer. \"But you can stay. If you want. Right here. All night.\"",
       "options": [
         {
-          "text": "Keep her",
-          "goto": "w2_mara_nest_eat",
-          "effects": {
-            "set_flag": [
-              "won_hunt"
-            ]
-          }
-        },
-        {
-          "text": "Lie down next to her instead",
+          "text": "Lie down next to her",
           "goto": "w2_free_mara3",
-          "reply": "You lie down next to her in the blankets. After a moment, she rolls over and tucks her face into your neck, and puts one heavy arm across you, and that's how you fall asleep: the hunter and the hunted, tangled up under a fig tree in the rain, neither of you sure anymore which was which.",
           "effects": {
-            "time": 480,
             "set_flag": [
               "won_hunt"
             ],
             "relationship": {
-              "mara": 4
-            },
-            "add_condition": [
-              "cozy"
-            ]
-          }
-        }
-      ]
-    },
-    "w2_mara_nest_eat": {
-      "title": "The garden – Mara's nest",
-      "text": "You get her.\n\nIt's the biggest thing you've ever done, in the rain, in her own nest, with the thunder going overhead and Mara fighting every inch of it, swearing, laughing, kicking, long legs and long tail and all that dark wet hair. And then she's inside you, a huge, hot, heaving weight, and you collapse into her blankets with both arms round your middle and the rain hammering the tarp.\n\n\"No,\" says Mara, muffled. \"No, no, no, this is my NEST.\"\n\nShe starts to fight.",
-      "devour": {
-        "prey": "mara",
-        "win": "w2_mara_nest_kept",
-        "lose": "w2_mara_nest_burst",
-        "intro": "You caught Mara in the last round of the hunt. She's bigger than you, and she's fighting for her pride. Hold on and she's yours all night.",
-        "lines": {
-          "struggle": [
-            "Mara pushes up with her whole long body, slow and enormous.",
-            "Mara braces her feet against you and shoves."
-          ],
-          "thrash": [
-            "Mara rolls inside you like the storm outside.",
-            "Mara's tail lashes, and the tarp shakes."
-          ],
-          "rest": [
-            "Mara goes quiet, breathing hard, and then, unbelievably, laughs.",
-            "Mara stops, and you feel her lie back."
-          ],
-          "plead": [
-            "\"Crew star. Darling. I take it all back.\"",
-            "\"This is my NEST. You can't eat me in my own NEST.\""
-          ],
-          "tickle": [
-            "Mara finds the spot under your ribs and pokes it, wicked.",
-            "Mara drums her fingertips exactly where it tickles."
-          ]
-        },
-        "taunted": [
-          "\"Twice. TWICE in one week. My reputation.\"",
-          "\"Everyone's going to know. You're going to TELL them.\""
-        ],
-        "you": {
-          "taunt": [
-            "\"Whose nest is it now, Mara?\"",
-            "You pat your enormous belly. \"Last round to me.\""
-          ],
-          "burp": [
-            "You burp, huge, and the rain swallows the sound.",
-            "A long burp. From inside, a very dignified \"excuse YOU.\""
-          ]
-        },
-        "burps": [
-          "\"You BURPED at me.\"",
-          "\"Unbelievable.\""
-        ],
-        "narration": {
-          "hold": [
-            "You wrap the blankets and your arms round your middle and hold on.",
-            "You brace against the fig tree and hold."
-          ],
-          "squeeze": [
-            "You squeeze, and her protests go soft.",
-            "You tense round her and she goes still."
-          ],
-          "soothe": [
-            "You hum, and pat her, slow.",
-            "You rub circles over her, the way she likes it."
-          ],
-          "rest": [
-            "You lie back in her blankets and breathe."
-          ]
-        },
-        "follow": {
-          "struggle": [
-            "She's so heavy."
-          ],
-          "thrash": [
-            "The fig tree rustles."
-          ],
-          "rest": [
-            "She's thinking."
-          ],
-          "plead": [
-            "Her voice cracks into a laugh."
-          ],
-          "tickle": [
-            "You squeak."
-          ]
-        }
-      }
-    },
-    "w2_mara_nest_gentle": {
-      "title": "The garden – Mara's nest",
-      "character": "mara",
-      "text": "\"Then you're mine tonight,\" you say, and Mara goes very still.\n\n\"Yeah?\" she whispers.\n\nShe doesn't fight. That's the strangest part. She lies back in her own blankets and lets you, slow, careful, her hands on your shoulders the whole time, her eyes on yours until the very last moment. And then she's curled up inside you, enormous and warm, and you lie back in her nest with both arms wrapped round her and listen to the rain.\n\n\"Huh,\" she says, after a long time. Very quietly. \"So this is what it's like. Being kept.\"",
-      "options": [
-        {
-          "text": "Hold her until morning",
-          "goto": "w2_mara_nest_kept",
-          "effects": {
-            "time": 30
-          }
-        }
-      ]
-    },
-    "w2_mara_nest_kept": {
-      "title": "The garden – Mara's nest",
-      "character": "mara",
-      "text": "Mara stops fighting.\n\nFor a long time she's just a warm, heavy, heaving weight, and you lie in her blankets with the rain on the tarp and try to remember how to breathe.\n\nThen, very quietly: \"I've never been on this side of it.\"\n\n\"How is it?\"\n\nA long silence. Then, so softly you almost miss it: \"...Safe.\"\n\nShe doesn't say anything else for a while. But around midnight you feel it start, low and deep, rolling through your whole middle: Mara, purring, inside you. You put both hands over her and keep them there.\n\nYou keep her all night. In the morning, you let her out into the blankets, damp and rumpled and smiling, and she lies there looking at you like you hung the moon.\n\n\"Best hunt,\" she says. \"Best hunt I ever lost.\"",
-      "options": [
-        {
-          "text": "Saturday",
-          "goto": "w2_final",
-          "effects": {
-            "next_day": "07:00",
-            "set_flag": [
-              "won_hunt",
-              "kept_mara_night"
-            ],
-            "relationship": {
-              "mara": 4
-            },
-            "condition_minutes": {
-              "full": 360
-            },
-            "add_condition": [
-              "cozy"
-            ]
-          }
-        }
-      ]
-    },
-    "w2_mara_nest_burst": {
-      "title": "The garden – Mara's nest",
-      "character": "mara",
-      "text": "Mara heaves, and twists, and you can't hold her. She comes out of you in a long, slithering rush into the blankets, and then she's on you, and you're on your back in the nest, and she's laughing, breathless, rain and worse dripping off her hair.\n\n\"Close,\" she pants. \"So close.\"\n\n\"Does that mean—\"\n\n\"It means,\" Mara says, and leans down, slow, \"it's my turn.\"",
-      "options": [
-        {
-          "text": "Fight her off",
-          "goto": "w2_mara_caught_rain"
-        },
-        {
-          "text": "Let her",
-          "goto": "w2_free_mara_ask",
-          "effects": {
-            "relationship": {
-              "mara": 2
+              "mara": 3
             }
-          }
+          },
+          "reply": "You lie down next to her in the blankets. After a moment, she rolls over and tucks her face into your neck, and puts one heavy arm across you, and keeps you that way, outside, all night."
+        },
+        {
+          "text": "Try anyway. One last time.",
+          "goto": "w2_mara_nest_try",
+          "effects": {
+            "set_flag": [
+              "won_hunt"
+            ]
+          },
+          "reply": "Mara watches you lunge, and starts to laugh before you even reach her."
         }
       ]
     },
@@ -31784,28 +31469,6 @@
         }
       ]
     },
-    "w2_sard_mara_ate": {
-      "title": "The pantry – dark",
-      "text": "She's crouching, low and balanced, eyes level with yours, and she never once thought you'd move first.\n\nYou do. You lunge out from behind the sacks, and she topples backwards into the potato bin, and you're on her, and she's laughing and swearing and kicking, and it takes everything you have, but you get her. All of her. In the dark, in the pantry, with flour drifting down like snow.\n\nYou sit against the shelves with both arms round your enormous middle and try to breathe.\n\n\"In a PANTRY,\" Mara says, muffled and outraged. \"Like a SNACK.\"\n\nOutside, the crew runs past the door. Nobody looks in. Inside you, slowly, Mara stops kicking. Then, very quietly: \"...Okay. That was hot. Don't tell anyone I said that.\"",
-      "options": [
-        {
-          "text": "Stay hidden till the game's over",
-          "goto": "w2_sardines_end",
-          "effects": {
-            "time": 50,
-            "set_flag": [
-              "ate_mara_sard"
-            ],
-            "relationship": {
-              "mara": 3
-            },
-            "condition_minutes": {
-              "full": 180
-            }
-          }
-        }
-      ]
-    },
     "w2_sard_mara_hide": {
       "title": "The pantry – dark",
       "character": "mara",
@@ -31870,7 +31533,7 @@
       "clock": "06:10",
       "extra": [
         {
-          "text": "\"You beat me,\" she adds, very low. \"In my own nest. I can't stop thinking about it. Being kept. Being small.\" She breathes out slowly. \"I hate it. I want it again.\"",
+          "text": "\"You beat me,\" she adds, very low. \"In my own nest. You tried to eat me, and then you got out of me, on the same night.\" She breathes out slowly. \"Nobody's ever done either. I can't stop thinking about it.\"",
           "if": {
             "any_flags": [
               "won_hunt"
@@ -32472,46 +32135,6 @@
         }
       ]
     },
-    "w3_pool_ate": {
-      "title": "The Steam Caves – private pool",
-      "text": "You get a fistful of her hair and pull her under, and she's so surprised she forgets to fight until it's too late.\n\nIt's the strangest swallow of your life: underwater, in hot blue light, her hair drifting round both of you like smoke, her eyes going wide as she realizes. Then she's kicking, and you're kicking, and the pool is sloshing over the rocks, and then you surface alone, gasping, enormously heavy, and slump against the warm wall.\n\n\"In the HOT POOL,\" Mara says, muffled, outraged. \"Do you know how hot it is in here? It's like a sauna inside a sauna.\"\n\n\"You'll live.\"\n\nA long pause. Then, very quietly, as if it's been dragged out of her: \"...It's perfect. I hate you.\"",
-      "options": [
-        {
-          "text": "Soak with her inside you until the lanterns dim",
-          "goto": "w3_spring_end",
-          "effects": {
-            "time": 60,
-            "set_flag": [
-              "ate_mara_pool"
-            ],
-            "relationship": {
-              "mara": 3
-            },
-            "condition_minutes": {
-              "full": 240
-            },
-            "add_condition": [
-              "cozy"
-            ]
-          }
-        },
-        {
-          "text": "Let her out and kiss her before she can retaliate",
-          "goto": "w3_spring_end",
-          "effects": {
-            "time": 30,
-            "set_flag": [
-              "ate_mara_pool",
-              "mara_kissed"
-            ],
-            "relationship": {
-              "mara": 3
-            }
-          },
-          "reply": "You let her out into the water, and before she's even finished gasping, you kiss her. She goes completely still. Then she kisses you back, hard, and you both slide under the water and come up laughing."
-        }
-      ]
-    },
     "w3_pool_let": {
       "title": "The Steam Caves – private pool",
       "character": "mara",
@@ -32685,12 +32308,8 @@
       "options": [
         {
           "text": "Drag her into the cloakroom",
-          "check": {
-            "stat": "strength",
-            "target": 7,
-            "pass": "w3_wolf_ate",
-            "fail": "w3_wolf_cloak"
-          }
+          "goto": "w3_wolf_cloak",
+          "reply": "You drag her into the cloakroom by the front of her dress, and she lets you, laughing, right up until you open your mouth. Then she stops laughing, and starts grinning, which is much worse. \"Wolves,\" she says, \"don't get eaten. That's the whole point of wolves.\""
         },
         {
           "text": "Kiss her instead",
@@ -32701,27 +32320,6 @@
             ],
             "relationship": {
               "mara": 3
-            }
-          }
-        }
-      ]
-    },
-    "w3_wolf_ate": {
-      "title": "The Molting Ball – the cloakroom",
-      "text": "You drag her into the cloakroom by the front of her dress, and she lets you, laughing, right up until the moment she realizes you mean it.\n\nThen she fights. Among the coats, in the dark, with the music thumping through the wall, both of you tangled in somebody's fur stole. It's a long, hot, breathless scramble, and she's bigger than you, and she nearly gets out twice. But you get her. Wolf mask and green dress and all.\n\nYou sit down on the cloakroom floor among the fallen coats with your arms round your enormous middle.\n\n\"In a CLOAKROOM,\" Mara says. \"At a BALL.\"\n\nYou keep her until midnight, sitting on the stairs outside the cloakroom with your moth mask on and your belly round and grumbling, and nobody at the Molting Ball can work out who you've eaten. People guess. Nobody guesses right.",
-      "options": [
-        {
-          "text": "Let her out at midnight",
-          "goto": "w3_ball_midnight",
-          "effects": {
-            "set_flag": [
-              "ate_mara_ball"
-            ],
-            "relationship": {
-              "mara": 3
-            },
-            "condition_minutes": {
-              "full": 180
             }
           }
         }
@@ -33156,32 +32754,70 @@
     },
     "w4_horror_mara_ate": {
       "title": "The map room – dark",
-      "text": "\"Hide me,\" you whisper, and before Mara can grin, you're on her.\n\nShe's so surprised she topples backwards into the corner. It's dark and it's loud with rain and the whole table is staring and you get her, all of her, in great stubborn gulps, while she laughs and swears and kicks over two candles.\n\n\"That counts,\" says Vera, very unsettled. \"That... definitely counts. The house can't find either of you.\"\n\n\"The scariest thing in Hollowhearth,\" Mara says, muffled, \"is apparently inside the new girl.\"\n\nYou spend the rest of the story with the scariest girl in the city curled up warm inside you, listening to Vera's voice, completely unafraid. Once, at the worst part, you feel Mara grab hold of you from the inside and squeeze. She's scared. She'll never admit it.",
+      "text": "\"Hide me,\" you whisper, and before Mara can grin, you're on her.\n\nYou get as far as her shoulders. Then Mara starts laughing, in the dark corner, in the candlelight, a low delighted laugh that makes three people at the table jump, and she peels you off her like a sticker.\n\n\"Inside ME?\" she says. \"You want to hide inside ME?\" She's laughing so hard she has to wipe her eyes. \"Crew star, the house is less scary than that idea.\" Then she pulls you in, and down, and the dark is warm and enormous and rumbling.\n\n\"That counts,\" says Vera, very unsettled. \"That... definitely counts. Did she just try to eat Mara?\"\n\n\"She did,\" says Mara, patting her round middle, immensely pleased. \"And now she's hiding. Just not the way she planned.\"",
       "options": [
         {
           "text": "Hear how it ends",
-          "goto": "w4_horror_end",
+          "random": [
+            {
+              "goto": "w4_horror_end",
+              "weight": 80
+            },
+            {
+              "goto": "w4_horror_mara_dg",
+              "weight": 20
+            }
+          ],
           "effects": {
-            "set_flag": [
-              "ate_mara_horror"
-            ],
             "relationship": {
               "mara": 3
             },
-            "condition_minutes": {
-              "full": 180
-            }
+            "add_condition": [
+              "cozy"
+            ]
           }
+        },
+        {
+          "text": "Bite her, gently, when she gets too comfortable",
+          "random": [
+            {
+              "goto": "w4_horror_end",
+              "weight": 70
+            },
+            {
+              "goto": "w4_horror_mara_dg",
+              "weight": 30
+            }
+          ],
+          "effects": {
+            "relationship": {
+              "mara": 2
+            },
+            "add_condition": [
+              "cozy"
+            ]
+          },
+          "reply": "Mara jumps, and laughs, low. \"Careful,\" she murmurs. \"You'll give me ideas.\""
         }
-      ]
+      ],
+      "character": "mara"
     },
     "w4_sl_mara_ate": {
       "title": "Room 3 – the nest",
-      "text": "You move first. Mara's eyes go wide in the dark, and she opens her mouth to protest and then shuts it again, because Vera is asleep a foot away.\n\nIt's the quietest fight in history. No kicking. No swearing. Just a long, silent, desperate struggle under a blanket, both of you shaking with suppressed laughter, while the slumber party snores around you. Once Mara's foot knocks over a cup and you both freeze for a full minute. Nobody wakes.\n\nAnd then she's inside you, a huge warm weight, and you lie very, very still under her blanket and breathe.\n\n\"I hate you,\" Mara whispers, from inside, so softly you feel it more than hear it. \"I hate you so much.\" And then she starts to purr, and can't stop, and the whole slumber party sleeps even deeper.",
+      "text": "You move first. Mara's eyes go wide in the dark, and for one second, one, you have her by the shoulders.\n\nThen she smiles. Slowly. Without a sound, because Vera is asleep a foot away. She turns you over under the blanket like turning a page, and pins you there with one hand, and leans down until her nose touches yours.\n\n\"Nobody eats me,\" she whispers, so softly you feel it more than hear it. \"But I love that you keep trying.\" And then she takes you, slow and silent, while the slumber party snores around you.\n\nThe purr starts a minute later. It's so low and so steady that half the room sighs in its sleep and burrows deeper.",
       "options": [
         {
-          "text": "Sleep",
-          "goto": "w4_d5_wake",
+          "text": "Tap twice before you drift off, just to check",
+          "random": [
+            {
+              "goto": "w4_d5_wake",
+              "weight": 90
+            },
+            {
+              "goto": "w4_sl_mara_dg",
+              "weight": 10
+            }
+          ],
           "effects": {
             "next_day": "09:00",
             "stamina": 100,
@@ -33196,17 +32832,84 @@
               "cozy"
             ],
             "set_flag": [
-              "ate_mara_sleepover"
+              "mara_kept_sleepover"
             ],
             "relationship": {
               "mara": 3
-            },
-            "condition_minutes": {
-              "full": 240
             }
-          }
+          },
+          "reply": "Two taps. A long pause. Then, through her own skin, she taps back twice. \"Still here,\" she murmurs. \"Still yours.\""
+        },
+        {
+          "text": "Whisper: \"Don't you dare digest me.\"",
+          "random": [
+            {
+              "goto": "w4_d5_wake",
+              "weight": 70
+            },
+            {
+              "goto": "w4_sl_mara_dg",
+              "weight": 30
+            }
+          ],
+          "effects": {
+            "next_day": "09:00",
+            "stamina": 100,
+            "health": 40,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "tired",
+              "bruised"
+            ],
+            "add_condition": [
+              "cozy"
+            ],
+            "set_flag": [
+              "mara_kept_sleepover"
+            ],
+            "relationship": {
+              "mara": 3
+            }
+          },
+          "reply": "Mara's purr stops. Then she laughs, very softly. \"You shouldn't have said that,\" she whispers. \"Now I'm thinking about it.\""
+        },
+        {
+          "text": "Fall asleep without a word",
+          "random": [
+            {
+              "goto": "w4_d5_wake",
+              "weight": 60
+            },
+            {
+              "goto": "w4_sl_mara_dg",
+              "weight": 40
+            }
+          ],
+          "effects": {
+            "next_day": "09:00",
+            "stamina": 100,
+            "health": 40,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "tired",
+              "bruised"
+            ],
+            "add_condition": [
+              "cozy"
+            ],
+            "set_flag": [
+              "mara_kept_sleepover"
+            ],
+            "relationship": {
+              "mara": 3
+            }
+          },
+          "reply": "You fall asleep to the purr. So does she."
         }
-      ]
+      ],
+      "character": "mara"
     },
     "w4_sl_mara_kept": {
       "title": "Room 3 – the nest",
@@ -33347,25 +33050,38 @@
     },
     "w4_wheel_mara_ate": {
       "title": "The Big Wheel – the top",
-      "text": "You throw your weight to one side, and the gondola swings wildly, and Mara grabs the rail with both hands and a yelp, and you're on her before she lets go.\n\nShe can't fight properly without letting go of the rail. She can't let go of the rail. \"Unfair,\" she gasps, \"UNFAIR,\" and then she's going, headfirst, rail and all, until she has to let go, and then the rest of her follows in a rush.\n\nThe gondola swings slowly back to level. You sit there at the top of the world with your arms round your huge middle and the lanterns glowing far below.\n\n\"I'm scared of heights,\" says Mara, muffled. \"Did I mention? I'm a little bit scared of heights.\"\n\n\"You're not high up anymore. You're inside me.\"\n\nA long pause. \"...Okay. That's actually better.\"\n\nThe wheel starts again, ten minutes later. She doesn't ask to come out until the bottom.",
+      "text": "You throw your weight to one side, and the gondola swings wildly, and Mara grabs the rail with a yelp, and you're on her before she lets go.\n\nShe doesn't let go. She doesn't need to. She holds the rail with one hand and you with the other, at the top of the world, laughing so hard the whole gondola shakes.\n\n\"At the top of the BIG WHEEL,\" she gasps. \"You tried to eat me at the top of the Big Wheel. You're the craziest thing that's ever happened to me.\" The gondola swings back to level. Her grin goes slow and wide. \"Best view in Terrarium. Let me show you it from in here.\"\n\nThen she takes you, one-handed, and settles back against the creaking seat, and rumbles, and the whole wheel sways a little with the sound.",
       "options": [
         {
-          "text": "Ride the whole way round",
-          "goto": "w4_fest_float",
-          "effects": {
-            "time": 20,
-            "set_flag": [
-              "ate_mara_wheel"
-            ],
-            "relationship": {
-              "mara": 3
+          "text": "Kick, so she knows you want down",
+          "random": [
+            {
+              "goto": "w4_wheel_mara_out",
+              "weight": 75
             },
-            "condition_minutes": {
-              "full": 180
+            {
+              "goto": "w4_wheel_mara_dg",
+              "weight": 25
             }
-          }
+          ],
+          "reply": "You kick. Mara laughs, and pats you, and doesn't hurry."
+        },
+        {
+          "text": "Stay still and enjoy the view through her",
+          "random": [
+            {
+              "goto": "w4_wheel_mara_out",
+              "weight": 60
+            },
+            {
+              "goto": "w4_wheel_mara_dg",
+              "weight": 40
+            }
+          ],
+          "reply": "You go still. Mara's rumble deepens. \"Good,\" she murmurs. \"Stay like that.\""
         }
-      ]
+      ],
+      "character": "mara"
     },
     "w4_wheel_mara_kept": {
       "title": "The Big Wheel – the top",
@@ -33604,7 +33320,7 @@
       ],
       "extra": [
         {
-          "text": "Every round this month comes back to you at once: the back booth, the pantry, the hot pool, the cloakroom, the wheel. All the times she caught you. All the times you caught her.",
+          "text": "Every round this month comes back to you at once: the back booth, the pantry, the hot pool, the cloakroom, the wheel. All the times she caught you. All the times you tried to catch her, and she laughed, and caught you instead.",
           "if": {
             "any_flags": [
               "ate_mara_1",
@@ -33626,13 +33342,9 @@
       "text": "\"Who keeps who tonight?\" you ask.\n\nMara's eyes go slowly gold. She doesn't answer. She just looks at you, and you look at her, and the fireflies drift between you.\n\nThen you both move at the same moment, and it's a tangle of blankets and flowers and laughing, and neither of you is going to give in, and both of you know it.",
       "options": [
         {
-          "text": "Win",
-          "check": {
-            "stat": "strength",
-            "target": 6,
-            "pass": "w5_mara_end_you",
-            "fail": "w5_mara_end_her"
-          }
+          "text": "Try to win",
+          "goto": "w5_mara_end_her",
+          "reply": "You try. You really, truly try, in a tangle of blankets and flowers, and for a second you even think you have her. Mara lets you think it. Then she laughs, and rolls, and it's over. \"A month,\" she says, delighted, \"and you still think you can. Never stop.\""
         },
         {
           "text": "Lose, on purpose",
@@ -33656,32 +33368,6 @@
           "effects": {
             "relationship": {
               "mara": 2
-            }
-          }
-        }
-      ]
-    },
-    "w5_mara_end_you": {
-      "title": "The garden – Mara's nest",
-      "text": "You win.\n\nShe fights you for every inch, laughing, swearing, kicking flowers everywhere. And then she's inside you, the whole huge warm weight of her, and you lie back in her nest with both arms round your middle and the fireflies drifting over you like stars.\n\n\"One month,\" she murmurs, from inside you. \"And look at me. The scariest girl in the garden.\" A long, contented sigh. \"Kept.\"\n\nAround midnight, she starts to purr.\n\nYou keep her until sunrise. When you let her out, she lies in the blankets looking at you like you hung the moon, and says: \"Again. Tomorrow. And the day after. And the day after that.\"",
-      "options": [
-        {
-          "text": "One month down",
-          "goto": "w5_final",
-          "effects": {
-            "time": 480,
-            "next_day": "08:00",
-            "set_flag": [
-              "kept_mara_month"
-            ],
-            "relationship": {
-              "mara": 3
-            },
-            "add_condition": [
-              "cozy"
-            ],
-            "condition_minutes": {
-              "full": 300
             }
           }
         }
@@ -34708,6 +34394,1350 @@
           }
         }
       ]
+    },
+    "w2_bar_mara_try": {
+      "title": [
+        "\"You tried to eat ME. In my own booth. I'm going to tell everyone.\"",
+        "\"The whole bar saw you try. They'll talk about it for years.\""
+      ],
+      "character": "mara",
+      "text": "You go for her.\n\nYou actually go for her. You get your hands on her shoulders and your mouth open wide, and for one glorious second Mara is so astonished she doesn't move at all.\n\nThen she starts to laugh.\n\nIt's not a nervous laugh. It's the delighted, rolling laugh of something at the very top of the food chain that has just been nibbled by something further down. She lets you get as far as her collarbones. Then she simply stands up, all of her, and you come off her like a coat sliding off a hook.\n\nThe whole Tar Pit has gone silent. Somewhere, a glass breaks.\n\n\"Did the new girl just try to eat MARA?\" someone whispers. Juno, behind the bar, puts down the glass she's drying and crosses herself.\n\n\"Oh, crew star,\" Mara purrs, and pulls you into her lap. \"You're completely out of your mind. I love it.\" Her mouth opens. \"My turn.\"",
+      "struggle": {
+        "enemy": "mara",
+        "win": "w2_bar_mara_out",
+        "lose": "w2_bar_mara_kept",
+        "intent": "play",
+        "restart": false,
+        "intro": "You tried to eat Mara, in front of the whole Tar Pit. Nobody does that. Now she's got you, and she's delighted. Get out before she keeps you till closing.",
+        "lines": {
+          "crush": [
+            "Mara stretches out along the whole booth and lies on her side, and the torn leather and her weight squash you flat.",
+            "Mara leans back into the corner of the booth and folds both arms over her middle, slow and smug."
+          ],
+          "squeeze": [
+            "Mara hugs herself, and hums, and squeezes, like she's wringing the last drop out of a good drink.",
+            "Mara clenches, one long deliberate pulse. \"Round one,\" she purrs."
+          ],
+          "shake": [
+            "Mara gets up to fetch another drink from the bar, rolling her hips as she walks, and you sway with every step.",
+            "Mara laughs at something Juno says, a big rolling laugh, and you bounce around inside it."
+          ],
+          "rest": [
+            "Mara swallows, lazy and satisfied, and you slide a little deeper.",
+            "\"Settle down, crew star,\" Mara murmurs, and gulps."
+          ],
+          "massage": [
+            "Mara rubs slow circles over you with her palm, under the table, where nobody can see.",
+            "Mara drums her fingers on you in time with the jukebox, idle and pleased."
+          ],
+          "blame": [
+            "\"You walked into my booth,\" Mara rumbles. \"In front of everybody. What did you expect?\"",
+            "\"You smelled like that on purpose. Don't lie.\""
+          ],
+          "distracted": [
+            "Somebody drops a tray of glasses by the bar. Mara turns her head to look, and her grip forgets itself.",
+            "Juno brings over a fresh fishbowl drink. Mara takes a long, distracted sip."
+          ]
+        },
+        "taunts": {
+          "start": [
+            "\"Nobody's ever been that crazy. Round one to me.\""
+          ],
+          "tease": [
+            "\"Half the bar's watching. They're all jealous. Of me, not you.\"",
+            "\"Kick harder. I like it when you kick.\""
+          ],
+          "winning": [
+            "\"There we go. Getting cozy.\"",
+            "\"Mm. You're staying till closing.\""
+          ],
+          "losing": [
+            "\"Hey. HEY. I just got comfortable.\""
+          ]
+        },
+        "reactions": {
+          "hurt": [
+            "\"Ooh. Rude.\"",
+            "\"Do that again and I'll order dessert.\""
+          ],
+          "slip": [
+            "\"Cute.\"",
+            "\"Nope.\""
+          ],
+          "stage": [
+            "\"Stubborn little thing.\""
+          ]
+        },
+        "burps": [
+          "Mara lets out a deep, rumbling burp and pats her middle. The whole bar goes quiet. Juno says \"Charming.\"",
+          "A low, smug belch from Mara. \"Pardon me,\" she says, not sorry at all."
+        ],
+        "flavor": [
+          "Through her you can hear the jukebox, and glasses clinking, and Lia somewhere shrieking with laughter.",
+          "It's hot and close in there, and it smells like figs and the sweet cocktail she's drinking.",
+          "Her heartbeat is slow and loud and very, very pleased with itself."
+        ],
+        "you": {
+          "struggle": [
+            "\"Let me OUT, you smug fig-thief!\"",
+            "\"This doesn't count! I wasn't ready!\""
+          ],
+          "rage": [
+            "\"Mara! The WHOLE CREW can SEE you!\""
+          ],
+          "care": [
+            "\"Don't give her the satisfaction.\""
+          ],
+          "rest": [
+            "\"Breathe. She gets lazy when she's comfortable.\""
+          ],
+          "wait": [
+            "\"You always hum before you squeeze, Mara.\""
+          ],
+          "tease": [
+            "\"Is this the only way you can get someone to sit with you?\""
+          ],
+          "insult": [
+            "\"You're a big lazy cat with a fishbowl drink!\""
+          ],
+          "win": [
+            "You come sliding out across the booth seat in a hot, slippery tangle and land on the floor under the table, gasping."
+          ]
+        },
+        "teased": {
+          "success": [
+            "Mara laughs despite herself, and her grip loosens."
+          ],
+          "fail": [
+            "\"Mm-hm. Keep talking. I can feel it.\""
+          ],
+          "insult": [
+            "\"LAZY?\" Mara sits bolt upright in the booth, and squeezes so hard and so clumsily she leaves gaps everywhere."
+          ]
+        },
+        "talk": {
+          "you": [
+            "\"Mara. If you keep me till closing, you don't get to chase me tomorrow.\"",
+            "\"You'll get bored. You hate sitting still.\""
+          ],
+          "success": [
+            "Mara goes quiet. \"...Huh. Good point.\" She tips her head back and lets you go, slow and grudging, onto the booth seat."
+          ],
+          "fail": [
+            "\"I can chase you tomorrow AND keep you tonight. I'm very talented.\""
+          ]
+        },
+        "narration": {
+          "struggle": [
+            "You shove upward through Mara toward the lamplight and the noise of the bar.",
+            "You push with both feet and climb, inch by stubborn inch."
+          ],
+          "rage": [
+            "You kick and thrash until Mara has to grab the table edge.",
+            "You fight like a cat in a bag, all elbows and fury."
+          ],
+          "care": [
+            "You curl up tight and let her squeeze the empty air around you.",
+            "You brace your back and cover your face and wait."
+          ],
+          "rest": [
+            "You lie still and listen to the jukebox through her.",
+            "You breathe, slow, and let her get lazy."
+          ],
+          "wait": [
+            "You hear the hum start, and you're ready.",
+            "You wait for her to reach for her drink."
+          ]
+        },
+        "follow": {
+          "crush": [
+            "The booth creaks under her."
+          ],
+          "squeeze": [
+            "She's enjoying this far too much."
+          ],
+          "shake": [
+            "The whole bar sways around you."
+          ],
+          "massage": [
+            "It's maddening how good it feels."
+          ],
+          "rest": [
+            "The warmth gets heavier."
+          ]
+        },
+        "win_burps": [
+          "Mara lets out one long, satisfied burp and slides down in the booth with both arms folded over her belly."
+        ],
+        "escape_burps": [
+          "Mara hiccups and burps as you squirm out, and stares down at you under the table, flushed and delighted."
+        ],
+        "interludes": [
+          {
+            "text": "Mara orders another drink. Juno brings it, glances at Mara's middle, then at Mara, and says, very dryly, \"Is that my crew girl?\" \"Possibly,\" says Mara. Juno sighs and goes back to the bar.",
+            "minutes": 10
+          },
+          {
+            "text": "Lia's voice, outside, somewhere close: \"Has anyone seen—oh. OH. Hi, Mara.\" A pause. \"...Is she okay in there?\" \"She's having a lovely time,\" says Mara.",
+            "minutes": 10
+          }
+        ],
+        "keep": {
+          "text": [
+            "\"Round one,\" Mara purrs. \"I win. And winners keep the prize.\" Her arms lock round her middle, and the booth goes very quiet."
+          ],
+          "bored": [
+            "Mara stops teasing. She leans back in the booth, eyes half shut, and hums, and somewhere in the humming you stop being a game."
+          ],
+          "end": [
+            "Your strength runs out. Mara stretches along the booth with a deep, rumbling sigh and orders another drink. \"Round one,\" she tells Juno. \"And the match.\"\n\nYou've been digested."
+          ]
+        }
+      }
+    },
+    "w2_sard_mara_try": {
+      "title": "The pantry – dark",
+      "character": "mara",
+      "text": "You lunge out from behind the sacks while she's crouching, and get your hands on her shoulders, and Mara topples backwards into the potato bin with you on top of her.\n\nFor one second you think you've done it.\n\nThen she laughs, very softly, in the dark, and it's the most frightening sound you've ever heard, because it isn't surprised at all.\n\n\"You,\" she breathes, \"are insane.\" She rolls you over like you weigh nothing. Potatoes go everywhere. \"Nobody tries that. Nobody. Not Rex. Not Rook. Not the auditor.\" Her hand closes on your collar. \"I'm not playing sardines, crew star. And now I'm not playing at all.\"",
+      "struggle": {
+        "enemy": "mara",
+        "intro": "You tried to eat Mara, in the dark, in a pantry. Nobody tries that. She isn't playing the game any more. Get out before she decides to keep you.",
+        "lines": {
+          "crush": [
+            "Mara slides down among the potato sacks and leans her whole weight back, and the pantry shelves creak.",
+            "Mara folds both arms over her middle and presses down, slow and certain, like closing a heavy lid."
+          ],
+          "squeeze": [
+            "Mara squeezes, one long pulse, and hums a note that rattles the jars on the shelf.",
+            "\"Shh,\" Mara breathes, and the walls close in. \"They'll hear you.\""
+          ],
+          "shake": [
+            "Mara gets up and prowls the dark pantry, checking the door, and you roll with every step.",
+            "Somebody runs past the door. Mara flattens against the wall, and you're slammed sideways."
+          ],
+          "rest": [
+            "Mara swallows, slow and lazy, and the dark pulls you lower.",
+            "Mara settles behind the flour sacks with a deep, contented sigh."
+          ],
+          "massage": [
+            "Mara strokes slow circles over you in the dark, almost tender, which is worse.",
+            "Her fingers drum on you, idly, in time with the crew's footsteps outside."
+          ],
+          "blame": [
+            "\"You hid somewhere that smells like bread,\" Mara rumbles. \"What did you think would happen?\"",
+            "\"Round two was always going to be mine. You knew that when you picked a pantry.\""
+          ],
+          "distracted": [
+            "A flashlight beam slides under the door. Mara holds her breath, and her grip goes slack with it.",
+            "Somewhere in the cafeteria, Lia shrieks \"FOUND YOU\" at a coat rack. Mara snorts, and loses her hold."
+          ]
+        },
+        "taunts": {
+          "start": [
+            "\"Crazy. Completely crazy. Round two.\""
+          ],
+          "tease": [
+            "\"Shh. You'll give us away.\"",
+            "\"They're all looking for you. Nobody's looking in here.\""
+          ],
+          "winning": [
+            "\"There. Quiet now.\"",
+            "\"Mm. I'm keeping you till the game's over.\""
+          ],
+          "losing": [
+            "\"Hey. HEY. Stay down.\""
+          ]
+        },
+        "reactions": {
+          "hurt": [
+            "\"Ow. Okay. You've got teeth.\"",
+            "\"Mm. Keep that up and I'll keep you longer.\""
+          ],
+          "slip": [
+            "\"Nope.\"",
+            "\"Cute. Again.\""
+          ],
+          "stage": [
+            "\"Stubborn. I love stubborn.\""
+          ]
+        },
+        "burps": [
+          "Mara lets out a low, rumbling burp into the dark, and covers her mouth, and laughs silently.",
+          "A soft, smug belch. \"Flour,\" Mara whispers. \"You taste like flour.\""
+        ],
+        "flavor": [
+          "Through her you can hear the crew running up and down the corridor, calling your name.",
+          "It's hot and close in there, and it smells of flour and figs.",
+          "Her heart is pounding. She's enjoying this far more than any game."
+        ],
+        "you": {
+          "struggle": [
+            "\"This isn't the game, Mara! You're not even PLAYING!\"",
+            "\"Let me out, you pantry raider!\""
+          ],
+          "rage": [
+            "\"I'm going to yell. I'm going to yell for EVERYONE.\""
+          ],
+          "care": [
+            "\"Don't panic. She wants you to panic.\""
+          ],
+          "rest": [
+            "\"Breathe. Wait for the flashlights.\""
+          ],
+          "wait": [
+            "\"You flinch every time someone runs past. I can feel it.\""
+          ],
+          "insult": [
+            "\"You weren't even INVITED!\""
+          ],
+          "win": [
+            "You come out in a rush of heat and flour, and land in the potato bin, gasping."
+          ]
+        },
+        "teased": {
+          "success": [
+            "Mara snorts, and the grip loosens despite her."
+          ],
+          "fail": [
+            "\"Mm-hm. Keep talking. They can't hear you.\""
+          ],
+          "insult": [
+            "\"INVITED?\" Mara hisses, and squeezes so hard and so badly that she leaves gaps everywhere."
+          ]
+        },
+        "talk": {
+          "you": [
+            "\"If you keep me, I'm not playing next round. No more hunts.\""
+          ],
+          "success": [
+            "Mara goes still. \"...No more hunts?\" A long breath. \"That's dirty.\" And her grip goes slack."
+          ],
+          "fail": [
+            "\"There's always another hunt, crew star.\""
+          ]
+        },
+        "narration": {
+          "struggle": [
+            "You shove upward through the hot dark, toward the smell of flour.",
+            "You plant your feet and climb."
+          ],
+          "rage": [
+            "You thrash and kick until the shelf behind her rattles.",
+            "You fight like you're fighting for your life, because you are."
+          ],
+          "care": [
+            "You curl up tight and let her squeeze empty air.",
+            "You cover your face and brace."
+          ],
+          "rest": [
+            "You lie still and listen for the flashlights.",
+            "You breathe slow, and save what you've got."
+          ],
+          "wait": [
+            "You wait for the next footsteps outside.",
+            "You wait for her to hold her breath again."
+          ]
+        },
+        "follow": {
+          "crush": [
+            "The sacks shift under her."
+          ],
+          "squeeze": [
+            "She isn't playing. She was never playing."
+          ],
+          "shake": [
+            "The pantry lurches around you."
+          ],
+          "massage": [
+            "It's almost gentle, and that's the scary part."
+          ],
+          "rest": [
+            "The warmth gets heavier."
+          ]
+        },
+        "win_burps": [
+          "Mara lets out one long, satisfied burp, and leans back against the shelves with both arms round her middle."
+        ],
+        "escape_burps": [
+          "Mara hiccups as you slide out, and stares at you in the dark, flushed and furious and delighted."
+        ],
+        "interludes": [
+          {
+            "text": "The pantry door opens. A flashlight sweeps across the shelves. \"Anyone in here?\" says Tess. Mara, in the dark behind the sacks, says nothing at all, and holds you so tightly you can't move. The door closes.",
+            "minutes": 10
+          },
+          {
+            "text": "Footsteps. Dot's voice, singing a little search song. She passes the pantry door, and keeps going. Mara exhales, very slowly, and pats you. \"Close one.\"",
+            "minutes": 10
+          }
+        ],
+        "win": "w2_sard_mara_out",
+        "lose": "w2_sard_mara_kept",
+        "intent": "digest",
+        "restart": false,
+        "keep": false
+      }
+    },
+    "w2_mara_nest_try": {
+      "title": "The garden – Mara's nest",
+      "character": "mara",
+      "text": "You go for her, in the rain, in her own nest, and you get further than anybody ever has. You get her shoulders. You get her arms pinned. You get your mouth open wide, and she goes perfectly, astonishingly still.\n\nAnd then Mara looks up at you, through the rain, with an expression you've never seen on her face before. Pure, helpless delight.\n\n\"You really thought,\" she says, \"you could?\"\n\nShe unfolds. There's no other word for it. One second you're on top of her, and the next you're on your back in the blankets, and she's leaning over you, laughing, rain pouring off her hair onto your face.\n\n\"Nobody eats me,\" Mara says. \"Nobody. Not in the garden, not in the city, not ever.\" Her grin goes wide and soft. \"But you tried. In my nest. In a storm.\" She bends down. \"That's the bravest, stupidest, most beautiful thing anyone's ever done to me.\"",
+      "struggle": {
+        "enemy": "mara",
+        "win": "w2_mara_won_rain",
+        "lose": "w2_free_mara_kept",
+        "intent": "play",
+        "restart": false,
+        "intro": "You tried to eat Mara in her own nest. Nobody eats Mara. Now she has you, in the storm, on the last night of the hunt. Get out, and the hunt is still yours.",
+        "lines": {
+          "crush": [
+            "Mara rolls onto her front in the blanket pile and stretches out like a cat in the sun, all her weight settling over you.",
+            "Mara curls up tight round her middle in the nest, knees to chest, and you're folded inside the knot of her."
+          ],
+          "squeeze": [
+            "Mara wraps both arms round herself and squeezes, slow and long, and sighs your name.",
+            "Mara clenches, and holds, and whispers \"mine\" into the rain."
+          ],
+          "shake": [
+            "Mara gets up and paces the nest, restless, hunting a comfortable spot, and you tumble with every turn.",
+            "Thunder cracks overhead and Mara jumps, just slightly, and you're thrown against her ribs."
+          ],
+          "rest": [
+            "Mara swallows, deep and slow, and you slide down into the warmest dark you've ever known.",
+            "\"Stay,\" Mara murmurs, and gulps."
+          ],
+          "massage": [
+            "Mara rubs slow, heavy circles over you with both hands, humming something old and low.",
+            "Mara rests her cheek on her own knees, round her middle, and strokes you through the blanket."
+          ],
+          "blame": [
+            "\"You kissed me at the Tar Pit and then RAN. You've been driving me crazy for four days.\"",
+            "\"You made me wear a DRESS. In PUBLIC.\""
+          ],
+          "distracted": [
+            "Lightning lights up the whole garden silver, and Mara stops to watch it, mouth open, like a kid.",
+            "Rain finds a hole in the tarp and drips on Mara's nose. She stops to glare at it."
+          ]
+        },
+        "taunts": {
+          "start": [
+            "\"Nobody eats me, crew star. Last round.\""
+          ],
+          "tease": [
+            "\"Nobody's coming out in this rain. Nobody's coming at all.\"",
+            "\"You smell like rain now. I like that even better.\""
+          ],
+          "winning": [
+            "\"There. Slower. Good girl.\"",
+            "\"Mm. All night. All weekend, maybe.\""
+          ],
+          "losing": [
+            "\"No. Don't. Don't you dare win this one too.\""
+          ]
+        },
+        "reactions": {
+          "hurt": [
+            "\"Ahh. Okay. Okay, I felt that.\"",
+            "\"You've got strong, you know that?\""
+          ],
+          "slip": [
+            "\"Not tonight.\"",
+            "\"Mm-mm.\""
+          ],
+          "stage": [
+            "\"Stubborn. God, I love that.\""
+          ]
+        },
+        "burps": [
+          "Mara lets out a long, rumbling burp that's half purr, and laughs at herself.",
+          "A deep, contented belch from Mara, and then a sleepy \"oops.\""
+        ],
+        "flavor": [
+          "The rain drums on the tarp above, loud and steady as a heartbeat.",
+          "It smells of rain and figs and warm blankets in there.",
+          "Her purr starts somewhere in her chest and you feel it in every bone."
+        ],
+        "you": {
+          "struggle": [
+            "\"Not this time, Mara!\"",
+            "\"I'm winning this hunt!\""
+          ],
+          "rage": [
+            "\"I'm NOT losing to you AGAIN!\""
+          ],
+          "care": [
+            "\"Hold on. She gets sleepy when she's happy.\""
+          ],
+          "rest": [
+            "\"Breathe. Just breathe. It's so warm.\""
+          ],
+          "wait": [
+            "\"You always sigh before you squeeze.\""
+          ],
+          "tease": [
+            "\"You're purring, Mara. The scariest girl in the garden is purring.\""
+          ],
+          "insult": [
+            "\"You fell in a LAKE in a DRESS!\""
+          ],
+          "win": [
+            "You come sliding out into the blanket pile, soaked and laughing, and land on top of her."
+          ]
+        },
+        "teased": {
+          "success": [
+            "Mara goes red to the ears, and her grip melts."
+          ],
+          "fail": [
+            "\"Mm-hm. I know. Don't care.\""
+          ],
+          "insult": [
+            "\"YOU PUSHED ME,\" Mara wails, and squeezes so wildly she leaves gaps everywhere."
+          ]
+        },
+        "talk": {
+          "you": [
+            "\"Mara. If you win, you'll never know if I'd have let you.\"",
+            "\"Let me out and I'll kiss you again.\""
+          ],
+          "success": [
+            "Mara is silent for a long time. Then, very softly: \"...Promise?\" And she lets you go, slow, into the blankets."
+          ],
+          "fail": [
+            "\"You can kiss me from in there. Sort of.\""
+          ]
+        },
+        "narration": {
+          "struggle": [
+            "You shove upward toward the sound of the rain, slow and stubborn.",
+            "You push off her ribs and climb, warm and dizzy."
+          ],
+          "rage": [
+            "You kick and twist until the whole nest shakes.",
+            "You fight with everything you've got left."
+          ],
+          "care": [
+            "You curl up and let her squeeze, and squeeze, and wait.",
+            "You brace and hold on."
+          ],
+          "rest": [
+            "You lie still and listen to the rain and her heart.",
+            "You breathe, and it's so warm it's hard to keep fighting."
+          ],
+          "wait": [
+            "You hear the sigh. You're ready.",
+            "You wait for the thunder. She always jumps."
+          ]
+        },
+        "follow": {
+          "crush": [
+            "The blankets are soft. She's not."
+          ],
+          "squeeze": [
+            "It's slow and long and certain."
+          ],
+          "shake": [
+            "The nest rocks."
+          ],
+          "massage": [
+            "It's very, very hard to stay angry."
+          ],
+          "rest": [
+            "The rain gets very far away."
+          ]
+        },
+        "win_burps": [
+          "Mara lets out one long, happy burp and curls up round her middle in the blankets, purring like an engine."
+        ],
+        "escape_burps": [
+          "Mara burps in total surprise as you slide out, and flops back into the blankets with both hands over her face."
+        ],
+        "interludes": [
+          {
+            "text": "Mara gets up with you inside her and walks out into the rain, just for a minute, face turned up to the sky, letting it soak her. You hear it hammering on her, all round you. Then she comes back in under the tarp, dripping and happy.",
+            "minutes": 10
+          },
+          {
+            "text": "Mara settles deep into her blankets and talks, low, into the dark. About her mother. About the garden before there was a garden. About how nobody ever, ever came looking for her. Her hand stays on you the whole time.",
+            "minutes": 20
+          }
+        ],
+        "keep": {
+          "text": [
+            "\"Last round,\" Mara whispers. \"I said if I caught you, I'd keep you all night.\" A pause. \"I didn't say I'd give you back in the morning.\""
+          ],
+          "bored": [
+            "The rain drums on the tarp. Mara's breathing slows, and deepens, and she falls asleep holding you, and the nest is very, very warm."
+          ],
+          "end": [
+            "Your strength runs out. The rain drums on the tarp, and Mara curls up in her nest with both arms round her middle. \"Mine,\" she whispers. \"All night. Every night.\"\n\nYou've been digested."
+          ]
+        }
+      }
+    },
+    "w3_pool_try": {
+      "title": "The Steam Caves – private pool",
+      "character": "mara",
+      "text": "You get a fistful of her hair and pull her under.\n\nIt's a good plan. It's a brave plan. For about two seconds, in the hot blue light, with her hair drifting round you both like smoke, it looks like it might even work.\n\nThen Mara opens her eyes underwater and smiles at you.\n\nShe surfaces with you in her arms, completely unbothered, and pushes her wet hair back with one hand. \"Open season,\" she says, \"doesn't mean on me.\" She sounds thrilled. \"Do you know the last person who tried that? Neither do I. They never told anyone.\" Her arm slides round your waist. \"Hot water, crew star. Everything melts.\"",
+      "struggle": {
+        "enemy": "mara",
+        "win": "w3_pool_out",
+        "lose": "w3_pool_kept",
+        "intent": "play",
+        "restart": false,
+        "intro": "You tried to drown-and-eat Mara in her favourite pool. It went about as well as it ever goes. Get out before the heat makes you melt.",
+        "lines": {
+          "crush": [
+            "Mara sinks down until she's sitting on the bottom of the pool, and the hot water and her weight press in from every side.",
+            "Mara leans back against the warm rock wall and folds both arms over her middle, eyes closed, smug."
+          ],
+          "squeeze": [
+            "Mara hugs herself under the water, slow, and sighs a stream of bubbles.",
+            "Mara clenches, long and deliberate, and hums. The water carries the hum all round you."
+          ],
+          "shake": [
+            "Mara rolls over in the pool like an otter, and you roll with her.",
+            "Mara pushes off the wall and glides the length of the pool and back, lazy and strong."
+          ],
+          "rest": [
+            "Mara swallows, slow, and the heat gets heavier.",
+            "\"Stay down there,\" Mara murmurs, and gulps."
+          ],
+          "massage": [
+            "Mara floats on her back and rubs slow circles over you, humming.",
+            "The hot water soaks through her into you, and her hand moves over you, unhurried."
+          ],
+          "blame": [
+            "\"You splashed me,\" Mara says. \"You started this.\"",
+            "\"Crew-only caves. Crew-only snacks.\""
+          ],
+          "distracted": [
+            "A drop falls from the cave ceiling onto Mara's nose. She goes cross-eyed watching the next one.",
+            "Somebody laughs beyond the moss curtain. Mara sinks lower, listening, and forgets to squeeze."
+          ]
+        },
+        "taunts": {
+          "start": [
+            "\"Nobody eats me. Not even in hot water.\""
+          ],
+          "tease": [
+            "\"Nobody's coming behind the moss. Nobody ever does.\"",
+            "\"You're even warmer when I'm in hot water. Did you know that?\""
+          ],
+          "winning": [
+            "\"Mm. Melting. Good.\"",
+            "\"Let go, crew star. Just float.\""
+          ],
+          "losing": [
+            "\"No. Not in the hot pool. Don't you dare.\""
+          ]
+        },
+        "reactions": {
+          "hurt": [
+            "\"Ah. Okay. You've got stronger.\"",
+            "\"Rude, in the nice pool.\""
+          ],
+          "slip": [
+            "\"Slippery. Not slippery enough.\"",
+            "\"Nope.\""
+          ],
+          "stage": [
+            "\"Stubborn little thing.\""
+          ]
+        },
+        "burps": [
+          "Mara burps, and it comes out as a big wobbling bubble that pops on the surface. She dissolves into giggles.",
+          "A low, rolling burp echoes off the cave walls. \"Acoustics,\" says Mara, pleased."
+        ],
+        "flavor": [
+          "It's so hot in there it's hard to think.",
+          "The water glows blue through her skin.",
+          "Her purr and the hot water make everything slow and heavy and very, very soft."
+        ],
+        "you": {
+          "struggle": [
+            "\"Let me OUT, you overgrown bath toy!\"",
+            "\"I'm going to be so pruny!\""
+          ],
+          "rage": [
+            "\"MARA! This is a CREW pool!\""
+          ],
+          "care": [
+            "\"Don't melt. Don't melt. Don't melt.\""
+          ],
+          "rest": [
+            "\"Breathe. It's just warm.\""
+          ],
+          "wait": [
+            "\"You always sigh first.\""
+          ],
+          "tease": [
+            "\"You're purring, Mara. In a public bath.\""
+          ],
+          "insult": [
+            "\"You'd hate the paperwork, you lazy lizard!\""
+          ],
+          "win": [
+            "You come out of her in a hot rush into the blue water, and surface, gasping, in a cloud of steam."
+          ]
+        },
+        "teased": {
+          "success": [
+            "Mara laughs a stream of bubbles, and her grip melts."
+          ],
+          "fail": [
+            "\"Mm-hm.\""
+          ],
+          "insult": [
+            "\"LIZARD?\" Mara thrashes upright in a wave of water, and her grip goes everywhere."
+          ]
+        },
+        "talk": {
+          "you": [
+            "\"Mara. If you keep me in here, you'll fall asleep and drown.\"",
+            "\"Let me out and I'll let you try again at the ball.\""
+          ],
+          "success": [
+            "Mara thinks about it. \"...At the ball?\" A slow smile you can hear. She lets you go, into the hot water."
+          ],
+          "fail": [
+            "\"I'll float. I float very well.\""
+          ]
+        },
+        "narration": {
+          "struggle": [
+            "You push up toward the blue glow, slow, through the heat.",
+            "You shove off her ribs and climb."
+          ],
+          "rage": [
+            "You thrash until the pool slops over the edge.",
+            "You kick hard, and Mara has to grab the rock."
+          ],
+          "care": [
+            "You curl up and don't let the heat get to you.",
+            "You brace and hold your breath."
+          ],
+          "rest": [
+            "You lie still. It's very, very warm.",
+            "You breathe slow, and listen to the water."
+          ],
+          "wait": [
+            "You hear her sigh. You're ready.",
+            "You wait for her to start floating."
+          ]
+        },
+        "follow": {
+          "crush": [
+            "The water presses in, hot."
+          ],
+          "squeeze": [
+            "It's unbearably comfortable."
+          ],
+          "shake": [
+            "The pool sloshes."
+          ],
+          "massage": [
+            "It's very hard to stay angry."
+          ],
+          "rest": [
+            "Everything gets slower."
+          ]
+        },
+        "win_burps": [
+          "Mara lets out one long, steamy burp and sinks down to her chin in the hot water, eyes closed, purring."
+        ],
+        "escape_burps": [
+          "Mara burps in surprise as you slide out, and a big bubble pops on the surface."
+        ],
+        "interludes": [
+          {
+            "text": "Mara sinks down until only her eyes and the top of her head are above the water, like a crocodile, and stays there, perfectly still, while the steam curls round her.",
+            "minutes": 10
+          },
+          {
+            "text": "Vera's voice beyond the moss curtain: \"Has anyone seen the rookie?\" Mara holds her breath and sinks right under. The voice moves on.",
+            "minutes": 10
+          }
+        ],
+        "keep": {
+          "text": [
+            "\"Hot water,\" Mara murmurs, sinking to her chin. \"It does make everything melt.\" Her arms close round you, and she means it."
+          ],
+          "bored": [
+            "The steam and the heat make Mara drowsy. She sinks down until the water's at her chin, and falls asleep, and keeps you."
+          ],
+          "end": [
+            "Your strength runs out. The steam curls up from the hot pool, and Mara sinks to her chin, eyes closed, and you melt, just like she said.\n\nYou've been digested."
+          ]
+        }
+      }
+    },
+    "day2_pip_gone": {
+      "title": "The lake",
+      "character": "nell",
+      "text": "You're fast. Nell is faster.\n\nYou get a hand on the hood of Pip's yellow raincoat just as she surges up out of the water, and for one awful second it's a tug of war: you on the hood, Nell on everything else. Then the raincoat rips, and you sit down hard on the dock holding a yellow hood, and Pip is gone.\n\nGone, as in: there's a long, smooth, deeply satisfied gulp, and Nell sinks back into the shallows up to her chin, round and smug, with both hands folded over a middle that is very obviously kicking.\n\n\"Thank you,\" she says to you, warmly. \"He was wriggly. You held him still.\"\n\nFrom inside her, muffled and furious and surprisingly calm for a grown man in a spinosaurus: \"I would like it on record that I was looking at a DUCK.\"",
+      "options": [
+        {
+          "text": "Jump in after him",
+          "goto": "day2_both",
+          "effects": {
+            "set_flag": [
+              "both_jumped"
+            ]
+          },
+          "reply": "You don't think about it. You just jump."
+        },
+        {
+          "text": "Punch her in the stomach until she coughs him up",
+          "check": {
+            "stat": "strength",
+            "target": 7,
+            "pass": "day2_pip_spat",
+            "fail": "day2_both"
+          },
+          "effects": {
+            "set_flag": [
+              "both_punched"
+            ]
+          }
+        },
+        {
+          "text": "Radio Vera and keep Nell talking",
+          "goto": "day2_pip_lost",
+          "effects": {
+            "set_flag": [
+              "pip_eaten"
+            ]
+          }
+        }
+      ]
+    },
+    "day2_pip_spat": {
+      "title": "The lake",
+      "character": "pip",
+      "text": "You wade in up to your waist and hit her, right in the middle, as hard as you can.\n\nNell's eyes bulge. She makes a noise like a drain. And Pip comes back out of her in one long, indignant, slippery rush, and lands in the reeds, and sits up, and puts his glasses back on.\n\n\"Rude,\" says Nell, to you, rubbing her stomach. Then, thoughtfully: \"Strong, though. I like strong. Strong is chewy.\" She sinks out of sight, and her sail glides away across the lake, and you have the distinct feeling of having been added to a list.",
+      "options": [
+        {
+          "text": "Get him out of there",
+          "goto": "day2_back",
+          "effects": {
+            "set_flag": [
+              "saved_pip",
+              "nell_noticed_you"
+            ],
+            "time": 15,
+            "relationship": {
+              "vera": 1,
+              "nell": 1
+            }
+          }
+        }
+      ]
+    },
+    "day2_pip_lost": {
+      "title": "The lake",
+      "character": "vera",
+      "text": "\"Vera,\" you say into the radio, very calmly, \"Nell ate the birdwatcher.\"\n\nStatic. A long pause. \"...Is she still there?\"\n\nYou look. Nell has already sunk out of sight. Out in the middle of the lake, a striped sail is gliding lazily away, and there's a very faint, very muffled voice coming from under the water, giving what sounds like a lecture about ducks.\n\n\"She's gone.\"\n\nVera arrives two minutes later, out of breath, and stares at the empty lake for a long moment. \"She'll let him out,\" she says finally. \"She always lets visitors out. Eventually.\" A pause. \"Usually.\"\n\nYou finish the tour with twenty-one visitors. Nobody in the birdwatching club seems as worried as you'd expect. \"Pip's been eaten by worse,\" one of them says, and goes back to her binoculars.",
+      "options": [
+        {
+          "text": "Finish the tour, one short",
+          "goto": "day2_evening",
+          "effects": {
+            "time": 90,
+            "relationship": {
+              "vera": -1
+            }
+          }
+        }
+      ]
+    },
+    "day2_both": {
+      "title": "Inside Nell",
+      "character": "nell",
+      "text": "The lake goes green, and then dark, and then very warm and very tight, and then something kicks you in the ear and says \"OW.\"\n\nIt's Pip. You're both in here. Both of you, inside one spinosaurus, packed in like two people in a sleeping bag built for one and a half.\n\n\"Hi,\" says Pip, in the dark, an inch from your face. His glasses are crooked. \"Are you the tour guide?\"\n\n\"Yes.\"\n\n\"Is this part of the tour?\"\n\nOutside, Nell sinks back into the shallows with a long, deep, rumbling sigh of total contentment. \"SECONDS,\" she announces to the lake, to the ducks, to the sky. \"I never get seconds.\" Her hands fold over her enormous middle and pat it, twice, very pleased. \"Nobody move. I'm savouring.\"\n\nThe warmth is already starting to prickle. Pip grabs your sleeve.",
+      "options": [
+        {
+          "text": "Boost Pip up and out first",
+          "goto": "day2_both_boost",
+          "reply": "You get your shoulder under him and shove, up, up, toward the light, with everything you've got."
+        },
+        {
+          "text": "Push together, both at once",
+          "goto": "day2_both_fight"
+        },
+        {
+          "text": "Keep Pip calm and wait for Vera",
+          "random": [
+            {
+              "goto": "day2_both_vera",
+              "weight": 55
+            },
+            {
+              "goto": "day2_both_dg",
+              "weight": 45
+            }
+          ],
+          "reply": "\"Breathe,\" you tell Pip. \"Slowly. Vera's coming.\" You hope it's true."
+        }
+      ],
+      "extra": [
+        {
+          "text": "You're not sure how you ended up in here. Something to do with jumping into a lake after a man who was already inside a dinosaur. In hindsight, there were other options.",
+          "if": {
+            "flags": [
+              "both_jumped"
+            ]
+          }
+        },
+        {
+          "text": "You hit her. She didn't even blink. She just said \"oh, a volunteer,\" and opened wide.",
+          "if": {
+            "flags": [
+              "both_punched"
+            ]
+          }
+        },
+        {
+          "text": "You stepped between them. She took you first, and then, because Pip just stood there with his mouth open, she took him too.",
+          "if": {
+            "flags": [
+              "both_step"
+            ]
+          }
+        }
+      ]
+    },
+    "day2_both_boost": {
+      "title": "Inside Nell",
+      "character": "nell",
+      "append": true,
+      "text": "Nell feels it, and hiccups, and Pip goes shooting up and out of her like a cork, and lands on the dock in a yellow heap, gasping.\n\n\"NO,\" says Nell. \"My seconds!\"\n\nAnd then it's just you. And a spinosaurus who has just lost half her lunch, and is not happy about it.",
+      "struggle": {
+        "enemy": "nell",
+        "win": "day2_escaped",
+        "lose": "day2_fished",
+        "intro": "You got Pip out. Now it's just you, and Nell has lost her seconds. She's not letting the firsts go too.",
+        "lines": {
+          "crush": [
+            "Nell dives, and the pressure of the deep water presses in on top of her own grip, squeezing you from every side.",
+            "Nell coils in the reeds and tightens, slow and cold, like a rope pulled taut."
+          ],
+          "squeeze": [
+            "Nell rolls in the water, and the walls press and release, press and release, like a tide.",
+            "Nell rests her chin on a rock at the shore and lets her own weight do the work."
+          ],
+          "shake": [
+            "Nell thrashes through the shallows after a fish, and you're thrown end over end.",
+            "Nell surfaces, breathes, dives again. Your stomach does the same."
+          ],
+          "rest": [
+            "Nell swallows, and you feel the long, slow slide back down into deeper, warmer dark.",
+            "Nell sinks to the lake bottom and lies there, still as a log, and the world gets quiet."
+          ],
+          "massage": [
+            "The water rocks Nell back and forth, back and forth, and you rock with her. It's like a cradle.",
+            "Nell hums something low and wordless that makes the walls vibrate. Your eyelids droop."
+          ],
+          "blame": [
+            "\"You were supposed to be the small one,\" Nell grumbles. \"The tourist was smaller.\"",
+            "\"I'll be hungry again by noon,\" Nell says darkly. \"Because of you.\""
+          ],
+          "distracted": [
+            "A shoal of silver fish flickers past. Nell turns her head to watch, and forgets you.",
+            "Up on the shore, Pip is shouting and throwing pebbles. Nell rises to see what the noise is."
+          ]
+        },
+        "taunts": {
+          "start": [
+            "\"You gave away my SECONDS. You're staying.\""
+          ],
+          "tease": [
+            "\"Kick all you want. The lake's been here longer than you.\"",
+            "\"Your little visitor is still screaming. Should I go back for him?\""
+          ],
+          "winning": [
+            "\"There. Sleep. The lake is very quiet at the bottom.\""
+          ],
+          "losing": [
+            "\"Oh. Oh, you're stubborn. Fine. FINE.\""
+          ]
+        },
+        "burps": [
+          "Nell burps, and a stream of bubbles races up past her toward the light. Through the walls, you hear Pip shriek.",
+          "A deep, gurgling burp rolls through Nell. \"That's you,\" she says. \"Settling.\""
+        ],
+        "flavor": [
+          "The cold of the lake seeps through her, then fades into a heavy, humid warmth.",
+          "You can hear the water outside, sloshing, and the muffled thud of Nell's tail.",
+          "Somewhere above, very faint, Pip is yelling for help. It sounds far away. Too far away."
+        ],
+        "reactions": {
+          "hurt": [
+            "\"Hss! Stop that!\"",
+            "\"You'll bruise. Then I'll bruise. Then we'll both be unhappy.\""
+          ],
+          "slip": [
+            "\"The lake is deep, little one.\"",
+            "\"Tch. Weak.\""
+          ],
+          "stage": [
+            "\"Oh, no. No, back down. BACK.\""
+          ]
+        },
+        "you": {
+          "struggle": [
+            "\"Not today, lake monster!\" you gasp, and kick.",
+            "\"I'm the TOUR GUIDE!\""
+          ],
+          "tease": [
+            "\"You're shivering, Nell. Nervous about something?\""
+          ],
+          "win": [
+            "You burst out into the shallows, coughing up lake water. Pip is already running toward you."
+          ],
+          "rage": [
+            "\"Nell! The VISITOR was the one you wanted!\""
+          ],
+          "care": [
+            "\"Hold your breath. Hold it. You're fine.\""
+          ],
+          "rest": [
+            "\"Okay. Okay. Breathe. You're not underwater. She is.\""
+          ],
+          "wait": [
+            "\"Come on, Nell. What's next?\""
+          ],
+          "insult": [
+            "\"You're a soggy old log with teeth, Nell!\"",
+            "\"Even the ducks think you're boring!\""
+          ]
+        },
+        "talk": {
+          "success": [
+            "Nell is quiet for a long time. Then: \"You saved the small one. Brave.\" She lets you go, gently, into the reeds."
+          ],
+          "fail": [
+            "\"Words,\" Nell says. \"The lake doesn't care about words.\""
+          ],
+          "you": [
+            "\"Nell, they'll drag the lake for me. Think of the paperwork.\"",
+            "\"I'll bring you fish. Good fish. Every week.\""
+          ]
+        },
+        "narration": {
+          "struggle": [
+            "You kick toward the faint green light filtering down through Nell and the lake water around her.",
+            "You push up through her like swimming up from the bottom of the lake, lungs burning with effort.",
+            "You twist and climb, grabbing at the slick walls the way you'd grab at reeds."
+          ],
+          "rage": [
+            "You thrash like a fish on a line, and feel Nell roll in the water to cope with it.",
+            "You kick and kick until the lake itself seems to churn around her."
+          ],
+          "care": [
+            "You curl up into a tight ball, like a pebble at the bottom of the lake.",
+            "You brace against her ribs and hold your breath, waiting out the current."
+          ],
+          "rest": [
+            "You float, inside her, in the dark. Through her you can hear the slap of water against the dock.",
+            "You let the lake rock you. Nell's heartbeat is slow and very far down."
+          ],
+          "wait": [
+            "You listen to Nell's breath. She always draws one before she dives.",
+            "You feel the water pressure change around her, and you know she's about to go down."
+          ]
+        },
+        "teased": {
+          "success": [
+            "Nell snorts, and a stream of bubbles goes up. Her grip slackens.",
+            "\"Heh,\" says Nell, and floats a little higher, distracted."
+          ],
+          "fail": [
+            "Nell says nothing at all. She just sinks a little deeper."
+          ],
+          "insult": [
+            "\"The DUCKS?\" Nell roars, and churns the water, and holds you badly.",
+            "Nell's tail lashes the lake into foam. \"Soggy,\" she growls, and squeezes far too hard to aim."
+          ]
+        },
+        "follow": {
+          "crush": [
+            "You hear a muffled boom as she slaps her tail on the surface."
+          ],
+          "squeeze": [
+            "The cold of the lake presses in through her, all around you."
+          ],
+          "shake": [
+            "You feel her roll belly-up, then right herself, and your stomach rolls with her."
+          ],
+          "massage": [
+            "She drifts on the current, and the lake rocks you both like a cradle."
+          ],
+          "rest": [
+            "You sink, and the light above you dims to green, then black."
+          ]
+        },
+        "win_burps": [
+          "Nell burps, a slow stream of bubbles rising to the surface, and sinks out of sight with you."
+        ],
+        "escape_burps": [
+          "Nell burps in surprise as you shoot out into the lake water, and a whole flock of ducks takes off."
+        ]
+      }
+    },
+    "day2_both_fight": {
+      "title": "Inside Nell",
+      "character": "nell",
+      "append": true,
+      "text": "\"On three,\" you tell Pip. \"One. Two—\"\n\nHe goes on two. Of course he does. But it's something.",
+      "struggle": {
+        "enemy": "nell",
+        "win": "day2_both_out",
+        "lose": "day2_fished",
+        "intro": "Two of you inside one spinosaurus. It's cramped, it's hot, and Pip is pushing in the wrong direction. Get out together.",
+        "lines": {
+          "crush": [
+            "Nell dives, and the pressure of the deep water presses in on top of her own grip, squeezing you from every side.",
+            "Nell coils in the reeds and tightens, slow and cold, like a rope pulled taut."
+          ],
+          "squeeze": [
+            "Nell rolls in the water, and the walls press and release, press and release, like a tide.",
+            "Nell rests her chin on a rock at the shore and lets her own weight do the work."
+          ],
+          "shake": [
+            "Nell thrashes through the shallows after a fish, and you're thrown end over end.",
+            "Nell surfaces, breathes, dives again. Your stomach does the same."
+          ],
+          "rest": [
+            "Nell swallows, and you feel the long, slow slide back down into deeper, warmer dark.",
+            "Nell sinks to the lake bottom and lies there, still as a log, and the world gets quiet."
+          ],
+          "massage": [
+            "The water rocks Nell back and forth, back and forth, and you rock with her. It's like a cradle.",
+            "Nell hums something low and wordless that makes the walls vibrate. Your eyelids droop."
+          ],
+          "blame": [
+            "\"You were supposed to be the small one,\" Nell grumbles. \"The tourist was smaller.\"",
+            "\"I'll be hungry again by noon,\" Nell says darkly. \"Because of you.\""
+          ],
+          "distracted": [
+            "A shoal of silver fish flickers past. Nell turns her head to watch, and forgets you.",
+            "Up on the shore, Pip is shouting and throwing pebbles. Nell rises to see what the noise is."
+          ]
+        },
+        "taunts": {
+          "start": [
+            "\"Seconds! I NEVER get seconds!\""
+          ],
+          "tease": [
+            "\"Kick all you want. The lake's been here longer than you.\"",
+            "\"Your little visitor is still screaming. Should I go back for him?\""
+          ],
+          "winning": [
+            "\"There. Sleep. The lake is very quiet at the bottom.\""
+          ],
+          "losing": [
+            "\"Oh. Oh, you're stubborn. Fine. FINE.\""
+          ]
+        },
+        "burps": [
+          "Nell burps, and a stream of bubbles races up past her toward the light. Through the walls, you hear Pip shriek.",
+          "A deep, gurgling burp rolls through Nell. \"That's you,\" she says. \"Settling.\""
+        ],
+        "flavor": [
+          "Pip's elbow is in your ribs. \"Sorry. Sorry. Is that your foot?\"",
+          "It's twice as cramped as it should be, and Pip keeps apologising.",
+          "Pip is pushing. Mostly the right way. You'll take it."
+        ],
+        "reactions": {
+          "hurt": [
+            "\"Hss! Stop that!\"",
+            "\"You'll bruise. Then I'll bruise. Then we'll both be unhappy.\""
+          ],
+          "slip": [
+            "\"The lake is deep, little one.\"",
+            "\"Tch. Weak.\""
+          ],
+          "stage": [
+            "\"Oh, no. No, back down. BACK.\""
+          ]
+        },
+        "you": {
+          "struggle": [
+            "\"Not today, lake monster!\" you gasp, and kick.",
+            "\"I'm the TOUR GUIDE!\""
+          ],
+          "tease": [
+            "\"You're shivering, Nell. Nervous about something?\""
+          ],
+          "win": [
+            "You burst out into the shallows, coughing up lake water. Pip is already running toward you."
+          ],
+          "rage": [
+            "\"Nell! The VISITOR was the one you wanted!\""
+          ],
+          "care": [
+            "\"Hold your breath. Hold it. You're fine.\""
+          ],
+          "rest": [
+            "\"Okay. Okay. Breathe. You're not underwater. She is.\""
+          ],
+          "wait": [
+            "\"Come on, Nell. What's next?\""
+          ],
+          "insult": [
+            "\"You're a soggy old log with teeth, Nell!\"",
+            "\"Even the ducks think you're boring!\""
+          ]
+        },
+        "talk": {
+          "success": [
+            "Nell is quiet for a long time. Then: \"You saved the small one. Brave.\" She lets you go, gently, into the reeds."
+          ],
+          "fail": [
+            "\"Words,\" Nell says. \"The lake doesn't care about words.\""
+          ],
+          "you": [
+            "\"Nell, they'll drag the lake for me. Think of the paperwork.\"",
+            "\"I'll bring you fish. Good fish. Every week.\""
+          ]
+        },
+        "narration": {
+          "struggle": [
+            "You kick toward the faint green light filtering down through Nell and the lake water around her.",
+            "You push up through her like swimming up from the bottom of the lake, lungs burning with effort.",
+            "You twist and climb, grabbing at the slick walls the way you'd grab at reeds."
+          ],
+          "rage": [
+            "You thrash like a fish on a line, and feel Nell roll in the water to cope with it.",
+            "You kick and kick until the lake itself seems to churn around her."
+          ],
+          "care": [
+            "You curl up into a tight ball, like a pebble at the bottom of the lake.",
+            "You brace against her ribs and hold your breath, waiting out the current."
+          ],
+          "rest": [
+            "You float, inside her, in the dark. Through her you can hear the slap of water against the dock.",
+            "You let the lake rock you. Nell's heartbeat is slow and very far down."
+          ],
+          "wait": [
+            "You listen to Nell's breath. She always draws one before she dives.",
+            "You feel the water pressure change around her, and you know she's about to go down."
+          ]
+        },
+        "teased": {
+          "success": [
+            "Nell snorts, and a stream of bubbles goes up. Her grip slackens.",
+            "\"Heh,\" says Nell, and floats a little higher, distracted."
+          ],
+          "fail": [
+            "Nell says nothing at all. She just sinks a little deeper."
+          ],
+          "insult": [
+            "\"The DUCKS?\" Nell roars, and churns the water, and holds you badly.",
+            "Nell's tail lashes the lake into foam. \"Soggy,\" she growls, and squeezes far too hard to aim."
+          ]
+        },
+        "follow": {
+          "crush": [
+            "You hear a muffled boom as she slaps her tail on the surface."
+          ],
+          "squeeze": [
+            "The cold of the lake presses in through her, all around you."
+          ],
+          "shake": [
+            "You feel her roll belly-up, then right herself, and your stomach rolls with her."
+          ],
+          "massage": [
+            "She drifts on the current, and the lake rocks you both like a cradle."
+          ],
+          "rest": [
+            "You sink, and the light above you dims to green, then black."
+          ]
+        },
+        "win_burps": [
+          "Nell burps, a slow stream of bubbles rising to the surface, and sinks out of sight with you."
+        ],
+        "escape_burps": [
+          "Nell burps in surprise as you shoot out into the lake water, and a whole flock of ducks takes off."
+        ]
+      }
+    },
+    "day2_both_out": {
+      "title": "The lake",
+      "character": "vera",
+      "text": "You come out of Nell together, the two of you, in one huge, undignified, slippery rush, and land on the dock in a heap of tour guide and birdwatcher and lake water.\n\nNell sits in the shallows, flat and betrayed. \"Both of them,\" she says to a duck. \"I had BOTH.\"\n\nVera is standing at the top of the slope with the entire tour group behind her. Twenty-one visitors. All with their cameras out. They start clapping.\n\n\"You went INTO the lake,\" Vera says. \"After him. Into Nell.\" She looks at you for a long time. \"That's the stupidest thing I've seen all year.\" A pause. \"Good work, rookie.\"\n\nPip, lying on his back on the dock, raises one hand. \"Ten out of ten,\" he says. \"Would tour again.\"",
+      "options": [
+        {
+          "text": "Finish the tour, dripping",
+          "goto": "day2_evening",
+          "effects": {
+            "add_condition": [
+              "slimy"
+            ],
+            "time": 90,
+            "set_flag": [
+              "vera_respect",
+              "saved_pip",
+              "both_in_nell"
+            ],
+            "relationship": {
+              "vera": 2,
+              "nell": 1
+            }
+          }
+        }
+      ]
+    },
+    "day2_both_vera": {
+      "title": "The lake",
+      "character": "vera",
+      "text": "You hold Pip's hand in the dark, and breathe, and count, and somewhere around two hundred you hear Vera's voice outside, very close and very angry.\n\n\"Nell. NELL. Both of them. Now. Or I drain the lake.\"\n\n\"You can't drain the lake.\"\n\n\"Try me.\"\n\nA long, sulky silence. Then Nell heaves, once, twice, and you and Pip come out of her together onto the dock in a tangle, soaked to the bone.\n\n\"You could have fought,\" Vera says, hauling you both up by the collars.\n\n\"He was scared.\"\n\nVera looks at you. Then at Pip, who is shaking and grinning and trying to clean his glasses on a wet sleeve. \"...Fine,\" she says. \"Good call. Don't do it again.\"",
+      "options": [
+        {
+          "text": "Finish the tour, dripping",
+          "goto": "day2_evening",
+          "effects": {
+            "add_condition": [
+              "slimy"
+            ],
+            "time": 90,
+            "set_flag": [
+              "saved_pip",
+              "both_in_nell"
+            ],
+            "relationship": {
+              "vera": 1
+            }
+          }
+        }
+      ]
+    },
+    "day2_both_dg": {
+      "title": "The lake – deep water",
+      "character": "nell",
+      "digested": true,
+      "options": [],
+      "text": "You wait. You breathe. You count.\n\nVera doesn't come. Vera is at the other end of the city with twenty-one visitors and a broken radio, and by the time anybody thinks to check the lake, Nell has swum out to the deep middle of it, and curled up in the cool weeds at the bottom, and gone to sleep with both arms round her middle, full for the first time in years.\n\nPip holds your hand the whole time. That's something.\n\nYou've been digested."
+    },
+    "day2_lake_dive_fail": {
+      "append": true,
+      "text": "You dive. You're a half-second late.",
+      "options": [
+        {
+          "text": "Keep going",
+          "random": [
+            {
+              "goto": "day2_swallowed",
+              "weight": 1
+            },
+            {
+              "goto": "day2_pip_gone",
+              "weight": 1
+            }
+          ]
+        }
+      ]
     }
   },
   "prey": {
@@ -34817,7 +35847,7 @@
           "Ilsa stops to adjust her glasses. In the dark. Why."
         ],
         "plead": [
-          "\"This is a gross ethics violation. Fascinating, but gross.\"",
+          "\"Fascinating data point. Let me out so I can write it down!\"",
           "\"I have a seminar at three!\""
         ]
       },
@@ -34853,37 +35883,13 @@
         ],
         "plead": [
           "\"I can offer you a promotion,\" Ms. Quill says quickly. \"Regional manager. Dental plan.\"",
-          "\"This is assault on a corporate officer! Let me out and we'll call it a misunderstanding!\""
+          "\"Let me out and we'll discuss your performance review like professionals!\""
         ]
       },
       "on_win": {
         "set_flag": [
           "quill_caught"
         ]
-      }
-    },
-    "mara": {
-      "name": "Mara",
-      "character": "mara",
-      "resistance": 115,
-      "strength": 12,
-      "arrows": 6,
-      "moves": {
-        "struggle": 3,
-        "thrash": 2,
-        "rest": 1,
-        "plead": 1,
-        "tickle": 2
-      },
-      "on_win": {
-        "relationship": {
-          "mara": 1
-        }
-      },
-      "on_lose": {
-        "relationship": {
-          "mara": 1
-        }
       }
     },
     "vera": {
