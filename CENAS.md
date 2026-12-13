@@ -621,3 +621,28 @@ Presas novas: `mara`, `vera`, `anna`.
   - Caminhos novos: ela come o Pip mesmo com a sua ajuda (`day2_pip_gone`), e vocês dois dentro dela (`day2_both`). A partir daí você pode empurrar o Pip pra fora, lutar junto ou esperar a Vera.
   - Se a Nell fica com o Pip, ele aparece no jantar dizendo que escapou.
 - **Comer gente é normal em Terrarium.** Quem é comido resmunga porque perdeu, não porque foi ofensa ("I had you", "rematch", "nice try"). Nada de "humiliated", "insane" ou "assault".
+
+### Efeitos sonoros (2026-12-13)
+
+- Os sons são sintetizados no próprio arquivo (WebAudio), sem nenhum arquivo externo.
+- Volume em Configurações > Sound effects (Off/Low/Medium/High).
+- Nomes disponíveis: `gulp`, `gurgle`, `gurgle_long`, `burp`, `giggle`, `laugh`, `heartbeat`, `pop`, `splash`.
+- Numa cena: `"sound": "giggle"` ou uma lista (`["gulp", "burp"]`). Use `"sound": "none"` para silêncio.
+- Sem o campo, a cena escolhe sozinha pela primeira palavra-chave do texto: giggle, laugh, gulp/swallow, burp, gurgle/rumble, splash.
+- Nas brigas os sons tocam sozinhos: engolir, risadinhas nas provocações, arrotos, gorgolejos do ácido, pop ao escapar, gorgolejo longo na digestão.
+
+### Bianca Vanterpool (2026-12-13)
+
+**Quem é:** herdeira mimada e arrogante, um pouco má. Parasaurolophus, 169 cm (anda de salto). Crista com prendedor de pérola, cabelo platinado, casaco rosa. A mãe está no conselho da Terrarium Holdings. Mora na cobertura da Glass Spire. A motorista é a Mimsy, uma saurópode sonolenta. Chama a protagonista de "Badge".
+
+**Onde aparece:**
+- **Dia 1** (`gate_bianca`, no caminho para o Lodge): carregar as malas, recusar ou provocar. Recusar ou provocar leva a uma briga play com `keep`.
+- **Dia 5** (`d5_bianca`, sentada na mesa da Anna): servir o chá, mandar ela sair, ou comê-la (devour).
+- **Semana 2:** booth "VIP" no Tar Pit (`w2_bianca_bar`): derrubar a bebida nela (briga digest), duelo de arrogância (spark), ou comê-la. Depois, dança na festa da Dot (`w2_party_bianca`).
+- **Semana 3:** cisne no baile (`w3_bianca_swan`): valsa, esnobar (ela te caça na sacada) ou comê-la no vestiário.
+- **Semana 4:** gôndola branca (`w4_bianca_gondola`).
+- **Semana 5:** jantar na Glass Spire (`w5_month_bianca`), com `dating_bianca`. Aparece se `b_spark`, `b_soft` ou `b_kissed` e relacionamento ≥ 4.
+
+**Flags:** `b_spark`, `b_soft`, `b_kissed`, `b_ate1`/`b_ate2`/`b_ate3`, `b_got_you`.
+
+**Ao contrário da Mara, a Bianca pode ser comida.** Ela fica indignada como gente mimada fica ("Do you know who my mother is?"), não ofendida.
