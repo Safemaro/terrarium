@@ -622,15 +622,6 @@ Presas novas: `mara`, `vera`, `anna`.
   - Se a Nell fica com o Pip, ele aparece no jantar dizendo que escapou.
 - **Comer gente é normal em Terrarium.** Quem é comido resmunga porque perdeu, não porque foi ofensa ("I had you", "rematch", "nice try"). Nada de "humiliated", "insane" ou "assault".
 
-### Efeitos sonoros (2026-12-13)
-
-- Os sons são sintetizados no próprio arquivo (WebAudio), sem nenhum arquivo externo.
-- Volume em Configurações > Sound effects (Off/Low/Medium/High).
-- Nomes disponíveis: `gulp`, `gurgle`, `gurgle_long`, `burp`, `giggle`, `laugh`, `heartbeat`, `pop`, `splash`.
-- Numa cena: `"sound": "giggle"` ou uma lista (`["gulp", "burp"]`). Use `"sound": "none"` para silêncio.
-- Sem o campo, a cena escolhe sozinha pela primeira palavra-chave do texto: giggle, laugh, gulp/swallow, burp, gurgle/rumble, splash.
-- Nas brigas os sons tocam sozinhos: engolir, risadinhas nas provocações, arrotos, gorgolejos do ácido, pop ao escapar, gorgolejo longo na digestão.
-
 ### Bianca Vanterpool (2026-12-13)
 
 **Quem é:** herdeira mimada e arrogante, um pouco má. Parasaurolophus, 169 cm (anda de salto). Crista com prendedor de pérola, cabelo platinado, casaco rosa. A mãe está no conselho da Terrarium Holdings. Mora na cobertura da Glass Spire. A motorista é a Mimsy, uma saurópode sonolenta. Chama a protagonista de "Badge".
