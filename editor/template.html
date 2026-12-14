@@ -887,8 +887,9 @@ function loadText(txt, name) {
     if (!data.scenes) throw new Error("não achei \"scenes\" no arquivo.");
     beforeChange(); G.data = data;
   }
-  sel = SC()[sel] ? sel : null; dirty = false;
+  sel = SC()[sel] ? sel : null;
   changed({ now: 1, form: 1, fit: 1 });
+  dirty = false; status(); // a freshly opened file has nothing unexported
 }
 
 /* ---------- test ---------- */
