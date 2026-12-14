@@ -412,3 +412,243 @@ Discussões de verdade, com escolhas, ficam nas cenas.
 - Textos sempre entre aspas duplas `"..."`.
 - Não escreva `</script>` dentro de um texto.
 - Se aparecer "syntax error", cole o bloco em https://jsonlint.com para achar a linha.
+
+## Atalho para testar: `chapters`
+
+No topo do JSON, `chapters` cria a opção **Settings → New game starts at**. Um novo jogo começa direto
+naquela cena, com dia, hora, flags e relacionamentos prontos (só para testar; deixe em "The beginning" para jogar normal):
+
+```json
+"chapters": [
+  { "id": "w2_lia", "name": "Week Two (dating Lia)", "scene": "w2_wake", "day": 8, "time": "07:30",
+    "flags": ["dating_lia"], "relationship": { "lia": 8 } }
+]
+```
+
+## Mapa da Semana 2 (Dias 8 a 12, "Quiet Week")
+
+Depois do fim da Semana 1 (`d7_final`, opção "Begin Week Two"). Portões fechados, turnos leves, uma tradição por noite.
+
+- **Dia 8, bar Tar Pit** (`w2_d8_*`, `w2_bar_*`): entrega com a Juno (bartender nova, romance), dardos com a Vera (aposta: quem perde é engolido), karaokê com a Dot, jogo da garrafa "Gulp or Gossip", "house special" da Juno depois de fechar.
+- **Dia 9, noite de jogos** (`w2_gn_*`): Snapjaw contra a Anna (quem perde vai "para o pote", a Ms. Rex), Bone Tower, mímica, dados com a Dr. Ilsa, e Sardines (esconde-esconde: o par te esconde dentro dela).
+- **Dia 10, RPG de mesa** (`w2_rpg_*`): Hollows and Hunger, mestrado pela Vera. Regra da casa: se o seu personagem é engolido, a mestre te engole de verdade.
+- **Dia 11, aniversário da Dot no lago** (`w2_party_*`): presente, Kiki rouba caixa, Nell te carrega no lago, Rook nos juncos, fogueira "Truth or Gulp", show e fogos (a Dot te guarda durante os fogos).
+- **Dia 12, free night** (`w2_free_*`, `w2_fort_*`): tempestade com a Lia, ginásio com a Vera, ninho da Mara, bar fechado com a Juno, ou forte de cobertores. Fim: `w2_final`.
+
+Flags úteis: `met_juno`, `juno_special`, `juno_date`, `dating_juno`, `beat_vera_darts`, `ate_vera`, `beat_anna`, `knows_rebecca`, `kept_by_lia`/`kept_lia`, `kept_by_vera`/`kept_vera`, `kept_by_mara`, `kept_by_juno`, `kept_by_dot`, `kept_by_tess`, `dot_kept`, `rook_party`, `kiki_gift`, `zip_stayed`, `rpg_regular`. Condições novas: `tipsy`, `cozy`.
+
+## Mapa da Semana 3 (`w3_*`)
+
+- **Dia 1**: despedida de solteira (Margo e amigas, humanas). Lista da noiva, item 7: "ser engolida por uma garota dinossauro". Trivia no Tar Pit (3 perguntas, placar por flags `w3_q1..3`).
+- **Dia 2**: revanche de dardos com a Vera; Steam Caves (termas da equipe): sauna, lama da Gwen, conversa com a Ms. Rex, piscina escondida com o par.
+- **Dia 3**: RPG sessão 2, a jogadora entra na dragoa para tirar o badalo amaldiçoado.
+- **Dia 4**: Molting Ball (baile de máscaras) e o mistério do "Phantom" que abraça (engole) as pessoas. Pistas: `w3_clue_soap`, `w3_clue_song`, `w3_clue_tail`. É a Tess.
+- **Dia 5**: casamento da Margo e do Dev. Fim: "End of Week Three".
+
+Engolimentos românticos são cenas normais (sem briga), com a regra "tap twice to come out".
+
+## Mapa das Semanas 4 a 8 (`w4_*` ... `w8_*`)
+
+Cada semana termina numa cena `wN_final` com a opção "Begin Week ..." para a próxima. A última semana pronta termina em "To be continued..." com `options: []`.
+
+- **Semana 4**: duelo de karaokê contra a cantora Sable (inimiga `sable`), jantar de mistério "Mossgrave", one-shot de terror no apagão, festa do pijama, Noite das Lanternas. Fim `w4_final`.
+- **Semana 5**: rota de bares (Bilge da Big Bea, Glasshouse da Celeste, Tar Pit), briga de brincadeira com a Celeste (`celeste`), campeonato de Snapjaw, campanha "Keepers" da Vera (jogam em pares: um guarda o outro), festa no telhado "Starfall", encontros de um mês. Fim `w5_final` ("End of Month One").
+- **Semana 6 (Mês 2)**: Lonely Hearts Mixer no Tar Pit (speed dating; nova personagem **Wren**, arquivista microraptor, romance `dating_wren`, inimiga de brincadeira `wren`), pôquer dos donos de bar no escritório da Ms. Rex (quem perde a última mão é guardado pelo vencedor até o amanhecer), piratas do céu mestrados pela Lia (Baleia do Céu = `lia_play`), arquivo da Wren + fogueira com verdade ou desafio no lago, Block Party e a Lantern Walk na muralha. Fim `w6_final`.
+- **Semana 7**: Swap Night (a jogadora cuida do Tar Pit; o "último banco" = alguém que precisa ser guardado; nova personagem Marisol), sala de fuga da Ilsa (o duto de ventilação), Ms. Rex mestra o Hollows and Hunger original (o Rei Faminto = `rex_play`; foto da primeira equipe), noite das flores da lua no jardim da Mara, Casino Night e a Roda. Fim `w7_final`.
+- **Semana 8**: Shanty Night e o Motim no Bilge (inimiga `bea`), Show de Talentos (mágica da assistente que some, comédia ou dueto com a Dot), o Ovo da Old Mother Moss (a mestra interpreta o filhote), maratona de "Landlords of the Dome" no dia da chuva, show da Dot num palco flutuante no lago. Fim `w8_final`.
+
+Flags úteis novas: `met_wren`, `wren_thursday`, `wren_book`, `wren_friend`, `kept_wren`, `celeste_truce`, `kept_rex`, `kept_by_rex`, `w6_poker_won`, `tess_zip`, `w7_kept_marisol`, `old_king_beaten`, `kept_mara`, `mara_moonflowers`, `talent_winner`, `bilge_captain`, `dragon_egg_token`, `dot_song_kept`.
+
+## Condições temporárias (somem sozinhas com o tempo)
+
+Uma condição pode ter `duration` (minutos de jogo). Ela vai diminuindo conforme o relógio anda (`time`, `next_day`, `clock` da cena, turnos de briga) e some sozinha. `stages` muda o nome conforme ela diminui e pode dar penalidades (`stats`, por exemplo -1 de agilidade) ou `mods`. `fade_text` aparece quando ela acaba.
+
+```json
+{ "id": "full", "name": "Full", "duration": 600,
+  "stages": [ { "above": 420, "name": "Stuffed", "stats": { "agility": -2 } },
+              { "above": 180, "name": "Full", "stats": { "agility": -1 } },
+              { "above": 0, "name": "Satisfied" } ],
+  "fade_text": "Your belly has finally settled." }
+```
+
+- `add_condition` começa a duração completa; `"condition_minutes": { "full": 120 }` (em `effects`) define o tempo exato.
+- Automático: comer alguém numa briga (`devour` vencida) dá `full` (Stuffed → Full → Satisfied, ~10 h). Toda briga em que você foi engolida dá `slimy` (Slimy → Damp); perder dá também `woozy` (90 min).
+- Já têm duração: `slimy`, `tipsy` (Tipsy → Buzzed), `cozy`, `bruised` (Bruised → Sore). `tired` continua sem duração.
+
+## Arrotos e provocações nas brigas
+
+- Inimigo: campo opcional `"burps": [ ... ]` (linhas com `{enemy}`); sem ele, usa as frases padrão. Ela arrota às vezes durante a briga (mais quando descansa ou massageia), ao ganhar e quando você escapa. Provocações (`taunts`) aparecem com mais frequência.
+- Quando você come alguém: você arrota e provoca sozinha de vez em quando; presa pode ter `"burps": [ ... ]` com a reação dela (`{prey}`).
+
+## Mapa das Semanas 9 a 11
+
+- **Semana 9 (fim do Mês 2)**: Paint and Pour na Glasshouse (pintar a Celeste ou alguém em segredo), festa surpresa de aniversário da Juno (tirar ela do bar por 3 horas), LARP no jardim com a Mara como Guardiã da Floresta (`mara` em modo play), Noite dos Fundadores no observatório (discurso da Ms. Rex), Feira de Verão (Keeping Booth da Marisol, tanque de mergulho na Nell, roda-gigante). Fim `w9_final`.
+- **Semana 10 (Mês 3)**: acampamento no Wild Quarter (corrida de canoa, história da Hollow Mother, barracas, caça ao tesouro com segredos), clube do livro da Wren (o livro é sobre a equipe), Bar Wars (Tar Pit x Glasshouse x Bilge, o drinque "The First Night"), aniversário da Lia no telhado. Fim `w10_final`.
+- **Semana 11**: Soup-Off no Bilge (Mara julga), noite de cinema de terror no observatório, a Tess mestra um mistério aconchegante (acusar a pessoa errada = ela te engole; o culpado é o gato), Duets Night com a Sable, festa na ilha da Nell na noite mais longa. Fim `w11_final`.
+- **Semana 12** (Mês 3): chega a novata Kit (pachyrhinosaurus 163; você é a treinadora), esconde-esconde "Sardines" pela cidade, final da temporada de Hollows and Hunger (Old Mother Moss; briga `w12_rpg_shield` ou finais pacíficos), cabaré da Celeste na Glasshouse (número de encerramento: você, a Kit ou a Juno; romance `dating_celeste` em `w12_cab_stay`, exige relacionamento 9), festa surpresa dos três meses no hatchery (pode comer a Lia, a Kit ou a Ms. Rex), baile no telhado. Fim `w12_final` "End of Month Three. To be continued...". Atalho de teste: capítulo `w12`.
+- **Semana 13**: dia de chuva com o jogo de cartas Nest Egg (quem pega o blefe guarda a pessoa por uma rodada; briga `w13_kit_keep` com a Kit), karaokê "Two Bars, One Mic" (Juno + Celeste), roller disco do Zip no depósito do monorail (corrida `w13_race_good`/`w13_race_lapped`), jantar de mistério no trem da Ilsa (quem comeu o condutor? Dot), baile da colheita no greenhouse da Mara (concurso de tortas). Fim `w13_final`. Atalho: capítulo `w13`. Inimigos novos: `kit`, `zip` (play).
+- **Semana 14**: temporada 2 de Hollows and Hunger (personagem nova: ranger/cook/hunter/whisperer, flags `s2_*`; Fen, a filha da Moss), quiz no Bilge (último lugar = "keelhauled" pela Bea, briga `w14_quiz_final`), festa à fantasia da Wren no Archive, noite de spa nas Steam Caves (Nell te guarda com calma), primeiro encontro da Dot com o Pip (Operation Heron). Fim `w14_final`. Atalho: capítulo `w14`.
+- **Semana 15**: Olimpíadas da equipe (times vermelho/azul; Grand Relay: você carrega ou é a carga; brigas `w15_cargo_fight` com a Lia e `w15_cargo_fight_b` com a Vera), stand-up da Kit no Tar Pit, sessão 2 da temporada 2 (Dragon Market), aniversário-soneca da Bertha, festa no barco a vapor da fundadora que a Nell achou no fundo do lago. Fim `w15_final`. Atalho: capítulo `w15`.
+- **Semana 16** (Mês 4): aula de drinks com Juno e Celeste (a Bea, depois de um balde de rum, te engole), caça ao fantasma da Tess na Lodge (fantasma = Nell; a fantasma era Maud, irmã da fundadora), resgate dos cem dragõezinhos (temporada 2), sarau de poesia da Wren, formatura da Kit (prova final: ela te segura durante uma música inteira, briga `w16_grad_swallow`). Fim `w16_final` "End of Month Four". Atalho: capítulo `w16`.
+
+Flags novas: `paint_*`, `bday_carried`, `larp_lantern`, `helped_speech`, `booth_volunteer`, `tent_*`, `canoe_won`, `wars_champion`, `gift_*`, `soup_champion`, `tess_case_solved`, `sable_opener`.
+
+## Falas próprias de cada cena (briga ou refeição)
+
+Cada `struggle` ou `devour` pode trazer as próprias falas, para a mesma personagem nunca soar igual em duas cenas. O que não for informado usa as falas padrão da inimiga/presa (e depois as do motor).
+
+```json
+"struggle": { "enemy": "mara", "intent": "play", "win": "...", "lose": "...",
+  "intro": "Texto do começo da briga.",
+  "lines":   { "crush": [...], "squeeze": [...], "shake": [...], "rest": [...], "massage": [...], "blame": [...], "distracted": [...] },
+  "follow":  { "crush": [...] },
+  "taunts":  { "start": [...], "tease": [...], "winning": [...], "losing": [...] },
+  "reactions": { "hurt": [...], "slip": [...], "stage": [...] },
+  "you":     { "struggle": [...], "rage": [...], "care": [...], "rest": [...], "wait": [...], "tease": [...], "insult": [...], "win": [...] },
+  "teased":  { "success": [...], "fail": [...], "insult": [...] },
+  "talk":    { "you": [...], "success": [...], "fail": [...] },
+  "narration": { "struggle": [...], "rage": [...], "care": [...], "rest": [...], "wait": [...] },
+  "interludes": [ { "text": "...", "minutes": 5 } ],
+  "burps": [...], "win_burps": [...], "escape_burps": [...],
+  "flavor": [...] }
+```
+
+- `flavor`: frases de ambiente a cada turno (no lugar das frases genéricas de "play"/ácido).
+- Numa refeição (`devour`): `lines` usa struggle/thrash/rest/plead/tickle; `taunted` = resposta dela às suas provocações; `you.taunt` e `you.burp` = suas falas; `burps` = reação dela quando você arrota.
+- `narration`: o que VOCÊ faz em cada ação, descrito no contexto da cena (sem dizer se deu certo). O motor acrescenta só uma frase curta de resultado ("It works.", "Nothing moves.", etc.).
+- `teased`: a reação dela quando você provoca (`success`/`fail`) ou insulta (`insult`). As provocações/insultos que acontecem sozinhos só aparecem se a cena tiver `you.tease`/`you.insult` e `teased`.
+- Numa refeição, `narration` usa hold/squeeze/soothe/rest, e `follow` usa struggle/thrash/rest/plead/tickle.
+- IMPORTANTE: o motor não usa mais textos genéricos de reserva para falas, provocações, insultos, conversa e comentários depois dos golpes. O que a cena não tiver simplesmente não aparece. Por isso, toda briga nova precisa do bloco completo acima, com textos que só fazem sentido naquela cena.
+- Todas as 39 brigas e 8 refeições do jogo já têm esse bloco completo.
+
+## Resposta da escolha: `reply`
+
+Uma opção pode ter `"reply": "texto"`. Esse texto aparece no começo da próxima cena, antes do `text` dela. Serve para cada escolha ter consequência própria mesmo quando duas opções levam à mesma cena.
+
+```json
+{ "text": "Take the long way", "goto": "w3_d2_wake", "reply": "You take the long way. It goes on forever." }
+```
+
+## Trecho condicional dentro do texto: `{?flag|se tiver|se não tiver}`
+
+Dentro de qualquer texto: `{?gone_kiki|Lia throws a pillow|Kiki throws a pillow}`. Se a protagonista tem a marca `gone_kiki`, aparece o primeiro trecho; se não, o segundo. Um dos lados pode ficar vazio. Não use `{`, `}` nem `|` dentro dos trechos.
+
+## Quem é comida e não volta (`gone_<id>`)
+
+Regra do jogo:
+- Se OUTRA personagem come alguém e não solta, essa pessoa pode voltar depois dizendo que escapou.
+- Se a PROTAGONISTA come alguém, ou a pessoa foge, ou some de vez. Some de vez = marca `gone_<id>` (ex.: `gone_kiki`, `gone_quill`, `gone_silt`, `gone_vex`, `gone_hesper`). Toda cena posterior com essa personagem precisa checar a marca (`no_flags`, `extra` ou `{?gone_id|...|...}`).
+- Tess e Ilsa (Dia 4) tentam ser digeridas e fogem (`tess_fled`, `ilsa_fled`).
+
+## Perigo à noite (Semanas 2 a 14)
+
+Voltas para casa com escolha de caminho: o caminho longo é seguro mas cansa; o atalho sorteia um encontro; pedir companhia custa ou rende relacionamento. Predadoras que digerem de verdade (perder = digerida e o dia recomeça):
+- Semana 2: desafio da Rook "sem regras" na festa da Dot (`w2_party_rook_hunt`).
+- Semana 3: Silt, pescadora do canal, nos Drowned Steps (`w3_way`).
+- Semana 5: Vex, que segue gente bêbada dos bares, nas Old Panes (`w5_way`).
+- Semana 10: Hesper, velha vigia do túnel da Linha 2 (`w10_way`).
+- Semana 13: Vex volta (`w13_way`). Semana 14: Silt volta, no cais do Bilge (`w14_way`).
+Escapando, dá para fugir, denunciar ou engolir de volta (soltar ou ficar com ela: `gone_<id>`).
+
+## Versão de 5 semanas (2026-12-11)
+
+O jogo termina em `w5_final`. As semanas 6 a 16 foram cortadas; cópia em `/mnt/project-files/terrarium/rascunhos/terrarium_16semanas.html`.
+Cada noite tem poucos caminhos longos (um por noite) em vez de menus com várias mini-atividades.
+Fio da Mara: Semana 2 `w2_mara_hunt` (caçada da semana; final `w2_free_mara` na tempestade), Semana 3 `w3_mara_dawn` ("open season", flag `mara_game2`; piscina `w3_private_mara`; lobo no baile `w3_ball_wolf`), Semana 4 (escada no apagão com a Rook `w4_dark_stairs`, esconderijo no terror, cobertor no pijama, roda-gigante), Semana 5 (Vex comeu a Mara no ninho `w5_month_mara`, final `w5_mara_finale`, flag `dating_mara`).
+Presas novas: `mara`, `vera`, `anna`.
+
+## Risco de digestão em todo engolimento (2026-12-11)
+
+**Brigas que "não eram pra valer"** (`intent: "play"` ou `restart: false`) agora podem virar. Quando você perde, ou ela fica entediada, existe a chance de ela decidir te manter ou esquecer de você. Nesse caso a briga continua, agora pra valer (ácido, vida volta a ~35). Se você perder de novo, é digerido e o dia recomeça.
+
+```json
+"struggle": { "enemy": "vera_play", ..., "keep": {
+  "chance": 0.35,
+  "text":  ["fala dela quando decide te manter"],
+  "bored": ["texto de quando ela esquece de você (fim por tédio)"],
+  "end":   ["texto da digestão desta cena\n\nYou've been digested."]
+} }
+```
+
+- `chance` é opcional (padrão 0.35). Ganha +0.15 quando ela fica entediada e cai um pouco quanto maior o relacionamento.
+- `"keep": false` desliga o risco. Use só quando ela prometeu desde o começo que ia te soltar (ex.: `d5_demo_mara`, "just for show, I promise").
+- Quando a briga vira, a flag `kept_turn_<inimigo>` é marcada.
+
+**Cena de digestão narrativa:** `"digested": true` numa cena mostra o texto e só o botão "Wake up" (reinicia o dia). Exemplo: `w2_rpg_inside_dg`.
+
+**Engolimentos narrativos com risco:** a opção usa `random` entre a continuação segura e a cena `_dg`. O peso depende da escolha: comportar-se dá pouco risco; provocar, chutar ou cochilar dá mais.
+
+```json
+{ "text": "Stay silent, like a ghost", "random": [{"goto": "w4_horror_end", "weight": 55}, {"goto": "w4_horror_dg", "weight": 45}], "reply": "..." }
+```
+
+**Cenas com isso:**
+- Sardinhas: Lia, Vera e as duas da Vera.
+- RPG semana 2 (house rule) e semana 3.
+- Dardos da semana 3, assassinato da Lia, terror da Vera.
+- Kiki e Juno no pijama.
+- Sable, VIP da Celeste.
+- Mara no telhado, no salgueiro, no baile e no ninho do pijama.
+
+**Mara nas sardinhas:** ela não entra no jogo, ela caça.
+1. `w2_sard_mara_caught` é uma briga pra valer.
+2. Se você perde, ela te segura até o fim (`w2_sard_mara_kept`).
+3. Aí você tem duas saídas: uma última briga (`w2_sard_mara_last`, digestão se perder) ou esperar que ela cumpra a palavra (35% ela solta, 65% digere).
+
+### Nada é garantido + estamina (Samuel, 2026-12-11 18h40)
+
+- **Estamina zerada numa briga é derrota na hora.**
+  - Brigas `digest`: você é digerido.
+  - Brigas `play`: você perde, e ainda pode cair na chance do `keep`.
+  - Quando você está devorando alguém, estamina zerada solta a presa.
+  - Abaixo de 30% aparece o aviso "Almost spent".
+- **Nenhum engolimento é 100% seguro**, nem os de "tap twice". Todos têm uma escolha mais cuidadosa (risco de 7–15%) e outra mais solta (25–45%).
+  - A briga `d5_demo_mara` agora tem `keep` com chance 0.2 ("I lied").
+  - Use `"keep": false` só se o Samuel pedir.
+
+### Mara, Nell e o tom dos engolimentos (Samuel, 2026-12-11 23h)
+
+- **Mara é predadora absoluta. Ninguém come a Mara.**
+  - Toda opção de "ir pra cima dela" leva a uma cena `_try` (`w2_bar_mara_try`, `w2_sard_mara_try`, `w2_mara_nest_try`, `w3_pool_try`). Você chega no máximo aos ombros dela, ela ri, todo mundo acha loucura, e ela te come.
+  - Em `w4_horror_mara_ate`, `w4_sl_mara_ate` e `w4_wheel_mara_ate` o texto agora conta a virada.
+  - A presa `mara` foi removida. Nunca criar cena em que a protagonista come a Mara.
+- **Nell é glutona.**
+  - Está sempre digerindo ou soltando alguém.
+  - Tem três amigas: Dot, Bertha e Gerald, a truta. "Everybody else is lunch, eventually."
+  - Exceção à regra de uma pessoa por estômago: a Nell cabe dois.
+- **Dia 2, lago:**
+  - Pip é adulto (24 anos).
+  - Caminhos novos: ela come o Pip mesmo com a sua ajuda (`day2_pip_gone`), e vocês dois dentro dela (`day2_both`). A partir daí você pode empurrar o Pip pra fora, lutar junto ou esperar a Vera.
+  - Se a Nell fica com o Pip, ele aparece no jantar dizendo que escapou.
+- **Comer gente é normal em Terrarium.** Quem é comido resmunga porque perdeu, não porque foi ofensa ("I had you", "rematch", "nice try"). Nada de "humiliated", "insane" ou "assault".
+
+### Bianca Vanterpool (2026-12-13)
+
+**Quem é:** herdeira mimada e arrogante, um pouco má. Parasaurolophus, 169 cm (anda de salto). Crista com prendedor de pérola, cabelo platinado, casaco rosa. A mãe está no conselho da Terrarium Holdings. Mora na cobertura da Glass Spire. A motorista é a Mimsy, uma saurópode sonolenta. Chama a protagonista de "Badge".
+
+**Onde aparece:**
+- **Dia 1** (`gate_bianca`, no caminho para o Lodge): carregar as malas, recusar ou provocar. Recusar ou provocar leva a uma briga play com `keep`.
+- **Dia 5** (`d5_bianca`, sentada na mesa da Anna): servir o chá, mandar ela sair, ou comê-la (devour).
+- **Semana 2:** booth "VIP" no Tar Pit (`w2_bianca_bar`): derrubar a bebida nela (briga digest), duelo de arrogância (spark), ou comê-la. Depois, dança na festa da Dot (`w2_party_bianca`).
+- **Semana 3:** cisne no baile (`w3_bianca_swan`): valsa, esnobar (ela te caça na sacada) ou comê-la no vestiário.
+- **Semana 4:** gôndola branca (`w4_bianca_gondola`).
+- **Semana 5:** jantar na Glass Spire (`w5_month_bianca`), com `dating_bianca`. Aparece se `b_spark`, `b_soft` ou `b_kissed` e relacionamento ≥ 4.
+
+**Flags:** `b_spark`, `b_soft`, `b_kissed`, `b_ate1`/`b_ate2`/`b_ate3`, `b_got_you`.
+
+**Ao contrário da Mara, a Bianca pode ser comida.** Ela fica indignada como gente mimada fica ("Do you know who my mother is?"), não ofendida.
+
+
+## Editor visual e dificuldade por briga
+
+O `editor/editor-cenas.html` edita tudo deste guia por formulários (cenas, escolhas, condições, efeitos, brigas, inimigos, presas, espécies, aptidões, debuffs, capítulos e personagens com imagem). Campos que o formulário não conhece aparecem em "Outros campos (JSON)" e são preservados.
+
+Dificuldade dos minigames:
+- **Por inimigo/presa** (vale em todas as brigas dela): `grip`/`resistance`, `power`, `arrows` (quantas setas acendem) e `reflex` (tempo para apertar: 1 normal, 1.3 = 30% mais tempo, 0.8 = mais rápido).
+- **Só numa briga**: os mesmos campos dentro da `struggle` ou `devour` da cena valem só ali, por cima dos do inimigo:
+
+```json
+"struggle": { "enemy": "mara", "win": "garden_spat", "lose": "infirmary", "arrows": 3, "reflex": 1.3, "grip": 70 }
+```
+
+Campos aceitos assim: `grip`, `power`, `arrows`, `reflex`, `rest_heal`, `acid`, `acid_growth`, `bored_after`, `minutes_per_turn`, `interlude_every`, `resistance`, `strength` e `moves` (pesos, somados aos do inimigo).
