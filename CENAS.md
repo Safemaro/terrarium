@@ -48,6 +48,8 @@ Para ver o fluxograma, vá em **Settings → Scene map**.
 }
 ```
 
+`description` é só anotação sua: não aparece no jogo (nem no retrato, nem nas relações).
+
 Sem desenho, aparece uma silhueta na `color`. Para usar um desenho, adicione
 `"image": "data:image/png;base64,..."` (um site "image to base64" converte o PNG), e o jogo
 continua sendo um arquivo só.
@@ -181,6 +183,13 @@ para `goto` em vez do destino normal. Cada encontro acontece uma vez só (`"repe
 repetir) e no máximo um por dia. Dentro do encontro, uma opção com `"goto": "$back"` volta para
 onde o jogador ia. Já existem: rancor (Mara, Bianca, Nell, Vera, Tess caçam você; Lia e Anna ficam
 frias) e carinho (Mara provocante, Lia, Vera, Bianca, Anna, Dot, Ms. Rex), todos com cenas `enc_*`.
+
+### Equilíbrio: quem aparece nas encruzilhadas
+
+Nas escolhas de "com quem passar o tempo", as opções opcionais da Mara (e da Bianca no baile)
+só aparecem quando a afinidade com ela já é boa (`"if": { "relationship": { "mara": 3 } }`).
+Assim ela não tem um galho em toda encruzilhada: aparece para quem está investindo nela,
+e cenas de enredo continuam abertas para todos. Use o mesmo truque com qualquer personagem.
 
 ### Romance
 

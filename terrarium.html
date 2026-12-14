@@ -4163,7 +4163,10 @@
           "if": {
             "visited": [
               "nursery"
-            ]
+            ],
+            "relationship": {
+              "mara": 2
+            }
           }
         },
         {
@@ -7218,7 +7221,7 @@
           "goto": "d5_mara_tease",
           "if": {
             "relationship": {
-              "mara": 1
+              "mara": 3
             }
           }
         },
@@ -9462,7 +9465,10 @@
           "if": {
             "flags": [
               "dating_mara"
-            ]
+            ],
+            "relationship": {
+              "mara": 2
+            }
           }
         },
         {
@@ -12047,7 +12053,10 @@
           "if": {
             "flags": [
               "dating_mara"
-            ]
+            ],
+            "relationship": {
+              "mara": 3
+            }
           }
         },
         {
@@ -12173,7 +12182,10 @@
           "if": {
             "flags": [
               "mara_promise"
-            ]
+            ],
+            "relationship": {
+              "mara": 3
+            }
           }
         },
         {
@@ -12662,7 +12674,10 @@
           "if": {
             "flags": [
               "quill_in_mara"
-            ]
+            ],
+            "relationship": {
+              "mara": 3
+            }
           }
         },
         {
@@ -13322,7 +13337,10 @@
             "any_flags": [
               "mara_promise",
               "dating_mara"
-            ]
+            ],
+            "relationship": {
+              "mara": 4
+            }
           }
         },
         {
@@ -13547,7 +13565,10 @@
           "if": {
             "flags": [
               "dating_mara"
-            ]
+            ],
+            "relationship": {
+              "mara": 3
+            }
           }
         },
         {
@@ -16882,7 +16903,12 @@
         },
         {
           "text": "The pantry, behind the flour sacks",
-          "goto": "w2_sardines_pantry"
+          "goto": "w2_sardines_pantry",
+          "if": {
+            "relationship": {
+              "bianca": 3
+            }
+          }
         }
       ],
       "clock": "22:00",
@@ -19721,7 +19747,10 @@
               "dating_mara",
               "mara_finale_date",
               "mara_hunt"
-            ]
+            ],
+            "relationship": {
+              "mara": 4
+            }
           }
         },
         {
@@ -22167,7 +22196,10 @@
               "mara_game2",
               "dating_mara",
               "mara_hunt"
-            ]
+            ],
+            "relationship": {
+              "mara": 4
+            }
           }
         },
         {
@@ -22743,6 +22775,11 @@
           "effects": {
             "relationship": {
               "bianca": 1
+            }
+          },
+          "if": {
+            "relationship": {
+              "bianca": 2
             }
           }
         }
@@ -24833,7 +24870,10 @@
             "any_flags": [
               "dating_mara",
               "mara_game2"
-            ]
+            ],
+            "relationship": {
+              "mara": 3
+            }
           }
         },
         {
@@ -24842,7 +24882,10 @@
             "any_flags": [
               "dating_mara",
               "mara_game2"
-            ]
+            ],
+            "relationship": {
+              "mara": 3
+            }
           },
           "goto": "w4_horror_mara_ate"
         },
@@ -25651,7 +25694,10 @@
             "any_flags": [
               "dating_mara",
               "mara_game2"
-            ]
+            ],
+            "relationship": {
+              "mara": 4
+            }
           }
         },
         {
@@ -26219,7 +26265,10 @@
             "any_flags": [
               "dating_mara",
               "mara_game2"
-            ]
+            ],
+            "relationship": {
+              "mara": 4
+            }
           }
         },
         {
@@ -28245,7 +28294,10 @@
             "any_flags": [
               "dating_mara",
               "mara_game2"
-            ]
+            ],
+            "relationship": {
+              "mara": 4
+            }
           }
         },
         {
@@ -36340,60 +36392,28 @@
     "gate_bianca": {
       "title": "The hill road",
       "character": "bianca",
-      "text": "Halfway up the hill to the Lodge, something honks at you.\n\nIt's a cart. A little electric cart, painted the exact pale pink of a macaron, with cream leather seats and a fringe on top, driven by an enormous, sleepy sauropod woman in a chauffeur's cap. It glides to a stop in front of you, so close that you have to step back into a flowerbed.\n\nIn the back seat, there's a girl.\n\nShe's {size:bianca}, which she seems to take personally, because she's wearing heels that add a good seven centimetres to it. Platinum hair in a blowout that hasn't moved since it was done. A swept-back crest, long and elegant, curving from the back of her head like a tiara somebody grew, with a single pearl clip on it. A pale pink coat that costs more than your bus. A small, neat tail with a gold cuff round the tip. Perfect nails, which she is examining.\n\nShe doesn't look up. \"You're the new one,\" she says. Her voice sounds bored even when it isn't. \"The help.\"\n\n\"I'm Maintenance Crew.\"\n\n\"That's what I said.\" She finally looks at you, slowly, from your boots to your badge and back up, and her mouth goes small and unimpressed. \"I'm Bianca Vanterpool. My mother sits on the board that pays your salary. Mimsy, the bags.\"\n\nThe chauffeur sighs, and sets six hatboxes, one suitcase and a small, furious, monogrammed dog bed on the road in front of you.\n\n\"The Glass Spire,\" says Bianca. \"Top floor. Don't drop anything. Don't touch the pink one.\" She pulls her sunglasses down. \"Don't look at me like that, Badge. Everyone carries my bags eventually.\"",
+      "text": "Halfway up the hill to the Lodge, something honks at you.\n\nIt's a little electric cart, painted the exact pale pink of a macaron, with a fringe on top and a sleepy sauropod woman in a chauffeur's cap at the wheel. It glides past close enough that you step back into a flowerbed, and then, for no reason you can see, it stops.\n\nIn the back seat there's a girl in sunglasses and a pale pink coat, platinum hair, a swept-back crest with a single pearl clip on it. She's {size:bianca}, though the heels are doing some of the work. She's examining her nails.\n\n\"You're the new one,\" she says, without looking up. \"Crew.\" It isn't a question, and it doesn't sound like a compliment.\n\nA hatbox slides off the seat beside her and bounces onto the road at your feet.",
       "options": [
         {
-          "text": "Pick up the bags. Smile. Plan revenge.",
-          "goto": "gate_bianca_bags",
+          "text": "Pick up the hatbox and hand it back",
+          "goto": "gate_bianca_hatbox",
           "effects": {
-            "set_flag": [
-              "b_carried"
-            ],
             "relationship": {
               "bianca": 1
-            },
-            "time": 30
-          },
-          "reply": "You pick up the bags. All of them. The pink one is suspiciously heavy and appears to be ticking."
-        },
-        {
-          "text": "\"I'm crew, not a porter. Carry your own hatboxes.\"",
-          "goto": "gate_bianca_fight",
-          "effects": {
-            "set_flag": [
-              "b_refused"
-            ]
-          },
-          "reply": "Bianca stops examining her nails. It's the first time she's looked properly at anything all morning."
-        },
-        {
-          "text": "\"Cute crest. Is it real, or did Mother buy that too?\"",
-          "goto": "gate_bianca_fight",
-          "effects": {
-            "set_flag": [
-              "b_sassed"
-            ],
-            "relationship": {
-              "bianca": -1
             }
-          },
-          "reply": "Mimsy the chauffeur makes a small noise, like someone watching a car crash in slow motion."
-        }
-      ]
-    },
-    "gate_bianca_bags": {
-      "title": "The Glass Spire – penthouse",
-      "character": "bianca",
-      "text": "The Glass Spire is the tallest building in Terrarium: a needle of green glass and brass that goes up and up until it touches the misty roof. The lift is broken. Of course the lift is broken.\n\nBy the forty-first floor you can't feel your arms. By the penthouse, you can't feel anything. Bianca rides up in the service elevator, which works fine, and is waiting for you at the top, checking her watch.\n\n\"Eleven minutes,\" she says. \"Mimsy does it in nine.\" She takes the pink hatbox from you, opens it a crack, peers in, and closes it again with a satisfied little smile. Something inside it giggles.\n\n\"What's in—\"\n\n\"My last porter.\" She presses a single coin into your hand, warm from her pocket. \"For your trouble. Don't spend it all at once.\" The door begins to close. Through the gap, just before it shuts, she adds, quite softly: \"You didn't drop anything. That's... unusual.\"\n\nThe coin has her face on it. Of course it does.",
-      "options": [
+          }
+        },
         {
-          "text": "Head down to the Lodge, late",
-          "goto": "lodge",
+          "text": "Leave it. You're not the porter.",
+          "goto": "gate_bianca_snub"
+        },
+        {
+          "text": "\"Cute crest. Is it real, or did someone buy that too?\"",
+          "goto": "gate_bianca_fight",
           "effects": {
-            "time": 20,
-            "set_flag": [
-              "b_coin"
-            ]
+            "relationship": {
+              "bianca": -2
+            }
           }
         }
       ]
@@ -36402,7 +36422,7 @@
       "title": "The hill road",
       "character": "bianca",
       "append": true,
-      "text": "Bianca takes off her sunglasses. She folds them. She hands them to Mimsy, who has clearly done this before.\n\nThen she gets out of the cart.\n\nShe's shorter than you thought, even in the heels. It doesn't seem to matter to her at all. She walks up to you, close, so close you can smell her perfume, roses and money, and she smiles for the first time. It's not a nice smile.\n\n\"Mother says,\" she says, \"that if the staff won't carry the luggage, the staff becomes the luggage.\"\n\nShe's fast. Much faster than anyone in heels has a right to be.",
+      "text": "The girl takes off her sunglasses. She folds them, and hands them to the chauffeur, who has clearly done this before.\n\nThen she gets out of the cart.\n\n\"Bianca Vanterpool,\" she says, as if that settles it. She walks up to you, close enough that you can smell roses and money, and smiles for the first time. It's not a nice smile. \"Nobody talks about my crest, Badge.\"\n\nShe's fast. Much faster than anyone in heels has a right to be.",
       "struggle": {
         "enemy": "bianca",
         "win": "gate_bianca_out",
@@ -39247,6 +39267,33 @@
           "goto": "$back"
         }
       ]
+    },
+    "gate_bianca_hatbox": {
+      "title": "The hill road",
+      "character": "bianca",
+      "text": "You pick it up and hand it over. The girl takes it with two fingers, peeks inside, and closes the lid again with a small, satisfied smile. Something inside it giggles. You decide not to ask.\n\n\"Hm,\" she says, and finally looks at you over her sunglasses, quick and appraising. \"You didn't drop it. That's unusual.\"\n\nThe cart hums off up the hill before you can answer. You never got her name. Somehow you get the feeling you'll hear it again.",
+      "options": [
+        {
+          "text": "Walk on to the Lodge",
+          "goto": "lodge"
+        }
+      ]
+    },
+    "gate_bianca_snub": {
+      "title": "The hill road",
+      "character": "bianca",
+      "text": "You step round the hatbox and keep walking.\n\nBehind you there's a small, scandalised silence. Then: \"Mimsy. Did she just—\" \"She did, miss.\" The chauffeur sounds, if anything, slightly impressed.\n\nThe cart overtakes you a moment later, slowly, so that the girl in the back can give you a long look over her sunglasses as she passes. You never got her name. You get the feeling she's going to make sure you learn it.",
+      "effects": {
+        "relationship": {
+          "bianca": -1
+        }
+      },
+      "options": [
+        {
+          "text": "Walk on to the Lodge",
+          "goto": "lodge"
+        }
+      ]
     }
   },
   "prey": {
@@ -40889,7 +40936,7 @@ function renderPortrait(personId) {
     pic.append(svg);
   }
   box.append(pic, el("div", "pname", p.name || personId));
-  if (p.description) box.append(el("div", "pdesc", p.description));
+  // "description" is a note for the writer only: never shown in the game
 }
 
 /* =========================================================
@@ -42160,7 +42207,7 @@ function renderRel() {
     const c = R.characters[id], v = state.rel[id] || 0;
     const row = el("div", "rel-row");
     const name = el("div", "", c.name + (state.flags.includes("dating_" + id) ? "  ♥ dating" : ""));
-    const info = el("div", "muted", `${relName(v)}${c.description ? " · " + c.description : ""}`);
+    const info = el("div", "muted", relName(v));
     info.style.fontSize = ".8em";
     // affinity stays hidden: only a vague word, never a number or a bar
     row.append(name, info);

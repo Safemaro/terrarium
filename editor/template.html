@@ -753,7 +753,7 @@ $("probs").addEventListener("click", (e) => { const li = e.target.closest("li[da
 /* ---------- game data dialog ---------- */
 const NUMH = (h) => ({ type: "num", hint: h });
 const COLS = {
-  characters: { map: true, label: "Personagens", f: [["name", "Nome"], ["description", "Descrição"], ["color", "Cor", { type: "color" }], ["height", "Altura (cm)", NUMH()], ["image", "Imagem", { type: "image" }]] },
+  characters: { map: true, label: "Personagens", f: [["name", "Nome"], ["description", "Anotação (só no editor, não aparece no jogo)"], ["color", "Cor", { type: "color" }], ["height", "Altura (cm)", NUMH()], ["image", "Imagem", { type: "image" }]] },
   enemies: { map: true, label: "Inimigos (quem te engole)", f: [["name", "Nome"], ["character", "Retrato", { type: "char" }],
     ["intent", "Intenção", { type: "select", opts: [["", "Digerir (padrão)"], ["digest", "Digerir"], ["play", "Só brincando"]] }],
     ["grip", "Dificuldade de escapar (grip)", NUMH("maior = mais difícil sair; ex.: 60 fácil, 120 difícil")],
