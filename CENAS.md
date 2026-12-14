@@ -48,6 +48,8 @@ Para ver o fluxograma, vá em **Settings → Scene map**.
 }
 ```
 
+`description` é só anotação sua: não aparece no jogo (nem no retrato, nem nas relações).
+
 Sem desenho, aparece uma silhueta na `color`. Para usar um desenho, adicione
 `"image": "data:image/png;base64,..."` (um site "image to base64" converte o PNG), e o jogo
 continua sendo um arquivo só.
@@ -134,14 +136,64 @@ num embate**: quem é ágil escapa mais.
 | `add_condition` / `remove_condition` | `["tired"]` | Dá ou tira debuffs. |
 | `time` | `30` | Avança o relógio em minutos. |
 | `next_day` | `"06:30"` | Pula para o dia seguinte nesse horário. |
-| `relationship` | `{ "lia": 2, "vera": -1 }` | Aproxima (+) ou afasta (−) personagens. Aparece "Lia liked that." na tela. |
+| `relationship` | `{ "lia": 2, "vera": -1 }` | Afinidade: aproxima (+) ou afasta (−) personagens (−10 a +10, escondida). Aparece "Lia liked that." na tela. |
 
-## Relacionamentos e romance
+## Afinidade (corações escondidos), relacionamentos e romance
 
-Cada personagem tem um valor de −10 a 10, mostrado em palavras em **Options → Relationships**:
-Hostile, Cold, Neutral (0–1), Friendly (2–4), Close (5–7), Devoted (8+).
+Cada personagem tem uma **afinidade escondida** de −10 a +10 (dez corações para cada lado).
+O jogador nunca vê o número nem uma barra: em **Options → Relationships** aparece só uma
+palavra vaga (Can't stand you, Doesn't like you, Wary of you, Neutral, Likes you, Close, Devoted),
+e na história aparece "Mara liked that." / "Mara didn't like that." quando muda.
 
-Para criar um romance, use uma cena que só aparece com relacionamento alto
+**Dar ou tirar corações:** nos efeitos de uma escolha (ou da cena),
+`"relationship": { "mara": 1, "vera": -2 }`. No editor: em "O que muda ao escolher", caixa
+**Afinidade**: escolha a personagem e clique **+ gostou** / **− não gostou**; use − e + para ajustar.
+Regra prática: +1 gostou, +2 gostou muito, +3 marcante; −1 a −3 do mesmo jeito.
+
+**Checar:** `"if": { "relationship": { "mara": 3 } }` (pelo menos 3) e
+`"if": { "relationship_below": { "mara": -2 } }` (menor que −2, ou seja −3 ou menos).
+No editor, em "Quando aparece", caixa **Afinidade**: personagem + "gosta de você", "adora você",
+"não gosta", "odeia"...
+
+**Tom do texto sem criar cena nova:** `{aff:mara|texto se ela gosta|texto neutro|texto se ela não gosta}`
+(gosta = 3 ou mais; não gosta = −3 ou menos). Ou um parágrafo `extra` com `if` de afinidade.
+
+**O que a afinidade muda sozinha (sem você fazer nada):**
+- Brigas: quem gosta de você segura mais frouxo, bate mais fraco, massageia e se distrai mais,
+  e aceita conversa (`talk`) com mais facilidade. Quem não gosta aperta mais, bate mais forte,
+  usa Blame e Crush mais, e tem **muito mais chance de não soltar** numa briga "só brincando"
+  (vira digestão). Aparece uma linha no começo da briga dizendo o humor dela; dá para escrever
+  a sua por inimigo: `"mood": { "hates": [...], "dislikes": [...], "likes": [...], "loves": [...] }`.
+- Presas que gostam de você resistem menos quando você as come.
+- Dentro da briga: xingar (insult) tira 1 coração (uma vez por briga); provocar e acertar
+  (tease) pode dar 1.
+
+### Encontros: `encounters`
+
+Lista no topo do roteiro (editor: **Dados do jogo → Encontros (afinidade)**). Um encontro
+interrompe o caminho do jogador entre duas cenas:
+
+```json
+{ "id": "mara_grudge", "after": ["d5_wake", "w2_wake_lia"],
+  "if": { "relationship_below": { "mara": -5 } }, "chance": 60, "goto": "enc_mara_grudge" }
+```
+
+Quando o jogador escolhe uma opção numa cena de `after` e o `if` é verdade, há `chance`% de ir
+para `goto` em vez do destino normal. Cada encontro acontece uma vez só (`"repeat": true` para
+repetir) e no máximo um por dia. Dentro do encontro, uma opção com `"goto": "$back"` volta para
+onde o jogador ia. Já existem: rancor (Mara, Nala, Nell, Vera, Tess caçam você; Lia e Anna ficam
+frias) e carinho (Mara provocante, Lia, Vera, Nala, Anna, Dot, Ms. Rex), todos com cenas `enc_*`.
+
+### Equilíbrio: quem aparece nas encruzilhadas
+
+Nas escolhas de "com quem passar o tempo", as opções opcionais da Mara (e da Nala no baile)
+só aparecem quando a afinidade com ela já é boa (`"if": { "relationship": { "mara": 3 } }`).
+Assim ela não tem um galho em toda encruzilhada: aparece para quem está investindo nela,
+e cenas de enredo continuam abertas para todos. Use o mesmo truque com qualquer personagem.
+
+### Romance
+
+Use uma cena que só aparece com afinidade alta
 (`"if": { "relationship": { "lia": 6 } }`) e, na escolha de aceitar, marque
 `"set_flag": ["dating_lia"]`. A marca `dating_<id>` mostra "♥ dating" na tela de relações
 e pode ser usada como condição em cenas futuras (`"if": { "flags": ["dating_lia"] }`).
@@ -608,6 +660,7 @@ Presas novas: `mara`, `vera`, `anna`.
 
 ### Mara, Nell e o tom dos engolimentos (Samuel, 2026-12-11 23h)
 
+- **Trabalho da Mara (2026-12-14):** segurança particular freelancer, com trabalhos de vez em quando (guarda-costas de gente rica, segurança de festa e evento); no resto do tempo é livre e "toma sol" no jardim. Camiseta preta SECURITY, óculos espelhados. Protege os clientes de todo mundo, menos dela mesma. Citar de leve, sem aumentar o tempo de cena dela.
 - **Mara é predadora absoluta. Ninguém come a Mara.**
   - Toda opção de "ir pra cima dela" leva a uma cena `_try` (`w2_bar_mara_try`, `w2_sard_mara_try`, `w2_mara_nest_try`, `w3_pool_try`). Você chega no máximo aos ombros dela, ela ri, todo mundo acha loucura, e ela te come.
   - Em `w4_horror_mara_ate`, `w4_sl_mara_ate` e `w4_wheel_mara_ate` o texto agora conta a virada.
@@ -622,21 +675,21 @@ Presas novas: `mara`, `vera`, `anna`.
   - Se a Nell fica com o Pip, ele aparece no jantar dizendo que escapou.
 - **Comer gente é normal em Terrarium.** Quem é comido resmunga porque perdeu, não porque foi ofensa ("I had you", "rematch", "nice try"). Nada de "humiliated", "insane" ou "assault".
 
-### Bianca Vanterpool (2026-12-13)
+### Nala Vanterpool (antes Nala; 2026-12-14)
 
-**Quem é:** herdeira mimada e arrogante, um pouco má. Parasaurolophus, 169 cm (anda de salto). Crista com prendedor de pérola, cabelo platinado, casaco rosa. A mãe está no conselho da Terrarium Holdings. Mora na cobertura da Glass Spire. A motorista é a Mimsy, uma saurópode sonolenta. Chama a protagonista de "Badge".
+**Quem é:** herdeira mesquinha, mas carismática e apaixonante: insulta você e sorri de um jeito que faz esquecer o insulto, adora uma maldade pequena e respeita quem devolve. Baryonyx, 169 cm (anda de salto). Garras do polegar grandes e pintadas de rosa, cauda com argola de pérola, cabelo platinado, casaco rosa, come peixe defumado de uma latinha com monograma. A mãe está no conselho da Terrarium Holdings. Mora na cobertura da Glass Spire. A motorista é a Mimsy, uma saurópode sonolenta. Chama a protagonista de "Badge".
 
 **Onde aparece:**
-- **Dia 1** (`gate_bianca`, no caminho para o Lodge): carregar as malas, recusar ou provocar. Recusar ou provocar leva a uma briga play com `keep`.
-- **Dia 5** (`d5_bianca`, sentada na mesa da Anna): servir o chá, mandar ela sair, ou comê-la (devour).
-- **Semana 2:** booth "VIP" no Tar Pit (`w2_bianca_bar`): derrubar a bebida nela (briga digest), duelo de arrogância (spark), ou comê-la. Depois, dança na festa da Dot (`w2_party_bianca`).
-- **Semana 3:** cisne no baile (`w3_bianca_swan`): valsa, esnobar (ela te caça na sacada) ou comê-la no vestiário.
-- **Semana 4:** gôndola branca (`w4_bianca_gondola`).
-- **Semana 5:** jantar na Glass Spire (`w5_month_bianca`), com `dating_bianca`. Aparece se `b_spark`, `b_soft` ou `b_kissed` e relacionamento ≥ 4.
+- **Dia 1** (`gate_nala`, no caminho para o Lodge): ela passa de carrinho e derruba uma chapeleira: devolver, ignorar ou zoar as garras dela (só zoar leva a uma briga play com `keep`).
+- **Dia 5** (`d5_nala`, sentada na mesa da Anna): servir o chá, mandar ela sair, ou comê-la (devour).
+- **Semana 2:** booth "VIP" no Tar Pit (`w2_nala_bar`): derrubar a bebida nela (briga digest), duelo de arrogância (spark), ou comê-la. Depois, dança na festa da Dot (`w2_party_nala`).
+- **Semana 3:** cisne no baile (`w3_nala_swan`): valsa, esnobar (ela te caça na sacada) ou comê-la no vestiário.
+- **Semana 4:** gôndola branca (`w4_nala_gondola`).
+- **Semana 5:** jantar na Glass Spire (`w5_month_nala`), com `dating_nala`. Aparece se `b_spark`, `b_soft` ou `b_kissed` e relacionamento ≥ 4.
 
 **Flags:** `b_spark`, `b_soft`, `b_kissed`, `b_ate1`/`b_ate2`/`b_ate3`, `b_got_you`.
 
-**Ao contrário da Mara, a Bianca pode ser comida.** Ela fica indignada como gente mimada fica ("Do you know who my mother is?"), não ofendida.
+**Ao contrário da Mara, a Nala pode ser comida.** Ela fica indignada como gente mimada fica ("Do you know who my mother is?"), não ofendida.
 
 
 ## Editor visual e dificuldade por briga

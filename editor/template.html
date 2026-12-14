@@ -73,6 +73,9 @@ h2:first-child{border:0;margin-top:0;padding-top:0}
 .card .hd{display:flex;gap:4px;align-items:center}
 .card .hd strong{flex:1;font-size:13px;color:var(--mute)}
 .rules{border-left:3px solid var(--line);padding-left:8px;margin-top:6px}
+.aff{margin-top:6px;padding:6px;border:1px dashed var(--line);border-radius:7px}
+.affrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0}
+.affrow select{width:auto;flex:1 1 120px}.affrow .pos{color:#c0396b;min-width:60px}.affrow .neg{color:#666;min-width:60px}
 .rule{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) auto;gap:4px;margin:4px 0}
 .hint{font-size:12px;color:var(--mute);margin:3px 0}
 .err{color:var(--red);font-size:13px}
@@ -198,15 +201,15 @@ const IF_RULES = {
   condition:["Está com os debuffs","list"], no_condition:["Não está com os debuffs","list"],
   aptitude:["Aptidão é uma de","list"], species:["Espécie é uma de","list"],
   taller_than:["É mais alta que","list"], shorter_than:["É mais baixa que","list"],
-  stats:["Status pelo menos (ex.: strength: 7)","map"], relationship:["Relação pelo menos (ex.: lia: 6)","map"],
-  relationship_below:["Relação menor que (ex.: lia: 6)","map"]
+  stats:["Status pelo menos (ex.: strength: 7)","map"]
 };
+/* afinidade (relationship) tem editor próprio: corações de -10 a +10 por personagem */
+const AFF_KEYS = ["relationship", "relationship_below"];
 const FX_RULES = {
   health:["Vida (+/−)","num"], stamina:["Estamina (+/−)","num"], strength:["Força (+/−)","num"], agility:["Agilidade (+/−)","num"],
   time:["Avançar relógio (minutos)","num"], next_day:["Pular para o dia seguinte às (HH:MM)","str"],
   set_flag:["Dar marcas (flags)","list"], clear_flag:["Tirar marcas","list"],
-  add_condition:["Dar debuffs","list"], remove_condition:["Tirar debuffs","list"], condition_minutes:["Duração do debuff (minutos)","num"],
-  relationship:["Relação (ex.: lia: 2, vera: -1)","map"]
+  add_condition:["Dar debuffs","list"], remove_condition:["Tirar debuffs","list"], condition_minutes:["Duração do debuff (minutos)","num"]
 };
 const SCENE_KEYS = ["title","character","append","clock","text","options","extra","effects","struggle","devour","digested"];
 const OPT_KEYS = ["text","goto","check","random","reply","if","effects"];
@@ -461,7 +464,7 @@ function cleanEmpty(obj, path) { const v = getP(obj, path); if (v && typeof v ==
 /* ---------- form ---------- */
 function rulesHtml(path, obj, defs, title) {
   obj = obj || {};
-  const keys = Object.keys(obj);
+  const keys = Object.keys(obj).filter((k) => !AFF_KEYS.includes(k));
   const opts = (cur) => Object.entries(defs).map(([k, [l]]) => `<option value="${k}"${k === cur ? " selected" : ""}>${esc(l)}</option>`).join("") + (cur && !defs[cur] ? `<option value="${esc(cur)}" selected>${esc(cur)} (outro)</option>` : "");
   return `<div class="rules"><div class="hint">${title}${keys.length ? "" : " – nenhuma"}</div>` +
     keys.map((k) => {
@@ -469,7 +472,26 @@ function rulesHtml(path, obj, defs, title) {
       const isScene = defs[k] && defs[k][2] === "scene";
       return `<div class="rule"><select data-rk="${esc(path)}" data-old="${esc(k)}">${opts(k)}</select><input data-rv="${esc(path)}" data-k="${esc(k)}" data-type="${type}" value="${esc(toText(type, obj[k]))}"${isScene ? ' list="ids"' : ""}><button class="sm x" data-rdel="${esc(path)}" data-k="${esc(k)}" title="Remover">✕</button></div>`;
     }).join("") +
-    `<button class="sm" data-radd="${esc(path)}" data-defs="${defs === IF_RULES ? "if" : "fx"}">+ adicionar</button></div>`;
+    `<button class="sm" data-radd="${esc(path)}" data-defs="${defs === IF_RULES ? "if" : "fx"}">+ adicionar</button>` +
+    (defs === IF_RULES ? affIfHtml(path, obj) : affFxHtml(path, obj)) + `</div>`;
+}
+/* ---------- afinidade (corações escondidos, -10..+10) ---------- */
+const charName = (k) => (D().characters || {})[k]?.name || k;
+const charOpts = () => Object.entries(D().characters || {}).map(([k, c]) => `<option value="${esc(k)}">${esc(c.name || k)}</option>`).join("");
+const hearts = (n) => n > 0 ? "♥".repeat(Math.min(n, 10)) : n < 0 ? "💔".repeat(Math.min(-n, 10)) : "·";
+function affFxHtml(path, obj) {
+  const rel = obj.relationship || {}, P = path + ".relationship";
+  return `<div class="aff"><div class="hint">Afinidade (corações escondidos): quem gostou (+) ou não gostou (−) desta escolha</div>` +
+    Object.entries(rel).map(([k, v]) => `<div class="affrow"><b>${esc(charName(k))}</b><button class="sm" data-affd="${esc(P)}" data-who="${esc(k)}" data-n="-1">−</button><span class="${v < 0 ? "neg" : "pos"}" title="${v > 0 ? "+" : ""}${v}">${v > 0 ? "+" : ""}${v} ${hearts(v)}</span><button class="sm" data-affd="${esc(P)}" data-who="${esc(k)}" data-n="1">+</button><button class="sm x" data-affdel="${esc(P)}" data-who="${esc(k)}">✕</button></div>`).join("") +
+    `<div class="affrow"><select data-affpick>${charOpts()}</select><button class="sm" data-affadd="${esc(P)}" data-n="1">+ gostou</button><button class="sm" data-affadd="${esc(P)}" data-n="-1">− não gostou</button></div></div>`;
+}
+const AFF_PRESETS = [["relationship", 3, "gosta de você (3+)"], ["relationship", 6, "adora você (6+)"], ["relationship", 0, "não está brava (0+)"], ["relationship_below", -2, "não gosta de você (−3 ou menos)"], ["relationship_below", -5, "odeia você (−6 ou menos)"], ["relationship_below", 3, "ainda não gosta (menos de 3)"]];
+function affIfHtml(path, obj) {
+  const rows = [];
+  for (const key of AFF_KEYS) for (const [k, v] of Object.entries(obj[key] || {}))
+    rows.push(`<div class="affrow"><b>${esc(charName(k))}</b><span>${key === "relationship" ? "afinidade pelo menos" : "afinidade menor que"}</span><button class="sm" data-affd="${esc(path + "." + key)}" data-who="${esc(k)}" data-n="-1" data-keep>−</button><span class="${v < 0 ? "neg" : "pos"}">${v}</span><button class="sm" data-affd="${esc(path + "." + key)}" data-who="${esc(k)}" data-n="1" data-keep>+</button><button class="sm x" data-affdel="${esc(path + "." + key)}" data-who="${esc(k)}">✕</button></div>`);
+  return `<div class="aff"><div class="hint">Afinidade: só vale se a personagem…</div>${rows.join("")}` +
+    `<div class="affrow"><select data-affpick>${charOpts()}</select><select data-affpreset>${AFF_PRESETS.map(([k, n, l], i) => `<option value="${i}">${esc(l)}</option>`).join("")}</select><button class="sm" data-affifadd="${esc(path)}">+ adicionar</button></div></div>`;
 }
 function refInput(path, val, label) {
   const ok = !val || SC()[val];
@@ -526,7 +548,7 @@ function renderForm2() {
     <div class="row"><div><label>Personagem no retrato</label>${selectHtml("character", s.character, chars, "— nenhum / manter —")}</div><div class="nf"><label>Relógio vai até</label><input data-p="clock" value="${esc(s.clock)}" placeholder="HH:MM" style="width:90px"></div></div>
     <label class="chk"><input type="checkbox" data-p="append" data-bool ${s.append ? "checked" : ""}> Continuar o texto anterior (não limpa a tela)</label>
     <label>Texto</label><textarea data-p="text" rows="12">${esc(s.text)}</textarea>
-    <div class="hint">Use {name}, {species}, {aptitude}, {height}, {size:mara}. Linha em branco = novo parágrafo.</div>
+    <div class="hint">Use {name}, {species}, {aptitude}, {height}, {size:mara}. Tom pela afinidade: {aff:mara|se ela gosta|se neutra|se ela não gosta}. Linha em branco = novo parágrafo.</div>
     <details${s.extra ? " open" : ""}><summary>Parágrafos condicionais (extra)${s.extra ? " • " + s.extra.length : ""}</summary>
       ${(s.extra || []).map((x, i) => `<div class="card"><div class="hd"><strong>Parágrafo ${i + 1}</strong><button class="sm x" data-xdel="${i}">✕</button></div><textarea rows="3" data-p="extra.${i}.text">${esc(x.text)}</textarea>${rulesHtml(`extra.${i}.if`, x.if, IF_RULES, "Só aparece se (vazio = sempre)")}</div>`).join("")}
       <button class="sm" id="f-xadd">+ parágrafo condicional</button></details>
@@ -636,6 +658,10 @@ ed.addEventListener("click", (e) => {
   const act = (fn) => { beforeChange(); fn(); changed({ form: 1, now: 1 }); };
   if (d.radd) act(() => { const obj = getP(s, d.radd) || {}; const defs = d.defs === "if" ? IF_RULES : FX_RULES; const k = Object.keys(defs).find((x) => !(x in obj)); obj[k] = defs[k][1] === "list" ? [] : defs[k][1] === "map" ? {} : defs[k][1] === "num" ? 0 : ""; setP(s, d.radd, obj); });
   else if (d.rdel) act(() => { setP(s, d.rdel + "." + d.k, undefined); cleanEmpty(s, d.rdel); });
+  else if (d.affd) act(() => { const o = getP(s, d.affd) || {}; let v = (Number(o[d.who]) || 0) + Number(d.n); v = Math.max(-10, Math.min(10, v)); if (v === 0 && d.keep === undefined) delete o[d.who]; else o[d.who] = v; setP(s, d.affd, o); cleanEmpty(s, d.affd); cleanEmpty(s, d.affd.split(".").slice(0, -1).join(".")); });
+  else if (d.affdel) act(() => { setP(s, d.affdel + "." + d.who, undefined); cleanEmpty(s, d.affdel); cleanEmpty(s, d.affdel.split(".").slice(0, -1).join(".")); });
+  else if (d.affadd) act(() => { const who = t.parentElement.querySelector("[data-affpick]").value; if (!who) return; const o = getP(s, d.affadd) || {}; o[who] = (Number(o[who]) || 0) + Number(d.n); if (!o[who]) delete o[who]; setP(s, d.affadd, o); cleanEmpty(s, d.affadd); });
+  else if (d.affifadd) act(() => { const row = t.parentElement, who = row.querySelector("[data-affpick]").value, [key, n] = AFF_PRESETS[Number(row.querySelector("[data-affpreset]").value)]; if (!who) return; const base = getP(s, d.affifadd) || {}; const o = base[key] || {}; o[who] = n; base[key] = o; setP(s, d.affifadd, base); });
   else if (d.odel !== undefined) act(() => s.options.splice(+d.odel, 1));
   else if (d.odup !== undefined) act(() => s.options.splice(+d.odup + 1, 0, JSON.parse(JSON.stringify(s.options[+d.odup]))));
   else if (d.omove !== undefined) act(() => { const i = +d.omove, j = i + +d.d; [s.options[i], s.options[j]] = [s.options[j], s.options[i]]; });
@@ -704,14 +730,15 @@ function problems() {
   const chars = d.characters || {}, en = d.enemies || {}, pr = d.prey || {};
   if (!sc[d.start_scene]) P.push([null, `A cena inicial "${d.start_scene}" não existe.`]);
   for (const [id, s] of Object.entries(sc)) {
-    for (const l of links(s)) if (!l.to) P.push([id, `Uma escolha ("${l.label}") está sem cena de destino.`]); else if (!sc[l.to]) P.push([id, `"${l.label}" aponta para "${l.to}", que não existe.`]);
+    for (const l of links(s)) if (!l.to) P.push([id, `Uma escolha ("${l.label}") está sem cena de destino.`]); else if (!sc[l.to] && l.to !== "$back") P.push([id, `"${l.label}" aponta para "${l.to}", que não existe.`]);
     if (s.character && !chars[s.character]) P.push([id, `Personagem "${s.character}" não existe.`]);
     if (s.struggle && !en[s.struggle.enemy]) P.push([id, `Inimigo "${s.struggle.enemy}" não existe.`]);
     if (s.devour && !pr[s.devour.prey]) P.push([id, `Presa "${s.devour.prey}" não existe.`]);
     (s.options || []).forEach((o, i) => { if (!String(o.text || "").trim()) P.push([id, `A escolha ${i + 1} está sem texto.`]); });
     if (!String(s.text || "").trim()) P.push([id, "Cena sem texto."]);
   }
-  const reach = new Set([d.start_scene, d.knockout_scene, ...(d.chapters || []).map((c) => c.scene)]);
+  const reach = new Set([d.start_scene, d.knockout_scene, ...(d.chapters || []).map((c) => c.scene), ...(d.encounters || []).map((e) => e.goto)]);
+  (d.encounters || []).forEach((e, i) => { if (!sc[e.goto]) P.push([null, `Encontro "${e.id || i + 1}" leva para "${e.goto}", que não existe.`]); for (const x of e.after || []) if (!sc[x]) P.push([null, `Encontro "${e.id || i + 1}": cena "${x}" (depois de) não existe.`]); });
   for (const id of Object.keys(sc)) if (!incoming[id] && !reach.has(id)) P.push([id, "Ninguém leva até esta cena (sem setas chegando)."]);
   return P;
 }
@@ -726,7 +753,7 @@ $("probs").addEventListener("click", (e) => { const li = e.target.closest("li[da
 /* ---------- game data dialog ---------- */
 const NUMH = (h) => ({ type: "num", hint: h });
 const COLS = {
-  characters: { map: true, label: "Personagens", f: [["name", "Nome"], ["description", "Descrição"], ["color", "Cor", { type: "color" }], ["height", "Altura (cm)", NUMH()], ["image", "Imagem", { type: "image" }]] },
+  characters: { map: true, label: "Personagens", f: [["name", "Nome"], ["description", "Anotação (só no editor, não aparece no jogo)"], ["color", "Cor", { type: "color" }], ["height", "Altura (cm)", NUMH()], ["image", "Imagem", { type: "image" }]] },
   enemies: { map: true, label: "Inimigos (quem te engole)", f: [["name", "Nome"], ["character", "Retrato", { type: "char" }],
     ["intent", "Intenção", { type: "select", opts: [["", "Digerir (padrão)"], ["digest", "Digerir"], ["play", "Só brincando"]] }],
     ["grip", "Dificuldade de escapar (grip)", NUMH("maior = mais difícil sair; ex.: 60 fácil, 120 difícil")],
@@ -749,6 +776,13 @@ const COLS = {
     ["mods", "Modificadores", { type: "map", hint: "damage_taken, acid, escape, reflex, hold (1 = normal)" }]] },
   aptitudes: { label: "Aptidões", f: [["id", "Id"], ["name", "Nome"], ["hint", "Dica"], ["bonus", "Bônus de status", { type: "map", hint: "ex.: strength: 3" }]] },
   conditions: { label: "Debuffs", f: [["id", "Id"], ["name", "Nome"], ["duration", "Duração (minutos)", NUMH()]] },
+  encounters: { label: "Encontros (afinidade)", f: [["id", "Id"], ["goto", "Cena do encontro", { type: "ref" }],
+    ["after", "Pode acontecer depois das cenas", { type: "list", hint: "ids separados por vírgula: ao escolher uma opção nessas cenas, o encontro pode interromper o caminho" }],
+    ["chance", "Chance (%)", NUMH("padrão 100")],
+    ["if.relationship", "Se a afinidade for pelo menos", { type: "map", hint: "ex.: mara: 7 (gosta muito)" }],
+    ["if.relationship_below", "Se a afinidade for menor que", { type: "map", hint: "ex.: mara: -5 (odeia)" }],
+    ["if.flags", "E tiver as flags", { type: "list" }],
+    ["repeat", "Pode repetir", { type: "select", opts: [["", "Não (só uma vez)"], ["true", "Sim"]] }]] },
   chapters: { label: "Capítulos de teste", f: [["id", "Id"], ["name", "Nome"], ["scene", "Cena", { type: "ref" }], ["day", "Dia", NUMH()], ["time", "Hora"],
     ["flags", "Flags", { type: "list" }], ["relationship", "Relações", { type: "map", hint: "ex.: lia: 8, vera: 4" }]] }
 };
@@ -831,7 +865,7 @@ $("d-data").addEventListener("change", (e) => {
   let v = t.value;
   if (type === "num") v = v.trim() === "" ? undefined : Number(v.replace(",", "."));
   else if (type === "map" || type === "list") v = v.trim() === "" ? undefined : fromText(type, v);
-  else if (f === "restart") v = v === "" ? undefined : v === "true";
+  else if (f === "restart" || f === "repeat") v = v === "" ? undefined : v === "true";
   else if (v === "" && f !== "name") v = undefined;
   if (Number.isNaN(v)) return toast("Use só números aqui.");
   setP(r, f, v);
@@ -887,8 +921,9 @@ function loadText(txt, name) {
     if (!data.scenes) throw new Error("não achei \"scenes\" no arquivo.");
     beforeChange(); G.data = data;
   }
-  sel = SC()[sel] ? sel : null; dirty = false;
+  sel = SC()[sel] ? sel : null;
   changed({ now: 1, form: 1, fit: 1 });
+  dirty = false; status(); // a freshly opened file has nothing unexported
 }
 
 /* ---------- test ---------- */
