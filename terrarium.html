@@ -39232,11 +39232,15 @@ let fight = null;
  * never sounds the same in two different scenes. Object fields merge move by move over the
  * enemy/prey defaults; list fields replace them. See CENAS.md ("Falas próprias de cada cena"). */
 const SCENE_OBJ_KEYS = ["lines", "taunts", "reactions", "you", "talk", "follow", "teased", "narration"];
+const SCENE_NUM_KEYS = ["grip", "power", "arrows", "reflex", "rest_heal", "acid", "acid_growth", "bored_after", "minutes_per_turn", "interlude_every", "resistance", "strength"];
 const SCENE_LIST_KEYS = ["burps", "interludes", "digest_lines", "flavor", "taunted", "win_burps", "escape_burps"];
 function sceneDef(base, cfg) {
   const d = Object.assign({}, base);
   for (const k of SCENE_OBJ_KEYS) if (cfg[k]) d[k] = Object.assign({}, base[k] || {}, cfg[k]);
   for (const k of SCENE_LIST_KEYS) if (cfg[k]) d[k] = cfg[k];
+  // difficulty can also be tuned for one fight only (editor: "Dificuldade só nesta briga")
+  for (const k of SCENE_NUM_KEYS) if (cfg[k] !== undefined && cfg[k] !== "") d[k] = cfg[k];
+  if (cfg.moves) d.moves = Object.assign({}, base.moves || {}, cfg.moves);
   return d;
 }
 function startStruggle(cfg) {
@@ -39468,7 +39472,7 @@ async function playerAction(action) {
     const fatigue = staminaState(state.stats.stamina, state.max.stamina);
     const pops = (Number(f.def.arrows) || 6) + (f.drowsy ? 2 : 0) + (action === "rage" ? 2 : 0)
       + (fatigue === "Tired" ? 1 : 0) + (fatigue === "Exhausted" || fatigue === "Spent" ? 2 : 0);
-    const windowMs = (DIFF[settings.diff] + effStat("agility") * 12) * mod("reflex") * (fatigue === "Exhausted" || fatigue === "Spent" ? 0.8 : 1);
+    const windowMs = (DIFF[settings.diff] + effStat("agility") * 12) * mod("reflex") * (Number(f.def.reflex) || 1) * (fatigue === "Exhausted" || fatigue === "Spent" ? 0.8 : 1);
     rating = await runMinigame(pops, windowMs, action);
     if (fight !== f) return;
     f.drowsy = false;
@@ -39987,7 +39991,7 @@ async function mealAction(action) {
   let rating = null;
   if (action === "hold" || action === "squeeze") {
     const pops = (Number(m.def.arrows) || 5) + (m.ticklish ? 2 : 0);
-    rating = await runMinigame(pops, (DIFF[settings.diff] + effStat("agility") * 12) * mod("reflex"), action);
+    rating = await runMinigame(pops, (DIFF[settings.diff] + effStat("agility") * 12) * mod("reflex") * (Number(m.def.reflex) || 1), action);
     if (meal !== m) return;
     m.ticklish = false;
   }

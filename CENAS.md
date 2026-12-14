@@ -637,3 +637,18 @@ Presas novas: `mara`, `vera`, `anna`.
 **Flags:** `b_spark`, `b_soft`, `b_kissed`, `b_ate1`/`b_ate2`/`b_ate3`, `b_got_you`.
 
 **Ao contrário da Mara, a Bianca pode ser comida.** Ela fica indignada como gente mimada fica ("Do you know who my mother is?"), não ofendida.
+
+
+## Editor visual e dificuldade por briga
+
+O `editor/editor-cenas.html` edita tudo deste guia por formulários (cenas, escolhas, condições, efeitos, brigas, inimigos, presas, espécies, aptidões, debuffs, capítulos e personagens com imagem). Campos que o formulário não conhece aparecem em "Outros campos (JSON)" e são preservados.
+
+Dificuldade dos minigames:
+- **Por inimigo/presa** (vale em todas as brigas dela): `grip`/`resistance`, `power`, `arrows` (quantas setas acendem) e `reflex` (tempo para apertar: 1 normal, 1.3 = 30% mais tempo, 0.8 = mais rápido).
+- **Só numa briga**: os mesmos campos dentro da `struggle` ou `devour` da cena valem só ali, por cima dos do inimigo:
+
+```json
+"struggle": { "enemy": "mara", "win": "garden_spat", "lose": "infirmary", "arrows": 3, "reflex": 1.3, "grip": 70 }
+```
+
+Campos aceitos assim: `grip`, `power`, `arrows`, `reflex`, `rest_heal`, `acid`, `acid_growth`, `bored_after`, `minutes_per_turn`, `interlude_every`, `resistance`, `strength` e `moves` (pesos, somados aos do inimigo).
