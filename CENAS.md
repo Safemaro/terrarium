@@ -181,12 +181,12 @@ interrompe o caminho do jogador entre duas cenas:
 Quando o jogador escolhe uma opção numa cena de `after` e o `if` é verdade, há `chance`% de ir
 para `goto` em vez do destino normal. Cada encontro acontece uma vez só (`"repeat": true` para
 repetir) e no máximo um por dia. Dentro do encontro, uma opção com `"goto": "$back"` volta para
-onde o jogador ia. Já existem: rancor (Mara, Bianca, Nell, Vera, Tess caçam você; Lia e Anna ficam
-frias) e carinho (Mara provocante, Lia, Vera, Bianca, Anna, Dot, Ms. Rex), todos com cenas `enc_*`.
+onde o jogador ia. Já existem: rancor (Mara, Nala, Nell, Vera, Tess caçam você; Lia e Anna ficam
+frias) e carinho (Mara provocante, Lia, Vera, Nala, Anna, Dot, Ms. Rex), todos com cenas `enc_*`.
 
 ### Equilíbrio: quem aparece nas encruzilhadas
 
-Nas escolhas de "com quem passar o tempo", as opções opcionais da Mara (e da Bianca no baile)
+Nas escolhas de "com quem passar o tempo", as opções opcionais da Mara (e da Nala no baile)
 só aparecem quando a afinidade com ela já é boa (`"if": { "relationship": { "mara": 3 } }`).
 Assim ela não tem um galho em toda encruzilhada: aparece para quem está investindo nela,
 e cenas de enredo continuam abertas para todos. Use o mesmo truque com qualquer personagem.
@@ -674,21 +674,21 @@ Presas novas: `mara`, `vera`, `anna`.
   - Se a Nell fica com o Pip, ele aparece no jantar dizendo que escapou.
 - **Comer gente é normal em Terrarium.** Quem é comido resmunga porque perdeu, não porque foi ofensa ("I had you", "rematch", "nice try"). Nada de "humiliated", "insane" ou "assault".
 
-### Bianca Vanterpool (2026-12-13)
+### Nala Vanterpool (antes Nala; 2026-12-14)
 
-**Quem é:** herdeira mimada e arrogante, um pouco má. Parasaurolophus, 169 cm (anda de salto). Crista com prendedor de pérola, cabelo platinado, casaco rosa. A mãe está no conselho da Terrarium Holdings. Mora na cobertura da Glass Spire. A motorista é a Mimsy, uma saurópode sonolenta. Chama a protagonista de "Badge".
+**Quem é:** herdeira mesquinha, mas carismática e apaixonante: insulta você e sorri de um jeito que faz esquecer o insulto, adora uma maldade pequena e respeita quem devolve. Baryonyx, 169 cm (anda de salto). Garras do polegar grandes e pintadas de rosa, cauda com argola de pérola, cabelo platinado, casaco rosa, come peixe defumado de uma latinha com monograma. A mãe está no conselho da Terrarium Holdings. Mora na cobertura da Glass Spire. A motorista é a Mimsy, uma saurópode sonolenta. Chama a protagonista de "Badge".
 
 **Onde aparece:**
-- **Dia 1** (`gate_bianca`, no caminho para o Lodge): carregar as malas, recusar ou provocar. Recusar ou provocar leva a uma briga play com `keep`.
-- **Dia 5** (`d5_bianca`, sentada na mesa da Anna): servir o chá, mandar ela sair, ou comê-la (devour).
-- **Semana 2:** booth "VIP" no Tar Pit (`w2_bianca_bar`): derrubar a bebida nela (briga digest), duelo de arrogância (spark), ou comê-la. Depois, dança na festa da Dot (`w2_party_bianca`).
-- **Semana 3:** cisne no baile (`w3_bianca_swan`): valsa, esnobar (ela te caça na sacada) ou comê-la no vestiário.
-- **Semana 4:** gôndola branca (`w4_bianca_gondola`).
-- **Semana 5:** jantar na Glass Spire (`w5_month_bianca`), com `dating_bianca`. Aparece se `b_spark`, `b_soft` ou `b_kissed` e relacionamento ≥ 4.
+- **Dia 1** (`gate_nala`, no caminho para o Lodge): ela passa de carrinho e derruba uma chapeleira: devolver, ignorar ou zoar as garras dela (só zoar leva a uma briga play com `keep`).
+- **Dia 5** (`d5_nala`, sentada na mesa da Anna): servir o chá, mandar ela sair, ou comê-la (devour).
+- **Semana 2:** booth "VIP" no Tar Pit (`w2_nala_bar`): derrubar a bebida nela (briga digest), duelo de arrogância (spark), ou comê-la. Depois, dança na festa da Dot (`w2_party_nala`).
+- **Semana 3:** cisne no baile (`w3_nala_swan`): valsa, esnobar (ela te caça na sacada) ou comê-la no vestiário.
+- **Semana 4:** gôndola branca (`w4_nala_gondola`).
+- **Semana 5:** jantar na Glass Spire (`w5_month_nala`), com `dating_nala`. Aparece se `b_spark`, `b_soft` ou `b_kissed` e relacionamento ≥ 4.
 
 **Flags:** `b_spark`, `b_soft`, `b_kissed`, `b_ate1`/`b_ate2`/`b_ate3`, `b_got_you`.
 
-**Ao contrário da Mara, a Bianca pode ser comida.** Ela fica indignada como gente mimada fica ("Do you know who my mother is?"), não ofendida.
+**Ao contrário da Mara, a Nala pode ser comida.** Ela fica indignada como gente mimada fica ("Do you know who my mother is?"), não ofendida.
 
 
 ## Editor visual e dificuldade por briga

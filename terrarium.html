@@ -388,9 +388,9 @@
       "color": "#8a4b3c",
       "height": 181
     },
-    "bianca": {
-      "name": "Bianca",
-      "description": "Heiress, parasaurolophus · romance",
+    "nala": {
+      "name": "Nala",
+      "description": "Heiress, baryonyx · romance (petty, charismatic)",
       "color": "#e8b4c8",
       "height": 169
     }
@@ -2177,9 +2177,9 @@
         "Vex burps, pats her belly and saunters off into the dark, whistling, to find somewhere warm to sleep it off.\n\nYou've been digested."
       ]
     },
-    "bianca": {
-      "name": "Bianca",
-      "character": "bianca",
+    "nala": {
+      "name": "Nala",
+      "character": "nala",
       "intent": "digest",
       "grip": 80,
       "power": 11,
@@ -2199,50 +2199,50 @@
       },
       "lines": {
         "crush": [
-          "Bianca sits down, very deliberately, on the nearest expensive thing, and the weight presses in.",
-          "Bianca folds her arms over her middle and squeezes, like closing a handbag."
+          "Nala sits down, very deliberately, on the nearest expensive thing, and the weight presses in.",
+          "Nala folds her arms over her middle and squeezes, like closing a handbag."
         ],
         "squeeze": [
           "A tight, impatient squeeze, like a hand on a stress ball.",
-          "Bianca clenches, and checks her nails while she does it."
+          "Nala clenches, and checks her nails while she does it."
         ],
         "shake": [
-          "Bianca stalks across the room on her heels, and you lurch with every click.",
-          "Bianca stamps her foot. You bounce."
+          "Nala stalks across the room on her heels, and you lurch with every click.",
+          "Nala stamps her foot. You bounce."
         ],
         "rest": [
-          "Bianca swallows, small and smug. \"Stay put, Badge.\"",
-          "Bianca sighs, bored, and you slide a little lower."
+          "Nala swallows, small and smug. \"Stay put, Badge.\"",
+          "Nala sighs, bored, and you slide a little lower."
         ],
         "massage": [
-          "Bianca pats you absently, the way she'd pat a dog she didn't like."
+          "Nala pats you absently, the way she'd pat a dog she didn't like."
         ],
         "blame": [
           "\"You're wrinkling me.\"",
           "\"Do you know what this coat COST?\""
         ],
         "distracted": [
-          "Bianca's phone buzzes. She answers it. Of course she answers it.",
-          "Bianca catches her reflection somewhere and stops to fix her hair."
+          "Nala's phone buzzes. She answers it. Of course she answers it.",
+          "Nala catches her reflection somewhere and stops to fix her hair."
         ]
       },
       "on_win": {
         "relationship": {
-          "bianca": 1
+          "nala": 1
         }
       },
       "mood": {
         "hates": [
-          "\"Do you know what I do with things I don't like, Badge?\" Bianca says sweetly. \"I get rid of them.\""
+          "\"Do you know what I do with things that annoy me, Badge?\" Nala says sweetly, and drums her claws on her belly. \"I keep them. Forever.\""
         ],
         "dislikes": [
-          "Bianca sighs, deeply put out. \"Ugh. You. Hold still and be quiet.\""
+          "Nala sighs, theatrically, for an audience of nobody. \"Ugh. You. Hold still, you're creasing the lining.\""
         ],
         "likes": [
-          "\"Don't get the wrong idea,\" Bianca says, a little too fast. \"I'm only holding you because I want to. Not because I LIKE you.\""
+          "\"Don't get the wrong idea,\" Nala says, a little too fast. \"I'm only holding you because it's funny. Not because I LIKE you. Shut up.\""
         ],
         "loves": [
-          "Bianca's heart is pounding. \"You're mine, Badge,\" she says, very quietly, like it's a secret she wasn't going to tell."
+          "Nala's heart is pounding, and she's laughing, breathless. \"You're mine, Badge,\" she says, very quietly, like a secret she was saving. \"Don't you dare tell anyone I said that.\""
         ]
       }
     }
@@ -2258,7 +2258,7 @@
         },
         {
           "text": "Walk to the Lodge",
-          "goto": "gate_bianca",
+          "goto": "gate_nala",
           "effects": {
             "time": 10
           }
@@ -2278,7 +2278,7 @@
       "options": [
         {
           "text": "Walk to the Lodge",
-          "goto": "gate_bianca",
+          "goto": "gate_nala",
           "effects": {
             "time": 10
           }
@@ -2291,7 +2291,7 @@
       "options": [
         {
           "text": "Get up and keep going",
-          "goto": "gate_bianca",
+          "goto": "gate_nala",
           "effects": {
             "add_condition": [
               "bruised"
@@ -9432,7 +9432,7 @@
       "options": [
         {
           "text": "Head out for the evening",
-          "goto": "d5_bianca"
+          "goto": "d5_nala"
         }
       ],
       "clock": "17:00"
@@ -15048,10 +15048,10 @@
         },
         {
           "text": "See who's put a reserved sign on a booth",
-          "goto": "w2_bianca_bar",
+          "goto": "w2_nala_bar",
           "effects": {
             "relationship": {
-              "bianca": 1
+              "nala": 1
             }
           }
         },
@@ -15111,23 +15111,23 @@
           }
         },
         {
-          "text": "In the corner, a booth has a little gold RESERVED sign on it that definitely didn't come from the Tar Pit. Behind it, platinum hair. Pink coat. Bianca Vanterpool, holding court."
+          "text": "In the corner, a booth has a little gold RESERVED sign on it that definitely didn't come from the Tar Pit. Behind it, platinum hair. Pink coat. Nala Vanterpool, holding court."
         },
         {
           "if": {
             "relationship_below": {
-              "bianca": -2
+              "nala": -2
             }
           },
-          "text": "Bianca is in the reserved booth. When you walk in, she says something to the people around her, and they all look at you, and laugh."
+          "text": "Nala is in the reserved booth. When you walk in, she says something to the people around her, and they all look at you, and laugh."
         },
         {
           "if": {
             "relationship": {
-              "bianca": 4
+              "nala": 4
             }
           },
-          "text": "Bianca is in the reserved booth. When you walk in, she looks up, and very quickly looks back down again, and fiddles with her pearl clip."
+          "text": "Nala is in the reserved booth. When you walk in, she looks up, and very quickly looks back down again, and fiddles with her pearl cuff."
         },
         {
           "if": {
@@ -16906,7 +16906,7 @@
           "goto": "w2_sardines_pantry",
           "if": {
             "relationship": {
-              "bianca": 3
+              "nala": 3
             }
           }
         }
@@ -18546,8 +18546,8 @@
       "text": "The party rolls on around you. The fiddles play. The lanterns bob. Somebody falls off the dock and gets fished out by Nell. From the bonfire comes a burst of laughter, and from the willow tree, the clink of glasses.",
       "options": [
         {
-          "text": "Bianca's on the dock, waiting for her dance",
-          "goto": "w2_party_bianca",
+          "text": "Nala's on the dock, waiting for her dance",
+          "goto": "w2_party_nala",
           "if": {
             "any_flags": [
               "b_date_thursday",
@@ -18555,7 +18555,7 @@
               "b_spark"
             ],
             "not_visited": [
-              "w2_party_bianca"
+              "w2_party_nala"
             ]
           }
         },
@@ -22771,15 +22771,15 @@
         },
         {
           "text": "A white swan on the only good chair, holding court",
-          "goto": "w3_bianca_swan",
+          "goto": "w3_nala_swan",
           "effects": {
             "relationship": {
-              "bianca": 1
+              "nala": 1
             }
           },
           "if": {
             "relationship": {
-              "bianca": 2
+              "nala": 2
             }
           }
         }
@@ -26043,7 +26043,7 @@
         },
         {
           "text": "A white gondola on the canal",
-          "goto": "w4_bianca_gondola"
+          "goto": "w4_nala_gondola"
         },
         {
           "text": "It's time to float the lanterns",
@@ -28595,7 +28595,7 @@
         },
         {
           "text": "A cream envelope that smells of roses: dinner at the Glass Spire",
-          "goto": "w5_month_bianca",
+          "goto": "w5_month_nala",
           "if": {
             "any_flags": [
               "b_spark",
@@ -28603,7 +28603,7 @@
               "b_kissed"
             ],
             "relationship": {
-              "bianca": 4
+              "nala": 4
             }
           }
         }
@@ -36389,46 +36389,46 @@
         }
       ]
     },
-    "gate_bianca": {
+    "gate_nala": {
       "title": "The hill road",
-      "character": "bianca",
-      "text": "Halfway up the hill to the Lodge, something honks at you.\n\nIt's a little electric cart, painted the exact pale pink of a macaron, with a fringe on top and a sleepy sauropod woman in a chauffeur's cap at the wheel. It glides past close enough that you step back into a flowerbed, and then, for no reason you can see, it stops.\n\nIn the back seat there's a girl in sunglasses and a pale pink coat, platinum hair, a swept-back crest with a single pearl clip on it. She's {size:bianca}, though the heels are doing some of the work. She's examining her nails.\n\n\"You're the new one,\" she says, without looking up. \"Crew.\" It isn't a question, and it doesn't sound like a compliment.\n\nA hatbox slides off the seat beside her and bounces onto the road at your feet.",
+      "character": "nala",
+      "text": "Halfway up the hill to the Lodge, something honks at you.\n\nIt's a little electric cart, painted the exact pale pink of a macaron, with a fringe on top and a sleepy sauropod woman in a chauffeur's cap at the wheel. It glides past close enough that you step back into a flowerbed, and then, for no reason you can see, it stops.\n\nIn the back seat there's a girl eating smoked fish out of a monogrammed tin with her fingers, which should look ridiculous and somehow doesn't. Sunglasses. Pale pink coat. Platinum hair, a long, glossy tail with a pearl cuff round the tip, and claws: two big hooked thumb claws, lacquered the exact pink of the cart. She's {size:nala}, though the heels are doing some of the work.\n\n\"You're the new one,\" she says, without looking up. \"Crew. You've got that face. Hopeful.\" She licks her thumb clean, unhurried. \"It'll wear off.\"\n\nThen she smiles at you over the sunglasses, quick and bright and completely unfair, the kind of smile that makes you forget she just insulted you, and nudges a hatbox off the seat with one claw. It bounces onto the road at your feet.\n\n\"Oops,\" she says, not sorry at all, and waits to see what you'll do.",
       "options": [
         {
           "text": "Pick up the hatbox and hand it back",
-          "goto": "gate_bianca_hatbox",
+          "goto": "gate_nala_hatbox",
           "effects": {
             "relationship": {
-              "bianca": 1
+              "nala": 1
             }
           }
         },
         {
           "text": "Leave it. You're not the porter.",
-          "goto": "gate_bianca_snub"
+          "goto": "gate_nala_snub"
         },
         {
-          "text": "\"Cute crest. Is it real, or did someone buy that too?\"",
-          "goto": "gate_bianca_fight",
+          "text": "\"Cute claws. Are they real, or did someone buy those too?\"",
+          "goto": "gate_nala_fight",
           "effects": {
             "relationship": {
-              "bianca": -2
+              "nala": -2
             }
           }
         }
       ]
     },
-    "gate_bianca_fight": {
+    "gate_nala_fight": {
       "title": "The hill road",
-      "character": "bianca",
+      "character": "nala",
       "append": true,
-      "text": "The girl takes off her sunglasses. She folds them, and hands them to the chauffeur, who has clearly done this before.\n\nThen she gets out of the cart.\n\n\"Bianca Vanterpool,\" she says, as if that settles it. She walks up to you, close enough that you can smell roses and money, and smiles for the first time. It's not a nice smile. \"Nobody talks about my crest, Badge.\"\n\nShe's fast. Much faster than anyone in heels has a right to be.",
+      "text": "The girl takes off her sunglasses. She folds them, and hands them to the chauffeur, who has clearly done this before.\n\nThen she gets out of the cart.\n\n\"Nala Vanterpool,\" she says, as if that settles it. She walks up to you, close enough that you can smell roses and money, and smiles for the first time. It's not a nice smile. \"Nobody talks about my claws, Badge.\"\n\nShe's fast. Much faster than anyone in heels has a right to be.",
       "struggle": {
-        "enemy": "bianca",
-        "win": "gate_bianca_out",
-        "lose": "gate_bianca_kept",
+        "enemy": "nala",
+        "win": "gate_nala_out",
+        "lose": "gate_nala_kept",
         "intent": "play",
-        "intro": "Bianca Vanterpool doesn't argue with the help. She swallows them. Get out before she has Mimsy drive you up the hill as luggage.",
+        "intro": "Nala Vanterpool doesn't argue with the help. She swallows them. Get out before she has Mimsy drive you up the hill as luggage.",
         "taunts": {
           "start": [
             "\"Everyone carries my bags eventually, Badge. You're just carrying them from the inside.\""
@@ -36462,7 +36462,7 @@
             "\"She checks her nails before every squeeze. Wait for it.\""
           ],
           "insult": [
-            "\"Your crest is CROOKED.\""
+            "\"Your polish is CHIPPED.\""
           ],
           "win": [
             "You come sliding out of her onto the macaron-pink upholstery, gasping, and onto the road."
@@ -36513,7 +36513,7 @@
           "Through her, you hear the cart's little motor whine as it climbs the hill."
         ],
         "burps": [
-          "Bianca burps, tiny and furious, and covers her mouth. \"That was YOU. That was entirely your fault.\""
+          "Nala burps, tiny and furious, and covers her mouth. \"That was YOU. That was entirely your fault.\""
         ],
         "reactions": {
           "hurt": [
@@ -36528,13 +36528,13 @@
         },
         "teased": {
           "success": [
-            "Bianca actually snorts, then looks furious about it, and her grip slips."
+            "Nala actually snorts, then looks furious about it, and her grip slips."
           ],
           "fail": [
             "\"How droll.\""
           ],
           "insult": [
-            "\"CROOKED?\" Bianca sits bolt upright and clutches at her crest with both hands, and forgets to squeeze."
+            "\"CHIPPED?\" Nala sits bolt upright and inspects every claw in horror, and forgets to squeeze."
           ]
         },
         "talk": {
@@ -36542,7 +36542,7 @@
             "\"If you keep me, who's going to carry the hatboxes?\""
           ],
           "success": [
-            "Bianca stops. Thinks about it. \"...Ugh. Fine.\" And spits you onto the road."
+            "Nala stops. Thinks about it. \"...Ugh. Fine.\" And spits you onto the road."
           ],
           "fail": [
             "\"Mimsy will. Mimsy always does.\""
@@ -36550,35 +36550,35 @@
         },
         "interludes": [
           {
-            "text": "Mimsy starts the cart. You feel it rolling uphill. Bianca says, \"Not too fast, Mimsy, I'm digesting,\" and Mimsy says, \"Yes, miss,\" and doesn't speed up at all.",
+            "text": "Mimsy starts the cart. You feel it rolling uphill. Nala says, \"Not too fast, Mimsy, I'm digesting,\" and Mimsy says, \"Yes, miss,\" and doesn't speed up at all.",
             "minutes": 4
           }
         ],
         "keep": {
           "chance": 0.3,
           "text": [
-            "\"Actually,\" Bianca says, examining her nails, \"I think I'll keep you. Mother says you have to be firm with staff.\""
+            "\"Actually,\" Nala says, examining her nails, \"I think I'll keep you. Mother says you have to be firm with staff.\""
           ],
           "bored": [
-            "Bianca gets bored of you and takes a phone call. A long one. About shoes. She's completely forgotten the help is still in there."
+            "Nala gets bored of you and takes a phone call. A long one. About shoes. She's completely forgotten the help is still in there."
           ],
           "end": [
-            "Your strength runs out. Bianca smooths her coat over her middle and pulls her sunglasses back down. \"Mimsy,\" she says, \"we'll need a new porter.\"\n\nYou've been digested."
+            "Your strength runs out. Nala smooths her coat over her middle and pulls her sunglasses back down. \"Mimsy,\" she says, \"we'll need a new porter.\"\n\nYou've been digested."
           ]
         },
         "win_burps": [
-          "Bianca lets out a small, satisfied burp, and dabs her lips with a handkerchief. \"Delivered,\" she says."
+          "Nala lets out a small, satisfied burp, and dabs her lips with a handkerchief. \"Delivered,\" she says."
         ],
         "escape_burps": [
-          "Bianca hiccups, outraged, as you tumble out. \"Mimsy. Did you SEE that?\" \"I saw it, miss.\""
+          "Nala hiccups, outraged, as you tumble out. \"Mimsy. Did you SEE that?\" \"I saw it, miss.\""
         ],
         "restart": false
       }
     },
-    "gate_bianca_out": {
+    "gate_nala_out": {
       "title": "The hill road",
-      "character": "bianca",
-      "text": "You come out of Bianca Vanterpool in a long, slippery, undignified rush and land on the road in front of the cart.\n\nBianca stands over you, breathing hard, with her blowout finally, finally, out of place. A strand of platinum hair is hanging over one eye. She doesn't seem to have noticed. She's staring at you as if you're a bill she didn't expect.\n\n\"Nobody,\" she says, \"gets out.\"\n\n\"I did.\"\n\n\"I can SEE that.\" She gets back into the cart. Mimsy hands her the sunglasses. She puts them on. \"Mimsy. Drive.\" And then, as the cart starts to roll, without turning round: \"What's your name, Badge?\"\n\nYou tell her. She doesn't say anything. But you see her mouth it, once, as if she's filing it away somewhere.",
+      "character": "nala",
+      "text": "You come out of Nala Vanterpool in a long, slippery, undignified rush and land on the road in front of the cart.\n\nNala stands over you, breathing hard, with her blowout finally, finally, out of place. A strand of platinum hair is hanging over one eye. She doesn't seem to have noticed. She's staring at you as if you're a bill she didn't expect.\n\n\"Nobody,\" she says, \"gets out.\"\n\n\"I did.\"\n\n\"I can SEE that.\" She gets back into the cart. Mimsy hands her the sunglasses. She puts them on. \"Mimsy. Drive.\" And then, as the cart starts to roll, without turning round: \"What's your name, Badge?\"\n\nYou tell her. She doesn't say anything. But you see her mouth it, once, as if she's filing it away somewhere.",
       "options": [
         {
           "text": "Pick yourself up and walk to the Lodge",
@@ -36592,16 +36592,16 @@
               "b_escaped1"
             ],
             "relationship": {
-              "bianca": 2
+              "nala": 2
             }
           }
         }
       ]
     },
-    "gate_bianca_kept": {
+    "gate_nala_kept": {
       "title": "The Lodge – front steps",
-      "character": "bianca",
-      "text": "Your strength runs out, and the dark wins, and Bianca sighs in a satisfied, put-upon sort of way and gets back into the cart.\n\nYou spend the ride up the hill inside her, listening to her complain. About the weather. About the help. About her mother, who promised to come this week and then didn't, which she mentions three times and pretends not to care about.\n\nAt the top of the hill, she has Mimsy stop the cart outside the Lodge, and she stands on the steps, and coughs you up onto the doormat in front of reception, slimy and dazed, at the feet of a very startled tortoiseshell-cardiganed woman.\n\n\"Your delivery,\" Bianca says. \"Mind the hatboxes next time.\"",
+      "character": "nala",
+      "text": "Your strength runs out, and the dark wins, and Nala sighs in a satisfied, put-upon sort of way and gets back into the cart.\n\nYou spend the ride up the hill inside her, listening to her complain. About the weather. About the help. About her mother, who promised to come this week and then didn't, which she mentions three times and pretends not to care about.\n\nAt the top of the hill, she has Mimsy stop the cart outside the Lodge, and she stands on the steps, and coughs you up onto the doormat in front of reception, slimy and dazed, at the feet of a very startled tortoiseshell-cardiganed woman.\n\n\"Your delivery,\" Nala says. \"Mind the hatboxes next time.\"",
       "options": [
         {
           "text": "Get up. With dignity. Somehow.",
@@ -36616,23 +36616,23 @@
               "b_delivered"
             ],
             "relationship": {
-              "bianca": 1
+              "nala": 1
             }
           }
         }
       ]
     },
-    "d5_bianca": {
+    "d5_nala": {
       "title": "The Lodge – reception",
-      "character": "bianca",
-      "text": "On your way out of the Lodge, you find Bianca Vanterpool in the reception, sitting on Anna's desk.\n\nNot at it. On it. Legs crossed, heels dangling, pink coat over her shoulders, a cup of Anna's good tea in her hand. Anna is standing beside her own desk with the patient face of someone who has been here before.\n\n\"Oh, look,\" says Bianca. \"The help survived the week.\" She sips. \"Mother sent me to see how the crew is getting on with the audit. Ms. Quill says you're a line item.\" She smiles. \"I've always wanted to cross out a line item.\"\n\nShe holds out the empty cup, without looking, in your direction.\n\n\"More tea, Badge. Two sugars. Don't stir it, I hate it stirred.\"",
+      "character": "nala",
+      "text": "On your way out of the Lodge, you find Nala Vanterpool in the reception, sitting on Anna's desk.\n\nNot at it. On it. Legs crossed, heels dangling, pink coat over her shoulders, a cup of Anna's good tea in her hand. Anna is standing beside her own desk with the patient face of someone who has been here before.\n\n\"Oh, look,\" says Nala. \"The help survived the week.\" She sips. \"Mother sent me to see how the crew is getting on with the audit. Ms. Quill says you're a line item.\" She smiles. \"I've always wanted to cross out a line item.\"\n\nShe holds out the empty cup, without looking, in your direction.\n\n\"More tea, Badge. Two sugars. Don't stir it, I hate it stirred.\"",
       "options": [
         {
           "text": "Fetch the tea. Stir it. A lot.",
-          "goto": "d5_bianca_tea",
+          "goto": "d5_nala_tea",
           "effects": {
             "relationship": {
-              "bianca": 1
+              "nala": 1
             },
             "set_flag": [
               "b_stirred"
@@ -36641,17 +36641,17 @@
         },
         {
           "text": "\"Get your own tea. And get off Anna's desk.\"",
-          "goto": "d5_bianca_off",
+          "goto": "d5_nala_off",
           "effects": {
             "relationship": {
-              "bianca": 1,
+              "nala": 1,
               "anna": 2
             }
           }
         },
         {
           "text": "Eat her, right off the desk",
-          "goto": "d5_bianca_devour",
+          "goto": "d5_nala_devour",
           "effects": {
             "set_flag": [
               "b_ate_try"
@@ -36661,10 +36661,10 @@
         }
       ]
     },
-    "d5_bianca_tea": {
+    "d5_nala_tea": {
       "title": "The Lodge – reception",
-      "character": "bianca",
-      "text": "You bring the tea. You stir it with great ceremony, clockwise and then anticlockwise, while she watches with growing horror, and then you tap the spoon on the rim, twice, and hand it to her.\n\nBianca looks at the tea. She looks at you.\n\n\"You're horrible,\" she says, and drinks it anyway, every drop, and doesn't take her eyes off you once. \"I'm going to remember this, Badge.\"\n\n\"I hope so.\"\n\nHer crest flushes faintly pink at the base, and she slides off the desk and leaves without another word.",
+      "character": "nala",
+      "text": "You bring the tea. You stir it with great ceremony, clockwise and then anticlockwise, while she watches with growing horror, and then you tap the spoon on the rim, twice, and hand it to her.\n\nNala looks at the tea. She looks at you.\n\n\"You're horrible,\" she says, and drinks it anyway, every drop, and doesn't take her eyes off you once. \"I'm going to remember this, Badge.\"\n\n\"I hope so.\"\n\nShe flushes faintly pink at the base of her throat, and she slides off the desk and leaves without another word.",
       "options": [
         {
           "text": "Head out for the evening",
@@ -36678,10 +36678,10 @@
         }
       ]
     },
-    "d5_bianca_off": {
+    "d5_nala_off": {
       "title": "The Lodge – reception",
       "character": "anna",
-      "text": "Bianca stares at you. Then at Anna. Then back at you.\n\n\"Nobody,\" she says, \"tells me to get off things.\"\n\n\"Off,\" says Anna, gently, from behind you, in the voice that once made a pterosaur land in the middle of a migration.\n\nBianca gets off the desk. She does it slowly, so it looks like her idea. She smooths her coat. On her way out, she stops beside you, close, and says without turning her head, \"You've got a mouth on you, Badge. Somebody should do something about that.\"\n\n\"Somebody's tried.\"\n\n\"I'll try harder,\" says Bianca, and the door swings shut behind her.",
+      "text": "Nala stares at you. Then at Anna. Then back at you.\n\n\"Nobody,\" she says, \"tells me to get off things.\"\n\n\"Off,\" says Anna, gently, from behind you, in the voice that once made a pterosaur land in the middle of a migration.\n\nNala gets off the desk. She does it slowly, so it looks like her idea. She smooths her coat. On her way out, she stops beside you, close, and says without turning her head, \"You've got a mouth on you, Badge. Somebody should do something about that.\"\n\n\"Somebody's tried.\"\n\n\"I'll try harder,\" says Nala, and the door swings shut behind her.",
       "options": [
         {
           "text": "Head out for the evening",
@@ -36692,36 +36692,36 @@
         }
       ]
     },
-    "d5_bianca_devour": {
+    "d5_nala_devour": {
       "title": "The Lodge – reception",
-      "character": "bianca",
+      "character": "nala",
       "append": true,
-      "text": "Bianca has time to say \"You wouldn't—\" and then she finds out that you would.\n\nIt's the least dignified thing that has ever happened to a Vanterpool. Heels kicking, coat flapping, tea going everywhere, her voice getting higher and higher: \"Do you KNOW who my MOTHER is—\" and then muffled, and then gone, all of her, pearl clip and all, while Anna calmly holds her cup out of the splash zone.\n\nYou sit down on the edge of the desk with both arms round your middle. Something inside you is kicking with great precision and enormous rage.",
+      "text": "Nala has time to say \"You wouldn't—\" and then she finds out that you would.\n\nIt's the least dignified thing that has ever happened to a Vanterpool. Heels kicking, coat flapping, tea going everywhere, her voice getting higher and higher: \"Do you KNOW who my MOTHER is—\" and then muffled, and then gone, all of her, pearl cuff and all, while Anna calmly holds her cup out of the splash zone.\n\nYou sit down on the edge of the desk with both arms round your middle. Something inside you is kicking with great precision and enormous rage.",
       "devour": {
-        "prey": "bianca",
-        "win": "d5_bianca_ate",
-        "lose": "d5_bianca_burst",
-        "intro": "You ate Bianca Vanterpool off Anna's desk. She is absolutely not having it. Hold on until she gives up.",
+        "prey": "nala",
+        "win": "d5_nala_ate",
+        "lose": "d5_nala_burst",
+        "intro": "You ate Nala Vanterpool off Anna's desk. She is absolutely not having it. Hold on until she gives up.",
         "lines": {
           "struggle": [
-            "Bianca pushes up, elbows first, with the determination of someone who has never been told no.",
-            "Bianca climbs, swearing, in a series of very expensive-sounding kicks."
+            "Nala pushes up, elbows first, with the determination of someone who has never been told no.",
+            "Nala climbs, swearing, in a series of very expensive-sounding kicks."
           ],
           "thrash": [
-            "Bianca throws a full tantrum inside you, and you feel every heel.",
-            "Bianca kicks like she's kicking a shop assistant who said they were out of her size."
+            "Nala throws a full tantrum inside you, and you feel every heel.",
+            "Nala kicks like she's kicking a shop assistant who said they were out of her size."
           ],
           "rest": [
-            "Bianca goes still and does breathing exercises. You can hear her counting.",
-            "Bianca stops to fix her hair. In the dark. Why."
+            "Nala goes still and does breathing exercises. You can hear her counting.",
+            "Nala stops to fix her hair. In the dark. Why."
           ],
           "plead": [
             "\"I'll have you FIRED. I'll have the whole CREW fired!\"",
             "\"I'll give you money. Lots of money. Name a number.\""
           ],
           "tickle": [
-            "Bianca finds your ribs with one perfect nail and digs in, vicious.",
-            "Bianca tickles you, ruthless and precise, like she's been taking lessons."
+            "Nala finds your ribs with one perfect nail and digs in, vicious.",
+            "Nala tickles you, ruthless and precise, like she's been taking lessons."
           ]
         },
         "taunted": [
@@ -36730,7 +36730,7 @@
         ],
         "you": {
           "taunt": [
-            "\"Line item, Bianca. Crossed out.\"",
+            "\"Line item, Nala. Crossed out.\"",
             "You pat your belly at Anna. \"More tea?\""
           ],
           "burp": [
@@ -36778,10 +36778,10 @@
         }
       }
     },
-    "d5_bianca_ate": {
+    "d5_nala_ate": {
       "title": "The Lodge – reception",
-      "character": "bianca",
-      "text": "Bianca stops kicking.\n\nFor a while there's just the clock ticking on the reception wall, and a warm, heavy, deeply sulking weight in your middle, and Anna doing her paperwork.\n\nThen, very quietly, muffled: \"...Nobody's ever done that.\"\n\n\"Eaten you?\"\n\n\"Dared.\" A long pause. \"Everyone's always too scared of Mother.\" Another pause, smaller. \"It's very warm in here. I'd like that noted.\"\n\nYou let her out an hour later on the reception floor. She stands up, slimy from crest to heels, and smooths her ruined coat with enormous dignity, and walks out without a word. At the door she stops, and doesn't turn round, and says: \"Again, Badge, and I swear I'll eat you back.\"\n\n\"Is that a threat?\"\n\nThe door shuts. You're almost sure you heard her laugh.",
+      "character": "nala",
+      "text": "Nala stops kicking.\n\nFor a while there's just the clock ticking on the reception wall, and a warm, heavy, deeply sulking weight in your middle, and Anna doing her paperwork.\n\nThen, very quietly, muffled: \"...Nobody's ever done that.\"\n\n\"Eaten you?\"\n\n\"Dared.\" A long pause. \"Everyone's always too scared of Mother.\" Another pause, smaller. \"It's very warm in here. I'd like that noted.\"\n\nYou let her out an hour later on the reception floor. She stands up, slimy from hair to heels, and smooths her ruined coat with enormous dignity, and walks out without a word. At the door she stops, and doesn't turn round, and says: \"Again, Badge, and I swear I'll eat you back.\"\n\n\"Is that a threat?\"\n\nThe door shuts. You're almost sure you heard her laugh.",
       "options": [
         {
           "text": "Head out for the evening, very full",
@@ -36793,7 +36793,7 @@
               "b_spark0"
             ],
             "relationship": {
-              "bianca": 2
+              "nala": 2
             },
             "condition_minutes": {
               "full": 120
@@ -36802,10 +36802,10 @@
         }
       ]
     },
-    "d5_bianca_burst": {
+    "d5_nala_burst": {
       "title": "The Lodge – reception",
-      "character": "bianca",
-      "text": "Bianca braces both heels against your ribs and pushes, and she comes out of you in one long, furious, slippery rush, and lands on her feet on the reception floor. Heels and all. You've never seen anything like it.\n\nShe's soaked. Her hair is ruined. Her coat is ruined. She's never looked more alive.\n\n\"Pilates,\" she says, breathing hard. \"Five mornings a week.\" She leans down, close, and taps your nose with one perfect nail. \"Next time, Badge, I eat YOU. And I won't give you back.\"\n\nShe walks out, dripping, head high. Anna hands you a towel. \"She means that,\" Anna says mildly. \"Vanterpools always pay their debts.\"",
+      "character": "nala",
+      "text": "Nala braces both heels against your ribs and pushes, and she comes out of you in one long, furious, slippery rush, and lands on her feet on the reception floor. Heels and all. You've never seen anything like it.\n\nShe's soaked. Her hair is ruined. Her coat is ruined. She's never looked more alive.\n\n\"Pilates,\" she says, breathing hard. \"Five mornings a week.\" She leans down, close, and taps your nose with one perfect nail. \"Next time, Badge, I eat YOU. And I won't give you back.\"\n\nShe walks out, dripping, head high. Anna hands you a towel. \"She means that,\" Anna says mildly. \"Vanterpools always pay their debts.\"",
       "options": [
         {
           "text": "Head out for the evening",
@@ -36819,52 +36819,52 @@
               "b_owes"
             ],
             "relationship": {
-              "bianca": 1
+              "nala": 1
             }
           }
         }
       ]
     },
-    "w2_bianca_bar": {
+    "w2_nala_bar": {
       "title": "The Tar Pit – the 'VIP' booth",
-      "character": "bianca",
-      "text": "The VIP booth at the Tar Pit isn't a VIP booth. It's a normal booth with a reserved sign on it that Bianca Vanterpool brought from home.\n\nShe's bought the bar out. Every drink, all night, on her. Which means, she explains to the whole room, that technically everyone in here is her guest, and guests do as they're told. Behind the bar, Juno is polishing the same glass over and over with a face like a thunderstorm.\n\nBianca sees you coming and smiles, slow, like a cat seeing a mouse in a party hat.\n\n\"Badge,\" she says. \"Sit. You're the entertainment.\" She snaps her fingers at the stool across from her. \"My guests want to watch someone eat crew tonight. I thought I'd oblige.\"",
+      "character": "nala",
+      "text": "The VIP booth at the Tar Pit isn't a VIP booth. It's a normal booth with a reserved sign on it that Nala Vanterpool brought from home.\n\nShe's bought the bar out. Every drink, all night, on her. Which means, she explains to the whole room, that technically everyone in here is her guest, and guests do as they're told. Behind the bar, Juno is polishing the same glass over and over with a face like a thunderstorm.\n\nNala sees you coming and smiles, slow, like a cat seeing a mouse in a party hat.\n\n\"Badge,\" she says. \"Sit. You're the entertainment.\" She snaps her fingers at the stool across from her. \"My guests want to watch someone eat crew tonight. I thought I'd oblige.\"",
       "options": [
         {
           "text": "Pour her own drink over her head",
-          "goto": "w2_bianca_bar_fight",
+          "goto": "w2_nala_bar_fight",
           "effects": {
             "set_flag": [
               "b_drenched"
             ],
             "relationship": {
-              "bianca": -1
+              "nala": -1
             }
           },
           "reply": "It's a pink drink, with an umbrella. It goes everywhere. The whole bar gasps. Juno, behind the bar, quietly puts down the glass she's been polishing and starts a slow clap."
         },
         {
           "text": "Sit down across from her and out-arrogant her",
-          "goto": "w2_bianca_spar"
+          "goto": "w2_nala_spar"
         },
         {
           "text": "Walk away. She's not worth it.",
           "goto": "w2_bar_lastcall",
-          "reply": "You turn your back on her. Behind you, very quietly, Bianca says \"...fine,\" in a voice that sounds, just for a second, like a much younger girl."
+          "reply": "You turn your back on her. Behind you, very quietly, Nala says \"...fine,\" in a voice that sounds, just for a second, like a much younger girl."
         }
       ]
     },
-    "w2_bianca_bar_fight": {
+    "w2_nala_bar_fight": {
       "title": "The Tar Pit – the 'VIP' booth",
-      "character": "bianca",
+      "character": "nala",
       "append": true,
-      "text": "Bianca sits very still, dripping pink. A paper umbrella slides slowly down her crest and drops into her lap.\n\nThen she stands up on the booth seat, in her heels, so she's looking down at you for once, and she smiles.\n\n\"Juno,\" she says, without looking away from you. \"Put the crew girl on my tab.\"",
+      "text": "Nala sits very still, dripping pink. A paper umbrella slides slowly down her hair and drops into her lap.\n\nThen she stands up on the booth seat, in her heels, so she's looking down at you for once, and she smiles.\n\n\"Juno,\" she says, without looking away from you. \"Put the crew girl on my tab.\"",
       "struggle": {
-        "enemy": "bianca",
-        "win": "w2_bianca_bar_won",
-        "lose": "w2_bianca_bar_won",
+        "enemy": "nala",
+        "win": "w2_nala_bar_won",
+        "lose": "w2_nala_bar_won",
         "intent": "digest",
-        "intro": "You poured a drink over Bianca Vanterpool in front of the whole Tar Pit. She isn't playing. She means to digest you and put it on her tab.",
+        "intro": "You poured a drink over Nala Vanterpool in front of the whole Tar Pit. She isn't playing. She means to digest you and put it on her tab.",
         "taunts": {
           "start": [
             "\"Put it on my tab, Juno. All of it.\""
@@ -36882,7 +36882,7 @@
         },
         "you": {
           "struggle": [
-            "\"You're not digesting me in a BAR, Bianca!\"",
+            "\"You're not digesting me in a BAR, Nala!\"",
             "\"Juno! A little help!\""
           ],
           "rage": [
@@ -36949,8 +36949,8 @@
           "Her heart is racing. She's enjoying the audience more than the meal."
         ],
         "burps": [
-          "Bianca burps, enormous and unladylike, and the bar falls silent. \"...That was HER,\" she announces.",
-          "A small, sharp, cherry-scented burp. \"Excuse me,\" Bianca says to nobody, completely unrepentant."
+          "Nala burps, enormous and unladylike, and the bar falls silent. \"...That was HER,\" she announces.",
+          "A small, sharp, cherry-scented burp. \"Excuse me,\" Nala says to nobody, completely unrepentant."
         ],
         "reactions": {
           "hurt": [
@@ -36965,21 +36965,21 @@
         },
         "teased": {
           "success": [
-            "Bianca laughs, surprised, a real laugh, and her grip slips with it."
+            "Nala laughs, surprised, a real laugh, and her grip slips with it."
           ],
           "fail": [
             "\"Is that supposed to hurt?\""
           ],
           "insult": [
-            "\"BOUGHT?\" Bianca shoots upright and squeezes so wildly she leaves gaps everywhere."
+            "\"BOUGHT?\" Nala shoots upright and squeezes so wildly she leaves gaps everywhere."
           ]
         },
         "talk": {
           "you": [
-            "\"Your guests are watching you lose your temper, Bianca. Is that the look you want?\""
+            "\"Your guests are watching you lose your temper, Nala. Is that the look you want?\""
           ],
           "success": [
-            "Bianca glances round the bar. Everybody is staring. Her crest flushes. \"...Ugh.\" And she lets you go."
+            "Nala glances round the bar. Everybody is staring. She flushes. \"...Ugh.\" And she lets you go."
           ],
           "fail": [
             "\"My guests can watch whatever I pay them to watch.\""
@@ -36987,7 +36987,7 @@
         },
         "interludes": [
           {
-            "text": "Juno comes round the bar, takes the reserved sign off the table, and drops it in the bin. \"House rules,\" she says. \"Nobody digests my regulars.\" Bianca says, \"I'm PAYING,\" and Juno says, \"Not any more.\"",
+            "text": "Juno comes round the bar, takes the reserved sign off the table, and drops it in the bin. \"House rules,\" she says. \"Nobody digests my regulars.\" Nala says, \"I'm PAYING,\" and Juno says, \"Not any more.\"",
             "minutes": 5
           }
         ],
@@ -36995,20 +36995,20 @@
           "chance": 0.0
         },
         "win_burps": [
-          "Bianca lets out a long, satisfied burp and leans back in her booth, patting her middle. \"Put it on my tab.\""
+          "Nala lets out a long, satisfied burp and leans back in her booth, patting her middle. \"Put it on my tab.\""
         ],
         "escape_burps": [
-          "Bianca coughs and splutters as you slide out. \"Juno! That was NOT on the menu!\""
+          "Nala coughs and splutters as you slide out. \"Juno! That was NOT on the menu!\""
         ],
         "digest_lines": [
-          "Your strength runs out. Bianca leans back in her reserved booth, pats her middle, and holds up her glass. \"Another round,\" she says. \"For everyone. On me.\" The bar cheers, uncertainly.\n\nYou've been digested."
+          "Your strength runs out. Nala leans back in her reserved booth, pats her middle, and holds up her glass. \"Another round,\" she says. \"For everyone. On me.\" The bar cheers, uncertainly.\n\nYou've been digested."
         ]
       }
     },
-    "w2_bianca_bar_won": {
+    "w2_nala_bar_won": {
       "title": "The Tar Pit",
-      "character": "bianca",
-      "text": "The jukebox has stopped. Every person in the Tar Pit is looking at the booth, where Bianca Vanterpool is sitting in a puddle of pink cocktail, slimy to the crest, with her blowout ruined and her mouth open.\n\nNobody has ever seen her like this. You can tell, because half the bar is taking pictures.\n\nBianca looks at the cameras. She looks at you. For a second she looks like she might cry.\n\nThen she does something you don't expect. She picks up the last full drink on the table, toasts you with it, very slightly, and drinks it in one go.\n\n\"Fine,\" she says. \"Fine. Badge, you're dangerous.\" She stands, and wrings out her hair, and walks out through the silent bar with her head high. At the door, without turning round: \"Thursday. I'm coming to the birthday party. Save me a dance or I'll eat you on sight.\"\n\nJuno puts a fresh soda in front of you. \"On the house,\" she says. \"For the show.\"",
+      "character": "nala",
+      "text": "The jukebox has stopped. Every person in the Tar Pit is looking at the booth, where Nala Vanterpool is sitting in a puddle of pink cocktail, slimy to the roots, with her blowout ruined and her mouth open.\n\nNobody has ever seen her like this. You can tell, because half the bar is taking pictures.\n\nNala looks at the cameras. She looks at you. For a second she looks like she might cry.\n\nThen she does something you don't expect. She picks up the last full drink on the table, toasts you with it, very slightly, and drinks it in one go.\n\n\"Fine,\" she says. \"Fine. Badge, you're dangerous.\" She stands, and wrings out her hair, and walks out through the silent bar with her head high. At the door, without turning round: \"Thursday. I'm coming to the birthday party. Save me a dance or I'll eat you on sight.\"\n\nJuno puts a fresh soda in front of you. \"On the house,\" she says. \"For the show.\"",
       "options": [
         {
           "text": "Finish your soda",
@@ -37023,33 +37023,33 @@
               "b_spark"
             ],
             "relationship": {
-              "bianca": 2,
+              "nala": 2,
               "juno": 1
             }
           }
         }
       ]
     },
-    "w2_bianca_spar": {
+    "w2_nala_spar": {
       "title": "The Tar Pit – the 'VIP' booth",
-      "character": "bianca",
-      "text": "You sit down across from her. You don't take the drink she pushes at you. You lean back, and put your boots up on the seat next to her, and look her up and down, slowly, the way she looked at you on the hill.\n\n\"Bought the bar out,\" you say. \"Again. Doesn't anyone come to your parties for free?\"\n\nBianca's smile goes very thin. \"I don't need anyone to come for free.\"\n\n\"Clearly.\"\n\nA pause. The whole booth area has gone quiet, listening. Bianca leans across the table, chin on her hand, close enough that you can see the pearl clip in her crest and the tiny, faint freckles under her makeup that she has clearly spent years trying to cover.\n\n\"Nobody talks to me like that,\" she says softly.\n\n\"Maybe somebody should.\"\n\nSomething happens to her face. It's quick, and she hides it at once, but for a second Bianca Vanterpool looks like someone who's just been handed a present she didn't know she wanted.",
+      "character": "nala",
+      "text": "You sit down across from her. You don't take the drink she pushes at you. You lean back, and put your boots up on the seat next to her, and look her up and down, slowly, the way she looked at you on the hill.\n\n\"Bought the bar out,\" you say. \"Again. Doesn't anyone come to your parties for free?\"\n\nNala's smile goes very thin. \"I don't need anyone to come for free.\"\n\n\"Clearly.\"\n\nA pause. The whole booth area has gone quiet, listening. Nala leans across the table, chin on her hand, close enough that you can see the pearl clip in her hair and the tiny, faint freckles under her makeup that she has clearly spent years trying to cover.\n\n\"Nobody talks to me like that,\" she says softly.\n\n\"Maybe somebody should.\"\n\nSomething happens to her face. It's quick, and she hides it at once, but for a second Nala Vanterpool looks like someone who's just been handed a present she didn't know she wanted.",
       "options": [
         {
           "text": "Kiss her hand, mockingly, like a courtier",
-          "goto": "w2_bianca_spark",
+          "goto": "w2_nala_spark",
           "effects": {
             "set_flag": [
               "b_spark"
             ],
             "relationship": {
-              "bianca": 3
+              "nala": 3
             }
           }
         },
         {
           "text": "Eat her, right across the table",
-          "goto": "w2_bianca_bar_eat",
+          "goto": "w2_nala_bar_eat",
           "effects": {
             "set_flag": [
               "b_ate2"
@@ -37064,17 +37064,17 @@
               "b_spark"
             ],
             "relationship": {
-              "bianca": 2
+              "nala": 2
             }
           },
           "reply": "You stand, and stretch, and walk away mid-conversation. Behind you, you hear a glass set down, very hard. Then, quietly, to nobody: \"...Ugh. Fine. FINE. Thursday.\""
         }
       ]
     },
-    "w2_bianca_spark": {
+    "w2_nala_spark": {
       "title": "The Tar Pit – the 'VIP' booth",
-      "character": "bianca",
-      "text": "You take her hand. It's small and soft and very cold from the glass. You bow over it like somebody in a costume drama, and kiss the back of it, loudly, with an enormous, theatrical smack.\n\nHalf the bar laughs. Bianca doesn't. She's gone completely, astonishingly pink, from the base of her crest all the way down her neck.\n\n\"You,\" she says, \"are the most insufferable person I have ever met.\"\n\n\"Thank you.\"\n\n\"It wasn't a compliment.\" She takes her hand back and looks at it like it belongs to someone else. \"Thursday. The lake. Dot's party. I'm coming.\" A pause. \"You'll dance with me, or I'll eat you, and I won't give you back, and nobody will find you, because nobody looks inside a Vanterpool.\"",
+      "character": "nala",
+      "text": "You take her hand. It's small and soft and very cold from the glass. You bow over it like somebody in a costume drama, and kiss the back of it, loudly, with an enormous, theatrical smack.\n\nHalf the bar laughs. Nala doesn't. She's gone completely, astonishingly pink, from the tips of her ears all the way down her neck.\n\n\"You,\" she says, \"are the most insufferable person I have ever met.\"\n\n\"Thank you.\"\n\n\"It wasn't a compliment.\" She takes her hand back and looks at it like it belongs to someone else. \"Thursday. The lake. Dot's party. I'm coming.\" A pause. \"You'll dance with me, or I'll eat you, and I won't give you back, and nobody will find you, because nobody looks inside a Vanterpool.\"",
       "options": [
         {
           "text": "\"It's a date, then.\"",
@@ -37084,43 +37084,43 @@
               "b_date_thursday"
             ],
             "relationship": {
-              "bianca": 1
+              "nala": 1
             }
           },
-          "reply": "Bianca makes a noise like a kettle and leaves before you can see her face."
+          "reply": "Nala makes a noise like a kettle and leaves before you can see her face."
         }
       ]
     },
-    "w2_bianca_bar_eat": {
+    "w2_nala_bar_eat": {
       "title": "The Tar Pit – the 'VIP' booth",
-      "character": "bianca",
+      "character": "nala",
       "append": true,
-      "text": "You go for her across the table, and Bianca, who has spent her whole life being the one doing the swallowing, is so surprised that she knocks over every drink she bought.\n\nIt's a mess. It's a glorious, sticky, cherry-scented mess, and the whole Tar Pit is on its feet, and Juno is slowly, quietly, clapping. Bianca fights every centimetre, heels and nails and a very creative vocabulary, and then she's gone, and you're slumped in her reserved booth with her inside you, and her reserved sign in your lap.",
+      "text": "You go for her across the table, and Nala, who has spent her whole life being the one doing the swallowing, is so surprised that she knocks over every drink she bought.\n\nIt's a mess. It's a glorious, sticky, cherry-scented mess, and the whole Tar Pit is on its feet, and Juno is slowly, quietly, clapping. Nala fights every centimetre, heels and nails and a very creative vocabulary, and then she's gone, and you're slumped in her reserved booth with her inside you, and her reserved sign in your lap.",
       "devour": {
-        "prey": "bianca",
-        "win": "w2_bianca_bar_ate",
-        "lose": "w2_bianca_bar_burst",
-        "intro": "Bianca Vanterpool is inside you, in her own reserved booth, in front of the guests she paid for. Hold on.",
+        "prey": "nala",
+        "win": "w2_nala_bar_ate",
+        "lose": "w2_nala_bar_burst",
+        "intro": "Nala Vanterpool is inside you, in her own reserved booth, in front of the guests she paid for. Hold on.",
         "lines": {
           "struggle": [
-            "Bianca braces her heels and pushes, very hard, very precisely.",
-            "Bianca climbs, cursing, with a lot of elbow."
+            "Nala braces her heels and pushes, very hard, very precisely.",
+            "Nala climbs, cursing, with a lot of elbow."
           ],
           "thrash": [
-            "Bianca throws an absolute fit. The booth shakes.",
-            "Bianca kicks in every direction at once, like a toddler in a designer coat."
+            "Nala throws an absolute fit. The booth shakes.",
+            "Nala kicks in every direction at once, like a toddler in a designer coat."
           ],
           "rest": [
-            "Bianca goes very still and very cold. She's planning something.",
-            "Bianca stops to catch her breath and mutters about lawyers."
+            "Nala goes very still and very cold. She's planning something.",
+            "Nala stops to catch her breath and mutters about lawyers."
           ],
           "plead": [
             "\"I'll buy you a CAR. Do you want a car?\"",
             "\"Juno, I'll pay double if you make her let me out!\""
           ],
           "tickle": [
-            "Bianca finds a ticklish spot with her nails and goes for it like it owes her money.",
-            "Bianca tickles, sharp and mean and very accurate."
+            "Nala finds a ticklish spot with her nails and goes for it like it owes her money.",
+            "Nala tickles, sharp and mean and very accurate."
           ]
         },
         "taunted": [
@@ -37177,10 +37177,10 @@
         }
       }
     },
-    "w2_bianca_bar_ate": {
+    "w2_nala_bar_ate": {
       "title": "The Tar Pit – closing time",
-      "character": "bianca",
-      "text": "Bianca stops fighting.\n\nThere's a long, sulking silence from your middle. Then, very quietly, so only you can hear: \"...Second time.\"\n\n\"Second time what?\"\n\n\"Second time you've dared.\" A pause. \"Everyone in this bar is scared of my mother. Everyone in this city. Nobody's ever eaten me twice.\" A longer pause. \"It's very warm. I hate it. Don't you dare let me out before closing.\"\n\nYou don't. You let her out on the steps of the Tar Pit at closing time, and she stands there in the lamplight, sticky and dishevelled and glaring, and then, without warning, she grabs your collar and kisses you, hard and quick and furious.\n\n\"Thursday,\" she says. \"The lake. Dance with me.\" And she's gone, heels clicking away into the dark.",
+      "character": "nala",
+      "text": "Nala stops fighting.\n\nThere's a long, sulking silence from your middle. Then, very quietly, so only you can hear: \"...Second time.\"\n\n\"Second time what?\"\n\n\"Second time you've dared.\" A pause. \"Everyone in this bar is scared of my mother. Everyone in this city. Nobody's ever eaten me twice.\" A longer pause. \"It's very warm. I hate it. Don't you dare let me out before closing.\"\n\nYou don't. You let her out on the steps of the Tar Pit at closing time, and she stands there in the lamplight, sticky and dishevelled and glaring, and then, without warning, she grabs your collar and kisses you, hard and quick and furious.\n\n\"Thursday,\" she says. \"The lake. Dance with me.\" And she's gone, heels clicking away into the dark.",
       "options": [
         {
           "text": "Stand there for a while",
@@ -37193,7 +37193,7 @@
               "b_date_thursday"
             ],
             "relationship": {
-              "bianca": 3
+              "nala": 3
             },
             "condition_minutes": {
               "full": 150
@@ -37202,10 +37202,10 @@
         }
       ]
     },
-    "w2_bianca_bar_burst": {
+    "w2_nala_bar_burst": {
       "title": "The Tar Pit – the 'VIP' booth",
-      "character": "bianca",
-      "text": "Bianca braces, and twists, and comes out of you in one furious, sticky rush, and lands on top of the table among the empty glasses, crouched, dripping, eyes blazing.\n\n\"My turn,\" she says.\n\nAnd she's right. It's her turn. The whole bar watches Bianca Vanterpool swallow you whole, right there on the table, quick and furious and completely without manners, and then sit down in her reserved booth with her arms folded over her round middle and a look of enormous satisfaction.\n\n\"Closing time,\" she says to Juno. \"I'll let her out at closing time. Maybe.\"",
+      "character": "nala",
+      "text": "Nala braces, and twists, and comes out of you in one furious, sticky rush, and lands on top of the table among the empty glasses, crouched, dripping, eyes blazing.\n\n\"My turn,\" she says.\n\nAnd she's right. It's her turn. The whole bar watches Nala Vanterpool swallow you whole, right there on the table, quick and furious and completely without manners, and then sit down in her reserved booth with her arms folded over her round middle and a look of enormous satisfaction.\n\n\"Closing time,\" she says to Juno. \"I'll let her out at closing time. Maybe.\"",
       "options": [
         {
           "text": "Wait inside her and hope she means it",
@@ -37215,7 +37215,7 @@
               "weight": 70
             },
             {
-              "goto": "w2_bianca_dg",
+              "goto": "w2_nala_dg",
               "weight": 30
             }
           ],
@@ -37230,31 +37230,31 @@
               "b_kept"
             ],
             "relationship": {
-              "bianca": 2
+              "nala": 2
             }
           },
           "reply": "You wait. You can hear her humming. Every so often she pats you, and says \"Maybe,\" just to remind you."
         }
       ]
     },
-    "w2_bianca_dg": {
+    "w2_nala_dg": {
       "title": "The Glass Spire – penthouse",
-      "character": "bianca",
+      "character": "nala",
       "digested": true,
       "options": [],
-      "text": "Closing time comes and goes. Bianca doesn't let you out. She has Mimsy bring the cart round, and rides up the hill with her arms folded over you, humming.\n\n\"You ate me twice,\" she murmurs, in the lift, to herself. \"Nobody gets a third time.\"\n\nThe penthouse is very quiet, and very high up, and nobody ever looks inside a Vanterpool.\n\nYou've been digested."
+      "text": "Closing time comes and goes. Nala doesn't let you out. She has Mimsy bring the cart round, and rides up the hill with her arms folded over you, humming.\n\n\"You ate me twice,\" she murmurs, in the lift, to herself. \"Nobody gets a third time.\"\n\nThe penthouse is very quiet, and very high up, and nobody ever looks inside a Vanterpool.\n\nYou've been digested."
     },
-    "w2_party_bianca": {
+    "w2_party_nala": {
       "title": "The lake – the dock",
-      "character": "bianca",
-      "text": "Bianca Vanterpool came to a lake party in a white dress and heels. She's standing at the very edge of the dock, where the boards are dry, holding a glass of lemonade at arm's length as if it might attack her, while the whole party splashes around her.\n\nShe sees you coming and her chin goes up.\n\n\"You're late,\" she says.\n\n\"I'm on time.\"\n\n\"You're late compared to when I wanted you.\" She puts the lemonade down on a post. The band strikes up something slow. Bianca holds out her hand, palm down, like she expects you to kiss it again. \"Well? I came all the way to a LAKE.\"",
+      "character": "nala",
+      "text": "Nala Vanterpool came to a lake party in a white dress and heels. She's standing at the very edge of the dock, where the boards are dry, holding a glass of lemonade at arm's length as if it might attack her, while the whole party splashes around her.\n\nShe sees you coming and her chin goes up.\n\n\"You're late,\" she says.\n\n\"I'm on time.\"\n\n\"You're late compared to when I wanted you.\" She puts the lemonade down on a post. The band strikes up something slow. Nala holds out her hand, palm down, like she expects you to kiss it again. \"Well? I came all the way to a LAKE.\"",
       "options": [
         {
           "text": "Dance with her. Properly.",
-          "goto": "w2_party_bianca_dance",
+          "goto": "w2_party_nala_dance",
           "effects": {
             "relationship": {
-              "bianca": 3
+              "nala": 3
             },
             "set_flag": [
               "b_danced"
@@ -37263,19 +37263,19 @@
         },
         {
           "text": "Dance with her, and dip her right off the dock",
-          "goto": "w2_party_bianca_splash",
+          "goto": "w2_party_nala_splash",
           "effects": {
             "relationship": {
-              "bianca": 1
+              "nala": 1
             }
           }
         }
       ]
     },
-    "w2_party_bianca_dance": {
+    "w2_party_nala_dance": {
       "title": "The lake – the dock",
-      "character": "bianca",
-      "text": "You take her hand, and she steps in close, and it turns out that Bianca Vanterpool can dance. Really dance. Years of lessons, you'd bet; her back is straight and her steps are perfect. She leads, of course. You let her, for one verse.\n\nThen you take the lead back, and she stiffens, and then, slowly, lets you.\n\n\"Nobody leads me,\" she murmurs.\n\n\"Nobody's eaten you twice, either.\"\n\nHer crest goes pink. She puts her head down on your shoulder, as if she's just tired, and doesn't lift it until the song ends. When it does, she steps back, smooths her dress, and says in her normal voice, \"Adequate.\"\n\nThen she walks off down the dock, and you see her stop at the end of it, and press both hands to her face, and stand there for a very long time.",
+      "character": "nala",
+      "text": "You take her hand, and she steps in close, and it turns out that Nala Vanterpool can dance. Really dance. Years of lessons, you'd bet; her back is straight and her steps are perfect. She leads, of course. You let her, for one verse.\n\nThen you take the lead back, and she stiffens, and then, slowly, lets you.\n\n\"Nobody leads me,\" she murmurs.\n\n\"Nobody's eaten you twice, either.\"\n\nShe goes pink. She puts her head down on your shoulder, as if she's just tired, and doesn't lift it until the song ends. When it does, she steps back, smooths her dress, and says in her normal voice, \"Adequate.\"\n\nThen she walks off down the dock, and you see her stop at the end of it, and press both hands to her face, and stand there for a very long time.",
       "options": [
         {
           "text": "Back to the party",
@@ -37289,10 +37289,10 @@
         }
       ]
     },
-    "w2_party_bianca_splash": {
+    "w2_party_nala_splash": {
       "title": "The lake",
-      "character": "bianca",
-      "text": "You dance. She's good. You're better at the one thing that matters, which is the dip at the end, which you do so far and so fast that Bianca Vanterpool goes straight over the edge of the dock in her white dress and into the lake with a splash that soaks Dot's cake.\n\nShe comes up spluttering. Her hair is ruined. Her dress is see-through. She's absolutely furious.\n\nAnd then she grabs your ankle, and pulls you in after her, and in the warm green water, laughing and swearing, she swallows you, right there in front of the whole party, and floats on her back with her arms folded over her round middle, glaring at the stars.\n\n\"My turn,\" she says, to the sky. \"Finally.\"",
+      "character": "nala",
+      "text": "You dance. She's good. You're better at the one thing that matters, which is the dip at the end, which you do so far and so fast that Nala Vanterpool goes straight over the edge of the dock in her white dress and into the lake with a splash that soaks Dot's cake.\n\nShe comes up spluttering. Her hair is ruined. Her dress is see-through. She's absolutely furious.\n\nAnd then she grabs your ankle, and pulls you in after her, and in the warm green water, laughing and swearing, she swallows you, right there in front of the whole party, and floats on her back with her arms folded over her round middle, glaring at the stars.\n\n\"My turn,\" she says, to the sky. \"Finally.\"",
       "options": [
         {
           "text": "Wait for her to let you out",
@@ -37302,7 +37302,7 @@
               "weight": 75
             },
             {
-              "goto": "w2_bianca_lake_dg",
+              "goto": "w2_nala_lake_dg",
               "weight": 25
             }
           ],
@@ -37315,37 +37315,37 @@
               "b_got_you"
             ],
             "relationship": {
-              "bianca": 2
+              "nala": 2
             }
           },
-          "reply": "You wait. Bianca floats, humming something classical, and every so often she pokes you, as if to check you're still sorry."
+          "reply": "You wait. Nala floats, humming something classical, and every so often she pokes you, as if to check you're still sorry."
         }
       ]
     },
-    "w2_bianca_lake_dg": {
+    "w2_nala_lake_dg": {
       "title": "The lake – night",
-      "character": "bianca",
+      "character": "nala",
       "digested": true,
       "options": [],
-      "text": "Bianca floats for a long time. The party ends. The lanterns go out.\n\n\"You ruined my dress,\" she says, at last, quite softly, to the stars. \"You ruined my hair. You ate me twice and dunked me in a lake.\" Her arms tighten over her middle. \"Mother always says: never let anyone get the last word.\"\n\nShe gets the last word.\n\nYou've been digested."
+      "text": "Nala floats for a long time. The party ends. The lanterns go out.\n\n\"You ruined my dress,\" she says, at last, quite softly, to the stars. \"You ruined my hair. You ate me twice and dunked me in a lake.\" Her arms tighten over her middle. \"Mother always says: never let anyone get the last word.\"\n\nShe gets the last word.\n\nYou've been digested."
     },
-    "w3_bianca_swan": {
+    "w3_nala_swan": {
       "title": "The Lodge – the Molting Ball",
-      "character": "bianca",
-      "text": "Everyone at the ball is staring at the same corner. You follow their eyes.\n\nBianca Vanterpool has come as a swan. Of course she has. White feathered mask, white gown that pools on the floor like spilt milk, a tiny diamond tiara perched on the curve of her crest. She's sitting on the only good chair in the hall, which she has had carried in from somewhere, and people are queuing to compliment her.\n\nShe sees your moth mask and her mouth curves.\n\n\"Moth,\" she says. \"How fitting. Drawn to the light.\" She holds out a gloved hand. \"You may have the first dance. I've turned down eleven people to give it to you.\" A pause. \"Don't make me regret it, Badge.\"",
+      "character": "nala",
+      "text": "Everyone at the ball is staring at the same corner. You follow their eyes.\n\nNala Vanterpool has come as a swan. Of course she has. White feathered mask, white gown that pools on the floor like spilt milk, a tiny diamond tiara perched on her platinum hair. She's sitting on the only good chair in the hall, which she has had carried in from somewhere, and people are queuing to compliment her.\n\nShe sees your moth mask and her mouth curves.\n\n\"Moth,\" she says. \"How fitting. Drawn to the light.\" She holds out a gloved hand. \"You may have the first dance. I've turned down eleven people to give it to you.\" A pause. \"Don't make me regret it, Badge.\"",
       "options": [
         {
           "text": "Take her hand",
-          "goto": "w3_bianca_waltz",
+          "goto": "w3_nala_waltz",
           "effects": {
             "relationship": {
-              "bianca": 2
+              "nala": 2
             }
           }
         },
         {
           "text": "\"Twelve,\" you say, and walk away",
-          "goto": "w3_bianca_hunt",
+          "goto": "w3_nala_hunt",
           "effects": {
             "set_flag": [
               "b_snubbed"
@@ -37355,7 +37355,7 @@
         },
         {
           "text": "Drag her into the cloakroom and eat her, swan and all",
-          "goto": "w3_bianca_cloak",
+          "goto": "w3_nala_cloak",
           "effects": {
             "set_flag": [
               "b_ate3"
@@ -37364,10 +37364,10 @@
         }
       ]
     },
-    "w3_bianca_waltz": {
+    "w3_nala_waltz": {
       "title": "The Lodge – the Molting Ball",
-      "character": "bianca",
-      "text": "You waltz. The whole hall makes room. Bianca's dress swirls round your ankles and her gloved hand is tight on your shoulder, and she doesn't say anything at all for the whole first verse, which is a record.\n\n\"Mother isn't coming,\" she says, eventually, to your collarbone. \"To the ball. She said she would. She always says she will.\" Her voice is perfectly level. \"I had the dress made. Three fittings.\"\n\n\"It's a beautiful dress.\"\n\n\"I KNOW it's a beautiful dress.\" Her grip tightens. \"That's not the point.\" The song ends. She doesn't let go. \"The point is that you're the only person in this whole city who isn't scared of me, and I don't know what to do with that, and I hate not knowing what to do.\"\n\nShe looks up. Behind the swan mask her eyes are bright and furious and very, very wet.",
+      "character": "nala",
+      "text": "You waltz. The whole hall makes room. Nala's dress swirls round your ankles and her gloved hand is tight on your shoulder, and she doesn't say anything at all for the whole first verse, which is a record.\n\n\"Mother isn't coming,\" she says, eventually, to your collarbone. \"To the ball. She said she would. She always says she will.\" Her voice is perfectly level. \"I had the dress made. Three fittings.\"\n\n\"It's a beautiful dress.\"\n\n\"I KNOW it's a beautiful dress.\" Her grip tightens. \"That's not the point.\" The song ends. She doesn't let go. \"The point is that you're the only person in this whole city who isn't scared of me, and I don't know what to do with that, and I hate not knowing what to do.\"\n\nShe looks up. Behind the swan mask her eyes are bright and furious and very, very wet.",
       "options": [
         {
           "text": "Kiss her",
@@ -37378,26 +37378,26 @@
               "b_soft"
             ],
             "relationship": {
-              "bianca": 3
+              "nala": 3
             }
           },
           "reply": "You kiss her, in the middle of the dance floor, swan mask and all. She makes a small startled sound against your mouth, and then grabs your collar with both gloved hands and kisses you back like it's a competition she intends to win. When you finally pull apart, the whole hall is applauding, and she's so pink she's practically glowing."
         },
         {
           "text": "\"Eat me, then. That's what you do when you don't know what to do.\"",
-          "goto": "w3_bianca_kept",
+          "goto": "w3_nala_kept",
           "effects": {
             "relationship": {
-              "bianca": 2
+              "nala": 2
             }
           }
         }
       ]
     },
-    "w3_bianca_kept": {
+    "w3_nala_kept": {
       "title": "The Lodge – an alcove",
-      "character": "bianca",
-      "text": "Bianca stares at you. Then she laughs, a short, wet, astonished laugh, and pulls you off the dance floor into an alcove behind the curtains, and takes you, slow and careful and not at all like the hill road, her gloved hand cradling the back of your head.\n\nThen she sits down on the window seat, swan gown spread round her, both arms wrapped round her middle, and watches the ball through the gap in the curtains.\n\n\"You're the only thing I've got that Mother didn't buy,\" she says, very quietly.",
+      "character": "nala",
+      "text": "Nala stares at you. Then she laughs, a short, wet, astonished laugh, and pulls you off the dance floor into an alcove behind the curtains, and takes you, slow and careful and not at all like the hill road, her gloved hand cradling the back of your head.\n\nThen she sits down on the window seat, swan gown spread round her, both arms wrapped round her middle, and watches the ball through the gap in the curtains.\n\n\"You're the only thing I've got that Mother didn't buy,\" she says, very quietly.",
       "options": [
         {
           "text": "Pat her, gently, so she knows you're still there",
@@ -37407,7 +37407,7 @@
               "weight": 85
             },
             {
-              "goto": "w3_bianca_dg",
+              "goto": "w3_nala_dg",
               "weight": 15
             }
           ],
@@ -37422,7 +37422,7 @@
               "b_kept"
             ],
             "relationship": {
-              "bianca": 3
+              "nala": 3
             }
           },
           "reply": "You pat her. She pats back, through the silk, once, twice."
@@ -37435,7 +37435,7 @@
               "weight": 65
             },
             {
-              "goto": "w3_bianca_dg",
+              "goto": "w3_nala_dg",
               "weight": 35
             }
           ],
@@ -37450,31 +37450,31 @@
               "b_kept"
             ],
             "relationship": {
-              "bianca": 3
+              "nala": 3
             }
           },
-          "reply": "You go still. Bianca's breathing slows. Her arms get tighter, and tighter."
+          "reply": "You go still. Nala's breathing slows. Her arms get tighter, and tighter."
         }
       ]
     },
-    "w3_bianca_dg": {
+    "w3_nala_dg": {
       "title": "The Lodge – an alcove",
-      "character": "bianca",
+      "character": "nala",
       "digested": true,
       "options": [],
-      "text": "\"The only thing Mother didn't buy,\" Bianca murmurs again, much later, when the ball is over and the candles are out.\n\nShe doesn't move from the window seat.\n\n\"I never give back the things I love,\" she says. \"I don't know how. Nobody ever taught me.\"\n\nYou've been digested."
+      "text": "\"The only thing Mother didn't buy,\" Nala murmurs again, much later, when the ball is over and the candles are out.\n\nShe doesn't move from the window seat.\n\n\"I never give back the things I love,\" she says. \"I don't know how. Nobody ever taught me.\"\n\nYou've been digested."
     },
-    "w3_bianca_hunt": {
+    "w3_nala_hunt": {
       "title": "The Lodge – the balcony",
-      "character": "bianca",
+      "character": "nala",
       "append": true,
-      "text": "You make it as far as the balcony before the swan catches you.\n\nShe's fast in that gown. She's fast in anything. She backs you up against the stone balustrade in the cold night air, with the ball glowing gold through the windows behind her, and the tiara crooked on her crest.\n\n\"Twelve,\" she says, very quietly. \"You walked away from me in front of everybody.\"\n\n\"You'll live.\"\n\n\"Yes,\" says Bianca. \"I will. You, on the other hand, are going to spend the rest of the ball finding out what I do to people who make me feel stupid.\"",
+      "text": "You make it as far as the balcony before the swan catches you.\n\nShe's fast in that gown. She's fast in anything. She backs you up against the stone balustrade in the cold night air, with the ball glowing gold through the windows behind her, and the tiara crooked in her hair.\n\n\"Twelve,\" she says, very quietly. \"You walked away from me in front of everybody.\"\n\n\"You'll live.\"\n\n\"Yes,\" says Nala. \"I will. You, on the other hand, are going to spend the rest of the ball finding out what I do to people who make me feel stupid.\"",
       "struggle": {
-        "enemy": "bianca",
-        "win": "w3_bianca_hunt_won",
-        "lose": "w3_bianca_hunt_lost",
+        "enemy": "nala",
+        "win": "w3_nala_hunt_won",
+        "lose": "w3_nala_hunt_lost",
         "intent": "play",
-        "intro": "You snubbed Bianca Vanterpool in front of her whole queue. She chased you onto the balcony in her swan gown, and she's going to make you regret it. Get out before midnight.",
+        "intro": "You snubbed Nala Vanterpool in front of her whole queue. She chased you onto the balcony in her swan gown, and she's going to make you regret it. Get out before midnight.",
         "taunts": {
           "start": [
             "\"Twelve, was it? Then you can be the twelfth thing I eat tonight.\""
@@ -37493,7 +37493,7 @@
         "you": {
           "struggle": [
             "\"Let me out, you overgrown pillow!\"",
-            "\"This is a BALL, Bianca!\""
+            "\"This is a BALL, Nala!\""
           ],
           "rage": [
             "\"I'll ruin the GOWN!\""
@@ -37508,7 +37508,7 @@
             "\"She checks the window every time someone looks out.\""
           ],
           "insult": [
-            "\"Your mother isn't COMING, Bianca!\""
+            "\"Your mother isn't COMING, Nala!\""
           ],
           "win": [
             "You come out of her onto the cold balcony tiles in a tangle of white silk, and lie there, gasping at the stars."
@@ -37559,7 +37559,7 @@
           "Her heart is pounding, and it isn't just anger."
         ],
         "burps": [
-          "Bianca burps behind a gloved hand, delicate and furious. \"That was a HICCUP.\""
+          "Nala burps behind a gloved hand, delicate and furious. \"That was a HICCUP.\""
         ],
         "reactions": {
           "hurt": [
@@ -37574,13 +37574,13 @@
         },
         "teased": {
           "success": [
-            "Bianca laughs despite herself, and the grip slips."
+            "Nala laughs despite herself, and the grip slips."
           ],
           "fail": [
             "\"How tiresome.\""
           ],
           "insult": [
-            "Bianca goes rigid. Her grip doesn't loosen. It goes wild, and leaves gaps everywhere, and her breath catches, badly."
+            "Nala goes rigid. Her grip doesn't loosen. It goes wild, and leaves gaps everywhere, and her breath catches, badly."
           ]
         },
         "talk": {
@@ -37588,7 +37588,7 @@
             "\"You turned down eleven people to dance with me. You don't want to spend the night digesting me instead.\""
           ],
           "success": [
-            "A long silence. \"...No,\" Bianca admits. \"I don't.\" And she lets you go, slow and careful, onto the tiles."
+            "A long silence. \"...No,\" Nala admits. \"I don't.\" And she lets you go, slow and careful, onto the tiles."
           ],
           "fail": [
             "\"Watch me.\""
@@ -37603,28 +37603,28 @@
         "keep": {
           "chance": 0.35,
           "text": [
-            "\"Actually,\" Bianca says, very softly, \"I don't think I'll let you go back in there at all.\" Her arms lock round her middle."
+            "\"Actually,\" Nala says, very softly, \"I don't think I'll let you go back in there at all.\" Her arms lock round her middle."
           ],
           "bored": [
-            "Bianca stops fighting you and just stands at the balustrade, looking out at the city, holding on, and forgets you're not a thing she owns."
+            "Nala stops fighting you and just stands at the balustrade, looking out at the city, holding on, and forgets you're not a thing she owns."
           ],
           "end": [
             "Your strength runs out. At midnight, the Swan unmasks to thunderous applause, alone, one gloved hand pressed to her middle.\n\nYou've been digested."
           ]
         },
         "win_burps": [
-          "Bianca lets out a small, satisfied burp, and straightens her tiara."
+          "Nala lets out a small, satisfied burp, and straightens her tiara."
         ],
         "escape_burps": [
-          "Bianca hiccups, outraged, as you spill out onto the tiles."
+          "Nala hiccups, outraged, as you spill out onto the tiles."
         ],
         "restart": false
       }
     },
-    "w3_bianca_hunt_won": {
+    "w3_nala_hunt_won": {
       "title": "The Lodge – the balcony",
-      "character": "bianca",
-      "text": "You lie on the cold tiles, and Bianca sits down on the balustrade beside you in the ruin of her white gown, and doesn't say anything for a long time.\n\n\"You walked away,\" she says finally. \"And then you got out.\" She pulls off the swan mask and looks at it. \"Nobody does either. I don't know why I keep finding that so...\" She stops. \"Attractive. Don't repeat that.\"\n\nShe stands, shakes out the gown, and holds out a hand to help you up. It's the first time she's ever offered.\n\n\"Last dance is mine,\" she says. \"Don't walk away from that one.\"",
+      "character": "nala",
+      "text": "You lie on the cold tiles, and Nala sits down on the balustrade beside you in the ruin of her white gown, and doesn't say anything for a long time.\n\n\"You walked away,\" she says finally. \"And then you got out.\" She pulls off the swan mask and looks at it. \"Nobody does either. I don't know why I keep finding that so...\" She stops. \"Attractive. Don't repeat that.\"\n\nShe stands, shakes out the gown, and holds out a hand to help you up. It's the first time she's ever offered.\n\n\"Last dance is mine,\" she says. \"Don't walk away from that one.\"",
       "options": [
         {
           "text": "Take her hand and go back in",
@@ -37639,16 +37639,16 @@
               "b_soft"
             ],
             "relationship": {
-              "bianca": 3
+              "nala": 3
             }
           }
         }
       ]
     },
-    "w3_bianca_hunt_lost": {
+    "w3_nala_hunt_lost": {
       "title": "The Lodge – the balcony",
-      "character": "bianca",
-      "text": "Your strength runs out. Bianca sinks down onto the balcony bench with a long, satisfied, slightly shaky sigh and folds her arms over her round middle.\n\nShe keeps you through the rest of the ball, sitting out there in the cold with her white gown spread round her, watching the dancers through the window. Every so often she talks to you. About dance lessons. About her mother. About how the penthouse has eleven rooms and nobody in any of them.\n\nAt midnight, she lets you out on the tiles, and straightens your moth mask with one gloved finger.\n\n\"Twelve,\" she says. \"You'll remember that number.\"",
+      "character": "nala",
+      "text": "Your strength runs out. Nala sinks down onto the balcony bench with a long, satisfied, slightly shaky sigh and folds her arms over her round middle.\n\nShe keeps you through the rest of the ball, sitting out there in the cold with her white gown spread round her, watching the dancers through the window. Every so often she talks to you. About dance lessons. About her mother. About how the penthouse has eleven rooms and nobody in any of them.\n\nAt midnight, she lets you out on the tiles, and straightens your moth mask with one gloved finger.\n\n\"Twelve,\" she says. \"You'll remember that number.\"",
       "options": [
         {
           "text": "Stagger back inside",
@@ -37663,41 +37663,41 @@
               "b_got_you"
             ],
             "relationship": {
-              "bianca": 2
+              "nala": 2
             }
           }
         }
       ]
     },
-    "w3_bianca_cloak": {
+    "w3_nala_cloak": {
       "title": "The Lodge – the cloakroom",
-      "character": "bianca",
+      "character": "nala",
       "append": true,
-      "text": "You take her gloved hand like you're going to kiss it, and then you yank, and Bianca Vanterpool goes off her good chair and into the cloakroom with you in a storm of white silk and outraged feathers.\n\n\"Not the GOWN—\"\n\nToo late for the gown. It's a long, hot, absurd struggle among the coats, and her tiara ends up on your head at one point, and she nearly gets out twice. But you get her. All of her. Swan and all.",
+      "text": "You take her gloved hand like you're going to kiss it, and then you yank, and Nala Vanterpool goes off her good chair and into the cloakroom with you in a storm of white silk and outraged feathers.\n\n\"Not the GOWN—\"\n\nToo late for the gown. It's a long, hot, absurd struggle among the coats, and her tiara ends up on your head at one point, and she nearly gets out twice. But you get her. All of her. Swan and all.",
       "devour": {
-        "prey": "bianca",
-        "win": "w3_bianca_cloak_ate",
-        "lose": "w3_bianca_cloak_burst",
+        "prey": "nala",
+        "win": "w3_nala_cloak_ate",
+        "lose": "w3_nala_cloak_burst",
         "intro": "You ate the Swan of the Molting Ball in a cloakroom. Three fittings' worth of gown is inside you, and so is a very, very angry Vanterpool.",
         "lines": {
           "struggle": [
-            "Bianca pushes up in a rustle of silk.",
-            "Bianca climbs, swearing in at least two languages."
+            "Nala pushes up in a rustle of silk.",
+            "Nala climbs, swearing in at least two languages."
           ],
           "thrash": [
-            "Bianca throws an absolute tantrum, and the coats sway on their hooks.",
-            "Bianca kicks like the gown is the enemy."
+            "Nala throws an absolute tantrum, and the coats sway on their hooks.",
+            "Nala kicks like the gown is the enemy."
           ],
           "rest": [
-            "Bianca goes still. You can hear her trying not to cry about the gown.",
-            "Bianca stops and breathes, slowly, through her nose."
+            "Nala goes still. You can hear her trying not to cry about the gown.",
+            "Nala stops and breathes, slowly, through her nose."
           ],
           "plead": [
             "\"Three FITTINGS!\"",
             "\"I'll give you the tiara. Real diamonds. Just let me OUT.\""
           ],
           "tickle": [
-            "Bianca finds your ribs with a gloved finger and gets her revenge.",
+            "Nala finds your ribs with a gloved finger and gets her revenge.",
             "A sharp, vicious tickle, right under the ribs."
           ]
         },
@@ -37755,10 +37755,10 @@
         }
       }
     },
-    "w3_bianca_cloak_ate": {
+    "w3_nala_cloak_ate": {
       "title": "The Lodge – the cloakroom",
-      "character": "bianca",
-      "text": "Bianca stops fighting. There's a long, sniffling, silk-rustling silence.\n\n\"Three times,\" she says, at last. \"Three. Do you know how many people have eaten me in my entire life?\"\n\n\"Three?\"\n\n\"ONE. You. Three times.\" A very long pause. \"It's the only time anyone ever touches me without wanting something from Mother.\"\n\nYou don't know what to say to that. So you sit among the coats with the swan inside you, and her tiara on your head, and pat her, gently, until the clock strikes twelve. When you let her out, she doesn't say anything. She just puts her tiara back on, and takes your hand, and doesn't let go of it for the rest of the night.",
+      "character": "nala",
+      "text": "Nala stops fighting. There's a long, sniffling, silk-rustling silence.\n\n\"Three times,\" she says, at last. \"Three. Do you know how many people have eaten me in my entire life?\"\n\n\"Three?\"\n\n\"ONE. You. Three times.\" A very long pause. \"It's the only time anyone ever touches me without wanting something from Mother.\"\n\nYou don't know what to say to that. So you sit among the coats with the swan inside you, and her tiara on your head, and pat her, gently, until the clock strikes twelve. When you let her out, she doesn't say anything. She just puts her tiara back on, and takes your hand, and doesn't let go of it for the rest of the night.",
       "options": [
         {
           "text": "Go back to the ball, hand in hand",
@@ -37770,7 +37770,7 @@
               "b_spark"
             ],
             "relationship": {
-              "bianca": 3
+              "nala": 3
             },
             "condition_minutes": {
               "full": 120
@@ -37779,10 +37779,10 @@
         }
       ]
     },
-    "w3_bianca_cloak_burst": {
+    "w3_nala_cloak_burst": {
       "title": "The Lodge – the cloakroom",
-      "character": "bianca",
-      "text": "Bianca braces both heels against your ribs and comes out of you in a white silk avalanche, and before you've even caught your breath she has you pinned among the coats, tiara crooked, breathing hard.\n\n\"Third time,\" she pants, \"is MINE.\"\n\nAnd it is. She swallows you in the cloakroom, quick and furious, and then sits on the coat rack bench with her arms folded over you and refuses to go back to the ball until midnight.",
+      "character": "nala",
+      "text": "Nala braces both heels against your ribs and comes out of you in a white silk avalanche, and before you've even caught your breath she has you pinned among the coats, tiara crooked, breathing hard.\n\n\"Third time,\" she pants, \"is MINE.\"\n\nAnd it is. She swallows you in the cloakroom, quick and furious, and then sits on the coat rack bench with her arms folded over you and refuses to go back to the ball until midnight.",
       "options": [
         {
           "text": "Wait for midnight",
@@ -37792,7 +37792,7 @@
               "weight": 70
             },
             {
-              "goto": "w3_bianca_dg",
+              "goto": "w3_nala_dg",
               "weight": 30
             }
           ],
@@ -37807,24 +37807,24 @@
               "b_spark"
             ],
             "relationship": {
-              "bianca": 2
+              "nala": 2
             }
           },
           "reply": "You wait. She hums the waltz, badly, every so often stopping to say \"Third time\" to herself, very satisfied."
         }
       ]
     },
-    "w4_bianca_gondola": {
+    "w4_nala_gondola": {
       "title": "The canal – Lantern Night",
-      "character": "bianca",
-      "text": "There's a gondola on the canal, all in white, with a white lantern on the prow and a white cushion in the back. Mimsy is poling it, very slowly, looking bored. In the back sits Bianca, in a white coat, holding a white paper lantern in her lap.\n\nThe lantern is blank. Everyone else's has a wish written inside. Hers doesn't.\n\nShe sees you on the bridge, and for once she doesn't smile, or sneer, or snap her fingers. She just looks at you. Then she says, \"Mimsy, stop,\" and Mimsy stops.\n\n\"I don't know what to wish for,\" says Bianca. \"I have everything.\" A pause. \"Get in, Badge. Before I change my mind.\"",
+      "character": "nala",
+      "text": "There's a gondola on the canal, all in white, with a white lantern on the prow and a white cushion in the back. Mimsy is poling it, very slowly, looking bored. In the back sits Nala, in a white coat, holding a white paper lantern in her lap.\n\nThe lantern is blank. Everyone else's has a wish written inside. Hers doesn't.\n\nShe sees you on the bridge, and for once she doesn't smile, or sneer, or snap her fingers. She just looks at you. Then she says, \"Mimsy, stop,\" and Mimsy stops.\n\n\"I don't know what to wish for,\" says Nala. \"I have everything.\" A pause. \"Get in, Badge. Before I change my mind.\"",
       "options": [
         {
           "text": "Get in and help her write a wish",
-          "goto": "w4_bianca_wish",
+          "goto": "w4_nala_wish",
           "effects": {
             "relationship": {
-              "bianca": 3
+              "nala": 3
             },
             "set_flag": [
               "b_soft"
@@ -37833,16 +37833,16 @@
         },
         {
           "text": "Get in and push her into the canal",
-          "goto": "w4_bianca_dunk",
+          "goto": "w4_nala_dunk",
           "effects": {
             "relationship": {
-              "bianca": 1
+              "nala": 1
             }
           }
         },
         {
           "text": "Get in and kiss her",
-          "goto": "w4_bianca_kiss",
+          "goto": "w4_nala_kiss",
           "if": {
             "any_flags": [
               "b_spark",
@@ -37851,7 +37851,7 @@
           },
           "effects": {
             "relationship": {
-              "bianca": 3
+              "nala": 3
             },
             "set_flag": [
               "b_kissed"
@@ -37860,9 +37860,9 @@
         }
       ]
     },
-    "w4_bianca_wish": {
+    "w4_nala_wish": {
       "title": "The canal – Lantern Night",
-      "character": "bianca",
+      "character": "nala",
       "text": "You climb in, and the gondola rocks, and she grabs your arm and doesn't let go of it after it's steady.\n\n\"Wish for something you can't buy,\" you say.\n\nShe thinks about it for a long time, frowning, pen in hand, while the canal fills up with floating lights all around you. Then she writes something, quickly, and folds the lantern shut before you can see.\n\n\"Don't read it,\" she says.\n\n\"I won't.\"\n\nShe lights it, and sets it on the water, and it drifts away among a thousand others. You'd never find it again. She watches it go until it's just one more light.\n\n\"It was about you,\" she says, without looking at you. \"Obviously. Don't make it a thing.\"",
       "options": [
         {
@@ -37877,10 +37877,10 @@
         }
       ]
     },
-    "w4_bianca_dunk": {
+    "w4_nala_dunk": {
       "title": "The canal – Lantern Night",
-      "character": "bianca",
-      "text": "You get in. You sit down. You smile at her. And then you tip her, white coat and white lantern and all, backwards over the side and into the canal with a splash that rocks every gondola for twenty metres.\n\nMimsy doesn't even look round. \"Miss is in the canal,\" she observes.\n\nBianca surfaces, spluttering, her blowout ruined for the third time this month. She looks at you. She looks at the white lantern floating beside her, soaked, its blank paper going see-through.\n\nAnd then she starts laughing. Really laughing, helplessly, in the canal, with the lanterns floating round her head like stars.\n\n\"I wish,\" she gasps, \"I wish you'd get in here,\" and she grabs your ankle and pulls, and you go in, and in the warm dark water, still laughing, she swallows you whole and floats on her back among the lanterns with her arms round her middle.",
+      "character": "nala",
+      "text": "You get in. You sit down. You smile at her. And then you tip her, white coat and white lantern and all, backwards over the side and into the canal with a splash that rocks every gondola for twenty metres.\n\nMimsy doesn't even look round. \"Miss is in the canal,\" she observes.\n\nNala surfaces, spluttering, her blowout ruined for the third time this month. She looks at you. She looks at the white lantern floating beside her, soaked, its blank paper going see-through.\n\nAnd then she starts laughing. Really laughing, helplessly, in the canal, with the lanterns floating round her head like stars.\n\n\"I wish,\" she gasps, \"I wish you'd get in here,\" and she grabs your ankle and pulls, and you go in, and in the warm dark water, still laughing, she swallows you whole and floats on her back among the lanterns with her arms round her middle.",
       "options": [
         {
           "text": "Laugh along with her from inside",
@@ -37890,7 +37890,7 @@
               "weight": 85
             },
             {
-              "goto": "w4_bianca_dg",
+              "goto": "w4_nala_dg",
               "weight": 15
             }
           ],
@@ -37905,7 +37905,7 @@
               "b_soft"
             ],
             "relationship": {
-              "bianca": 3
+              "nala": 3
             }
           },
           "reply": "You laugh. She feels it, and laughs harder, and the lanterns bob round her."
@@ -37918,7 +37918,7 @@
               "weight": 65
             },
             {
-              "goto": "w4_bianca_dg",
+              "goto": "w4_nala_dg",
               "weight": 35
             }
           ],
@@ -37931,24 +37931,24 @@
               "b_got_you"
             ],
             "relationship": {
-              "bianca": 2
+              "nala": 2
             }
           },
-          "reply": "You kick. \"Oh, I KNOW,\" says Bianca, delighted, and squeezes back."
+          "reply": "You kick. \"Oh, I KNOW,\" says Nala, delighted, and squeezes back."
         }
       ]
     },
-    "w4_bianca_dg": {
+    "w4_nala_dg": {
       "title": "The canal – Lantern Night",
-      "character": "bianca",
+      "character": "nala",
       "digested": true,
       "options": [],
-      "text": "Bianca floats down the canal among the lanterns, all the way to the edge of the city, laughing, and then not laughing, and then just floating, with her arms round her middle, looking up.\n\n\"I know what I wish for now,\" she whispers.\n\nShe doesn't need to write it down. She's already holding it.\n\nYou've been digested."
+      "text": "Nala floats down the canal among the lanterns, all the way to the edge of the city, laughing, and then not laughing, and then just floating, with her arms round her middle, looking up.\n\n\"I know what I wish for now,\" she whispers.\n\nShe doesn't need to write it down. She's already holding it.\n\nYou've been digested."
     },
-    "w4_bianca_kiss": {
+    "w4_nala_kiss": {
       "title": "The canal – Lantern Night",
-      "character": "bianca",
-      "text": "You climb in, and before she can say anything, you take her face in your hands and kiss her.\n\nThe gondola rocks. Mimsy, without a word, turns her back and begins to pole very slowly in the other direction.\n\nBianca kisses you back like she's furious about it, which you're starting to understand is the only way she knows how to do anything that matters. When you finally pull apart, she's breathing hard, and her blank lantern is crushed between you.\n\n\"Well,\" she says. \"That's my wish ruined. I'll have to think of a new one.\"\n\nShe doesn't let go of your coat for the rest of the ride.",
+      "character": "nala",
+      "text": "You climb in, and before she can say anything, you take her face in your hands and kiss her.\n\nThe gondola rocks. Mimsy, without a word, turns her back and begins to pole very slowly in the other direction.\n\nNala kisses you back like she's furious about it, which you're starting to understand is the only way she knows how to do anything that matters. When you finally pull apart, she's breathing hard, and her blank lantern is crushed between you.\n\n\"Well,\" she says. \"That's my wish ruined. I'll have to think of a new one.\"\n\nShe doesn't let go of your coat for the rest of the ride.",
       "options": [
         {
           "text": "Ride down the canal together",
@@ -37965,51 +37965,51 @@
         }
       ]
     },
-    "w5_month_bianca": {
+    "w5_month_nala": {
       "title": "The Glass Spire – penthouse",
-      "character": "bianca",
-      "text": "The envelope is cream, heavy, and smells of roses. Inside, in a looping, furious hand: DINNER. THE GLASS SPIRE. EIGHT. DON'T BE LATE, BADGE. —B.\n\nThe lift is working this time. The penthouse is enormous, and white, and very, very quiet. There's a table set for two by the window, with the whole city glittering below, and Bianca standing beside it in a pale pink dress, arms crossed.\n\n\"You came.\"\n\n\"You said eight.\"\n\n\"I know what I said.\" She doesn't sit down. She looks at you across the table, and her chin goes up the way it always does, and you can see her hands are shaking. \"Mother called. She wants me to come home. To Holdings. Board seat, my own office, everything.\" A pause. \"I said I'd think about it.\"\n\n\"And?\"\n\n\"And I've decided.\" She takes a breath. \"I'm staying. On one condition.\" Her crest goes slowly, completely pink. \"You're mine. Not the help. Not Badge. Mine.\" She swallows. \"I'm terrible at asking. I've never had to ask for anything. So I'm telling you, and you can say no, and I'll probably eat you, but you CAN say no.\"",
+      "character": "nala",
+      "text": "The envelope is cream, heavy, and smells of roses. Inside, in a looping, furious hand: DINNER. THE GLASS SPIRE. EIGHT. DON'T BE LATE, BADGE. —B.\n\nThe lift is working this time. The penthouse is enormous, and white, and very, very quiet. There's a table set for two by the window, with the whole city glittering below, and Nala standing beside it in a pale pink dress, arms crossed.\n\n\"You came.\"\n\n\"You said eight.\"\n\n\"I know what I said.\" She doesn't sit down. She looks at you across the table, and her chin goes up the way it always does, and you can see her hands are shaking. \"Mother called. She wants me to come home. To Holdings. Board seat, my own office, everything.\" A pause. \"I said I'd think about it.\"\n\n\"And?\"\n\n\"And I've decided.\" She takes a breath. \"I'm staying. On one condition.\" She goes slowly, completely pink. \"You're mine. Not the help. Not Badge. Mine.\" She swallows. \"I'm terrible at asking. I've never had to ask for anything. So I'm telling you, and you can say no, and I'll probably eat you, but you CAN say no.\"",
       "options": [
         {
           "text": "\"Yes. But I'm not your anything. You're mine.\"",
-          "goto": "w5_bianca_yes",
+          "goto": "w5_nala_yes",
           "effects": {
             "set_flag": [
-              "dating_bianca"
+              "dating_nala"
             ],
             "relationship": {
-              "bianca": 3
+              "nala": 3
             }
           }
         },
         {
           "text": "Eat her, right there by the window, one last time",
-          "goto": "w5_bianca_eat",
+          "goto": "w5_nala_eat",
           "effects": {
             "set_flag": [
-              "dating_bianca",
+              "dating_nala",
               "b_ate_final"
             ]
           }
         },
         {
           "text": "\"Catch me first.\" And run for the lift.",
-          "goto": "w5_bianca_chase",
+          "goto": "w5_nala_chase",
           "effects": {
             "set_flag": [
-              "dating_bianca"
+              "dating_nala"
             ],
             "relationship": {
-              "bianca": 2
+              "nala": 2
             }
           }
         }
       ]
     },
-    "w5_bianca_yes": {
+    "w5_nala_yes": {
       "title": "The Glass Spire – the balcony",
-      "character": "bianca",
-      "text": "Bianca stares at you. \"...Yours?\"\n\n\"Mine.\"\n\n\"Nobody,\" she says, \"has ever.\" She stops. Starts again. Gives up. And then she crosses the room in three steps, heels and all, and kisses you so hard you both nearly go through the window, and when she pulls back her eyes are wet and her lipstick is everywhere and she is laughing.\n\n\"Fine,\" she says. \"FINE. Yours. But I'm still eating you on weekends.\"\n\n\"Deal.\"\n\nDinner goes cold. Neither of you notices. Much later, out on the balcony, with the whole city below and her head on your shoulder, she says, quietly: \"Mother's going to be furious.\"\n\n\"Good.\"\n\nBianca Vanterpool laughs, really laughs, all the way up to the misty glass roof.",
+      "character": "nala",
+      "text": "Nala stares at you. \"...Yours?\"\n\n\"Mine.\"\n\n\"Nobody,\" she says, \"has ever.\" She stops. Starts again. Gives up. And then she crosses the room in three steps, heels and all, and kisses you so hard you both nearly go through the window, and when she pulls back her eyes are wet and her lipstick is everywhere and she is laughing.\n\n\"Fine,\" she says. \"FINE. Yours. But I'm still eating you on weekends.\"\n\n\"Deal.\"\n\nDinner goes cold. Neither of you notices. Much later, out on the balcony, with the whole city below and her head on your shoulder, she says, quietly: \"Mother's going to be furious.\"\n\n\"Good.\"\n\nNala Vanterpool laughs, really laughs, all the way up to the misty glass roof.",
       "options": [
         {
           "text": "One month down",
@@ -38024,16 +38024,16 @@
         }
       ]
     },
-    "w5_bianca_eat": {
+    "w5_nala_eat": {
       "title": "The Glass Spire – penthouse",
-      "character": "bianca",
-      "text": "You don't answer. You just walk round the table, and Bianca sees it in your face, and her eyes go wide, and then, for the first time in her life, she doesn't fight.\n\nShe holds still. She lets you. Pink dress, pearl clip, shaking hands and all, slow, by the window, with the whole glittering city below.\n\nAnd then she's inside you, and you sit down in her white chair with both arms round her, and you hear her, muffled, laughing and crying at once.\n\n\"That's a yes,\" she says. \"That's a yes, isn't it. You've got a horrible way of saying it.\"",
+      "character": "nala",
+      "text": "You don't answer. You just walk round the table, and Nala sees it in your face, and her eyes go wide, and then, for the first time in her life, she doesn't fight.\n\nShe holds still. She lets you. Pink dress, pearl clip, shaking hands and all, slow, by the window, with the whole glittering city below.\n\nAnd then she's inside you, and you sit down in her white chair with both arms round her, and you hear her, muffled, laughing and crying at once.\n\n\"That's a yes,\" she says. \"That's a yes, isn't it. You've got a horrible way of saying it.\"",
       "options": [
         {
           "text": "Keep her until the sun comes up",
           "random": [
             {
-              "goto": "w5_bianca_morning",
+              "goto": "w5_nala_morning",
               "weight": 1
             }
           ],
@@ -38043,16 +38043,16 @@
               "full": 300
             },
             "relationship": {
-              "bianca": 3
+              "nala": 3
             }
           },
           "reply": "You keep her all night, in her own penthouse, while she talks. About everything. About nothing. Around three in the morning she falls asleep inside you, and you can feel her purr."
         }
       ]
     },
-    "w5_bianca_morning": {
+    "w5_nala_morning": {
       "title": "The Glass Spire – morning",
-      "character": "bianca",
+      "character": "nala",
       "text": "In the morning, you let her out on the white rug by the window, in the gold light, and she lies there looking up at you with her hair everywhere and her dress ruined and an expression you've never seen on her face.\n\nHappy. Just plainly, stupidly happy.\n\n\"Yours,\" she says. \"Fine. You win. Don't get used to it.\"\n\nShe pulls you down onto the rug next to her. Mimsy, passing the doorway with a breakfast tray, stops, looks, and quietly takes the tray away again.",
       "options": [
         {
@@ -38067,17 +38067,17 @@
         }
       ]
     },
-    "w5_bianca_chase": {
+    "w5_nala_chase": {
       "title": "The Glass Spire – the lift",
-      "character": "bianca",
+      "character": "nala",
       "append": true,
-      "text": "You turn, and run, and make it as far as the lift.\n\nThe doors close. Bianca slides through the gap at the last moment, in her heels, which should be impossible, and the doors shut behind her, and you're alone in a mirrored box with a heiress who is breathing hard and smiling like a shark.\n\n\"Forty floors,\" she says. \"Plenty of time.\"",
+      "text": "You turn, and run, and make it as far as the lift.\n\nThe doors close. Nala slides through the gap at the last moment, in her heels, which should be impossible, and the doors shut behind her, and you're alone in a mirrored box with a heiress who is breathing hard and smiling like a shark.\n\n\"Forty floors,\" she says. \"Plenty of time.\"",
       "struggle": {
-        "enemy": "bianca",
-        "win": "w5_bianca_chase_won",
-        "lose": "w5_bianca_chase_lost",
+        "enemy": "nala",
+        "win": "w5_nala_chase_won",
+        "lose": "w5_nala_chase_lost",
         "intent": "play",
-        "intro": "You ran. Bianca caught you in her own lift, between floors, in her pink dress. She's going to keep you until you say it. Get out before she gets her answer the hard way.",
+        "intro": "You ran. Nala caught you in her own lift, between floors, in her pink dress. She's going to keep you until you say it. Get out before she gets her answer the hard way.",
         "taunts": {
           "start": [
             "\"Caught you. Now SAY it.\""
@@ -38095,7 +38095,7 @@
         },
         "you": {
           "struggle": [
-            "\"Bianca! This lift is TINY!\"",
+            "\"Nala! This lift is TINY!\"",
             "\"Let me out and I'll say it!\""
           ],
           "rage": [
@@ -38162,7 +38162,7 @@
           "Her heart is going like she's running, even though she's standing still."
         ],
         "burps": [
-          "Bianca hiccups, then burps, mortified. \"Not NOW.\""
+          "Nala hiccups, then burps, mortified. \"Not NOW.\""
         ],
         "reactions": {
           "hurt": [
@@ -38177,7 +38177,7 @@
         },
         "teased": {
           "success": [
-            "Bianca laughs, shaky, and her grip slips."
+            "Nala laughs, shaky, and her grip slips."
           ],
           "fail": [
             "\"That's not the word, Badge.\""
@@ -38191,7 +38191,7 @@
             "\"Yes. Yes, okay? YES. Now let me out.\""
           ],
           "success": [
-            "Bianca goes completely still. \"...Say it again.\" You do. She lets you out so fast you both fall over."
+            "Nala goes completely still. \"...Say it again.\" You do. She lets you out so fast you both fall over."
           ],
           "fail": [
             "\"I don't believe you. Again. Louder.\""
@@ -38199,35 +38199,35 @@
         },
         "interludes": [
           {
-            "text": "The lift stops at floor twenty. Somebody steps in, sees Bianca standing there, round, flushed and furious in a pink dress, and steps right back out again.",
+            "text": "The lift stops at floor twenty. Somebody steps in, sees Nala standing there, round, flushed and furious in a pink dress, and steps right back out again.",
             "minutes": 3
           }
         ],
         "keep": {
           "chance": 0.25,
           "text": [
-            "\"Actually,\" Bianca whispers, \"I don't need you to say it. I'll just keep you. That's an answer too.\""
+            "\"Actually,\" Nala whispers, \"I don't need you to say it. I'll just keep you. That's an answer too.\""
           ],
           "bored": [
-            "The lift reaches the bottom, and Bianca doesn't get out. She presses the top floor button again, and leans against the mirror, holding on, and stops asking."
+            "The lift reaches the bottom, and Nala doesn't get out. She presses the top floor button again, and leans against the mirror, holding on, and stops asking."
           ],
           "end": [
-            "Your strength runs out. The lift goes up, and down, and up again. Bianca never gets out.\n\nYou've been digested."
+            "Your strength runs out. The lift goes up, and down, and up again. Nala never gets out.\n\nYou've been digested."
           ]
         },
         "win_burps": [
-          "Bianca lets out a small, shaky burp, and laughs, and wipes her eyes."
+          "Nala lets out a small, shaky burp, and laughs, and wipes her eyes."
         ],
         "escape_burps": [
-          "Bianca hiccups as you slide out, and grabs your collar before you're even standing."
+          "Nala hiccups as you slide out, and grabs your collar before you're even standing."
         ],
         "restart": false
       }
     },
-    "w5_bianca_chase_won": {
+    "w5_nala_chase_won": {
       "title": "The Glass Spire – the lobby",
-      "character": "bianca",
-      "text": "You come out of her onto the lift floor in a heap, and the doors open on the lobby, and Mimsy is standing there with a coat over one arm, looking at the two of you, slimy and breathless and tangled on the floor of the lift.\n\n\"Will miss be needing the car?\" she asks.\n\nBianca looks at you. You look at her.\n\n\"Yes,\" you say, before she can. \"Yes. Obviously. YES.\"\n\nBianca makes a sound like a teakettle and grabs you by the collar and kisses you on the floor of the lift, and the doors close on Mimsy's long-suffering face, and the lift goes back up all forty floors, and nobody gets out at the top for a very long time.",
+      "character": "nala",
+      "text": "You come out of her onto the lift floor in a heap, and the doors open on the lobby, and Mimsy is standing there with a coat over one arm, looking at the two of you, slimy and breathless and tangled on the floor of the lift.\n\n\"Will miss be needing the car?\" she asks.\n\nNala looks at you. You look at her.\n\n\"Yes,\" you say, before she can. \"Yes. Obviously. YES.\"\n\nNala makes a sound like a teakettle and grabs you by the collar and kisses you on the floor of the lift, and the doors close on Mimsy's long-suffering face, and the lift goes back up all forty floors, and nobody gets out at the top for a very long time.",
       "options": [
         {
           "text": "One month down",
@@ -38240,16 +38240,16 @@
               "cozy"
             ],
             "relationship": {
-              "bianca": 3
+              "nala": 3
             }
           }
         }
       ]
     },
-    "w5_bianca_chase_lost": {
+    "w5_nala_chase_lost": {
       "title": "The Glass Spire – the balcony",
-      "character": "bianca",
-      "text": "Your strength runs out somewhere around the fifteenth floor. Bianca leans back against the mirror with a long, shaky, triumphant sigh and folds her arms over you.\n\n\"There,\" she says. \"Now you can't run.\"\n\nShe rides the lift back up to the top, and walks out onto her balcony, and sits there all night with the city below and you inside her, talking. You can't answer. It doesn't seem to matter. Around dawn, she says, quite softly: \"That's a yes, isn't it. You came to dinner. That's a yes.\"\n\nShe lets you out at sunrise, on the balcony, and puts her coat round you.\n\nIt was a yes.",
+      "character": "nala",
+      "text": "Your strength runs out somewhere around the fifteenth floor. Nala leans back against the mirror with a long, shaky, triumphant sigh and folds her arms over you.\n\n\"There,\" she says. \"Now you can't run.\"\n\nShe rides the lift back up to the top, and walks out onto her balcony, and sits there all night with the city below and you inside her, talking. You can't answer. It doesn't seem to matter. Around dawn, she says, quite softly: \"That's a yes, isn't it. You came to dinner. That's a yes.\"\n\nShe lets you out at sunrise, on the balcony, and puts her coat round you.\n\nIt was a yes.",
       "options": [
         {
           "text": "One month down",
@@ -38261,7 +38261,7 @@
               "cozy"
             ],
             "relationship": {
-              "bianca": 3
+              "nala": 3
             }
           }
         }
@@ -38663,23 +38663,23 @@
         }
       ]
     },
-    "enc_bianca_grudge": {
+    "enc_nala_grudge": {
       "title": "On your way",
-      "character": "bianca",
+      "character": "nala",
       "effects": {
         "time": 10
       },
-      "text": "A pink cart pulls up across your path and stops, exactly where you were about to step.\n\nBianca doesn't get out. She lowers her sunglasses and looks at you over them, and her face is perfectly calm in a way that is much worse than angry.\n\n\"Badge,\" she says. \"I've been talking to Mother about you. About staffing. About how some people simply don't fit.\" She steps down from the cart, heels first, and the chauffeur very carefully looks the other way. \"And then I thought, why bother with paperwork? I can just make you disappear myself.\"\n\nShe's {size:bianca}, in heels, and smiling at you like a cat at a canary.",
+      "text": "A pink cart pulls up across your path and stops, exactly where you were about to step.\n\nNala doesn't get out. She lowers her sunglasses and looks at you over them, and her face is perfectly calm in a way that is much worse than angry.\n\n\"Badge,\" she says. \"I've been talking to Mother about you. About staffing. About how some people simply don't fit.\" She steps down from the cart, heels first, and the chauffeur very carefully looks the other way. \"And then I thought, why bother with paperwork? I can just make you disappear myself.\"\n\nShe's {size:nala}, in heels, and smiling at you like a cat at a canary.",
       "options": [
         {
           "text": "Apologize. Grovel, if you have to.",
           "random": [
             {
-              "goto": "enc_bianca_sorry",
+              "goto": "enc_nala_sorry",
               "weight": 1
             },
             {
-              "goto": "enc_bianca_grudge_gulp",
+              "goto": "enc_nala_grudge_gulp",
               "weight": 1
             }
           ]
@@ -38689,23 +38689,23 @@
           "check": {
             "stat": "agility",
             "target": 6,
-            "pass": "enc_bianca_ran",
-            "fail": "enc_bianca_grudge_gulp"
+            "pass": "enc_nala_ran",
+            "fail": "enc_nala_grudge_gulp"
           }
         },
         {
           "text": "Swallow her first",
-          "goto": "enc_bianca_eat"
+          "goto": "enc_nala_eat"
         }
       ]
     },
-    "enc_bianca_sorry": {
+    "enc_nala_sorry": {
       "title": "On your way",
-      "character": "bianca",
-      "text": "You apologise. Then you apologise again, better. By the third one, Bianca is examining her nails, but the corner of her mouth has twitched.\n\n\"Fine,\" she says. \"I accept. Graciously. Because I'm gracious.\" She climbs back into the cart. \"Mimsy, drive. Badge, walk behind us. Like a parade.\"\n\nYou don't. But she seems pleased anyway.",
+      "character": "nala",
+      "text": "You apologise. Then you apologise again, better. By the third one, Nala is examining her nails, but the corner of her mouth has twitched.\n\n\"Fine,\" she says. \"I accept. Graciously. Because I'm gracious.\" She climbs back into the cart. \"Mimsy, drive. Badge, walk behind us. Like a parade.\"\n\nYou don't. But she seems pleased anyway.",
       "effects": {
         "relationship": {
-          "bianca": 2
+          "nala": 2
         }
       },
       "options": [
@@ -38715,14 +38715,14 @@
         }
       ]
     },
-    "enc_bianca_ran": {
+    "enc_nala_ran": {
       "title": "On your way",
-      "character": "bianca",
-      "text": "You run. Bianca is in heels. It isn't even close.\n\n\"Don't you DARE walk away from me!\" she shrieks after you. \"Mimsy! Follow her!\"\n\nMimsy, the chauffeur, does not follow you. Mimsy has a very calm, very slow cart and a very calm, very slow sense of priorities.",
+      "character": "nala",
+      "text": "You run. Nala is in heels. It isn't even close.\n\n\"Don't you DARE walk away from me!\" she shrieks after you. \"Mimsy! Follow her!\"\n\nMimsy, the chauffeur, does not follow you. Mimsy has a very calm, very slow cart and a very calm, very slow sense of priorities.",
       "effects": {
         "stamina": -10,
         "relationship": {
-          "bianca": -1
+          "nala": -1
         }
       },
       "options": [
@@ -38732,38 +38732,38 @@
         }
       ]
     },
-    "enc_bianca_grudge_gulp": {
+    "enc_nala_grudge_gulp": {
       "title": "On your way",
-      "character": "bianca",
-      "text": "Bianca grabs you by the collar with one perfectly manicured hand, pulls you down to her height, and kisses you on the forehead, which is so confusing that you don't move.\n\nThat's the point. She opens her mouth, and keeps opening it, and swallows you in quick, precise, impatient gulps, like she's late for something. Her chauffeur sighs and looks at her watch.\n\n\"There,\" Bianca says, patting her middle, when you're gone. \"Problem solved.\"",
+      "character": "nala",
+      "text": "Nala grabs you by the collar with one perfectly manicured hand, pulls you down to her height, and kisses you on the forehead, which is so confusing that you don't move.\n\nThat's the point. She opens her mouth, and keeps opening it, and swallows you in quick, precise, impatient gulps, like she's late for something. Her chauffeur sighs and looks at her watch.\n\n\"There,\" Nala says, patting her middle, when you're gone. \"Problem solved.\"",
       "options": [
         {
           "text": "Struggle",
-          "goto": "enc_bianca_grudge_fight"
+          "goto": "enc_nala_grudge_fight"
         }
       ]
     },
-    "enc_bianca_grudge_fight": {
-      "title": "Inside Bianca",
-      "character": "bianca",
+    "enc_nala_grudge_fight": {
+      "title": "Inside Nala",
+      "character": "nala",
       "append": true,
       "text": "You hear the cart door close, and the soft whirr of the motor. She's going for a drive.",
       "struggle": {
-        "enemy": "bianca",
-        "win": "enc_bianca_grudge_won",
-        "lose": "enc_bianca_grudge_won",
+        "enemy": "nala",
+        "win": "enc_nala_grudge_won",
+        "lose": "enc_nala_grudge_won",
         "intent": "digest",
-        "intro": "Bianca means it. She wants you gone. Get out before you're nothing but a bad memory."
+        "intro": "Nala means it. She wants you gone. Get out before you're nothing but a bad memory."
       }
     },
-    "enc_bianca_grudge_won": {
+    "enc_nala_grudge_won": {
       "title": "On your way",
-      "character": "bianca",
-      "text": "You come out in a rush, all over her cream leather seats, and Bianca makes a sound like a kettle.\n\n\"My SEATS,\" she wails. \"Do you know what these cost? Get out. Get OUT of my cart.\"\n\nYou get out. She's still yelling when the cart turns the corner. Somewhere under the yelling, you think she might be a tiny bit impressed.",
+      "character": "nala",
+      "text": "You come out in a rush, all over her cream leather seats, and Nala makes a sound like a kettle.\n\n\"My SEATS,\" she wails. \"Do you know what these cost? Get out. Get OUT of my cart.\"\n\nYou get out. She's still yelling when the cart turns the corner. Somewhere under the yelling, you think she might be a tiny bit impressed.",
       "effects": {
         "time": 30,
         "relationship": {
-          "bianca": 1
+          "nala": 1
         }
       },
       "options": [
@@ -38773,25 +38773,25 @@
         }
       ]
     },
-    "enc_bianca_eat": {
+    "enc_nala_eat": {
       "title": "On your way",
-      "character": "bianca",
-      "text": "Bianca has a lot of things. Money, a cart, a chauffeur, a mother on the board. What she doesn't have is any idea that you're going to move first.\n\nYou grab her by the shoulders and go for it, crest first, and her shriek gets very muffled very fast. Heels kick. A sunglasses lens pops out and bounces on the ground. Mimsy the chauffeur watches, chewing gum, and doesn't help at all.",
+      "character": "nala",
+      "text": "Nala has a lot of things. Money, a cart, a chauffeur, a mother on the board. What she doesn't have is any idea that you're going to move first.\n\nYou grab her by the shoulders and go for it, head first, and her shriek gets very muffled very fast. Heels kick. A sunglasses lens pops out and bounces on the ground. Mimsy the chauffeur watches, chewing gum, and doesn't help at all.",
       "effects": {
         "relationship": {
-          "bianca": -1
+          "nala": -1
         }
       },
       "devour": {
-        "prey": "bianca",
-        "win": "enc_bianca_eaten",
-        "lose": "enc_bianca_grudge_gulp",
-        "intro": "Bianca is inside you, furious and kicking. Hold on until she gives up."
+        "prey": "nala",
+        "win": "enc_nala_eaten",
+        "lose": "enc_nala_grudge_gulp",
+        "intro": "Nala is inside you, furious and kicking. Hold on until she gives up."
       }
     },
-    "enc_bianca_eaten": {
+    "enc_nala_eaten": {
       "title": "On your way",
-      "character": "bianca",
+      "character": "nala",
       "text": "Eventually, the kicking stops, and a small voice says, \"Fine. FINE. You win. Are you happy?\"\n\nYou are, a bit.\n\n\"If you let me out,\" says the voice, \"I won't tell Mother. And I'll, I'll, ugh. I'll say sorry. Ish.\"",
       "options": [
         {
@@ -38799,17 +38799,17 @@
           "goto": "$back",
           "effects": {
             "relationship": {
-              "bianca": 2
+              "nala": 2
             }
           },
-          "reply": "You let her out. Bianca stands up, smooths her coat, looks at you for a long moment, and says \"...sorry. Ish,\" and gets back in the cart very quickly."
+          "reply": "You let her out. Nala stands up, smooths her coat, looks at you for a long moment, and says \"...sorry. Ish,\" and gets back in the cart very quickly."
         },
         {
           "text": "Keep her for a while. She can apologise properly.",
           "goto": "$back",
           "effects": {
             "relationship": {
-              "bianca": -1
+              "nala": -1
             },
             "time": 60,
             "add_condition": [
@@ -38820,16 +38820,16 @@
         }
       ]
     },
-    "enc_bianca_fond": {
+    "enc_nala_fond": {
       "title": "On your way",
-      "character": "bianca",
+      "character": "nala",
       "effects": {
         "stamina": 15,
         "relationship": {
-          "bianca": 1
+          "nala": 1
         }
       },
-      "text": "\"Badge.\" Bianca is leaning out of her cart, holding out a little paper bag between two fingers like it might bite her. \"Take this. It was a mistake. The bakery gave me two.\"\n\nInside the bag is a pastry, still warm, with your name written on the paper in gold pen.\n\n\"The bakery wrote that,\" Bianca says, very fast, and goes pink right up to the tip of her crest. \"Mimsy, drive. DRIVE.\"",
+      "text": "\"Badge.\" Nala is leaning out of her cart, holding out a little paper bag between two fingers like it might bite her. \"Take this. It was a mistake. The bakery gave me two.\"\n\nInside the bag is a pastry, still warm, with your name written on the paper in gold pen.\n\n\"The bakery wrote that,\" Nala says, very fast, and goes pink right up to the tips of her ears. \"Mimsy, drive. DRIVE.\"",
       "options": [
         {
           "text": "Eat the pastry. It's very good.",
@@ -39268,10 +39268,10 @@
         }
       ]
     },
-    "gate_bianca_hatbox": {
+    "gate_nala_hatbox": {
       "title": "The hill road",
-      "character": "bianca",
-      "text": "You pick it up and hand it over. The girl takes it with two fingers, peeks inside, and closes the lid again with a small, satisfied smile. Something inside it giggles. You decide not to ask.\n\n\"Hm,\" she says, and finally looks at you over her sunglasses, quick and appraising. \"You didn't drop it. That's unusual.\"\n\nThe cart hums off up the hill before you can answer. You never got her name. Somehow you get the feeling you'll hear it again.",
+      "character": "nala",
+      "text": "You pick it up and hand it over. The girl takes it with two claws, peeks inside, and closes the lid again with a small, satisfied smile. Something inside it giggles. You decide not to ask.\n\n\"Hm. You didn't drop it,\" she says, and looks at you properly for the first time, over her sunglasses, like you've turned out to be slightly more interesting than the fish. \"Most people drop it. On purpose, usually. Petty.\" She says it with deep approval.\n\nThe cart hums off up the hill before you can answer. Halfway up, a smoked sprat comes sailing back over the fringe and lands at your feet: a tip, apparently. You never got her name. You get the feeling she'll make sure you learn it.",
       "options": [
         {
           "text": "Walk on to the Lodge",
@@ -39279,13 +39279,13 @@
         }
       ]
     },
-    "gate_bianca_snub": {
+    "gate_nala_snub": {
       "title": "The hill road",
-      "character": "bianca",
-      "text": "You step round the hatbox and keep walking.\n\nBehind you there's a small, scandalised silence. Then: \"Mimsy. Did she just—\" \"She did, miss.\" The chauffeur sounds, if anything, slightly impressed.\n\nThe cart overtakes you a moment later, slowly, so that the girl in the back can give you a long look over her sunglasses as she passes. You never got her name. You get the feeling she's going to make sure you learn it.",
+      "character": "nala",
+      "text": "You step round the hatbox and keep walking.\n\nBehind you there's a small, scandalised silence. Then: \"Mimsy. Did she just—\" \"She did, miss.\" The chauffeur sounds, if anything, slightly impressed.\n\nThe cart overtakes you a moment later, slowly, so that the girl in the back can give you a long look over her sunglasses as she passes. Then she laughs, delighted, like you've told her a joke only the two of you got, and blows you a kiss that is somehow also a threat.\n\n\"See you around, Hopeful,\" she calls. You never got her name. You get the feeling she's going to make sure you learn it.",
       "effects": {
         "relationship": {
-          "bianca": -1
+          "nala": -1
         }
       },
       "options": [
@@ -39499,9 +39499,9 @@
         }
       }
     },
-    "bianca": {
-      "name": "Bianca",
-      "character": "bianca",
+    "nala": {
+      "name": "Nala",
+      "character": "nala",
       "resistance": 75,
       "strength": 9,
       "arrows": 5,
@@ -39514,12 +39514,12 @@
       },
       "on_win": {
         "relationship": {
-          "bianca": 1
+          "nala": 1
         }
       },
       "on_lose": {
         "relationship": {
-          "bianca": -1
+          "nala": -1
         }
       }
     }
@@ -39819,7 +39819,7 @@
       "goto": "enc_mara_grudge"
     },
     {
-      "id": "bianca_grudge",
+      "id": "nala_grudge",
       "after": [
         "day2_wake",
         "day3_wake",
@@ -39841,11 +39841,11 @@
       ],
       "if": {
         "relationship_below": {
-          "bianca": -5
+          "nala": -5
         }
       },
       "chance": 60,
-      "goto": "enc_bianca_grudge"
+      "goto": "enc_nala_grudge"
     },
     {
       "id": "nell_grudge",
@@ -40080,7 +40080,7 @@
       "goto": "enc_vera_fond"
     },
     {
-      "id": "bianca_fond",
+      "id": "nala_fond",
       "after": [
         "day2_wake",
         "day3_wake",
@@ -40102,11 +40102,11 @@
       ],
       "if": {
         "relationship": {
-          "bianca": 6
+          "nala": 6
         }
       },
       "chance": 35,
-      "goto": "enc_bianca_fond"
+      "goto": "enc_nala_fond"
     },
     {
       "id": "anna_fond",
