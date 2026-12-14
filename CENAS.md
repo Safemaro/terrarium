@@ -660,7 +660,7 @@ Presas novas: `mara`, `vera`, `anna`.
 
 ### Mara, Nell e o tom dos engolimentos (Samuel, 2026-12-11 23h)
 
-- **Trabalho da Mara (2026-12-14):** salva-vidas do lago. Cadeira alta, óculos espelhados, apito no pescoço, shorts vermelhos; vigia todo mundo e protege todo mundo, menos dela mesma. Nos dias de folga "toma sol" no jardim. Citar de leve, sem aumentar o tempo de cena dela.
+- **Trabalho da Mara (2026-12-14):** segurança particular freelancer, com trabalhos de vez em quando (guarda-costas de gente rica, segurança de festa e evento); no resto do tempo é livre e "toma sol" no jardim. Camiseta preta SECURITY, óculos espelhados. Protege os clientes de todo mundo, menos dela mesma. Citar de leve, sem aumentar o tempo de cena dela.
 - **Mara é predadora absoluta. Ninguém come a Mara.**
   - Toda opção de "ir pra cima dela" leva a uma cena `_try` (`w2_bar_mara_try`, `w2_sard_mara_try`, `w2_mara_nest_try`, `w3_pool_try`). Você chega no máximo aos ombros dela, ela ri, todo mundo acha loucura, e ela te come.
   - Em `w4_horror_mara_ate`, `w4_sl_mara_ate` e `w4_wheel_mara_ate` o texto agora conta a virada.
