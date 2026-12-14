@@ -542,7 +542,21 @@
       },
       "digest_lines": [
         "Your strength gives out. Mara stretches out in the sun with a deep, contented sigh, one hand resting on her round belly. \"Told you,\" she murmurs, already half asleep. \"Snackable.\"\n\nYou've been digested."
-      ]
+      ],
+      "mood": {
+        "hates": [
+          "Mara doesn't play with you this time. There's no grin, no purr, just a long, cold, patient grip. \"You've been rude to me, darling. I've been looking forward to this.\""
+        ],
+        "dislikes": [
+          "\"Mm. You,\" Mara says, without warmth, and the walls close in a little tighter than they need to."
+        ],
+        "likes": [
+          "\"There's my favourite,\" Mara purrs, and her grip is firm, but not cruel. Not yet."
+        ],
+        "loves": [
+          "Mara's heartbeat is quick and pleased all around you. \"Ohhh, I could keep you forever,\" she sighs. \"Don't tempt me.\" She's holding you like something precious. She's still holding you."
+        ]
+      }
     },
     "nell": {
       "name": "Nell",
@@ -656,7 +670,21 @@
       },
       "digest_lines": [
         "Nell floats on her back in the middle of the lake, belly up to the sun, humming her fishing song. The ducks land on her. She lets them.\n\nYou've been digested."
-      ]
+      ],
+      "mood": {
+        "hates": [
+          "Nell isn't humming. Nell always hums. \"You were mean to me,\" she says, wobbly and hurt, and swallows hard."
+        ],
+        "dislikes": [
+          "\"Mm. You're not my friend today,\" Nell decides, and doesn't hold back."
+        ],
+        "likes": [
+          "\"Oh, it's you!\" Nell says happily, and gives you a squeeze that's almost a hug."
+        ],
+        "loves": [
+          "Nell is humming the whole time, and patting you, and telling you about fish. \"Best friend in the whole lake,\" she says. \"Still not letting you go, though.\""
+        ]
+      }
     },
     "ilsa": {
       "name": "Dr. Ilsa",
@@ -1336,6 +1364,20 @@
           "\"No! NO! I had you! I HAD you!\"",
           "\"Ugh, stop that, it's so undignified! For ME!\""
         ]
+      },
+      "mood": {
+        "hates": [
+          "\"You ruined my life,\" Tess says, through her teeth. \"So now you get to see it from the inside.\""
+        ],
+        "dislikes": [
+          "Tess snorts. \"Comfortable? Good. Don't be.\""
+        ],
+        "likes": [
+          "\"Sorry, sorry, I'll let you out soon,\" Tess says. \"Probably. Ish.\""
+        ],
+        "loves": [
+          "Tess pats her belly awkwardly. \"Is this okay? Are you okay? Kick once for yes.\""
+        ]
       }
     },
     "quill": {
@@ -1636,7 +1678,21 @@
       },
       "burps": [
         "Vera burps, quietly, and immediately says \"I didn't do that,\" with a completely straight face."
-      ]
+      ],
+      "mood": {
+        "hates": [
+          "\"Finally,\" Vera says, and there's nothing playful in it. She's been waiting for an excuse."
+        ],
+        "dislikes": [
+          "\"Don't expect me to go easy, rookie,\" Vera mutters. She doesn't."
+        ],
+        "likes": [
+          "\"Come on, rookie, give me a real fight,\" Vera says, and you can hear she's smiling."
+        ],
+        "loves": [
+          "Vera pats her belly, almost gentle. \"Take your time getting out. I don't mind.\" A pause. \"Don't tell anyone I said that.\""
+        ]
+      }
     },
     "rex_play": {
       "name": "Ms. Rex",
@@ -2174,6 +2230,20 @@
         "relationship": {
           "bianca": 1
         }
+      },
+      "mood": {
+        "hates": [
+          "\"Do you know what I do with things I don't like, Badge?\" Bianca says sweetly. \"I get rid of them.\""
+        ],
+        "dislikes": [
+          "Bianca sighs, deeply put out. \"Ugh. You. Hold still and be quiet.\""
+        ],
+        "likes": [
+          "\"Don't get the wrong idea,\" Bianca says, a little too fast. \"I'm only holding you because I want to. Not because I LIKE you.\""
+        ],
+        "loves": [
+          "Bianca's heart is pounding. \"You're mine, Badge,\" she says, very quietly, like it's a secret she wasn't going to tell."
+        ]
       }
     }
   },
@@ -2239,7 +2309,12 @@
       "options": [
         {
           "text": "\"Good morning! What does the crew actually do?\"",
-          "goto": "lodge_job"
+          "goto": "lodge_job",
+          "effects": {
+            "relationship": {
+              "anna": 1
+            }
+          }
         },
         {
           "text": "\"Do you have a band-aid? I fell outside.\"",
@@ -2366,7 +2441,10 @@
           "text": "\"Want to grab lunch before I see the chief?\"",
           "goto": "cafeteria",
           "effects": {
-            "time": 15
+            "time": 15,
+            "relationship": {
+              "lia": 1
+            }
           }
         },
         {
@@ -2429,6 +2507,11 @@
             "flags": [
               "heard_about_mara"
             ]
+          },
+          "effects": {
+            "relationship": {
+              "mara": -1
+            }
           }
         },
         {
@@ -2735,6 +2818,11 @@
             "flags": [
               "beat_mara"
             ]
+          },
+          "effects": {
+            "relationship": {
+              "rex": 1
+            }
           }
         },
         {
@@ -2790,7 +2878,10 @@
           "goto": "cafeteria_eat",
           "effects": {
             "stamina": 40,
-            "time": 20
+            "time": 20,
+            "relationship": {
+              "lia": 1
+            }
           }
         },
         {
@@ -2805,7 +2896,10 @@
           "goto": "garden",
           "effects": {
             "time": 10,
-            "stamina": -10
+            "stamina": -10,
+            "relationship": {
+              "lia": -1
+            }
           }
         }
       ],
@@ -3152,6 +3246,11 @@
             "flags": [
               "knows_about_nell"
             ]
+          },
+          "effects": {
+            "relationship": {
+              "nell": -1
+            }
           }
         },
         {
@@ -3464,7 +3563,12 @@
         },
         {
           "text": "Go talk to Anna",
-          "goto": "day2_anna"
+          "goto": "day2_anna",
+          "effects": {
+            "relationship": {
+              "anna": 1
+            }
+          }
         }
       ],
       "clock": "19:00",
@@ -4513,7 +4617,25 @@
           }
         }
       ],
-      "clock": "19:30"
+      "clock": "19:30",
+      "extra": [
+        {
+          "if": {
+            "relationship": {
+              "mara": 3
+            }
+          },
+          "text": "Through the window you can see the garden, and in it, Mara, lying on her back in the last of the sun. She lifts a lazy hand and waves at you. Just at you."
+        },
+        {
+          "if": {
+            "relationship_below": {
+              "mara": -2
+            }
+          },
+          "text": "Through the window you can see the garden, and in it, Mara, sitting very still, watching the Lodge. Watching your window, actually. She doesn't wave."
+        }
+      ]
     },
     "lia_stars": {
       "title": "The observatory roof",
@@ -5800,7 +5922,12 @@
       "options": [
         {
           "text": "Swallow her, bag and all",
-          "goto": "d4_kiki_devour"
+          "goto": "d4_kiki_devour",
+          "effects": {
+            "relationship": {
+              "kiki": -2
+            }
+          }
         },
         {
           "text": "Grab the bag",
@@ -5822,7 +5949,12 @@
         },
         {
           "text": "Let her go",
-          "goto": "d4_market_end"
+          "goto": "d4_market_end",
+          "effects": {
+            "relationship": {
+              "kiki": 2
+            }
+          }
         }
       ]
     },
@@ -6324,11 +6456,21 @@
       "options": [
         {
           "text": "Eat Dr. Ilsa. She deserves it.",
-          "goto": "d4_ilsa_devour"
+          "goto": "d4_ilsa_devour",
+          "effects": {
+            "relationship": {
+              "ilsa": -2
+            }
+          }
         },
         {
           "text": "Let it go and read the logs",
-          "goto": "d4_lab_logs"
+          "goto": "d4_lab_logs",
+          "effects": {
+            "relationship": {
+              "ilsa": 1
+            }
+          }
         }
       ]
     },
@@ -6339,11 +6481,21 @@
       "options": [
         {
           "text": "Eat Dr. Ilsa. She deserves it.",
-          "goto": "d4_ilsa_devour"
+          "goto": "d4_ilsa_devour",
+          "effects": {
+            "relationship": {
+              "ilsa": -2
+            }
+          }
         },
         {
           "text": "Let it go and read the logs",
-          "goto": "d4_lab_logs"
+          "goto": "d4_lab_logs",
+          "effects": {
+            "relationship": {
+              "ilsa": 1
+            }
+          }
         }
       ],
       "effects": {
@@ -6444,16 +6596,29 @@
           "text": "Let her out",
           "goto": "d4_lab_logs",
           "effects": {
-            "set_flag": "ate_ilsa"
+            "set_flag": "ate_ilsa",
+            "relationship": {
+              "ilsa": 1
+            }
           }
         },
         {
           "text": "Keep her. Let her see how her test subjects feel.",
-          "goto": "d4_ilsa_kept"
+          "goto": "d4_ilsa_kept",
+          "effects": {
+            "relationship": {
+              "ilsa": -1
+            }
+          }
         },
         {
           "text": "Don't let her out. Not today, not ever.",
-          "goto": "d4_ilsa_digest_try"
+          "goto": "d4_ilsa_digest_try",
+          "effects": {
+            "relationship": {
+              "ilsa": -3
+            }
+          }
         }
       ]
     },
@@ -6498,7 +6663,12 @@
         },
         {
           "text": "Sing her a lullaby so she lies down",
-          "goto": "d4_bertha_lullaby"
+          "goto": "d4_bertha_lullaby",
+          "effects": {
+            "relationship": {
+              "bertha": 2
+            }
+          }
         },
         {
           "text": "Show Ms. Rex the bottle",
@@ -6511,7 +6681,12 @@
         },
         {
           "text": "Get her attention. Directly.",
-          "goto": "d4_bertha_direct"
+          "goto": "d4_bertha_direct",
+          "effects": {
+            "relationship": {
+              "bertha": -1
+            }
+          }
         }
       ],
       "clock": "06:30",
@@ -7803,6 +7978,11 @@
             "no_flags": [
               "lia_knows"
             ]
+          },
+          "effects": {
+            "relationship": {
+              "lia": 1
+            }
           }
         },
         {
@@ -7860,7 +8040,10 @@
           "effects": {
             "set_flag": [
               "suspect_tess"
-            ]
+            ],
+            "relationship": {
+              "tess": 1
+            }
           }
         },
         {
@@ -7869,7 +8052,10 @@
           "effects": {
             "set_flag": [
               "suspect_tess"
-            ]
+            ],
+            "relationship": {
+              "tess": -2
+            }
           }
         }
       ],
@@ -8005,7 +8191,12 @@
         },
         {
           "text": "\"Rook, I'm sorry about the lake.\"",
-          "goto": "d5_rook_sorry"
+          "goto": "d5_rook_sorry",
+          "effects": {
+            "relationship": {
+              "rook": 2
+            }
+          }
         }
       ]
     },
@@ -8286,11 +8477,21 @@
       "options": [
         {
           "text": "Grab her before she runs",
-          "goto": "d5_kiki_devour2"
+          "goto": "d5_kiki_devour2",
+          "effects": {
+            "relationship": {
+              "kiki": -2
+            }
+          }
         },
         {
           "text": "Offer her your lunch for it",
-          "goto": "d5_kiki_deal"
+          "goto": "d5_kiki_deal",
+          "effects": {
+            "relationship": {
+              "kiki": 2
+            }
+          }
         },
         {
           "text": "Chase her",
@@ -8484,7 +8685,12 @@
       "options": [
         {
           "text": "Show Mara the note",
-          "goto": "d5_mara_note"
+          "goto": "d5_mara_note",
+          "effects": {
+            "relationship": {
+              "mara": 1
+            }
+          }
         },
         {
           "text": "\"It's nothing. Walk with me?\"",
@@ -8547,11 +8753,21 @@
       "options": [
         {
           "text": "Tell her about the note",
-          "goto": "d5_vera_tell"
+          "goto": "d5_vera_tell",
+          "effects": {
+            "relationship": {
+              "vera": 1
+            }
+          }
         },
         {
           "text": "Help her fix the gate",
-          "goto": "d5_vera_gate"
+          "goto": "d5_vera_gate",
+          "effects": {
+            "relationship": {
+              "vera": 1
+            }
+          }
         }
       ],
       "effects": {
@@ -9276,7 +9492,25 @@
           "goto": "d5_night"
         }
       ],
-      "clock": "19:00"
+      "clock": "19:00",
+      "extra": [
+        {
+          "if": {
+            "relationship_below": {
+              "vera": -2
+            }
+          },
+          "text": "Vera passes you on the stairs and doesn't say anything. She doesn't have to. Her shoulder catches yours on the way past, hard."
+        },
+        {
+          "if": {
+            "relationship": {
+              "lia": 6
+            }
+          },
+          "text": "Lia has saved you a seat again, and a slice of the good cake, with a little paper flag stuck in it that says YOURS."
+        }
+      ]
     },
     "d5_date_lia": {
       "title": "The monorail roof",
@@ -9570,6 +9804,11 @@
               "clue_kiki",
               "clue_gwen"
             ]
+          },
+          "effects": {
+            "relationship": {
+              "rex": 1
+            }
           }
         }
       ],
@@ -9608,7 +9847,12 @@
       "options": [
         {
           "text": "Volunteer yourself",
-          "goto": "d6_nell_show"
+          "goto": "d6_nell_show",
+          "effects": {
+            "relationship": {
+              "nell": 2
+            }
+          }
         },
         {
           "text": "Pick someone from the crowd",
@@ -9947,7 +10191,12 @@
       "options": [
         {
           "text": "\"I'll compete.\"",
-          "goto": "d6_contest_join"
+          "goto": "d6_contest_join",
+          "effects": {
+            "relationship": {
+              "gwen": 1
+            }
+          }
         },
         {
           "text": "\"I'll judge.\"",
@@ -10041,7 +10290,12 @@
       "options": [
         {
           "text": "\"Gwen, no.\"",
-          "goto": "d6_judge_gulp"
+          "goto": "d6_judge_gulp",
+          "effects": {
+            "relationship": {
+              "gwen": -1
+            }
+          }
         },
         {
           "text": "Run",
@@ -10447,7 +10701,12 @@
       "options": [
         {
           "text": "Eat her before she can ring it",
-          "goto": "d6_tess_devour"
+          "goto": "d6_tess_devour",
+          "effects": {
+            "relationship": {
+              "tess": -2
+            }
+          }
         },
         {
           "text": "Lunge for the rope",
@@ -10460,7 +10719,12 @@
         },
         {
           "text": "\"Tess. She's using you.\"",
-          "goto": "d6_tess_talk"
+          "goto": "d6_tess_talk",
+          "effects": {
+            "relationship": {
+              "tess": 1
+            }
+          }
         }
       ],
       "clock": "11:55",
@@ -11289,11 +11553,21 @@
       "options": [
         {
           "text": "Eat her first",
-          "goto": "d6_tess_devour2"
+          "goto": "d6_tess_devour2",
+          "effects": {
+            "relationship": {
+              "tess": -2
+            }
+          }
         },
         {
           "text": "\"Tess. It's over.\"",
-          "goto": "d6_tess_gives_up"
+          "goto": "d6_tess_gives_up",
+          "effects": {
+            "relationship": {
+              "tess": 1
+            }
+          }
         }
       ]
     },
@@ -11466,11 +11740,21 @@
       "options": [
         {
           "text": "Sit down next to her and talk her through it",
-          "goto": "d6_mara_talk"
+          "goto": "d6_mara_talk",
+          "effects": {
+            "relationship": {
+              "mara": 2
+            }
+          }
         },
         {
           "text": "\"Then eat me. I'll be safe in there, and so will they.\"",
-          "goto": "d6_mara_safe"
+          "goto": "d6_mara_safe",
+          "effects": {
+            "relationship": {
+              "mara": 3
+            }
+          }
         }
       ]
     },
@@ -11797,6 +12081,22 @@
             ]
           },
           "text": "Tess is sitting alone at the end of the cafeteria, staring at a cold cup of tea. Nobody's talking to her. Nobody's throwing her out, either."
+        },
+        {
+          "if": {
+            "relationship_below": {
+              "mara": -4
+            }
+          },
+          "text": "Somewhere outside, in the dark, something big laughs softly. You're almost sure it's Mara. You're almost sure it's about you."
+        },
+        {
+          "if": {
+            "relationship": {
+              "mara": 6
+            }
+          },
+          "text": "There's a fig on your pillow when you go up to change. Nobody admits to leaving it. It's still warm from the sun."
         }
       ]
     },
@@ -13488,11 +13788,21 @@
       "options": [
         {
           "text": "\"...One float. Before dinner.\"",
-          "goto": "d5_nell_float"
+          "goto": "d5_nell_float",
+          "effects": {
+            "relationship": {
+              "nell": 2
+            }
+          }
         },
         {
           "text": "Sit on the pier and talk instead",
-          "goto": "d5_nell_talk"
+          "goto": "d5_nell_talk",
+          "effects": {
+            "relationship": {
+              "nell": 1
+            }
+          }
         }
       ]
     },
@@ -14383,14 +14693,20 @@
           "text": "Repaint signs with Vera",
           "goto": "w2_d8_signs",
           "effects": {
-            "time": 30
+            "time": 30,
+            "relationship": {
+              "vera": 1
+            }
           }
         },
         {
           "text": "Count onions for Gwen",
           "goto": "w2_d8_gwen",
           "effects": {
-            "time": 30
+            "time": 30,
+            "relationship": {
+              "gwen": 1
+            }
           }
         }
       ],
@@ -14670,7 +14986,10 @@
             ]
           },
           "effects": {
-            "time": 20
+            "time": 20,
+            "relationship": {
+              "vera": 1
+            }
           }
         },
         {
@@ -14682,7 +15001,10 @@
             ]
           },
           "effects": {
-            "time": 20
+            "time": 20,
+            "relationship": {
+              "juno": 1
+            }
           }
         },
         {
@@ -14697,12 +15019,20 @@
             ]
           },
           "effects": {
-            "time": 20
+            "time": 20,
+            "relationship": {
+              "mara": 1
+            }
           }
         },
         {
           "text": "See who's put a reserved sign on a booth",
-          "goto": "w2_bianca_bar"
+          "goto": "w2_bianca_bar",
+          "effects": {
+            "relationship": {
+              "bianca": 1
+            }
+          }
         },
         {
           "text": "Skip the games and just enjoy the night",
@@ -14761,6 +15091,38 @@
         },
         {
           "text": "In the corner, a booth has a little gold RESERVED sign on it that definitely didn't come from the Tar Pit. Behind it, platinum hair. Pink coat. Bianca Vanterpool, holding court."
+        },
+        {
+          "if": {
+            "relationship_below": {
+              "bianca": -2
+            }
+          },
+          "text": "Bianca is in the reserved booth. When you walk in, she says something to the people around her, and they all look at you, and laugh."
+        },
+        {
+          "if": {
+            "relationship": {
+              "bianca": 4
+            }
+          },
+          "text": "Bianca is in the reserved booth. When you walk in, she looks up, and very quickly looks back down again, and fiddles with her pearl clip."
+        },
+        {
+          "if": {
+            "relationship_below": {
+              "juno": -2
+            }
+          },
+          "text": "Juno sees you come in and finds something very urgent to do at the other end of the bar."
+        },
+        {
+          "if": {
+            "relationship": {
+              "juno": 5
+            }
+          },
+          "text": "Juno sees you come in and slides a drink down the bar before you've even sat down. Your usual. You didn't know you had a usual."
         }
       ],
       "effects": {
@@ -14805,7 +15167,10 @@
           "effects": {
             "set_flag": [
               "darts_flirt"
-            ]
+            ],
+            "relationship": {
+              "vera": 1
+            }
           }
         },
         {
@@ -15799,21 +16164,30 @@
           "text": "Help Dr. Ilsa",
           "goto": "w2_d9_ilsa",
           "effects": {
-            "time": 30
+            "time": 30,
+            "relationship": {
+              "ilsa": 1
+            }
           }
         },
         {
           "text": "Fix the monorail lights with Lia",
           "goto": "w2_d9_lia",
           "effects": {
-            "time": 30
+            "time": 30,
+            "relationship": {
+              "lia": 1
+            }
           }
         },
         {
           "text": "Walk the perimeter with Ms. Rex",
           "goto": "w2_d9_rex",
           "effects": {
-            "time": 30
+            "time": 30,
+            "relationship": {
+              "rex": 1
+            }
           }
         }
       ]
@@ -15986,7 +16360,10 @@
           "text": "Sit down at Anna's Snapjaw table",
           "goto": "w2_gn_cards",
           "effects": {
-            "time": 30
+            "time": 30,
+            "relationship": {
+              "anna": 1
+            }
           }
         },
         {
@@ -16929,21 +17306,30 @@
           "text": "Help her paint the miniatures",
           "goto": "w2_d10_paint",
           "effects": {
-            "time": 120
+            "time": 120,
+            "relationship": {
+              "vera": 1
+            }
           }
         },
         {
           "text": "Help her rehearse the dragon's voice",
           "goto": "w2_d10_voice",
           "effects": {
-            "time": 120
+            "time": 120,
+            "relationship": {
+              "vera": 1
+            }
           }
         },
         {
           "text": "Ask her about the world she built",
           "goto": "w2_d10_world",
           "effects": {
-            "time": 120
+            "time": 120,
+            "relationship": {
+              "vera": 2
+            }
           }
         }
       ]
@@ -17335,7 +17721,12 @@
         },
         {
           "text": "Offer yourself as bait so the others can grab the bell",
-          "goto": "w2_rpg_bait"
+          "goto": "w2_rpg_bait",
+          "effects": {
+            "relationship": {
+              "vera": 1
+            }
+          }
         }
       ],
       "extra": [
@@ -18047,21 +18438,30 @@
           "text": "Visit Juno's pop-up bar",
           "goto": "w2_party_juno",
           "effects": {
-            "time": 20
+            "time": 20,
+            "relationship": {
+              "juno": 1
+            }
           }
         },
         {
           "text": "Give Dot your present",
           "goto": "w2_party_gift",
           "effects": {
-            "time": 20
+            "time": 20,
+            "relationship": {
+              "dot": 1
+            }
           }
         },
         {
           "text": "Swim out to Nell's raft",
           "goto": "w2_party_nell",
           "effects": {
-            "time": 30
+            "time": 30,
+            "relationship": {
+              "nell": 1
+            }
           }
         },
         {
@@ -18552,7 +18952,10 @@
             }
           ],
           "effects": {
-            "time": 40
+            "time": 40,
+            "relationship": {
+              "nell": 1
+            }
           },
           "reply": "You hum her old tune back at her, faint and off-key. The song around you wobbles, then smiles."
         },
@@ -18569,7 +18972,10 @@
             }
           ],
           "effects": {
-            "time": 40
+            "time": 40,
+            "relationship": {
+              "nell": 1
+            }
           },
           "reply": "You let go. The rocking and the dark and the song fold over you, and Nell swims on, and on."
         }
@@ -19090,7 +19496,10 @@
             }
           ],
           "effects": {
-            "time": 30
+            "time": 30,
+            "relationship": {
+              "dot": 2
+            }
           },
           "reply": "You keep your palm right where her hand is, and every time she flinches, you press back."
         },
@@ -19107,7 +19516,10 @@
             }
           ],
           "effects": {
-            "time": 30
+            "time": 30,
+            "relationship": {
+              "dot": 1
+            }
           },
           "reply": "You knock. Dot jumps, and panics, and squeezes. \"No, no, stay, please stay till it's over.\""
         }
@@ -19438,7 +19850,10 @@
             }
           ],
           "effects": {
-            "time": 60
+            "time": 60,
+            "relationship": {
+              "lia": 2
+            }
           },
           "reply": "You stay, and nudge, and pat, and every time the thunder rolls, you're there."
         },
@@ -19455,7 +19870,10 @@
             }
           ],
           "effects": {
-            "time": 60
+            "time": 60,
+            "relationship": {
+              "lia": 1
+            }
           },
           "reply": "You drift off. Lia doesn't. She holds on, and holds on, and holds on."
         }
@@ -19602,7 +20020,12 @@
         },
         {
           "text": "Stand in the open by the nest and call her out",
-          "goto": "w2_mara_standoff"
+          "goto": "w2_mara_standoff",
+          "effects": {
+            "relationship": {
+              "mara": 1
+            }
+          }
         }
       ],
       "clock": "20:00",
@@ -20277,7 +20700,10 @@
           "text": "\"You're on.\"",
           "goto": "w3_darts",
           "effects": {
-            "time": 240
+            "time": 240,
+            "relationship": {
+              "vera": 1
+            }
           },
           "reply": "\"Good,\" says Vera, and taps her dart case."
         },
@@ -22313,7 +22739,12 @@
         },
         {
           "text": "A white swan on the only good chair, holding court",
-          "goto": "w3_bianca_swan"
+          "goto": "w3_bianca_swan",
+          "effects": {
+            "relationship": {
+              "bianca": 1
+            }
+          }
         }
       ],
       "clock": "20:00"
@@ -23533,7 +23964,12 @@
               "weight": 12
             }
           ],
-          "reply": "You hum the melody back at her from inside. Halfway through the verse, Sable's hand presses down, and stays."
+          "reply": "You hum the melody back at her from inside. Halfway through the verse, Sable's hand presses down, and stays.",
+          "effects": {
+            "relationship": {
+              "sable": 1
+            }
+          }
         },
         {
           "text": "Kick on the beat, hype girl style",
@@ -23547,7 +23983,12 @@
               "weight": 28
             }
           ],
-          "reply": "You stamp along from inside. Sable laughs mid-note and turns it into a run, and the crowd loses its mind."
+          "reply": "You stamp along from inside. Sable laughs mid-note and turns it into a run, and the crowd loses its mind.",
+          "effects": {
+            "relationship": {
+              "sable": 2
+            }
+          }
         },
         {
           "text": "Sink into the rumble and let it carry you",
@@ -24779,7 +25220,10 @@
             ]
           },
           "effects": {
-            "time": 30
+            "time": 30,
+            "relationship": {
+              "lia": 1
+            }
           }
         },
         {
@@ -25136,7 +25580,12 @@
               "weight": 15
             }
           ],
-          "reply": "You hold still and let her settle. Kiki's heart slows from a hummingbird to just a very excited sparrow."
+          "reply": "You hold still and let her settle. Kiki's heart slows from a hummingbird to just a very excited sparrow.",
+          "effects": {
+            "relationship": {
+              "kiki": 2
+            }
+          }
         },
         {
           "text": "Wriggle. You're squashed.",
@@ -25164,7 +25613,12 @@
               "weight": 30
             }
           ],
-          "reply": "You find a spoon, two buttons and what feels like your pencil. Kiki goes rigid. \"Those are MINE.\""
+          "reply": "You find a spoon, two buttons and what feels like your pencil. Kiki goes rigid. \"Those are MINE.\"",
+          "effects": {
+            "relationship": {
+              "kiki": -1
+            }
+          }
         }
       ]
     },
@@ -26430,7 +26884,12 @@
               "weight": 15
             }
           ],
-          "reply": "\"Very smooth,\" you say, muffled. Celeste preens. \"Of course it is, darling.\""
+          "reply": "\"Very smooth,\" you say, muffled. Celeste preens. \"Of course it is, darling.\"",
+          "effects": {
+            "relationship": {
+              "celeste": 1
+            }
+          }
         },
         {
           "text": "Tell her it's nothing like Juno's",
@@ -26444,7 +26903,13 @@
               "weight": 50
             }
           ],
-          "reply": "You say it before you can stop yourself. The humming stops."
+          "reply": "You say it before you can stop yourself. The humming stops.",
+          "effects": {
+            "relationship": {
+              "celeste": -2,
+              "juno": 1
+            }
+          }
         },
         {
           "text": "Lie still and wait for the ten minutes to end",
@@ -26458,7 +26923,12 @@
               "weight": 25
             }
           ],
-          "reply": "You wait. Celeste strokes you absently and talks business with somebody through the door."
+          "reply": "You wait. Celeste strokes you absently and talks business with somebody through the door.",
+          "effects": {
+            "relationship": {
+              "celeste": -1
+            }
+          }
         }
       ]
     },
@@ -26950,7 +27420,10 @@
             ]
           },
           "effects": {
-            "time": 20
+            "time": 20,
+            "relationship": {
+              "juno": 1
+            }
           }
         },
         {
@@ -27164,7 +27637,10 @@
           "effects": {
             "set_flag": [
               "w5_pair_lia"
-            ]
+            ],
+            "relationship": {
+              "lia": 1
+            }
           }
         },
         {
@@ -27178,7 +27654,10 @@
           "effects": {
             "set_flag": [
               "w5_pair_vera"
-            ]
+            ],
+            "relationship": {
+              "vera": 1
+            }
           }
         },
         {
@@ -27192,7 +27671,10 @@
           "effects": {
             "set_flag": [
               "w5_pair_juno"
-            ]
+            ],
+            "relationship": {
+              "juno": 1
+            }
           }
         }
       ],
@@ -29000,6 +29482,9 @@
             ],
             "condition_minutes": {
               "full": 120
+            },
+            "relationship": {
+              "silt": 2
             }
           }
         },
@@ -29023,6 +29508,9 @@
             ],
             "condition_minutes": {
               "full": 480
+            },
+            "relationship": {
+              "silt": -3
             }
           }
         }
@@ -29547,6 +30035,9 @@
             ],
             "condition_minutes": {
               "full": 120
+            },
+            "relationship": {
+              "vex": 1
             }
           }
         },
@@ -29570,6 +30061,9 @@
             ],
             "condition_minutes": {
               "full": 480
+            },
+            "relationship": {
+              "vex": -3
             }
           }
         }
@@ -37752,6 +38246,1007 @@
           }
         }
       ]
+    },
+    "enc_mara_grudge": {
+      "title": "On your way",
+      "character": "mara",
+      "effects": {
+        "time": 10
+      },
+      "text": "You don't get far.\n\nThe air changes first. It goes warm and still and heavy, like the garden in the afternoon, and every small sound around you stops. Then Mara steps out in front of you, unhurried, barefoot, rolling her shoulders like she's just woken up from a very good nap.\n\nShe isn't smiling. That's new. Mara is always smiling.\n\n\"There she is,\" she says softly. \"You know, darling, I've been thinking about you. About the things you've said. The things you've done.\" She tilts her head, gold eyes half closed, and takes one step closer. \"I don't forget things. I'm not built to.\"\n\nYou become very aware of how empty this stretch is, and how long her legs are, and how much bigger she is than you up close.\n\n\"So I thought,\" she says, \"I'd have you for breakfast. Not for fun. For good.\"",
+      "options": [
+        {
+          "text": "\"Mara, I'm sorry. I mean it.\"",
+          "random": [
+            {
+              "goto": "enc_mara_sorry",
+              "weight": 1
+            },
+            {
+              "goto": "enc_mara_grudge_gulp",
+              "weight": 2
+            }
+          ]
+        },
+        {
+          "text": "Run",
+          "check": {
+            "stat": "agility",
+            "target": 7,
+            "pass": "enc_mara_ran",
+            "fail": "enc_mara_grudge_gulp"
+          }
+        },
+        {
+          "text": "Lunge first. Try to swallow HER.",
+          "goto": "enc_mara_reversal"
+        },
+        {
+          "text": "Stand your ground and stare her down",
+          "goto": "enc_mara_grudge_gulp",
+          "effects": {
+            "relationship": {
+              "mara": 1
+            }
+          }
+        }
+      ]
+    },
+    "enc_mara_sorry": {
+      "title": "On your way",
+      "character": "mara",
+      "text": "Mara looks at you for a long, long time. Long enough that you start counting her teeth.\n\nThen she breathes out through her nose, and the heavy, held-breath feeling in the air lets go.\n\n\"Hm,\" she says. \"That sounded almost real.\" She reaches out and flicks your badge, hard. \"Fine. Breakfast is postponed. Indefinitely. Don't make me reschedule.\"\n\nShe walks off without looking back. Your knees take a moment to remember how to work.",
+      "effects": {
+        "relationship": {
+          "mara": 2
+        }
+      },
+      "options": [
+        {
+          "text": "Keep going",
+          "goto": "$back"
+        }
+      ]
+    },
+    "enc_mara_ran": {
+      "title": "On your way",
+      "character": "mara",
+      "text": "You run. You don't look back, because looking back is how people get caught, and you take the corner so fast your shoulder bangs off the wall.\n\nBehind you, unhurried, Mara laughs. It follows you all the way to the door.\n\n\"Run, run, run,\" she calls. \"I'll see you later, darling. I always see you later.\"",
+      "effects": {
+        "stamina": -15,
+        "relationship": {
+          "mara": -1
+        }
+      },
+      "options": [
+        {
+          "text": "Catch your breath and keep going",
+          "goto": "$back"
+        }
+      ]
+    },
+    "enc_mara_reversal": {
+      "title": "On your way",
+      "character": "mara",
+      "text": "You go for her. It's the last thing she expects, and for one glorious half-second it works: you've got her by the shoulders, jaw open, ready.\n\nThen Mara laughs, low and delighted, and you realise that she let you get that close.\n\n\"Ohhh, good try, darling,\" she purrs, and turns you round as easily as a coat. \"But you never stood a chance.\"\n\nHer jaws close over your head, and the rest of you follows, one slow, deliberate gulp at a time.",
+      "effects": {
+        "relationship": {
+          "mara": -1
+        }
+      },
+      "options": [
+        {
+          "text": "Struggle",
+          "goto": "enc_mara_grudge_fight"
+        }
+      ]
+    },
+    "enc_mara_grudge_gulp": {
+      "title": "On your way",
+      "character": "mara",
+      "text": "She doesn't pounce. She doesn't have to. One long arm hooks round your waist, the other cups the back of your head, and she lifts you like you weigh nothing at all.\n\n\"Shh,\" says Mara. \"No speeches.\"\n\nHer mouth is hot and her throat is tight and she swallows you whole, slowly, properly, the way you'd finish something you've been saving. The last thing you see is the sky, and then her lips close, and the world becomes warm, tight, and very, very dark.",
+      "options": [
+        {
+          "text": "Struggle",
+          "goto": "enc_mara_grudge_fight"
+        }
+      ]
+    },
+    "enc_mara_grudge_fight": {
+      "title": "Inside Mara",
+      "character": "mara",
+      "append": true,
+      "text": "She settles down somewhere in the shade, and you feel her hand come to rest on you, heavy and possessive.",
+      "struggle": {
+        "enemy": "mara",
+        "win": "enc_mara_grudge_won",
+        "lose": "enc_mara_grudge_won",
+        "intent": "digest",
+        "intro": "Mara is not playing. She wants you gone, for good. Get out."
+      }
+    },
+    "enc_mara_grudge_won": {
+      "title": "On your way",
+      "character": "mara",
+      "text": "You come out in a hot, slippery rush and land on your hands and knees, gasping.\n\nMara wipes her mouth with the back of her hand and looks down at you for a long moment. Something in her face shifts. It isn't quite respect. It's in the same family.\n\n\"Well,\" she says. \"Aren't you stubborn.\" She steps over you. \"Next time, I'll chew.\"\n\nShe doesn't. Mara never chews. But you don't say that out loud.",
+      "effects": {
+        "relationship": {
+          "mara": 1
+        },
+        "time": 40
+      },
+      "options": [
+        {
+          "text": "Get up, dripping, and keep going",
+          "goto": "$back"
+        }
+      ]
+    },
+    "enc_mara_fond": {
+      "title": "On your way",
+      "character": "mara",
+      "effects": {
+        "time": 10
+      },
+      "text": "A hand closes round your wrist and tugs, and suddenly you're off the path and in the shade, with your back against warm stone and Mara very, very close.\n\n\"Morning, darling,\" she murmurs. She's {size:mara}, and right now she's using every centimetre of it, one arm braced on the wall beside your head, leaning down until her hair falls around you both like a curtain. She smells like figs and sun. \"Do you know what I was thinking about, all night?\"\n\n\"...Me?\"\n\n\"You.\" Her thumb draws a slow line along your jaw, down your throat, and rests there, right where you swallow. \"How you'd taste. How you'd fit.\" A soft, wicked laugh. \"How you'd wriggle. I can't decide if I want to kiss you or eat you, and it's driving me mad.\"\n\nHer gold eyes are half closed and hungry, and not all of the hunger is for food.",
+      "options": [
+        {
+          "text": "Kiss her nose. \"Decide later.\"",
+          "goto": "enc_mara_fond_kiss",
+          "effects": {
+            "relationship": {
+              "mara": 1
+            }
+          }
+        },
+        {
+          "text": "\"Then why don't you?\"",
+          "goto": "enc_mara_fond_gulp",
+          "effects": {
+            "relationship": {
+              "mara": 1
+            }
+          }
+        },
+        {
+          "text": "Duck under her arm and slip away, grinning",
+          "goto": "$back",
+          "effects": {
+            "relationship": {
+              "mara": -1
+            }
+          },
+          "reply": "You duck under her arm. Behind you, Mara laughs, low and delighted. \"Tease,\" she calls after you."
+        }
+      ]
+    },
+    "enc_mara_fond_kiss": {
+      "title": "On your way",
+      "character": "mara",
+      "text": "Mara goes completely still. Then her tail does something you've never seen it do before, a quick, embarrassed little flick, like a cat caught off guard.\n\n\"That,\" she says, \"was unfair.\"\n\nShe lets you go, but slowly, fingers trailing off your wrist. \"Later, then. And darling? When I decide, you won't get a vote.\"",
+      "effects": {
+        "add_condition": [
+          "cozy"
+        ]
+      },
+      "options": [
+        {
+          "text": "Keep going, smiling like an idiot",
+          "goto": "$back"
+        }
+      ]
+    },
+    "enc_mara_fond_gulp": {
+      "title": "On your way",
+      "character": "mara",
+      "text": "Mara's eyes go wide, and then dark, and then she smiles, slow and delighted, the smile of someone who's been given exactly what she wanted for her birthday.\n\n\"Oh, you shouldn't have said that,\" she breathes.\n\nShe kisses you first. Then her mouth keeps going, warm and slow, over your head and shoulders, and she gathers the rest of you up in her arms and swallows, and swallows, purring all the way down, until the morning light is gone and there's only her heartbeat, very fast, and her hand pressing you close from outside.\n\n\"I'll let you out by lunch,\" she murmurs. \"Probably.\"",
+      "options": [
+        {
+          "text": "Struggle (or don't)",
+          "goto": "enc_mara_fond_fight"
+        }
+      ]
+    },
+    "enc_mara_fond_fight": {
+      "title": "Inside Mara",
+      "character": "mara",
+      "append": true,
+      "text": "She finds a sunny wall to lean on and hums to herself, both hands on her belly.",
+      "struggle": {
+        "enemy": "mara",
+        "win": "enc_mara_fond_out",
+        "lose": "enc_mara_fond_held",
+        "intent": "play",
+        "intro": "Mara is only playing. Probably. Get out before she changes her mind, or settle in and trust her."
+      }
+    },
+    "enc_mara_fond_out": {
+      "title": "On your way",
+      "character": "mara",
+      "text": "You wriggle free in a warm, slippery tumble, straight into her lap. Mara catches you, laughing, and doesn't let go for a while.\n\n\"Mm. Feisty,\" she says, and kisses the top of your sticky head. \"Go on. Go to work. I'll be thinking about you.\"",
+      "effects": {
+        "time": 30
+      },
+      "options": [
+        {
+          "text": "Go, sticky and very late",
+          "goto": "$back"
+        }
+      ]
+    },
+    "enc_mara_fond_held": {
+      "title": "On your way",
+      "character": "mara",
+      "text": "You give up, and Mara feels it, and purrs so deeply the whole world vibrates.\n\nShe keeps you for a long, lazy, warm hour, talking to you the whole time: about the garden, about the visitors, about nothing. When she finally lets you out, she's very gentle about it, and she wipes your face with her sleeve.\n\n\"See?\" she says. \"I keep my promises.\" A grin. \"The ones I make to you, anyway.\"",
+      "effects": {
+        "time": 60,
+        "add_condition": [
+          "cozy"
+        ],
+        "relationship": {
+          "mara": 1
+        }
+      },
+      "options": [
+        {
+          "text": "Go to work, very late and very warm",
+          "goto": "$back"
+        }
+      ]
+    },
+    "enc_vera_grudge": {
+      "title": "On your way",
+      "character": "vera",
+      "effects": {
+        "time": 10
+      },
+      "text": "Vera is waiting for you, leaning on the wall with her arms folded, and she pushes off it the moment she sees you.\n\n\"Rookie.\" She doesn't say it like a nickname today. \"You and me need to have a conversation.\"\n\n\"About what?\"\n\n\"About how you keep making me look like an idiot.\" She's {size:vera}, wiry and fast and furious, and she's already circling, sickle claw tapping the floor. \"You think I don't notice? Everybody notices. So here's the conversation. You lose. In front of whoever walks past. And then maybe I feel better.\"",
+      "options": [
+        {
+          "text": "\"Vera, I never meant to. I'm sorry.\"",
+          "random": [
+            {
+              "goto": "enc_vera_sorry",
+              "weight": 1
+            },
+            {
+              "goto": "enc_vera_grudge_gulp",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "text": "Make a run for it",
+          "check": {
+            "stat": "agility",
+            "target": 8,
+            "pass": "enc_vera_ran",
+            "fail": "enc_vera_grudge_gulp"
+          }
+        },
+        {
+          "text": "\"Fine. Let's go.\"",
+          "goto": "enc_vera_grudge_gulp",
+          "effects": {
+            "relationship": {
+              "vera": 1
+            }
+          }
+        }
+      ]
+    },
+    "enc_vera_sorry": {
+      "title": "On your way",
+      "character": "vera",
+      "text": "Vera stops circling. She looks at you, and her jaw works, and for a second you think she's going to go for you anyway.\n\n\"...Whatever,\" she says finally, and kicks the wall, not very hard. \"Just. Stop doing it.\" She shoulders past you. \"And don't think this means we're friends.\"",
+      "effects": {
+        "relationship": {
+          "vera": 2
+        }
+      },
+      "options": [
+        {
+          "text": "Keep going",
+          "goto": "$back"
+        }
+      ]
+    },
+    "enc_vera_ran": {
+      "title": "On your way",
+      "character": "vera",
+      "text": "You bolt. Vera is a velociraptor, and she's faster than you on her worst day, but she wasn't expecting you to run, and that's enough of a head start to get you through a door and into a room full of witnesses.\n\nShe stops in the doorway, breathing hard, and points at you. Then she leaves.\n\nThat's not over. You can tell.",
+      "effects": {
+        "stamina": -15,
+        "relationship": {
+          "vera": -1
+        }
+      },
+      "options": [
+        {
+          "text": "Keep going, looking over your shoulder",
+          "goto": "$back"
+        }
+      ]
+    },
+    "enc_vera_grudge_gulp": {
+      "title": "On your way",
+      "character": "vera",
+      "text": "She's on you before you finish blinking. A shoulder in your middle, a sweep of her tail behind your knees, and you're on your back with a velociraptor sitting on your chest.\n\n\"Rookie,\" Vera says, and opens her mouth.\n\nShe isn't gentle about it. She's fast and rough and efficient, the way she does everything, and in three hard gulps you're gone, crammed into the tight, hot dark while she stands up, brushes off her knees and says, to someone passing by, \"What? She started it.\"",
+      "options": [
+        {
+          "text": "Struggle",
+          "goto": "enc_vera_grudge_fight"
+        }
+      ]
+    },
+    "enc_vera_grudge_fight": {
+      "title": "Inside Vera",
+      "character": "vera",
+      "append": true,
+      "text": "She starts walking. Every step jolts you.",
+      "struggle": {
+        "enemy": "vera_play",
+        "win": "enc_vera_grudge_won",
+        "lose": "enc_vera_grudge_lost",
+        "intent": "play",
+        "intro": "Vera only wants to win. Probably. She's angry enough that you wouldn't bet on it."
+      }
+    },
+    "enc_vera_grudge_won": {
+      "title": "On your way",
+      "character": "vera",
+      "text": "You force your way out and sprawl across the floor, and Vera staggers back, hand on her stomach, glaring.\n\nThen, slowly, grudgingly, the glare cracks. \"Okay,\" she says. \"Okay. That was decent.\" She offers you a hand up, and yanks you to your feet a little harder than necessary. \"We're even. For now.\"",
+      "effects": {
+        "relationship": {
+          "vera": 1
+        },
+        "time": 30
+      },
+      "options": [
+        {
+          "text": "Keep going",
+          "goto": "$back"
+        }
+      ]
+    },
+    "enc_vera_grudge_lost": {
+      "title": "On your way",
+      "character": "vera",
+      "text": "Vera keeps you for her whole morning run. Then she keeps you through a cup of coffee, and a conversation with Anna about rotas, and five minutes of stretching that you feel in ways you didn't know you could feel things.\n\nWhen she finally spits you out in a corridor, she looks a lot calmer.\n\n\"There,\" she says. \"Feel better. Me, I mean.\" She pauses. \"Don't make me do that again, rookie.\"",
+      "effects": {
+        "time": 90,
+        "relationship": {
+          "vera": 2
+        }
+      },
+      "options": [
+        {
+          "text": "Peel yourself off the floor",
+          "goto": "$back"
+        }
+      ]
+    },
+    "enc_vera_fond": {
+      "title": "On your way",
+      "character": "vera",
+      "effects": {
+        "stamina": 20,
+        "relationship": {
+          "vera": 1
+        }
+      },
+      "text": "Something hits you in the chest. You catch it on reflex: a protein bar, the good kind, the kind Vera keeps hidden in her locker and lies about.\n\nVera is jogging past. She doesn't stop. \"You skipped breakfast,\" she says over her shoulder. \"I noticed. Don't make it weird.\"\n\nShe's three steps away when she turns round and runs backwards for a bit. \"Also, your guard drops on the left when you're tired. Fix it.\" A pause. A very small smile. \"...Rookie.\"",
+      "options": [
+        {
+          "text": "Eat the protein bar and keep going",
+          "goto": "$back"
+        }
+      ]
+    },
+    "enc_bianca_grudge": {
+      "title": "On your way",
+      "character": "bianca",
+      "effects": {
+        "time": 10
+      },
+      "text": "A pink cart pulls up across your path and stops, exactly where you were about to step.\n\nBianca doesn't get out. She lowers her sunglasses and looks at you over them, and her face is perfectly calm in a way that is much worse than angry.\n\n\"Badge,\" she says. \"I've been talking to Mother about you. About staffing. About how some people simply don't fit.\" She steps down from the cart, heels first, and the chauffeur very carefully looks the other way. \"And then I thought, why bother with paperwork? I can just make you disappear myself.\"\n\nShe's {size:bianca}, in heels, and smiling at you like a cat at a canary.",
+      "options": [
+        {
+          "text": "Apologize. Grovel, if you have to.",
+          "random": [
+            {
+              "goto": "enc_bianca_sorry",
+              "weight": 1
+            },
+            {
+              "goto": "enc_bianca_grudge_gulp",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "text": "Run",
+          "check": {
+            "stat": "agility",
+            "target": 6,
+            "pass": "enc_bianca_ran",
+            "fail": "enc_bianca_grudge_gulp"
+          }
+        },
+        {
+          "text": "Swallow her first",
+          "goto": "enc_bianca_eat"
+        }
+      ]
+    },
+    "enc_bianca_sorry": {
+      "title": "On your way",
+      "character": "bianca",
+      "text": "You apologise. Then you apologise again, better. By the third one, Bianca is examining her nails, but the corner of her mouth has twitched.\n\n\"Fine,\" she says. \"I accept. Graciously. Because I'm gracious.\" She climbs back into the cart. \"Mimsy, drive. Badge, walk behind us. Like a parade.\"\n\nYou don't. But she seems pleased anyway.",
+      "effects": {
+        "relationship": {
+          "bianca": 2
+        }
+      },
+      "options": [
+        {
+          "text": "Keep going",
+          "goto": "$back"
+        }
+      ]
+    },
+    "enc_bianca_ran": {
+      "title": "On your way",
+      "character": "bianca",
+      "text": "You run. Bianca is in heels. It isn't even close.\n\n\"Don't you DARE walk away from me!\" she shrieks after you. \"Mimsy! Follow her!\"\n\nMimsy, the chauffeur, does not follow you. Mimsy has a very calm, very slow cart and a very calm, very slow sense of priorities.",
+      "effects": {
+        "stamina": -10,
+        "relationship": {
+          "bianca": -1
+        }
+      },
+      "options": [
+        {
+          "text": "Keep going",
+          "goto": "$back"
+        }
+      ]
+    },
+    "enc_bianca_grudge_gulp": {
+      "title": "On your way",
+      "character": "bianca",
+      "text": "Bianca grabs you by the collar with one perfectly manicured hand, pulls you down to her height, and kisses you on the forehead, which is so confusing that you don't move.\n\nThat's the point. She opens her mouth, and keeps opening it, and swallows you in quick, precise, impatient gulps, like she's late for something. Her chauffeur sighs and looks at her watch.\n\n\"There,\" Bianca says, patting her middle, when you're gone. \"Problem solved.\"",
+      "options": [
+        {
+          "text": "Struggle",
+          "goto": "enc_bianca_grudge_fight"
+        }
+      ]
+    },
+    "enc_bianca_grudge_fight": {
+      "title": "Inside Bianca",
+      "character": "bianca",
+      "append": true,
+      "text": "You hear the cart door close, and the soft whirr of the motor. She's going for a drive.",
+      "struggle": {
+        "enemy": "bianca",
+        "win": "enc_bianca_grudge_won",
+        "lose": "enc_bianca_grudge_won",
+        "intent": "digest",
+        "intro": "Bianca means it. She wants you gone. Get out before you're nothing but a bad memory."
+      }
+    },
+    "enc_bianca_grudge_won": {
+      "title": "On your way",
+      "character": "bianca",
+      "text": "You come out in a rush, all over her cream leather seats, and Bianca makes a sound like a kettle.\n\n\"My SEATS,\" she wails. \"Do you know what these cost? Get out. Get OUT of my cart.\"\n\nYou get out. She's still yelling when the cart turns the corner. Somewhere under the yelling, you think she might be a tiny bit impressed.",
+      "effects": {
+        "time": 30,
+        "relationship": {
+          "bianca": 1
+        }
+      },
+      "options": [
+        {
+          "text": "Keep going, smelling of expensive perfume",
+          "goto": "$back"
+        }
+      ]
+    },
+    "enc_bianca_eat": {
+      "title": "On your way",
+      "character": "bianca",
+      "text": "Bianca has a lot of things. Money, a cart, a chauffeur, a mother on the board. What she doesn't have is any idea that you're going to move first.\n\nYou grab her by the shoulders and go for it, crest first, and her shriek gets very muffled very fast. Heels kick. A sunglasses lens pops out and bounces on the ground. Mimsy the chauffeur watches, chewing gum, and doesn't help at all.",
+      "effects": {
+        "relationship": {
+          "bianca": -1
+        }
+      },
+      "devour": {
+        "prey": "bianca",
+        "win": "enc_bianca_eaten",
+        "lose": "enc_bianca_grudge_gulp",
+        "intro": "Bianca is inside you, furious and kicking. Hold on until she gives up."
+      }
+    },
+    "enc_bianca_eaten": {
+      "title": "On your way",
+      "character": "bianca",
+      "text": "Eventually, the kicking stops, and a small voice says, \"Fine. FINE. You win. Are you happy?\"\n\nYou are, a bit.\n\n\"If you let me out,\" says the voice, \"I won't tell Mother. And I'll, I'll, ugh. I'll say sorry. Ish.\"",
+      "options": [
+        {
+          "text": "Let her out",
+          "goto": "$back",
+          "effects": {
+            "relationship": {
+              "bianca": 2
+            }
+          },
+          "reply": "You let her out. Bianca stands up, smooths her coat, looks at you for a long moment, and says \"...sorry. Ish,\" and gets back in the cart very quickly."
+        },
+        {
+          "text": "Keep her for a while. She can apologise properly.",
+          "goto": "$back",
+          "effects": {
+            "relationship": {
+              "bianca": -1
+            },
+            "time": 60,
+            "add_condition": [
+              "full"
+            ]
+          },
+          "reply": "You keep her for an hour. She apologises properly in the end, at length, with feeling. When you let her out she storms off without a word, but she does, you notice, look back."
+        }
+      ]
+    },
+    "enc_bianca_fond": {
+      "title": "On your way",
+      "character": "bianca",
+      "effects": {
+        "stamina": 15,
+        "relationship": {
+          "bianca": 1
+        }
+      },
+      "text": "\"Badge.\" Bianca is leaning out of her cart, holding out a little paper bag between two fingers like it might bite her. \"Take this. It was a mistake. The bakery gave me two.\"\n\nInside the bag is a pastry, still warm, with your name written on the paper in gold pen.\n\n\"The bakery wrote that,\" Bianca says, very fast, and goes pink right up to the tip of her crest. \"Mimsy, drive. DRIVE.\"",
+      "options": [
+        {
+          "text": "Eat the pastry. It's very good.",
+          "goto": "$back"
+        }
+      ]
+    },
+    "enc_nell_grudge": {
+      "title": "On your way",
+      "character": "nell",
+      "effects": {
+        "time": 10
+      },
+      "text": "There's a wet slap behind you, and then another, and you turn round to find Nell, dripping, standing in the middle of the path in a spreading puddle of lake water.\n\nShe's {size:nell}, and there's already someone in her: you can see the round shape of them under her wet shirt, and hear a muffled voice saying \"is that the new girl? Run, new girl.\"\n\n\"You were mean to me,\" Nell says. Her lip is wobbling. \"I don't have that many friends. Dot, and Bertha, and Gerald. And you were mean to me anyway.\" She sniffs. \"So I'm going to eat you. And I'm not going to let you out. So there.\"",
+      "options": [
+        {
+          "text": "\"Nell, I'm sorry. Really. Can we be friends?\"",
+          "random": [
+            {
+              "goto": "enc_nell_sorry",
+              "weight": 2
+            },
+            {
+              "goto": "enc_nell_grudge_gulp",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "text": "Run. She's slow on land.",
+          "check": {
+            "stat": "agility",
+            "target": 5,
+            "pass": "enc_nell_ran",
+            "fail": "enc_nell_grudge_gulp"
+          }
+        },
+        {
+          "text": "\"You've already got someone in there!\"",
+          "goto": "enc_nell_grudge_gulp",
+          "reply": "\"There's room,\" says Nell. \"There's always room.\""
+        }
+      ]
+    },
+    "enc_nell_sorry": {
+      "title": "On your way",
+      "character": "nell",
+      "text": "Nell's face does something complicated, and then crumples, and then she hugs you, which is wet and enormous and smells of pondweed.\n\n\"Okay,\" she sniffles. \"Okay. Friends. You can come for a float sometime. A nice one.\"\n\nThe person inside her says, muffled, \"Lucky.\"",
+      "effects": {
+        "relationship": {
+          "nell": 3
+        },
+        "add_condition": [
+          "slimy"
+        ]
+      },
+      "options": [
+        {
+          "text": "Keep going, damp but alive",
+          "goto": "$back"
+        }
+      ]
+    },
+    "enc_nell_ran": {
+      "title": "On your way",
+      "character": "nell",
+      "text": "You run, and Nell tries to follow, and slips in her own puddle, and sits down hard with a splash and a muffled \"OW\" from her passenger.\n\nShe doesn't get up. She just sits there, dripping, and watches you go, looking very sad.\n\nYou feel worse than if she'd caught you.",
+      "effects": {
+        "stamina": -10,
+        "relationship": {
+          "nell": -1
+        }
+      },
+      "options": [
+        {
+          "text": "Keep going",
+          "goto": "$back"
+        }
+      ]
+    },
+    "enc_nell_grudge_gulp": {
+      "title": "On your way",
+      "character": "nell",
+      "text": "Nell is slow on land. Nell is also very, very long, and her arms reach further than you think.\n\nShe scoops you up, tucks you in headfirst, and gulps, a big wet lake-water gulp, and you slide down into the warm, crowded dark next to someone who says, \"Oh. Hi. I'm Gerald. Sorry about this.\"\n\nOutside, Nell sniffles, pats you both, and starts the long slow walk back to the lake.",
+      "options": [
+        {
+          "text": "Struggle",
+          "goto": "enc_nell_grudge_fight"
+        }
+      ]
+    },
+    "enc_nell_grudge_fight": {
+      "title": "Inside Nell",
+      "character": "nell",
+      "append": true,
+      "text": "She wades in up to her middle. The world goes cool outside and stays very warm inside.",
+      "struggle": {
+        "enemy": "nell",
+        "win": "enc_nell_grudge_won",
+        "lose": "enc_nell_grudge_won",
+        "intent": "digest",
+        "intro": "Nell is hurt and she isn't letting go. Get out, or stay in the lake forever."
+      }
+    },
+    "enc_nell_grudge_won": {
+      "title": "On your way",
+      "character": "nell",
+      "text": "You burst out in a gush of lake water and crawl up the bank, coughing.\n\nNell watches you from the shallows, chin on the water, sulking.\n\n\"Fine,\" she says, bubbling. \"You're strong. That's not the same as nice.\" A pause. \"Gerald says hi.\"",
+      "effects": {
+        "time": 40,
+        "add_condition": [
+          "slimy"
+        ],
+        "relationship": {
+          "nell": 1
+        }
+      },
+      "options": [
+        {
+          "text": "Squelch back to work",
+          "goto": "$back"
+        }
+      ]
+    },
+    "enc_tess_grudge": {
+      "title": "On your way",
+      "character": "tess",
+      "effects": {
+        "time": 10
+      },
+      "text": "\"Oh, hey,\" says Tess, falling into step beside you, coffee in one hand. Mint gum. Friendly smile. \"Got a minute?\"\n\nShe's {size:tess}. She's also, you notice, steering you very smoothly towards an empty corridor.\n\n\"So I've been thinking,\" she says, \"about everything you've done to me. All of it.\" Sip. \"And I've decided I'm not mad.\" Sip. \"I'm just going to eat you. Is that okay? It's happening either way, I'm just being polite.\"",
+      "options": [
+        {
+          "text": "\"Tess, I'm sorry. Truce?\"",
+          "random": [
+            {
+              "goto": "enc_tess_sorry",
+              "weight": 1
+            },
+            {
+              "goto": "enc_tess_grudge_gulp",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "text": "Run",
+          "check": {
+            "stat": "agility",
+            "target": 7,
+            "pass": "enc_tess_ran",
+            "fail": "enc_tess_grudge_gulp"
+          }
+        },
+        {
+          "text": "Swallow her first",
+          "goto": "enc_tess_eat"
+        }
+      ]
+    },
+    "enc_tess_sorry": {
+      "title": "On your way",
+      "character": "tess",
+      "text": "Tess stops. She chews her gum, thinking. \"...Truce,\" she says eventually. \"But you're buying my coffee for a week.\"\n\nThat seems fair.",
+      "effects": {
+        "relationship": {
+          "tess": 2
+        }
+      },
+      "options": [
+        {
+          "text": "Keep going",
+          "goto": "$back"
+        }
+      ]
+    },
+    "enc_tess_ran": {
+      "title": "On your way",
+      "character": "tess",
+      "text": "You run. Tess runs after you, but she's holding a full coffee, and she isn't willing to spill it, and that turns out to be the deciding factor.\n\n\"THIS ISN'T OVER,\" she yells, very carefully not spilling.",
+      "effects": {
+        "stamina": -15,
+        "relationship": {
+          "tess": -1
+        }
+      },
+      "options": [
+        {
+          "text": "Keep going",
+          "goto": "$back"
+        }
+      ]
+    },
+    "enc_tess_grudge_gulp": {
+      "title": "On your way",
+      "character": "tess",
+      "text": "Tess puts her coffee down on a windowsill, very carefully, and then tackles you.\n\nShe's smaller than some, but she's a velociraptor, and she knows exactly where to grab. Two hard gulps and you're folded up in the hot, tight dark, and you hear her pick her coffee back up.\n\n\"See?\" she says. \"Not mad.\"",
+      "options": [
+        {
+          "text": "Struggle",
+          "goto": "enc_tess_grudge_fight"
+        }
+      ]
+    },
+    "enc_tess_grudge_fight": {
+      "title": "Inside Tess",
+      "character": "tess",
+      "append": true,
+      "text": "She strolls on, sipping.",
+      "struggle": {
+        "enemy": "tess",
+        "win": "enc_tess_grudge_won",
+        "lose": "enc_tess_grudge_lost",
+        "intent": "play",
+        "intro": "Tess says she's only teaching you a lesson. She's a raptor. Don't count on it."
+      }
+    },
+    "enc_tess_grudge_won": {
+      "title": "On your way",
+      "character": "tess",
+      "text": "You shove your way out and Tess staggers, and the coffee finally goes everywhere.\n\nShe stares at the puddle. She stares at you.\n\n\"...Okay,\" she says. \"Okay, that's fair. That's fair. I'll get another coffee.\"",
+      "effects": {
+        "time": 30,
+        "relationship": {
+          "tess": 1
+        }
+      },
+      "options": [
+        {
+          "text": "Keep going",
+          "goto": "$back"
+        }
+      ]
+    },
+    "enc_tess_grudge_lost": {
+      "title": "On your way",
+      "character": "tess",
+      "text": "Tess keeps you all through her morning: filing, photocopying, a long phone call with her mum. Every so often she pats you and says \"still in there?\" and seems pleased when you groan.\n\nShe lets you out in the stationery cupboard. \"Lesson learned,\" she says. \"For both of us. Probably.\"",
+      "effects": {
+        "time": 120,
+        "relationship": {
+          "tess": 2
+        }
+      },
+      "options": [
+        {
+          "text": "Crawl out of the cupboard",
+          "goto": "$back"
+        }
+      ]
+    },
+    "enc_tess_eat": {
+      "title": "On your way",
+      "character": "tess",
+      "text": "You don't wait for her to finish her coffee. You grab her and gulp, and the coffee cup goes flying, and Tess's very offended \"HEY\" vanishes down your throat along with the rest of her.",
+      "effects": {
+        "relationship": {
+          "tess": -1
+        }
+      },
+      "devour": {
+        "prey": "tess",
+        "win": "enc_tess_eaten",
+        "lose": "enc_tess_grudge_gulp",
+        "intro": "Tess is inside you, kicking and swearing. Hold on."
+      }
+    },
+    "enc_tess_eaten": {
+      "title": "On your way",
+      "character": "tess",
+      "text": "\"Okay,\" Tess says eventually, from inside. \"Okay. Point made. Can I come out? I have a nine o'clock.\"",
+      "options": [
+        {
+          "text": "Let her out",
+          "goto": "$back",
+          "effects": {
+            "relationship": {
+              "tess": 1
+            }
+          },
+          "reply": "You let her out. Tess wrings out her tie, glares, and then, unexpectedly, laughs. \"Fine. Truce. You're scary, you know that?\""
+        },
+        {
+          "text": "She can miss her nine o'clock",
+          "goto": "$back",
+          "effects": {
+            "relationship": {
+              "tess": -2
+            },
+            "time": 90,
+            "add_condition": [
+              "full"
+            ]
+          },
+          "reply": "She misses her nine o'clock. She misses her ten o'clock. When you finally let her out she walks away without a word, and you're fairly sure you'll be hearing about this."
+        }
+      ]
+    },
+    "enc_lia_cold": {
+      "title": "On your way",
+      "character": "lia",
+      "effects": {
+        "time": 10
+      },
+      "text": "Lia is coming the other way. She sees you, and her wings fold in tight, and she goes past you without a word, close enough that her shoulder brushes yours.\n\nShe used to save you a seat at breakfast. You notice, now, that she hasn't for a while.",
+      "options": [
+        {
+          "text": "\"Lia, wait. I'm sorry. Can we talk?\"",
+          "goto": "$back",
+          "effects": {
+            "relationship": {
+              "lia": 2
+            },
+            "time": 20
+          },
+          "reply": "She stops. It takes a while. But you talk, out on the stairs, and by the end she's almost smiling. \"Okay,\" she says. \"Okay. Just... be better, okay?\""
+        },
+        {
+          "text": "Let her go",
+          "goto": "$back",
+          "effects": {
+            "relationship": {
+              "lia": -1
+            }
+          }
+        }
+      ]
+    },
+    "enc_anna_cold": {
+      "title": "The reception desk",
+      "character": "anna",
+      "effects": {
+        "time": 10
+      },
+      "text": "\"Oh, {name},\" says Anna, without looking up. \"Good. I've got a job for you.\" She slides a form across the desk. GREASE TRAP, CAFETERIA, MONTHLY. \"It's not monthly, it's been four months. Gloves are in the cupboard.\"\n\nShe smiles at you over her glasses. It doesn't reach her eyes. Somebody has clearly been talking about you at the desk.",
+      "options": [
+        {
+          "text": "Do it without complaining",
+          "goto": "$back",
+          "effects": {
+            "stamina": -20,
+            "relationship": {
+              "anna": 2
+            },
+            "add_condition": [
+              "slimy"
+            ],
+            "time": 60
+          },
+          "reply": "It takes an hour. It is the worst hour of your life. When you bring the gloves back, Anna looks at you for a long moment, and then pushes a biscuit across the desk. \"Well,\" she says. \"Maybe you're not so bad.\""
+        },
+        {
+          "text": "\"Isn't there anyone else?\"",
+          "goto": "$back",
+          "effects": {
+            "stamina": -20,
+            "relationship": {
+              "anna": -1
+            },
+            "add_condition": [
+              "slimy"
+            ],
+            "time": 60
+          },
+          "reply": "\"No, dear,\" says Anna. There isn't. It takes an hour."
+        }
+      ]
+    },
+    "enc_lia_fond": {
+      "title": "On your way",
+      "character": "lia",
+      "effects": {
+        "stamina": 15,
+        "relationship": {
+          "lia": 1
+        }
+      },
+      "text": "\"Hey! Hey, wait up!\"\n\nLia lands next to you in a flurry of wings, a little out of breath, holding two paper cups. \"I got you one. Hot chocolate. You looked tired yesterday.\" She bumps your shoulder with hers. \"Walk with me? I've got ten minutes and I'd rather spend them with you than with the monorail.\"\n\nShe tells you about her morning. You tell her about yours. It's ten minutes, but it feels longer, in the good way.",
+      "options": [
+        {
+          "text": "Keep going, warm all the way through",
+          "goto": "$back"
+        }
+      ]
+    },
+    "enc_anna_fond": {
+      "title": "The reception desk",
+      "character": "anna",
+      "effects": {
+        "stamina": 15,
+        "relationship": {
+          "anna": 1
+        }
+      },
+      "text": "\"{name}, dear.\" Anna beckons you over to the desk and pushes a mug of coffee at you, the good coffee from her secret tin, and lowers her voice. \"Between us? Don't take the east corridor today. Someone's moulting in the airing cupboard, and she's cranky.\"\n\nAdmiral Pemberton, on the desk, blinks at you slowly. That's a cat compliment. You're fairly sure Anna trained him to do it.",
+      "options": [
+        {
+          "text": "Thank her and drink the good coffee",
+          "goto": "$back"
+        }
+      ]
+    },
+    "enc_dot_fond": {
+      "title": "On your way",
+      "character": "dot",
+      "effects": {
+        "add_condition": [
+          "cozy"
+        ],
+        "relationship": {
+          "dot": 1
+        }
+      },
+      "text": "Dot jogs up to you, beaming, and presses something into your hand: a little shell from the lake, pink on the inside, with a hole drilled through it on a bit of string.\n\n\"I made it for you,\" she says, shy and pleased. \"For luck. Because you're my friend.\" She hums the first line of a song as she goes, the one she sang at her birthday, and for the rest of the morning you can't get it out of your head.",
+      "options": [
+        {
+          "text": "Put the shell round your neck",
+          "goto": "$back"
+        }
+      ]
+    },
+    "enc_rex_fond": {
+      "title": "On your way",
+      "character": "rex",
+      "effects": {
+        "relationship": {
+          "rex": 1
+        },
+        "stamina": 10
+      },
+      "text": "Ms. Rex passes you in the corridor, coffee in hand, already reading the next report. She doesn't stop. But as she passes, she says, without looking up:\n\n\"Good work this week, {name}.\"\n\nThat's all. Three words and your name. You'll be thinking about it for days.",
+      "options": [
+        {
+          "text": "Try not to grin. Fail.",
+          "goto": "$back"
+        }
+      ]
     }
   },
   "prey": {
@@ -38245,6 +39740,414 @@
         "juno": 3
       }
     }
+  ],
+  "encounters": [
+    {
+      "id": "mara_grudge",
+      "after": [
+        "day2_wake",
+        "day3_wake",
+        "d5_wake",
+        "day6_wake",
+        "day7_wake",
+        "w2_wake_lia",
+        "w2_d9_wake",
+        "w2_d11_wake",
+        "w2_d12_wake",
+        "w3_d4_wake",
+        "w3_d5_wake",
+        "w4_wake",
+        "w4_d2_wake",
+        "w4_d4_wake",
+        "w4_d5_wake",
+        "w5_wake",
+        "w5_d4_wake"
+      ],
+      "if": {
+        "relationship_below": {
+          "mara": -5
+        }
+      },
+      "chance": 60,
+      "goto": "enc_mara_grudge"
+    },
+    {
+      "id": "bianca_grudge",
+      "after": [
+        "day2_wake",
+        "day3_wake",
+        "d5_wake",
+        "day6_wake",
+        "day7_wake",
+        "w2_wake_lia",
+        "w2_d9_wake",
+        "w2_d11_wake",
+        "w2_d12_wake",
+        "w3_d4_wake",
+        "w3_d5_wake",
+        "w4_wake",
+        "w4_d2_wake",
+        "w4_d4_wake",
+        "w4_d5_wake",
+        "w5_wake",
+        "w5_d4_wake"
+      ],
+      "if": {
+        "relationship_below": {
+          "bianca": -5
+        }
+      },
+      "chance": 60,
+      "goto": "enc_bianca_grudge"
+    },
+    {
+      "id": "nell_grudge",
+      "after": [
+        "day2_wake",
+        "day3_wake",
+        "d5_wake",
+        "day6_wake",
+        "day7_wake",
+        "w2_wake_lia",
+        "w2_d9_wake",
+        "w2_d11_wake",
+        "w2_d12_wake",
+        "w3_d4_wake",
+        "w3_d5_wake",
+        "w4_wake",
+        "w4_d2_wake",
+        "w4_d4_wake",
+        "w4_d5_wake",
+        "w5_wake",
+        "w5_d4_wake"
+      ],
+      "if": {
+        "relationship_below": {
+          "nell": -4
+        }
+      },
+      "chance": 60,
+      "goto": "enc_nell_grudge"
+    },
+    {
+      "id": "vera_grudge",
+      "after": [
+        "day2_wake",
+        "day3_wake",
+        "d5_wake",
+        "day6_wake",
+        "day7_wake",
+        "w2_wake_lia",
+        "w2_d9_wake",
+        "w2_d11_wake",
+        "w2_d12_wake",
+        "w3_d4_wake",
+        "w3_d5_wake",
+        "w4_wake",
+        "w4_d2_wake",
+        "w4_d4_wake",
+        "w4_d5_wake",
+        "w5_wake",
+        "w5_d4_wake"
+      ],
+      "if": {
+        "relationship_below": {
+          "vera": -4
+        }
+      },
+      "chance": 60,
+      "goto": "enc_vera_grudge"
+    },
+    {
+      "id": "tess_grudge",
+      "after": [
+        "day2_wake",
+        "day3_wake",
+        "d5_wake",
+        "day6_wake",
+        "day7_wake",
+        "w2_wake_lia",
+        "w2_d9_wake",
+        "w2_d11_wake",
+        "w2_d12_wake",
+        "w3_d4_wake",
+        "w3_d5_wake",
+        "w4_wake",
+        "w4_d2_wake",
+        "w4_d4_wake",
+        "w4_d5_wake",
+        "w5_wake",
+        "w5_d4_wake"
+      ],
+      "if": {
+        "relationship_below": {
+          "tess": -4
+        }
+      },
+      "chance": 60,
+      "goto": "enc_tess_grudge"
+    },
+    {
+      "id": "lia_cold",
+      "after": [
+        "day2_wake",
+        "day3_wake",
+        "d5_wake",
+        "day6_wake",
+        "day7_wake",
+        "w2_wake_lia",
+        "w2_d9_wake",
+        "w2_d11_wake",
+        "w2_d12_wake",
+        "w3_d4_wake",
+        "w3_d5_wake",
+        "w4_wake",
+        "w4_d2_wake",
+        "w4_d4_wake",
+        "w4_d5_wake",
+        "w5_wake",
+        "w5_d4_wake"
+      ],
+      "if": {
+        "relationship_below": {
+          "lia": -3
+        }
+      },
+      "chance": 50,
+      "goto": "enc_lia_cold"
+    },
+    {
+      "id": "anna_cold",
+      "after": [
+        "day2_wake",
+        "day3_wake",
+        "d5_wake",
+        "day6_wake",
+        "day7_wake",
+        "w2_wake_lia",
+        "w2_d9_wake",
+        "w2_d11_wake",
+        "w2_d12_wake",
+        "w3_d4_wake",
+        "w3_d5_wake",
+        "w4_wake",
+        "w4_d2_wake",
+        "w4_d4_wake",
+        "w4_d5_wake",
+        "w5_wake",
+        "w5_d4_wake"
+      ],
+      "if": {
+        "relationship_below": {
+          "anna": -3
+        }
+      },
+      "chance": 50,
+      "goto": "enc_anna_cold"
+    },
+    {
+      "id": "mara_fond",
+      "after": [
+        "day2_wake",
+        "day3_wake",
+        "d5_wake",
+        "day6_wake",
+        "day7_wake",
+        "w2_wake_lia",
+        "w2_d9_wake",
+        "w2_d11_wake",
+        "w2_d12_wake",
+        "w3_d4_wake",
+        "w3_d5_wake",
+        "w4_wake",
+        "w4_d2_wake",
+        "w4_d4_wake",
+        "w4_d5_wake",
+        "w5_wake",
+        "w5_d4_wake"
+      ],
+      "if": {
+        "relationship": {
+          "mara": 7
+        }
+      },
+      "chance": 40,
+      "goto": "enc_mara_fond"
+    },
+    {
+      "id": "lia_fond",
+      "after": [
+        "day2_wake",
+        "day3_wake",
+        "d5_wake",
+        "day6_wake",
+        "day7_wake",
+        "w2_wake_lia",
+        "w2_d9_wake",
+        "w2_d11_wake",
+        "w2_d12_wake",
+        "w3_d4_wake",
+        "w3_d5_wake",
+        "w4_wake",
+        "w4_d2_wake",
+        "w4_d4_wake",
+        "w4_d5_wake",
+        "w5_wake",
+        "w5_d4_wake"
+      ],
+      "if": {
+        "relationship": {
+          "lia": 6
+        }
+      },
+      "chance": 35,
+      "goto": "enc_lia_fond"
+    },
+    {
+      "id": "vera_fond",
+      "after": [
+        "day2_wake",
+        "day3_wake",
+        "d5_wake",
+        "day6_wake",
+        "day7_wake",
+        "w2_wake_lia",
+        "w2_d9_wake",
+        "w2_d11_wake",
+        "w2_d12_wake",
+        "w3_d4_wake",
+        "w3_d5_wake",
+        "w4_wake",
+        "w4_d2_wake",
+        "w4_d4_wake",
+        "w4_d5_wake",
+        "w5_wake",
+        "w5_d4_wake"
+      ],
+      "if": {
+        "relationship": {
+          "vera": 6
+        }
+      },
+      "chance": 35,
+      "goto": "enc_vera_fond"
+    },
+    {
+      "id": "bianca_fond",
+      "after": [
+        "day2_wake",
+        "day3_wake",
+        "d5_wake",
+        "day6_wake",
+        "day7_wake",
+        "w2_wake_lia",
+        "w2_d9_wake",
+        "w2_d11_wake",
+        "w2_d12_wake",
+        "w3_d4_wake",
+        "w3_d5_wake",
+        "w4_wake",
+        "w4_d2_wake",
+        "w4_d4_wake",
+        "w4_d5_wake",
+        "w5_wake",
+        "w5_d4_wake"
+      ],
+      "if": {
+        "relationship": {
+          "bianca": 6
+        }
+      },
+      "chance": 35,
+      "goto": "enc_bianca_fond"
+    },
+    {
+      "id": "anna_fond",
+      "after": [
+        "day2_wake",
+        "day3_wake",
+        "d5_wake",
+        "day6_wake",
+        "day7_wake",
+        "w2_wake_lia",
+        "w2_d9_wake",
+        "w2_d11_wake",
+        "w2_d12_wake",
+        "w3_d4_wake",
+        "w3_d5_wake",
+        "w4_wake",
+        "w4_d2_wake",
+        "w4_d4_wake",
+        "w4_d5_wake",
+        "w5_wake",
+        "w5_d4_wake"
+      ],
+      "if": {
+        "relationship": {
+          "anna": 6
+        }
+      },
+      "chance": 30,
+      "goto": "enc_anna_fond"
+    },
+    {
+      "id": "dot_fond",
+      "after": [
+        "day2_wake",
+        "day3_wake",
+        "d5_wake",
+        "day6_wake",
+        "day7_wake",
+        "w2_wake_lia",
+        "w2_d9_wake",
+        "w2_d11_wake",
+        "w2_d12_wake",
+        "w3_d4_wake",
+        "w3_d5_wake",
+        "w4_wake",
+        "w4_d2_wake",
+        "w4_d4_wake",
+        "w4_d5_wake",
+        "w5_wake",
+        "w5_d4_wake"
+      ],
+      "if": {
+        "relationship": {
+          "dot": 6
+        }
+      },
+      "chance": 30,
+      "goto": "enc_dot_fond"
+    },
+    {
+      "id": "rex_fond",
+      "after": [
+        "day2_wake",
+        "day3_wake",
+        "d5_wake",
+        "day6_wake",
+        "day7_wake",
+        "w2_wake_lia",
+        "w2_d9_wake",
+        "w2_d11_wake",
+        "w2_d12_wake",
+        "w3_d4_wake",
+        "w3_d5_wake",
+        "w4_wake",
+        "w4_d2_wake",
+        "w4_d4_wake",
+        "w4_d5_wake",
+        "w5_wake",
+        "w5_d4_wake"
+      ],
+      "if": {
+        "relationship": {
+          "rex": 6
+        }
+      },
+      "chance": 30,
+      "goto": "enc_rex_fond"
+    }
   ]
 }</script>
 
@@ -38600,7 +40503,7 @@ R.start_time = R.start_time || "08:00";
 R.starting_stats = Object.assign({ health: 100, stamina: 100, strength: 5, agility: 5 }, R.starting_stats);
 
 function validate() {
-  const has = (id) => Object.prototype.hasOwnProperty.call(R.scenes, id);
+  const has = (id) => id === "$back" || Object.prototype.hasOwnProperty.call(R.scenes, id);
   if (!has(R.start_scene)) errors.push(`"start_scene" points to "${R.start_scene}", which does not exist.`);
   if (R.knockout_scene && !has(R.knockout_scene)) errors.push(`"knockout_scene" points to "${R.knockout_scene}", which does not exist.`);
   if (!HOUR_RE.test(R.start_time)) errors.push(`"start_time" must look like "HH:MM".`);
@@ -38631,6 +40534,14 @@ function validate() {
     checkIfEf(`Enemy "${id}" on_win`, null, e.on_win); checkIfEf(`Enemy "${id}" on_lose`, null, e.on_lose);
     (e.interludes || []).forEach((it, i) => { if (typeof it.text !== "string") errors.push(`Enemy "${id}", interlude ${i + 1}: missing "text".`); checkIfEf(`Enemy "${id}", interlude ${i + 1}`, it.if, it.effects); });
   }
+  (R.encounters || []).forEach((e, i) => {
+    const where = `Encounter "${e.id || i + 1}"`;
+    if (!e.id) errors.push(`${where}: missing "id".`);
+    if (!Array.isArray(e.after) || !e.after.length) errors.push(`${where}: "after" must be a list of scenes.`);
+    else for (const x of e.after) if (!has(x)) errors.push(`${where}: "after" names "${x}", which does not exist.`);
+    if (!has(e.goto) || e.goto === "$back") errors.push(`${where}: "goto" points to "${e.goto}", which does not exist.`);
+    checkIfEf(where, e.if, null);
+  });
   for (const [id, p] of Object.entries(R.prey)) { checkIfEf(`Prey "${id}" on_win`, null, p.on_win); checkIfEf(`Prey "${id}" on_lose`, null, p.on_lose); }
   for (const [id, sc] of Object.entries(R.scenes)) {
     if (typeof sc.text !== "string") errors.push(`Scene "${id}": missing "text".`);
@@ -38746,6 +40657,7 @@ function fillText(str) {
   const c = state.character;
   return String(str ?? "")
     .replace(/\{\?([a-z0-9_]+)\|([^|{}]*)\|([^{}]*)\}/g, (m, f, a, b) => (state.flags.includes(f) ? a : b))
+    .replace(/\{aff:([a-z0-9_]+)\|([^|{}]*)\|([^|{}]*)\|([^{}]*)\}/g, (m, id, good, mid, bad) => (aff(id) >= 3 ? good : aff(id) <= -3 ? bad : mid))
     .replaceAll("{name}", c.name)
     .replaceAll("{species}", byId(R.species, c.species)?.name ?? "")
     .replaceAll("{aptitude}", (byId(R.aptitudes, c.aptitude)?.name ?? "").toLowerCase())
@@ -38886,8 +40798,25 @@ function applyEffects(ef) {
   }
 }
 let pendingRel = [];
+/* AFFINITY ("relationship"): every character has a hidden value from -10 to +10 (ten hearts each way).
+ * Options/scenes change it with effects { "relationship": { "mara": 1 } }; check it with
+ * if { "relationship": { "mara": 3 } } (at least) or { "relationship_below": { "mara": -2 } } (less than).
+ * It is never shown as a number. What it changes on its own:
+ *  - text: {aff:mara|she likes you|neutral|she can't stand you} (>= 3 / in between / <= -3)
+ *  - fights: a character who likes you holds you looser, hits softer, plays more and is easier to talk
+ *    down; one who dislikes you grips harder, hits harder, blames more and is more likely to KEEP you
+ *  - "encounters" (top of the script): surprise scenes that fire between scenes, usually on affinity
+ *  - insulting someone mid-fight costs a heart; a tease that lands can win one. */
+const aff = (id) => (state && state.rel && state.rel[id]) || 0;
+const affTier = (v) => v >= 6 ? 2 : v >= 3 ? 1 : v <= -6 ? -2 : v <= -3 ? -1 : 0;
+function nudgeRel(who, d, once) {
+  if (!who || !R.characters[who]) return;
+  if (once) { if (fight && fight["rel_" + once]) return; if (fight) fight["rel_" + once] = true; }
+  applyEffects({ relationship: { [who]: d } });
+  flushRel();
+}
 /* Relationship: -10..10, shown as words. */
-const REL_LEVELS = [[-6, "Hostile"], [-2, "Cold"], [2, "Neutral"], [5, "Friendly"], [8, "Close"], [Infinity, "Devoted"]];
+const REL_LEVELS = [[-5, "Can't stand you"], [-2, "Doesn't like you"], [0, "Wary of you"], [3, "Neutral"], [6, "Likes you"], [9, "Close"], [Infinity, "Devoted"]];
 const relName = (v) => REL_LEVELS.find(([max]) => v < max)[1];
 function flushRel() {
   for (const [who, d] of pendingRel) {
@@ -39077,8 +41006,27 @@ function clearStory(title) {
 function checkChance(c) {
   return clamp(50 + (effStat(c.stat) - Number(c.target || 0)) * 10, 5, 95);
 }
+/* ENCOUNTERS (top of the script, "encounters": [ ... ]). Surprise scenes between two scenes:
+ * { "id": "mara_grudge", "after": ["d5_wake", "w2_wake"], "if": { "relationship_below": { "mara": -5 } },
+ *   "chance": 60, "goto": "enc_mara_grudge" }
+ * When the player picks an option in one of the "after" scenes and "if" is true, a roll of "chance" %
+ * (default 100) sends them to "goto" instead. Each encounter happens once ("repeat": true to allow more),
+ * and at most one per day. Inside the encounter, an option with "goto": "$back" carries on to the
+ * scene the player was heading to. */
+function encounterFor(fromScene, target) {
+  if (!R.encounters || !R.scenes[target] || state.encDay === state.day) return null;
+  for (const e of R.encounters) {
+    if (!(e.after || []).includes(fromScene)) continue;
+    if (!e.repeat && state.flags.includes("enc_" + e.id)) continue;
+    if (!meets(e.if)) continue;
+    if (Math.random() * 100 >= (e.chance === undefined ? 100 : Number(e.chance))) continue;
+    return e;
+  }
+  return null;
+}
 function choose(op, label) {
   let target = op.goto;
+  if (target === "$back") target = state.back || R.start_scene;
   applyEffects(op.effects);
   if (op.check) target = Math.random() * 100 < checkChance(op.check) ? op.check.pass : op.check.fail;
   if (op.random) {
@@ -39094,6 +41042,12 @@ function choose(op, label) {
     if (R.conditions.some((c) => c.id === "tired") && !state.conditions.includes("tired")) state.conditions.push("tired");
   }
   pendingReply = op.reply ? fillText(op.reply) : null;
+  const enc = encounterFor(state.scene, target);
+  if (enc) {
+    state.back = target; state.encDay = state.day;
+    if (!state.flags.includes("enc_" + enc.id)) state.flags.push("enc_" + enc.id);
+    target = enc.goto;
+  }
   goTo(target, label);
 }
 
@@ -39227,11 +41181,19 @@ const DEFAULT_LINES = {
 
 
 let fight = null;
+/* One line at the start of a fight, by affinity. Per enemy: "mood": { "hates", "dislikes", "likes", "loves" }. */
+const AFF_MOOD = [
+  "{enemy} has been waiting for this. She doesn't like you one bit, and every inch of her grip says so.",
+  "{enemy} isn't fond of you, and she's not going to be gentle about it.",
+  "",
+  "{enemy} likes you. It doesn't stop her, but she isn't holding as tight as she could.",
+  "{enemy} is fond of you, and it shows: her grip is almost a hug. Almost."
+];
 
 /* Per-scene voice: a "struggle" or "devour" can carry its own lines, so the same character
  * never sounds the same in two different scenes. Object fields merge move by move over the
  * enemy/prey defaults; list fields replace them. See CENAS.md ("Falas próprias de cada cena"). */
-const SCENE_OBJ_KEYS = ["lines", "taunts", "reactions", "you", "talk", "follow", "teased", "narration"];
+const SCENE_OBJ_KEYS = ["lines", "taunts", "reactions", "you", "talk", "follow", "teased", "narration", "mood"];
 const SCENE_NUM_KEYS = ["grip", "power", "arrows", "reflex", "rest_heal", "acid", "acid_growth", "bored_after", "minutes_per_turn", "interlude_every", "resistance", "strength"];
 const SCENE_LIST_KEYS = ["burps", "interludes", "digest_lines", "flavor", "taunted", "win_burps", "escape_burps"];
 function sceneDef(base, cfg) {
@@ -39245,9 +41207,20 @@ function sceneDef(base, cfg) {
 }
 function startStruggle(cfg) {
   const def = sceneDef(R.enemies[cfg.enemy], cfg);
+  // affinity matters: she goes easier on someone she likes, harder on someone she can't stand
+  const af = def.character ? aff(def.character) : 0;
+  if (af) {
+    def.power = Math.max(1, Math.round((Number(def.power) || 10) * (1 - af * 0.03)));
+    const m = Object.assign({}, def.moves || { crush: 1, shake: 1, rest: 1, massage: 1, blame: 1 });
+    const up = af < 0 ? ["crush", "squeeze", "blame"] : ["massage", "distracted"], down = af < 0 ? ["massage", "distracted"] : ["crush", "blame"];
+    const k = 1 + Math.abs(af) * 0.08;
+    for (const x of up) if (m[x] !== undefined) m[x] = Number(m[x]) * k;
+    for (const x of down) if (m[x] !== undefined) m[x] = Number(m[x]) / k;
+    def.moves = m;
+  }
   // height matters: a predator taller than you holds you more easily, a shorter one struggles to
   const hd = def.character ? heightDiff(def.character) : 0;
-  const grip = Math.round((Number(def.grip) || 50) * (hd >= 15 ? 1.1 : hd <= -10 ? 0.85 : 1));
+  const grip = Math.round((Number(def.grip) || 50) * (hd >= 15 ? 1.1 : hd <= -10 ? 0.85 : 1) * (1 - af * 0.025));
   const intent = cfg.intent || def.intent || "digest";
   fight = { cfg, def, intent, interlude: 0, grip, maxGrip: grip, angry: 0, drowsy: false, focus: false, opening: false, vuln: 0, alert: 30, last: null, repeat: 0, braced: null, resistPull: false, revealed: false, plan: null, busy: false, mg: null, turn: 1 };
   if (def.character) renderPortrait(def.character);
@@ -39257,6 +41230,9 @@ function startStruggle(cfg) {
   else addLog([{ text: intent === "play"
     ? `${def.name} isn't trying to digest you. She just wants to show you who's in charge. Get out and prove her wrong.`
     : `${def.name} means to digest you. Push your way out before the acid gets you.`, cls: "bad" }]);
+  const mood = def.mood && def.mood[["hates", "dislikes", "", "likes", "loves"][affTier(af) + 2]];
+  const moodLine = mood && mood.length ? pick(mood) : AFF_MOOD[affTier(af) + 2];
+  if (moodLine) addLog([{ text: fillText(moodLine.replaceAll("{enemy}", def.name)), cls: af > 0 ? "good" : "bad" }]);
   renderFight();
 }
 function stopStruggle() {
@@ -39545,10 +41521,12 @@ async function playerAction(action) {
       if (ok) f.opening = true;
       addLog([you + " ", fillText(pick((ok ? t.success : t.fail) || TEASE_LINES[ok ? "success" : "fail"]).replaceAll("{enemy}", f.def.name)) + " ",
         ok ? { text: "She's flustered: opening!", cls: "good" } : { text: "It doesn't land.", cls: "bad" }]);
+      if (ok && Math.random() < 0.5) nudgeRel(f.def.character, 1, "tease");
     } else {
       f.angry = 2; f.opening = true;
       addLog([you + " ", fillText(pick(t.insult || TEASE_LINES.insult).replaceAll("{enemy}", f.def.name)) + " ",
         { text: "She's furious: she'll hit harder, but she's wide open.", cls: "bad" }]);
+      nudgeRel(f.def.character, -1, "insult");
     }
   } else {
     f.focus = true;
@@ -39792,7 +41770,7 @@ function tryKeep(bored, final) {
   if (k === false) return false;
   if (f.intent === "digest" && f.cfg.restart !== false && f.def.restart !== false) return false;
   const rel = f.def.character ? (state.rel[f.def.character] || 0) : 0;
-  const chance = clamp((k.chance === undefined ? 0.35 : Number(k.chance)) + (bored ? 0.15 : 0) - rel * 0.015, 0.05, 0.9);
+  const chance = clamp((k.chance === undefined ? 0.35 : Number(k.chance)) + (bored ? 0.15 : 0) - rel * 0.03, 0.05, 0.9);
   if (Math.random() >= chance) return false;
   f.turned = true;
   f.keepEnd = k.end;
@@ -39950,7 +41928,7 @@ const MEAL_BURP_REPLY = [
 function startDevour(cfg) {
   const def = sceneDef(R.prey[cfg.prey], cfg);
   const phd = def.character ? heightDiff(def.character) : 0;
-  const resist = Math.round((Number(def.resistance) || 80) * (phd <= -15 ? 0.85 : phd >= 5 ? 1.2 : 1));
+  const resist = Math.round((Number(def.resistance) || 80) * (phd <= -15 ? 0.85 : phd >= 5 ? 1.2 : 1) * (1 - (def.character ? aff(def.character) : 0) * 0.02));
   meal = { cfg, def, resist, maxResist: resist, escape: 0, calm: 0, guard: 0, ticklish: false, busy: false, mg: null, turn: 1 };
   if (def.character) renderPortrait(def.character);
   addLog([{ text: cfg.intro ? fillText(cfg.intro) : `${def.name} is inside you, and she wants out. Hold on until she gives up.`, cls: "bad" }]);
@@ -40184,10 +42162,8 @@ function renderRel() {
     const name = el("div", "", c.name + (state.flags.includes("dating_" + id) ? "  ♥ dating" : ""));
     const info = el("div", "muted", `${relName(v)}${c.description ? " · " + c.description : ""}`);
     info.style.fontSize = ".8em";
-    const bar = el("div", "bar"); const fill = el("div");
-    fill.style.width = ((v + 10) * 5) + "%"; fill.style.background = v >= 0 ? "var(--accent)" : "var(--danger)";
-    bar.append(fill);
-    row.append(name, info, bar);
+    // affinity stays hidden: only a vague word, never a number or a bar
+    row.append(name, info);
     row.style.marginBottom = "16px";
     box.append(row);
   }
@@ -40285,6 +42261,8 @@ function buildState(s) {
     rel: Object.fromEntries(Object.entries(s.rel).filter(([k]) => R.characters[k])),
     day: s.day, minutes: s.minutes
   };
+  if (typeof s.back === "string" && Object.prototype.hasOwnProperty.call(R.scenes, s.back)) st.back = s.back;
+  if (Number.isInteger(s.encDay)) st.encDay = s.encDay;
   // the snapshot taken at the start of the day (used when you get digested)
   if (s.dayStart && validSave({ game: "terrarium", version: SAVE_VERSION, state: s.dayStart })) st.dayStart = buildState(Object.assign({}, s.dayStart, { dayStart: null }));
   return st;

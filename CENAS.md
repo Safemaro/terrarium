@@ -134,14 +134,57 @@ num embate**: quem é ágil escapa mais.
 | `add_condition` / `remove_condition` | `["tired"]` | Dá ou tira debuffs. |
 | `time` | `30` | Avança o relógio em minutos. |
 | `next_day` | `"06:30"` | Pula para o dia seguinte nesse horário. |
-| `relationship` | `{ "lia": 2, "vera": -1 }` | Aproxima (+) ou afasta (−) personagens. Aparece "Lia liked that." na tela. |
+| `relationship` | `{ "lia": 2, "vera": -1 }` | Afinidade: aproxima (+) ou afasta (−) personagens (−10 a +10, escondida). Aparece "Lia liked that." na tela. |
 
-## Relacionamentos e romance
+## Afinidade (corações escondidos), relacionamentos e romance
 
-Cada personagem tem um valor de −10 a 10, mostrado em palavras em **Options → Relationships**:
-Hostile, Cold, Neutral (0–1), Friendly (2–4), Close (5–7), Devoted (8+).
+Cada personagem tem uma **afinidade escondida** de −10 a +10 (dez corações para cada lado).
+O jogador nunca vê o número nem uma barra: em **Options → Relationships** aparece só uma
+palavra vaga (Can't stand you, Doesn't like you, Wary of you, Neutral, Likes you, Close, Devoted),
+e na história aparece "Mara liked that." / "Mara didn't like that." quando muda.
 
-Para criar um romance, use uma cena que só aparece com relacionamento alto
+**Dar ou tirar corações:** nos efeitos de uma escolha (ou da cena),
+`"relationship": { "mara": 1, "vera": -2 }`. No editor: em "O que muda ao escolher", caixa
+**Afinidade**: escolha a personagem e clique **+ gostou** / **− não gostou**; use − e + para ajustar.
+Regra prática: +1 gostou, +2 gostou muito, +3 marcante; −1 a −3 do mesmo jeito.
+
+**Checar:** `"if": { "relationship": { "mara": 3 } }` (pelo menos 3) e
+`"if": { "relationship_below": { "mara": -2 } }` (menor que −2, ou seja −3 ou menos).
+No editor, em "Quando aparece", caixa **Afinidade**: personagem + "gosta de você", "adora você",
+"não gosta", "odeia"...
+
+**Tom do texto sem criar cena nova:** `{aff:mara|texto se ela gosta|texto neutro|texto se ela não gosta}`
+(gosta = 3 ou mais; não gosta = −3 ou menos). Ou um parágrafo `extra` com `if` de afinidade.
+
+**O que a afinidade muda sozinha (sem você fazer nada):**
+- Brigas: quem gosta de você segura mais frouxo, bate mais fraco, massageia e se distrai mais,
+  e aceita conversa (`talk`) com mais facilidade. Quem não gosta aperta mais, bate mais forte,
+  usa Blame e Crush mais, e tem **muito mais chance de não soltar** numa briga "só brincando"
+  (vira digestão). Aparece uma linha no começo da briga dizendo o humor dela; dá para escrever
+  a sua por inimigo: `"mood": { "hates": [...], "dislikes": [...], "likes": [...], "loves": [...] }`.
+- Presas que gostam de você resistem menos quando você as come.
+- Dentro da briga: xingar (insult) tira 1 coração (uma vez por briga); provocar e acertar
+  (tease) pode dar 1.
+
+### Encontros: `encounters`
+
+Lista no topo do roteiro (editor: **Dados do jogo → Encontros (afinidade)**). Um encontro
+interrompe o caminho do jogador entre duas cenas:
+
+```json
+{ "id": "mara_grudge", "after": ["d5_wake", "w2_wake_lia"],
+  "if": { "relationship_below": { "mara": -5 } }, "chance": 60, "goto": "enc_mara_grudge" }
+```
+
+Quando o jogador escolhe uma opção numa cena de `after` e o `if` é verdade, há `chance`% de ir
+para `goto` em vez do destino normal. Cada encontro acontece uma vez só (`"repeat": true` para
+repetir) e no máximo um por dia. Dentro do encontro, uma opção com `"goto": "$back"` volta para
+onde o jogador ia. Já existem: rancor (Mara, Bianca, Nell, Vera, Tess caçam você; Lia e Anna ficam
+frias) e carinho (Mara provocante, Lia, Vera, Bianca, Anna, Dot, Ms. Rex), todos com cenas `enc_*`.
+
+### Romance
+
+Use uma cena que só aparece com afinidade alta
 (`"if": { "relationship": { "lia": 6 } }`) e, na escolha de aceitar, marque
 `"set_flag": ["dating_lia"]`. A marca `dating_<id>` mostra "♥ dating" na tela de relações
 e pode ser usada como condição em cenas futuras (`"if": { "flags": ["dating_lia"] }`).
