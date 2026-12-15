@@ -513,7 +513,9 @@ function optionHtml(o, i, n) {
   if (dest === "check") {
     const c = o.check;
     h += `<div class="row"><div><label>Status</label>${selectHtml(P + ".check.stat", c.stat, STATS.map((s) => [s, s]))}</div><div><label>Dificuldade (alvo)</label><input type="number" data-p="${P}.check.target" data-num value="${esc(c.target)}"></div></div>
-      <div class="hint">50% de chance no alvo; +10% por ponto acima, −10% por ponto abaixo.</div>${refInput(P + ".check.pass", c.pass, "Se passar")}${refInput(P + ".check.fail", c.fail, "Se falhar")}`;
+      <div class="row"><div><label>Ou contra a ficha de</label>${selectHtml(P + ".check.vs", c.vs, Object.entries(D().characters || {}).map(([x, ch]) => [x, ch.name || x]), "— alvo fixo —")}</div><div><label>Status dela</label>${selectHtml(P + ".check.her", c.her, [["strength", "Força"], ["agility", "Agilidade"], ["hold", "Segurar"], ["escape", "Escapar"], ["stamina", "Fôlego"], ["digestion", "Digestão"]], "— o mesmo —")}</div></div>
+      <div><label>Ajuste (só contra alguém)</label><input type="number" data-p="${P}.check.adjust" data-num value="${esc(c.adjust)}"></div>
+      <div class="hint">50% de chance no alvo; +10% por ponto acima, −10% por ponto abaixo. Contra alguém, o alvo vem da ficha dela (status 10 = alvo 8, 8 = 7, 6 = 6, 4 = 5) e "Dificuldade (alvo)" é ignorada; o ajuste soma ao alvo (+1 mais difícil, −1 mais fácil, ex.: o jogador tem ajuda).</div>${refInput(P + ".check.pass", c.pass, "Se passar")}${refInput(P + ".check.fail", c.fail, "Se falhar")}`;
   }
   if (dest === "random") {
     h += o.random.map((r, j) => `<div class="row"><div style="flex:3">${refInput(`${P}.random.${j}.goto`, r.goto, "Cena")}</div><div><label>Peso</label><input type="number" data-p="${P}.random.${j}.weight" data-num value="${esc(r.weight ?? 1)}"></div><div class="nf"><button class="sm x" data-rnddel="${i}" data-j="${j}">✕</button></div></div>`).join("") +
@@ -557,7 +559,9 @@ function renderForm2() {
     <select id="f-type"><option value="normal"${type === "normal" ? " selected" : ""}>Escolhas (ou fim, se não tiver nenhuma)</option><option value="struggle"${type === "struggle" ? " selected" : ""}>Briga: o jogador foi engolido</option><option value="devour"${type === "devour" ? " selected" : ""}>O jogador come alguém</option><option value="digested"${type === "digested" ? " selected" : ""}>Digerida: recomeça o dia</option></select>`;
   if (type === "struggle" || type === "devour") {
     const k = type, o = s[k], who = k === "struggle" ? "enemy" : "prey", pool = k === "struggle" ? D().enemies : D().prey;
-    h += `<label>${k === "struggle" ? "Quem engoliu" : "Presa"}</label>${selectHtml(k + "." + who, o[who], Object.entries(pool || {}).map(([i, e]) => [i, `${e.name || i} (${i})`]))}
+    const whoOpts = Object.entries(pool || {}).map(([i, e]) => [i, `${e.name || i} (${i})`]);
+    for (const [i, c] of Object.entries(D().characters || {})) if (!(pool || {})[i]) whoOpts.push([i, `${c.name || i} (${i}, só pela ficha)`]);
+    h += `<label>${k === "struggle" ? "Quem engoliu" : "Presa"}</label>${selectHtml(k + "." + who, o[who], whoOpts)}
       ${refInput(k + ".win", o.win, k === "struggle" ? "Se escapar" : "Se segurar a presa")}${refInput(k + ".lose", o.lose, k === "struggle" ? "Se perder" : "Se ela escapar")}`;
     if (k === "struggle") h += `<label>Intenção</label>${selectHtml("struggle.intent", o.intent, [["digest", "Digerir (padrão)"], ["play", "Só brincando"]], "— a do inimigo —")}`;
     h += `<label>Texto de abertura da luta (opcional)</label><textarea rows="2" data-p="${k}.intro">${esc(o.intro)}</textarea>`;
@@ -732,8 +736,8 @@ function problems() {
   for (const [id, s] of Object.entries(sc)) {
     for (const l of links(s)) if (!l.to) P.push([id, `Uma escolha ("${l.label}") está sem cena de destino.`]); else if (!sc[l.to] && l.to !== "$back") P.push([id, `"${l.label}" aponta para "${l.to}", que não existe.`]);
     if (s.character && !chars[s.character]) P.push([id, `Personagem "${s.character}" não existe.`]);
-    if (s.struggle && !en[s.struggle.enemy]) P.push([id, `Inimigo "${s.struggle.enemy}" não existe.`]);
-    if (s.devour && !pr[s.devour.prey]) P.push([id, `Presa "${s.devour.prey}" não existe.`]);
+    if (s.struggle && !en[s.struggle.enemy] && !chars[s.struggle.enemy]) P.push([id, `Inimigo "${s.struggle.enemy}" não existe.`]);
+    if (s.devour && !pr[s.devour.prey] && !chars[s.devour.prey]) P.push([id, `Presa "${s.devour.prey}" não existe.`]);
     (s.options || []).forEach((o, i) => { if (!String(o.text || "").trim()) P.push([id, `A escolha ${i + 1} está sem texto.`]); });
     if (!String(s.text || "").trim()) P.push([id, "Cena sem texto."]);
   }
@@ -753,8 +757,14 @@ $("probs").addEventListener("click", (e) => { const li = e.target.closest("li[da
 /* ---------- game data dialog ---------- */
 const NUMH = (h) => ({ type: "num", hint: h });
 const COLS = {
-  characters: { map: true, label: "Personagens", f: [["name", "Nome"], ["description", "Anotação (só no editor, não aparece no jogo)"], ["color", "Cor", { type: "color" }], ["height", "Altura (cm)", NUMH()], ["image", "Imagem", { type: "image" }]] },
-  enemies: { map: true, label: "Inimigos (quem te engole)", f: [["name", "Nome"], ["character", "Retrato", { type: "char" }],
+  characters: { map: true, label: "Personagens", f: [["name", "Nome"], ["description", "Anotação (só no editor, não aparece no jogo)"], ["color", "Cor", { type: "color" }], ["height", "Altura (cm)", NUMH()], ["image", "Imagem", { type: "image" }],
+    ["stats.strength", "Força (1 a 10)", NUMH("dano quando ela te engole; empurrão quando ela está dentro de você")],
+    ["stats.agility", "Agilidade (1 a 10)", NUMH("quantas setas tem a briga contra ela")],
+    ["stats.hold", "Segurar a presa (1 a 10)", NUMH("quão difícil é escapar dela e quanto ela te puxa de volta")],
+    ["stats.escape", "Escapar (1 a 10)", NUMH("quanto tempo ela resiste quando é VOCÊ que come ela")],
+    ["stats.stamina", "Fôlego (1 a 10)", NUMH("quanto tempo ela brinca antes de cansar; quanto se recupera como presa")],
+    ["stats.digestion", "Digestão (1 a 10)", NUMH("força do ácido dela")]] },
+  enemies: { map: true, label: "Inimigos (quem te engole)", note: "Os números vêm da ficha do personagem (Personagens). Preencha aqui só para mudar esta versão.", f: [["name", "Nome"], ["character", "Retrato", { type: "char" }],
     ["intent", "Intenção", { type: "select", opts: [["", "Digerir (padrão)"], ["digest", "Digerir"], ["play", "Só brincando"]] }],
     ["grip", "Dificuldade de escapar (grip)", NUMH("maior = mais difícil sair; ex.: 60 fácil, 120 difícil")],
     ["power", "Força dos golpes (power)", NUMH("dano do Crush")],
@@ -767,7 +777,7 @@ const COLS = {
     ["restart", "Derrota recomeça o dia", { type: "select", opts: [["", "Padrão (sim, se digerir)"], ["false", "Não: vai para a cena de derrota"]] }],
     ["moves.crush", "Peso: Crush", NUMH()], ["moves.squeeze", "Peso: Squeeze", NUMH()], ["moves.shake", "Peso: Shake", NUMH()], ["moves.rest", "Peso: Gulp", NUMH()],
     ["moves.massage", "Peso: Massage", NUMH()], ["moves.blame", "Peso: Blame", NUMH()], ["moves.distracted", "Peso: Distracted", NUMH()]] },
-  prey: { map: true, label: "Presas (você come)", f: [["name", "Nome"], ["character", "Retrato", { type: "char" }],
+  prey: { map: true, label: "Presas (você come)", note: "Os números vêm da ficha do personagem (Personagens). Preencha aqui só para mudar esta versão.", f: [["name", "Nome"], ["character", "Retrato", { type: "char" }],
     ["resistance", "Resistência (quanto aguenta)", NUMH("maior = mais difícil segurar")], ["strength", "Força dela", NUMH()],
     ["arrows", "Setas no minigame", NUMH("padrão 5")], ["reflex", "Tempo para apertar (×)", NUMH("1 = normal")],
     ["moves.struggle", "Peso: struggle", NUMH()], ["moves.thrash", "Peso: thrash", NUMH()], ["moves.rest", "Peso: rest", NUMH()], ["moves.plead", "Peso: plead", NUMH()], ["moves.tickle", "Peso: tickle", NUMH()]] },
@@ -813,7 +823,7 @@ function renderData() {
   }
   const c = COLS[dtab];
   const known = c.f.map(([k]) => k.split(".")[0]);
-  $("dbody").innerHTML = recs(dtab).map(([rid, r]) => {
+  $("dbody").innerHTML = (c.note ? `<p class="hint">${esc(c.note)}</p>` : "") + recs(dtab).map(([rid, r]) => {
     const rest = Object.fromEntries(Object.entries(r).filter(([k]) => !known.includes(k)));
     if (r.moves) { const mk = c.f.filter(([k]) => k.startsWith("moves.")).map(([k]) => k.slice(6)); const extraMoves = Object.fromEntries(Object.entries(r.moves).filter(([k]) => !mk.includes(k))); if (Object.keys(extraMoves).length) rest.__moves_extra = extraMoves; }
     delete rest.__moves_extra;
