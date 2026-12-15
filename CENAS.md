@@ -144,8 +144,12 @@ Disputa contra alguém: troque `target` por `vs` (e, se quiser, `her`):
   "check": { "stat": "agility", "vs": "mara", "her": "hold", "pass": "slipped", "fail": "grabbed" } }
 ```
 
-O alvo vira 3 + metade do status dela (status 10 = alvo 8, status 6 = alvo 6, status 2 = alvo 4).
-Sem `her`, compara força com força e agilidade com agilidade.
+O alvo vira 2,5 + metade do status dela, arredondado (status 10 = alvo 8, 8 = 7, 6 = 6, 4 = 5, 2 = 4).
+Sem `her`, compara força com força e agilidade com agilidade. `"adjust": -1` deixa um ponto mais fácil
+(o jogador tem ajuda ou pega ela de surpresa) e `"adjust": 2` dois pontos mais difícil.
+
+Todas as disputas do jogo contra uma personagem já usam `vs` (59 testes). Ficaram com `target` fixo só
+os testes contra o ambiente (fechadura, trilho, cartas, rolagens do RPG).
 
 ### Regras do `if`
 

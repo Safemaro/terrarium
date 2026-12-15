@@ -399,7 +399,7 @@
       "height": 178,
       "stats": {
         "strength": 6,
-        "agility": 8,
+        "agility": 5,
         "hold": 7,
         "escape": 6,
         "stamina": 6,
@@ -413,7 +413,7 @@
       "height": 192,
       "stats": {
         "strength": 5,
-        "agility": 10,
+        "agility": 6,
         "hold": 9,
         "escape": 5,
         "stamina": 4,
@@ -427,7 +427,7 @@
       "height": 212,
       "stats": {
         "strength": 7,
-        "agility": 10,
+        "agility": 6,
         "hold": 10,
         "escape": 9,
         "stamina": 10,
@@ -455,7 +455,7 @@
       "height": 182,
       "stats": {
         "strength": 5,
-        "agility": 8,
+        "agility": 6,
         "hold": 7,
         "escape": 5,
         "stamina": 7,
@@ -552,7 +552,7 @@
       "color": "#8a6d4b",
       "height": 160,
       "stats": {
-        "strength": 7,
+        "strength": 9,
         "agility": 3,
         "hold": 7,
         "escape": 9,
@@ -2654,7 +2654,7 @@
           "text": "Back away slowly",
           "check": {
             "stat": "agility",
-            "target": 7,
+            "vs": "mara",
             "pass": "garden_escape",
             "fail": "garden_caught"
           }
@@ -3112,7 +3112,8 @@
           "text": "Run!",
           "check": {
             "stat": "agility",
-            "target": 5,
+            "vs": "mara",
+            "adjust": -2,
             "pass": "garden_run_escape",
             "fail": "garden_run_fail"
           }
@@ -3361,7 +3362,7 @@
           "text": "Dive for Pip and pull him back",
           "check": {
             "stat": "agility",
-            "target": 6,
+            "vs": "nell",
             "pass": "day2_rescue",
             "fail": "day2_lake_dive_fail"
           }
@@ -3370,7 +3371,7 @@
           "text": "Grab his raincoat and haul him back",
           "check": {
             "stat": "strength",
-            "target": 6,
+            "vs": "nell",
             "pass": "day2_rescue",
             "fail": "day2_pip_gone"
           }
@@ -4420,7 +4421,8 @@
           "text": "Try to run for the door",
           "check": {
             "stat": "agility",
-            "target": 8,
+            "vs": "ilsa",
+            "adjust": 2,
             "pass": "lab_escape_door",
             "fail": "lab_gulp"
           }
@@ -5378,7 +5380,8 @@
           "text": "Dodge and let Vera handle her",
           "check": {
             "stat": "agility",
-            "target": 5,
+            "vs": "tess",
+            "adjust": -2,
             "pass": "d4_tess_vera",
             "fail": "d4_tess_bites"
           }
@@ -6072,7 +6075,7 @@
           "text": "Grab the bag",
           "check": {
             "stat": "agility",
-            "target": 6,
+            "vs": "kiki",
             "pass": "d4_kiki_caught",
             "fail": "d4_kiki_gone"
           }
@@ -8314,7 +8317,7 @@
           "text": "Run for the hedges",
           "check": {
             "stat": "agility",
-            "target": 7,
+            "vs": "rook",
             "pass": "d5_rook_dodge",
             "fail": "d5_rook_gulp"
           }
@@ -8636,7 +8639,7 @@
           "text": "Chase her",
           "check": {
             "stat": "agility",
-            "target": 7,
+            "vs": "kiki",
             "pass": "d5_kiki_caught2",
             "fail": "d5_kiki_gone2"
           }
@@ -10443,7 +10446,7 @@
           "text": "Run",
           "check": {
             "stat": "agility",
-            "target": 6,
+            "vs": "gwen",
             "pass": "d6_judge_escape",
             "fail": "d6_judge_gulp"
           }
@@ -12328,7 +12331,7 @@
           "text": "Run",
           "check": {
             "stat": "agility",
-            "target": 7,
+            "vs": "quill",
             "pass": "d6_run_safe",
             "fail": "d6_quill_gulp"
           }
@@ -15308,7 +15311,7 @@
           "text": "Throw carefully. Focus.",
           "check": {
             "stat": "agility",
-            "target": 7,
+            "vs": "vera",
             "pass": "w2_bar_darts_win",
             "fail": "w2_bar_darts_lose"
           }
@@ -15317,7 +15320,8 @@
           "text": "Distract her. Compliment her throwing arm.",
           "check": {
             "stat": "agility",
-            "target": 6,
+            "vs": "vera",
+            "adjust": -1,
             "pass": "w2_bar_darts_win",
             "fail": "w2_bar_darts_lose"
           },
@@ -15334,7 +15338,7 @@
           "text": "Throw as hard as you can",
           "check": {
             "stat": "strength",
-            "target": 7,
+            "vs": "vera",
             "pass": "w2_bar_darts_win",
             "fail": "w2_bar_darts_lose"
           }
@@ -15536,7 +15540,7 @@
           "reply": "You bolt for the stairs, knocking over a chair, to a roar of delight from the whole bar.",
           "check": {
             "stat": "agility",
-            "target": 7,
+            "vs": "vera",
             "pass": "w2_bar_darts_ran",
             "fail": "w2_bar_darts_eaten"
           }
@@ -15963,7 +15967,7 @@
           "text": "Go for her first, while she's lounging",
           "check": {
             "stat": "strength",
-            "target": 7,
+            "vs": "mara",
             "pass": "w2_bar_mara_try",
             "fail": "w2_bar_mara_caught"
           }
@@ -15972,7 +15976,8 @@
           "text": "Slip out of the booth before her tail tightens",
           "check": {
             "stat": "agility",
-            "target": 6,
+            "vs": "mara",
+            "her": "hold",
             "pass": "w2_bar_mara_slip",
             "fail": "w2_bar_mara_caught"
           }
@@ -17068,7 +17073,7 @@
           "text": "Climb the dome ladder before she can grab you",
           "check": {
             "stat": "agility",
-            "target": 6,
+            "vs": "lia",
             "pass": "w2_sard_roof",
             "fail": "w2_sard_lia_got"
           }
@@ -17077,7 +17082,7 @@
           "text": "Grab her first",
           "check": {
             "stat": "strength",
-            "target": 5,
+            "vs": "lia",
             "pass": "w2_sardines_lia_eat",
             "fail": "w2_sard_lia_got"
           }
@@ -17102,7 +17107,7 @@
           "text": "Elbow her and wriggle deeper into the sheets",
           "check": {
             "stat": "agility",
-            "target": 6,
+            "vs": "vera",
             "pass": "w2_sard_vera_lost",
             "fail": "w2_sard_vera_got"
           }
@@ -17111,7 +17116,7 @@
           "text": "Turn round in the dark and go for her",
           "check": {
             "stat": "strength",
-            "target": 6,
+            "vs": "vera",
             "pass": "w2_sard_vera_ate",
             "fail": "w2_sard_vera_got"
           }
@@ -17136,7 +17141,8 @@
           "text": "Throw a flour sack at her and run",
           "check": {
             "stat": "agility",
-            "target": 6,
+            "vs": "mara",
+            "adjust": -1,
             "pass": "w2_sard_mara_flour",
             "fail": "w2_sard_mara_caught"
           }
@@ -17145,7 +17151,7 @@
           "text": "Go for her, in the dark, while she's crouching",
           "check": {
             "stat": "strength",
-            "target": 7,
+            "vs": "mara",
             "pass": "w2_sard_mara_try",
             "fail": "w2_sard_mara_caught"
           }
@@ -18923,7 +18929,7 @@
           "text": "Chase her",
           "check": {
             "stat": "agility",
-            "target": 7,
+            "vs": "kiki",
             "pass": "w2_party_kiki_caught",
             "fail": "w2_party_kiki_lost"
           }
@@ -20178,7 +20184,7 @@
           "text": "Climb the fig tree and wait for her to pass underneath",
           "check": {
             "stat": "agility",
-            "target": 6,
+            "vs": "mara",
             "pass": "w2_mara_ambush",
             "fail": "w2_mara_caught_rain"
           }
@@ -21671,7 +21677,7 @@
           "text": "Throw carefully",
           "check": {
             "stat": "agility",
-            "target": 7,
+            "vs": "vera",
             "pass": "w3_darts_win",
             "fail": "w3_darts_lose"
           }
@@ -21680,7 +21686,8 @@
           "text": "Trash-talk her between every throw",
           "check": {
             "stat": "agility",
-            "target": 6,
+            "vs": "vera",
+            "adjust": -1,
             "pass": "w3_darts_win",
             "fail": "w3_darts_lose"
           },
@@ -22201,7 +22208,9 @@
           "text": "Sit down. You're not losing to either of them.",
           "check": {
             "stat": "strength",
-            "target": 7,
+            "vs": "vera",
+            "her": "stamina",
+            "adjust": 1,
             "pass": "w3_sauna_win",
             "fail": "w3_sauna_lose"
           }
@@ -22210,7 +22219,9 @@
           "text": "Sit down and pour more water on the coals",
           "check": {
             "stat": "strength",
-            "target": 8,
+            "vs": "vera",
+            "her": "stamina",
+            "adjust": 2,
             "pass": "w3_sauna_win",
             "fail": "w3_sauna_lose"
           },
@@ -22456,7 +22467,7 @@
           "text": "Pull her under and go for her",
           "check": {
             "stat": "strength",
-            "target": 7,
+            "vs": "mara",
             "pass": "w3_pool_try",
             "fail": "w3_pool_caught"
           }
@@ -22465,7 +22476,8 @@
           "text": "Splash her in the face and swim for the curtain",
           "check": {
             "stat": "agility",
-            "target": 6,
+            "vs": "mara",
+            "adjust": -1,
             "pass": "w3_pool_escape",
             "fail": "w3_pool_caught"
           }
@@ -26853,7 +26865,7 @@
           "text": "Wrestle with everything you've got",
           "check": {
             "stat": "strength",
-            "target": 8,
+            "vs": "bea",
             "pass": "w5_arm_win",
             "fail": "w5_arm_lose"
           }
@@ -27653,7 +27665,7 @@
           "text": "Cheat right back",
           "check": {
             "stat": "agility",
-            "target": 7,
+            "vs": "kiki",
             "pass": "w5_kiki_cheat_win",
             "fail": "w5_kiki_cheat_lose"
           }
@@ -28827,7 +28839,8 @@
           "text": "Hit her right where it counts",
           "check": {
             "stat": "strength",
-            "target": 6,
+            "vs": "vex",
+            "adjust": -2,
             "pass": "w5_vex_spit",
             "fail": "w5_vex_flees"
           }
@@ -28849,7 +28862,8 @@
           "text": "Grab her by the jacket before she can stand up",
           "check": {
             "stat": "agility",
-            "target": 6,
+            "vs": "vex",
+            "adjust": -2,
             "pass": "w5_vex_spit",
             "fail": "w5_vex_flees"
           }
@@ -29247,7 +29261,7 @@
           "text": "Run back up the steps",
           "check": {
             "stat": "agility",
-            "target": 6,
+            "vs": "silt",
             "pass": "w3_silt_run",
             "fail": "w3_silt_caught"
           }
@@ -29274,7 +29288,8 @@
           "text": "Shove her into the canal before she moves",
           "check": {
             "stat": "strength",
-            "target": 6,
+            "vs": "silt",
+            "adjust": -1,
             "pass": "w3_silt_shove",
             "fail": "w3_silt_caught"
           }
@@ -29611,7 +29626,8 @@
           "text": "Turn the tables and swallow her",
           "check": {
             "stat": "strength",
-            "target": 6,
+            "vs": "silt",
+            "adjust": -1,
             "pass": "w3_silt_eaten",
             "fail": "w3_silt_slips"
           }
@@ -29800,7 +29816,7 @@
           "text": "Run for the street",
           "check": {
             "stat": "agility",
-            "target": 7,
+            "vs": "vex",
             "pass": "w5_vex_run",
             "fail": "w5_vex_caught"
           }
@@ -29822,7 +29838,8 @@
           "text": "Pick up a length of pipe and stand your ground",
           "check": {
             "stat": "strength",
-            "target": 6,
+            "vs": "vex",
+            "adjust": -2,
             "pass": "w5_vex_stand",
             "fail": "w5_vex_caught"
           }
@@ -30164,7 +30181,8 @@
           "text": "Turn the tables and swallow her",
           "check": {
             "stat": "strength",
-            "target": 6,
+            "vs": "vex",
+            "adjust": -2,
             "pass": "w5_vex_eaten",
             "fail": "w5_vex_slips"
           }
@@ -30575,7 +30593,7 @@
           "text": "Open your mouth wide and go for it",
           "check": {
             "stat": "strength",
-            "target": 6,
+            "vs": "mara",
             "pass": "w2_bar_mara_try",
             "fail": "w2_bar_mara_caught"
           }
@@ -30883,7 +30901,7 @@
           "text": "Dive for the doorway",
           "check": {
             "stat": "agility",
-            "target": 6,
+            "vs": "mara",
             "pass": "w2_d10_mara_dodge",
             "fail": "w2_d10_mara_got"
           }
@@ -30892,7 +30910,7 @@
           "text": "Catch her",
           "check": {
             "stat": "strength",
-            "target": 7,
+            "vs": "mara",
             "pass": "w2_d10_mara_catch",
             "fail": "w2_d10_mara_got"
           }
@@ -31065,7 +31083,7 @@
           "text": "Shove her into the lake and run",
           "check": {
             "stat": "strength",
-            "target": 6,
+            "vs": "mara",
             "pass": "w2_party_mara_splash",
             "fail": "w2_party_mara_got"
           }
@@ -31226,7 +31244,7 @@
           "text": "Go for her, right now, nose to nose",
           "check": {
             "stat": "strength",
-            "target": 7,
+            "vs": "mara",
             "pass": "w2_mara_nest_try",
             "fail": "w2_mara_caught_rain"
           }
@@ -31235,7 +31253,7 @@
           "text": "Bolt for the door",
           "check": {
             "stat": "agility",
-            "target": 7,
+            "vs": "mara",
             "pass": "w2_mara_standoff",
             "fail": "w2_mara_caught_rain"
           }
@@ -31288,7 +31306,7 @@
           "text": "Faster",
           "check": {
             "stat": "agility",
-            "target": 7,
+            "vs": "mara",
             "pass": "w2_mara_nest_try",
             "fail": "w2_mara_caught_rain"
           }
@@ -31297,7 +31315,7 @@
           "text": "Stronger",
           "check": {
             "stat": "strength",
-            "target": 7,
+            "vs": "mara",
             "pass": "w2_mara_nest_try",
             "fail": "w2_mara_caught_rain"
           }
@@ -32996,7 +33014,8 @@
           "text": "Lose her in the crowd",
           "check": {
             "stat": "agility",
-            "target": 6,
+            "vs": "mara",
+            "adjust": -1,
             "pass": "w3_wolf_lost",
             "fail": "w3_wolf_cloak"
           }
@@ -33051,7 +33070,8 @@
           "text": "Pull away at the last note and vanish",
           "check": {
             "stat": "agility",
-            "target": 6,
+            "vs": "mara",
+            "adjust": -1,
             "pass": "w3_wolf_lost",
             "fail": "w3_wolf_cloak"
           }
@@ -33223,7 +33243,7 @@
           "text": "Run for the map room",
           "check": {
             "stat": "agility",
-            "target": 6,
+            "vs": "rook",
             "pass": "w4_dark_ran",
             "fail": "w4_dark_caught"
           }
@@ -33232,7 +33252,8 @@
           "text": "Throw the candle in her face and fight",
           "check": {
             "stat": "strength",
-            "target": 6,
+            "vs": "rook",
+            "adjust": -1,
             "pass": "w4_dark_fought",
             "fail": "w4_dark_caught"
           }
@@ -35977,7 +35998,7 @@
           "text": "Punch her in the stomach until she coughs him up",
           "check": {
             "stat": "strength",
-            "target": 7,
+            "vs": "nell",
             "pass": "day2_pip_spat",
             "fail": "day2_both"
           },
@@ -38428,7 +38449,7 @@
           "text": "Run",
           "check": {
             "stat": "agility",
-            "target": 7,
+            "vs": "mara",
             "pass": "enc_mara_ran",
             "fail": "enc_mara_grudge_gulp"
           }
@@ -38675,7 +38696,8 @@
           "text": "Make a run for it",
           "check": {
             "stat": "agility",
-            "target": 8,
+            "vs": "vera",
+            "adjust": 1,
             "pass": "enc_vera_ran",
             "fail": "enc_vera_grudge_gulp"
           }
@@ -38824,7 +38846,7 @@
           "text": "Run",
           "check": {
             "stat": "agility",
-            "target": 6,
+            "vs": "nala",
             "pass": "enc_nala_ran",
             "fail": "enc_nala_grudge_gulp"
           }
@@ -38998,7 +39020,8 @@
           "text": "Run. She's slow on land.",
           "check": {
             "stat": "agility",
-            "target": 5,
+            "vs": "nell",
+            "adjust": -1,
             "pass": "enc_nell_ran",
             "fail": "enc_nell_grudge_gulp"
           }
@@ -39115,7 +39138,7 @@
           "text": "Run",
           "check": {
             "stat": "agility",
-            "target": 7,
+            "vs": "tess",
             "pass": "enc_tess_ran",
             "fail": "enc_tess_grudge_gulp"
           }
@@ -40751,6 +40774,8 @@ function validate() {
         const c = op.check;
         if (!STAT_KEYS.includes(c.stat)) errors.push(`${where}: check stat "${c.stat}" does not exist.`);
         if (c.vs && !R.characters[c.vs]) errors.push(`${where}: check "vs" names "${c.vs}", who is not in "characters".`);
+        if (c.her && !["strength", "agility", "hold", "escape", "stamina", "digestion"].includes(c.her)) errors.push(`${where}: check "her" must be strength, agility, hold, escape, stamina or digestion.`);
+        if (!c.vs && c.target === undefined) errors.push(`${where}: check needs "target" or "vs".`);
         if (!has(c.pass)) errors.push(`${where}: check "pass" points to "${c.pass}", which does not exist.`);
         if (!has(c.fail)) errors.push(`${where}: check "fail" points to "${c.fail}", which does not exist.`);
       } else if (!has(op.goto)) errors.push(`${where}: "goto" points to "${op.goto}", which does not exist.`);
@@ -41388,7 +41413,8 @@ function sceneDef(base, cfg) {
  *   stamina   – how long she plays before getting bored; how fast she recovers as prey
  *   digestion – how strong her acid is
  * They also set the target of a "check" with "vs": { "stat": "strength", "vs": "mara" }
- * ("her": "hold" picks which of her stats to compare against).
+ * ("her": "hold" picks which of her stats to compare against; "adjust": 1 makes it harder, -1 easier).
+ * Target = 2.5 + half her stat, rounded: stat 10 → 8, 8 → 7, 6 → 6, 4 → 5, 2 → 4.
  * A number written in the enemy/prey entry (or in the scene) wins over the stats.
  * ========================================================= */
 const CHAR_STATS = ["strength", "agility", "hold", "escape", "stamina", "digestion"];
@@ -41423,7 +41449,7 @@ function preyBase(id) {
 }
 const CHECK_VS = { strength: "strength", agility: "agility", health: "hold", stamina: "stamina" };
 function checkTarget(c) {
-  if (c.vs && R.characters[c.vs]) return Math.round(3 + 0.5 * cstat(c.vs, c.her || CHECK_VS[c.stat] || "strength"));
+  if (c.vs && R.characters[c.vs]) return Math.round(2.5 + 0.5 * cstat(c.vs, c.her || CHECK_VS[c.stat] || "strength")) + (Number(c.adjust) || 0);
   return Number(c.target || 0);
 }
 function startStruggle(cfg) {
@@ -42435,7 +42461,7 @@ function renderMap() {
       lines.push(`  └ lose → ${sc.struggle.lose || R.knockout_scene}`);
     } else if (!sc.options.length) lines.push("  └ end");
     sc.options.forEach((o, i) => {
-      const dest = o.random ? o.random.map((r) => r.goto).join(" | ") + "  [random]" : o.check ? `${o.check.pass} / ${o.check.fail}  [${o.check.stat} check vs ${o.check.vs ? o.check.vs + (o.check.her ? " " + o.check.her : "") : o.check.target}]` : o.goto;
+      const dest = o.random ? o.random.map((r) => r.goto).join(" | ") + "  [random]" : o.check ? `${o.check.pass} / ${o.check.fail}  [${o.check.stat} check vs ${o.check.vs ? o.check.vs + (o.check.her ? " " + o.check.her : "") + (o.check.adjust ? " " + (o.check.adjust > 0 ? "+" : "") + o.check.adjust : "") : o.check.target}]` : o.goto;
       lines.push(`  ${i === sc.options.length - 1 ? "└" : "├"} ${o.text} → ${dest}${ifText(o.if)}`);
     });
     lines.push("");

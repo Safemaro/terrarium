@@ -514,7 +514,8 @@ function optionHtml(o, i, n) {
     const c = o.check;
     h += `<div class="row"><div><label>Status</label>${selectHtml(P + ".check.stat", c.stat, STATS.map((s) => [s, s]))}</div><div><label>Dificuldade (alvo)</label><input type="number" data-p="${P}.check.target" data-num value="${esc(c.target)}"></div></div>
       <div class="row"><div><label>Ou contra a ficha de</label>${selectHtml(P + ".check.vs", c.vs, Object.entries(D().characters || {}).map(([x, ch]) => [x, ch.name || x]), "— alvo fixo —")}</div><div><label>Status dela</label>${selectHtml(P + ".check.her", c.her, [["strength", "Força"], ["agility", "Agilidade"], ["hold", "Segurar"], ["escape", "Escapar"], ["stamina", "Fôlego"], ["digestion", "Digestão"]], "— o mesmo —")}</div></div>
-      <div class="hint">50% de chance no alvo; +10% por ponto acima, −10% por ponto abaixo. Contra alguém: o alvo vem da ficha dela (status 10 = alvo 8, status 4 = alvo 5).</div>${refInput(P + ".check.pass", c.pass, "Se passar")}${refInput(P + ".check.fail", c.fail, "Se falhar")}`;
+      <div><label>Ajuste (só contra alguém)</label><input type="number" data-p="${P}.check.adjust" data-num value="${esc(c.adjust)}"></div>
+      <div class="hint">50% de chance no alvo; +10% por ponto acima, −10% por ponto abaixo. Contra alguém, o alvo vem da ficha dela (status 10 = alvo 8, 8 = 7, 6 = 6, 4 = 5) e "Dificuldade (alvo)" é ignorada; o ajuste soma ao alvo (+1 mais difícil, −1 mais fácil, ex.: o jogador tem ajuda).</div>${refInput(P + ".check.pass", c.pass, "Se passar")}${refInput(P + ".check.fail", c.fail, "Se falhar")}`;
   }
   if (dest === "random") {
     h += o.random.map((r, j) => `<div class="row"><div style="flex:3">${refInput(`${P}.random.${j}.goto`, r.goto, "Cena")}</div><div><label>Peso</label><input type="number" data-p="${P}.random.${j}.weight" data-num value="${esc(r.weight ?? 1)}"></div><div class="nf"><button class="sm x" data-rnddel="${i}" data-j="${j}">✕</button></div></div>`).join("") +
