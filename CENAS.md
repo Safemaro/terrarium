@@ -50,6 +50,33 @@ Para ver o fluxograma, vá em **Settings → Scene map**.
 
 `description` é só anotação sua: não aparece no jogo (nem no retrato, nem nas relações).
 
+### Ficha de disputa: `stats`
+
+Cada personagem tem uma ficha de 1 a 10 (5 = mediano) que controla como ela se sai nas disputas.
+Os números das brigas (`enemies` e `prey`) saem daqui sozinhos:
+
+```json
+"mara": { "name": "Mara", "height": 190,
+  "stats": { "strength": 8, "agility": 8, "hold": 8, "escape": 10, "stamina": 9, "digestion": 7 } }
+```
+
+| Status | Quando ela te engole | Quando você engole ela |
+|---|---|---|
+| `strength` (força) | dano dos golpes (`power` = 2 + 1,5 × força) | força do empurrão para sair (`strength` = 1 + força) |
+| `agility` (agilidade) | setas no minigame (`arrows` = 2,5 + 0,45 × agilidade) | idem |
+| `hold` (segurar a presa) | difícil de escapar (`grip` = 30 + 9 × segurar) e quanto te puxa no Gulp (`rest_heal` = 4 + segurar) | — |
+| `escape` (escapar) | — | quanto tempo ela resiste dentro de você (`resistance` = 30 + 7 × escapar) |
+| `stamina` (fôlego) | quantos turnos ela brinca antes de cansar (`bored_after` = 3 + fôlego) | quanto ela se recupera ao descansar |
+| `digestion` (digestão) | força do ácido (`acid` = 0,3 × digestão) | — |
+
+Um número escrito no inimigo/presa (ou na própria cena da briga) **ganha da ficha**: use isso para
+versões especiais, como `vera_play` (a Vera "só brincando" bate fraco de propósito). Uma briga também
+pode usar o personagem direto, sem entrada em `enemies`/`prey`: `"struggle": { "enemy": "lia", ... }`
+usa a ficha da Lia com falas genéricas.
+
+A ficha também serve de alvo nos testes: `"check": { "stat": "strength", "vs": "mara", ... }`
+(ver "Teste de status").
+
 Sem desenho, aparece uma silhueta na `color`. Para usar um desenho, adicione
 `"image": "data:image/png;base64,..."` (um site "image to base64" converte o PNG), e o jogo
 continua sendo um arquivo só.
@@ -107,6 +134,18 @@ defina outro `title` ou `character`. Sem `append`, a tela é limpa (mudou de amb
 A chance de passar é 50%, mais 10% para cada ponto do status acima do `target` (ou menos 10% para
 cada ponto abaixo), entre 5% e 95%. É assim que você controla a **facilidade de o personagem cair
 num embate**: quem é ágil escapa mais.
+
+Disputa contra alguém: troque `target` por `vs` (e, se quiser, `her`):
+
+```json
+{ "text": "Wrestle the crate away from her",
+  "check": { "stat": "strength", "vs": "nell", "pass": "crate_won", "fail": "crate_lost" } }
+{ "text": "Duck under her arm before she gets a grip",
+  "check": { "stat": "agility", "vs": "mara", "her": "hold", "pass": "slipped", "fail": "grabbed" } }
+```
+
+O alvo vira 3 + metade do status dela (status 10 = alvo 8, status 6 = alvo 6, status 2 = alvo 4).
+Sem `her`, compara força com força e agilidade com agilidade.
 
 ### Regras do `if`
 
