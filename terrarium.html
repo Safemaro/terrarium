@@ -28855,8 +28855,22 @@
             {
               "goto": "w5_vex_flees",
               "weight": 1
+            },
+            {
+              "goto": "w5_vex_double",
+              "weight": 1
             }
           ]
+        },
+        {
+          "text": "Climb into the nest and pry her jaws open yourself",
+          "check": {
+            "stat": "strength",
+            "vs": "vex",
+            "adjust": 0,
+            "pass": "w5_vex_spit",
+            "fail": "w5_vex_double"
+          }
         },
         {
           "text": "Grab her by the jacket before she can stand up",
@@ -28865,7 +28879,7 @@
             "vs": "vex",
             "adjust": -2,
             "pass": "w5_vex_spit",
-            "fail": "w5_vex_flees"
+            "fail": "w5_vex_double"
           }
         }
       ],
@@ -39451,6 +39465,544 @@
         {
           "text": "Walk on to the Lodge",
           "goto": "lodge"
+        }
+      ]
+    },
+    "w5_vex_double": {
+      "title": "The garden – Mara's nest",
+      "character": "vex",
+      "text": "You go for her, and Vex, full as she is, is still the fastest thing in Terrarium. She catches your wrist, twists, and pulls you down into the nest on top of her.\n\n\"Oh, sweetheart,\" she says, delighted. \"You brought DESSERT. And it's you.\"\n\nHer jaws open. You get one glimpse of the fig tree and the sunset, and then it's dark and hot and tight, and you're sliding down headfirst into something that swears at you in a very familiar voice.\n\n\"...{name}?\"\n\nMara. Squashed, soaked, furious, and so close you can feel her breath. Outside, Vex lies back in the blankets and laughs until she hiccups.\n\n\"Well,\" Mara says, in the dark. \"This is humiliating.\" A pause. \"For HER. Obviously.\"",
+      "options": [
+        {
+          "text": "\"Together. On three.\"",
+          "goto": "w5_vex_double_fight",
+          "reply": "\"On three,\" you say. Mara grins. You can't see it, but you can hear it. \"One,\" she says. \"Two—\" And she goes on two, because of course she does."
+        },
+        {
+          "text": "Boost Mara up and out first",
+          "goto": "w5_vex_double_boost"
+        },
+        {
+          "text": "Well. You're both stuck here anyway...",
+          "goto": "w5_vex_double_close",
+          "effects": {
+            "relationship": {
+              "mara": 1
+            }
+          }
+        }
+      ],
+      "clock": "19:15"
+    },
+    "w5_vex_double_fight": {
+      "title": "The garden – inside Vex",
+      "text": "Vex yelps as the two of you hit her from the inside at the same time.\n\n\"Hey! HEY! No teamwork in my stomach!\"",
+      "struggle": {
+        "enemy": "vex",
+        "intent": "digest",
+        "win": "w5_vex_double_out",
+        "lose": "w5_vex_double_lose",
+        "grip": 72,
+        "intro": "Vex swallowed you both. She's carrying a lot, she's tired, and Mara is fighting beside you. Get out together.",
+        "lines": {
+          "crush": [
+            "Vex rolls onto her front in Mara's blankets and lies there, smug, and the two of you are pressed together like books on a too-full shelf.",
+            "Vex leans back against the fig tree, hard, and you end up squashed nose to collarbone with Mara."
+          ],
+          "squeeze": [
+            "Vex hugs her enormous middle with both arms. \"Group hug!\"",
+            "Vex flexes, and you and Mara get squeezed into one furious knot of elbows and hair."
+          ],
+          "shake": [
+            "Vex bounces in the nest, just to hear you both yell.",
+            "Vex gets up and does a little victory jig among the ruined flowers, and you and Mara slosh around like laundry."
+          ],
+          "rest": [
+            "Vex swallows, slow and satisfied, and the whole tangle of you slides deeper.",
+            "\"Two for one,\" Vex sighs happily, and gulps."
+          ],
+          "massage": [
+            "Vex pats both lumps in turn, like she's counting them. \"One. Two. Mine.\"",
+            "Vex rubs lazy circles over the two of you, humming."
+          ],
+          "blame": [
+            "\"You came to MY ambush,\" Vex says. \"Honestly. That's on you.\"",
+            "\"Stop kicking each other, it's my STOMACH.\""
+          ],
+          "distracted": [
+            "Mara braces her back against one side and shoves with both legs, and Vex wheezes and doubles over.",
+            "Mara roars, the real roar, and the whole of Vex shudders around you. Her grip falters."
+          ]
+        },
+        "taunts": {
+          "start": [
+            "\"Oh, you came to visit her? Sweet. Visiting hours are forever.\"",
+            "\"Two for one. Best night of my LIFE.\""
+          ],
+          "tease": [
+            "\"How's the reunion? Cosy?\"",
+            "\"Fight all you want, it just makes me hungrier.\""
+          ],
+          "winning": [
+            "\"Shhh. Both of you. Nap time.\"",
+            "\"Getting quiet in there. Love that for me.\""
+          ],
+          "losing": [
+            "\"No, no, NO, one at a time, ONE AT A TIME—\"",
+            "\"Stop TEAMING UP, that's CHEATING!\""
+          ]
+        },
+        "you": {
+          "struggle": [
+            "\"Mara, push when I push!\"",
+            "\"On three. One, two—\""
+          ],
+          "rage": [
+            "\"Get. Us. OUT!\""
+          ],
+          "care": [
+            "\"Cover your head, she's going to squeeze.\""
+          ],
+          "rest": [
+            "\"Breathe. She's tired. She can't hold two of us forever.\""
+          ],
+          "wait": [
+            "\"Wait for the hiss, Mara. She always hisses first.\""
+          ],
+          "tease": [
+            "\"You can't even carry us, Vex. You're wheezing.\""
+          ],
+          "insult": [
+            "\"Two of us and one of you, bar creep.\""
+          ],
+          "win": [
+            "You and Mara come out of Vex together in one long, slithering, tangled rush, and land in a heap in the ruined flowers."
+          ]
+        },
+        "narration": {
+          "struggle": [
+            "You climb, and Mara climbs under you, and for a second it works like a ladder.",
+            "You shove upward with Mara's hands braced flat against your back."
+          ],
+          "rage": [
+            "You and Mara go wild at the same moment, four fists and two tails, and Vex howls.",
+            "You thrash. Mara thrashes harder. Vex has no idea which one of you to squeeze."
+          ],
+          "care": [
+            "Mara wraps herself around you and takes the squeeze on her own back.",
+            "You curl up against Mara and let Vex squeeze the gaps."
+          ],
+          "rest": [
+            "You lean into Mara and breathe. Her heart is going like a drum.",
+            "You rest. Mara mutters threats into your hair the whole time, which helps, weirdly."
+          ],
+          "wait": [
+            "You wait. Mara waits. Vex hisses, and you both move.",
+            "You feel her get ready, and you squeeze Mara's hand: now."
+          ]
+        },
+        "digest_lines": [
+          "It gets very warm, and very slow, and the last thing you feel is Mara's arm locked round you, and the last thing you hear is her roaring Vex's name.\n\nMuch later, Mara gets out. She always gets out. You don't.\n\nYou've been digested."
+        ],
+        "interludes": [
+          {
+            "text": "Vex wanders round the garden with both hands on her belly, admiring her reflection in the pond. \"Look at me. LOOK at me.\"",
+            "minutes": 15
+          },
+          {
+            "text": "Vex flops back into the nest and kicks off her boots. \"Mara's blankets are SO comfy. No wonder she naps.\"",
+            "minutes": 20
+          },
+          {
+            "text": "The fireflies come out over the garden. Vex hums to herself, very pleased, and very, very full.",
+            "minutes": 20
+          }
+        ],
+        "on_win": {
+          "set_flag": [
+            "vex_double_escape"
+          ],
+          "relationship": {
+            "mara": 1
+          }
+        }
+      }
+    },
+    "w5_vex_double_boost": {
+      "title": "The garden – inside Vex",
+      "text": "\"Go,\" you say, and lace your fingers together for her foot. \"You're bigger. You'll make it.\"\n\n\"I'm not leaving you in here.\"\n\n\"You're not leaving me. You're getting out and making her give me back.\"\n\nMara goes quiet. Then she plants a foot in your hands, and you heave with everything you've got, and she climbs. Vex makes a noise like a drain, gags, and Mara comes out of her mouth in one long furious rush and lands in the flowers.\n\nThen it's just you, alone in the dark. Outside, you hear Mara say, very calmly, \"Hi, Vex.\"\n\nAnd you hear Vex start running.",
+      "options": [
+        {
+          "text": "Hold on and fight",
+          "goto": "w5_vex_double_alone"
+        }
+      ]
+    },
+    "w5_vex_double_alone": {
+      "title": "The garden – inside Vex",
+      "text": "Vex runs. Mara chases. And you, in the middle of it all, fight.",
+      "struggle": {
+        "enemy": "vex",
+        "intent": "digest",
+        "win": "w5_vex_double_out",
+        "lose": "w5_vex_double_lose",
+        "grip": 84,
+        "intro": "Mara's out and hunting Vex through the garden. Vex is running for her life with you still inside. Hold on and get out.",
+        "lines": {
+          "crush": [
+            "Vex dives behind the compost heap and lies flat, hiding, crushing you into the dirt.",
+            "Vex squeezes through a gap in the garden wall and you get squeezed right along with her."
+          ],
+          "squeeze": [
+            "Vex hugs her middle tight, panicking. \"Stay, stay, STAY.\"",
+            "Vex clenches round you like she can hide you from Mara by holding on harder."
+          ],
+          "shake": [
+            "Vex sprints across the garden, zigzagging, and you bounce off every wall of her.",
+            "Vex vaults the fig tree's low branch. You don't vault anything. You just slam."
+          ],
+          "rest": [
+            "Vex swallows, slow and satisfied, and the whole tangle of you slides deeper.",
+            "\"Two for one,\" Vex sighs happily, and gulps."
+          ],
+          "massage": [
+            "Vex pats both lumps in turn, like she's counting them. \"One. Two. Mine.\"",
+            "Vex rubs lazy circles over the two of you, humming."
+          ],
+          "blame": [
+            "\"This is YOUR fault! She was napping! It was going SO well!\"",
+            "\"If she catches me it's because of YOU.\""
+          ],
+          "distracted": [
+            "Mara catches Vex by the tail and yanks, and Vex goes down on her face in the flowers. Her grip falters.",
+            "Mara's fist lands on Vex's belly from the outside, one hard thump, right next to you. \"Give. Her. BACK.\""
+          ]
+        },
+        "taunts": {
+          "start": [
+            "\"You're still mine! She can't have you if I KEEP you!\""
+          ],
+          "tease": [
+            "\"Stop helping her!\""
+          ],
+          "winning": [
+            "\"Ha! She's slow! Big girls are SLOW!\""
+          ],
+          "losing": [
+            "\"No, no, don't you dare, she'll KILL me—\""
+          ]
+        },
+        "you": {
+          "struggle": [
+            "\"Mara! Over here!\""
+          ],
+          "win": [
+            "You come out of Vex in one slithering rush, mid-sprint, and roll across the lawn right into Mara's legs."
+          ]
+        },
+        "narration": {
+          "struggle": [
+            "You climb, and Mara climbs under you, and for a second it works like a ladder.",
+            "You shove upward with Mara's hands braced flat against your back."
+          ],
+          "rage": [
+            "You and Mara go wild at the same moment, four fists and two tails, and Vex howls.",
+            "You thrash. Mara thrashes harder. Vex has no idea which one of you to squeeze."
+          ],
+          "care": [
+            "Mara wraps herself around you and takes the squeeze on her own back.",
+            "You curl up against Mara and let Vex squeeze the gaps."
+          ],
+          "rest": [
+            "You lean into Mara and breathe. Her heart is going like a drum.",
+            "You rest. Mara mutters threats into your hair the whole time, which helps, weirdly."
+          ],
+          "wait": [
+            "You wait. Mara waits. Vex hisses, and you both move.",
+            "You feel her get ready, and you squeeze Mara's hand: now."
+          ]
+        },
+        "digest_lines": [
+          "Vex is faster. Not by much, but enough. The garden goes quiet, and then the whole world goes quiet.\n\nMara finds her at dawn, behind the old greenhouses. She's too late, and she knows it.\n\nYou've been digested."
+        ],
+        "interludes": [
+          {
+            "text": "Vex ducks round the greenhouse with Mara three strides behind. Somewhere, a lot of flowerpots break.",
+            "minutes": 5
+          },
+          {
+            "text": "\"VEX,\" roars Mara, and every bird in the garden leaves at once.",
+            "minutes": 5
+          }
+        ]
+      }
+    },
+    "w5_vex_double_close": {
+      "title": "The garden – inside Vex",
+      "text": "It's dark, and hot, and there is nowhere to put your hands that isn't Mara.\n\n\"Don't,\" she says. \"Don't you dare make this romantic. I am FURIOUS.\"\n\n\"I know.\"\n\n\"I decorated.\"\n\n\"I saw. The flowers still had roots on.\"\n\n\"They were MEANT to.\" But her voice cracks on it, half a laugh, and her arms slide round your waist like they've been waiting all day for an excuse. Her forehead bumps yours in the dark. \"You came after me,\" she says, much quieter. \"Idiot. Look where it got you.\"\n\nOutside, Vex is saying something smug. Neither of you is listening.",
+      "options": [
+        {
+          "text": "Kiss her",
+          "goto": "w5_vex_double_kiss"
+        },
+        {
+          "text": "\"Later. First we get out.\"",
+          "goto": "w5_vex_double_fight",
+          "reply": "\"Later,\" you say. \"Hold that thought.\"\n\n\"Oh, I'm holding it,\" says Mara, and her grin is all teeth. \"I'm going to hold it so hard. Ready?\""
+        }
+      ]
+    },
+    "w5_vex_double_kiss": {
+      "title": "The garden – inside Vex",
+      "text": "You kiss her. Mara makes a surprised noise against your mouth, and then she isn't surprised at all, and she kisses you back like she's winning a fight.\n\nIt's tight in there. That turns out to be a feature. Hands find hair, and waists, and the back of a neck. Tails tangle. Mara laughs into your shoulder, low and wicked, and murmurs things that are mostly your name and partly threats about what she's going to do to you once you're both somewhere with a door.\n\nOutside, Vex has stopped being smug.\n\n\"Um,\" she says. \"Hello? What are you two DOING in there?\"\n\nNeither of you answers. Mara pulls you closer.\n\n\"Oh my god,\" says Vex. \"That's so weird. That's SO weird. Stop it. I can FEEL that.\"",
+      "options": [
+        {
+          "text": "Don't stop",
+          "random": [
+            {
+              "goto": "w5_vex_double_coughed",
+              "weight": 2
+            },
+            {
+              "goto": "w5_vex_double_drowsy",
+              "weight": 1
+            }
+          ],
+          "effects": {
+            "relationship": {
+              "mara": 1
+            }
+          }
+        }
+      ]
+    },
+    "w5_vex_double_coughed": {
+      "title": "The garden – Mara's nest",
+      "character": "vex",
+      "text": "\"NOPE,\" says Vex. \"Nope, nope, absolutely not, OUT.\"\n\nShe gags, and heaves, and the next thing you know you and Mara are lying in a tangled, soaked heap in the ruined flowers, still wrapped round each other, blinking at the sunset.\n\nVex is on her hands and knees in the nest, looking ill. \"Get a ROOM,\" she says. \"Get a room that ISN'T ME.\"\n\nMara sits up slowly. She doesn't let go of your hand. She looks at Vex the way she looks at the last biscuit on the plate.",
+      "options": [
+        {
+          "text": "Get up",
+          "goto": "w5_vex_double_out",
+          "effects": {
+            "set_flag": [
+              "vex_double_kiss"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_vex_double_drowsy": {
+      "title": "The garden – inside Vex",
+      "text": "Vex groans, and then, horribly, she yawns.\n\n\"Fine. Whatever. You two do your thing. I'm going to lie down.\" The world tilts as she flops back into the nest. \"Big meal. Big, weird, gross meal.\"\n\nIt's getting warmer. And heavier. Mara goes still against you, and you feel her realise it at the same moment you do.\n\n\"Ohhh,\" she says softly. \"Oh, she's actually going to try it. Cute.\" Her teeth flash in the dark. \"Up, darling. Date's on pause.\"",
+      "options": [
+        {
+          "text": "Fight your way out together",
+          "goto": "w5_vex_double_fight_late"
+        }
+      ]
+    },
+    "w5_vex_double_fight_late": {
+      "title": "The garden – inside Vex",
+      "text": "Vex is half asleep and fully digesting. You and Mara untangle and get to work.",
+      "struggle": {
+        "enemy": "vex",
+        "intent": "digest",
+        "win": "w5_vex_double_out",
+        "lose": "w5_vex_double_lose",
+        "grip": 92,
+        "intro": "You lost track of time in there, and Vex is starting to digest. Mara's beside you, but it's late. Get out.",
+        "lines": {
+          "crush": [
+            "Vex rolls onto her front in Mara's blankets and lies there, smug, and the two of you are pressed together like books on a too-full shelf.",
+            "Vex leans back against the fig tree, hard, and you end up squashed nose to collarbone with Mara."
+          ],
+          "squeeze": [
+            "Vex hugs her enormous middle with both arms. \"Group hug!\"",
+            "Vex flexes, and you and Mara get squeezed into one furious knot of elbows and hair."
+          ],
+          "shake": [
+            "Vex bounces in the nest, just to hear you both yell.",
+            "Vex gets up and does a little victory jig among the ruined flowers, and you and Mara slosh around like laundry."
+          ],
+          "rest": [
+            "Vex swallows, slow and satisfied, and the whole tangle of you slides deeper.",
+            "\"Two for one,\" Vex sighs happily, and gulps."
+          ],
+          "massage": [
+            "Vex pats both lumps in turn, like she's counting them. \"One. Two. Mine.\"",
+            "Vex rubs lazy circles over the two of you, humming."
+          ],
+          "blame": [
+            "\"You came to MY ambush,\" Vex says. \"Honestly. That's on you.\"",
+            "\"Stop kicking each other, it's my STOMACH.\""
+          ],
+          "distracted": [
+            "Mara braces her back against one side and shoves with both legs, and Vex wheezes and doubles over.",
+            "Mara roars, the real roar, and the whole of Vex shudders around you. Her grip falters."
+          ]
+        },
+        "taunts": {
+          "start": [
+            "\"Oh, you came to visit her? Sweet. Visiting hours are forever.\"",
+            "\"Two for one. Best night of my LIFE.\""
+          ],
+          "tease": [
+            "\"How's the reunion? Cosy?\"",
+            "\"Fight all you want, it just makes me hungrier.\""
+          ],
+          "winning": [
+            "\"Shhh. Both of you. Nap time.\"",
+            "\"Getting quiet in there. Love that for me.\""
+          ],
+          "losing": [
+            "\"No, no, NO, one at a time, ONE AT A TIME—\"",
+            "\"Stop TEAMING UP, that's CHEATING!\""
+          ]
+        },
+        "you": {
+          "struggle": [
+            "\"Mara, push when I push!\"",
+            "\"On three. One, two—\""
+          ],
+          "rage": [
+            "\"Get. Us. OUT!\""
+          ],
+          "care": [
+            "\"Cover your head, she's going to squeeze.\""
+          ],
+          "rest": [
+            "\"Breathe. She's tired. She can't hold two of us forever.\""
+          ],
+          "wait": [
+            "\"Wait for the hiss, Mara. She always hisses first.\""
+          ],
+          "tease": [
+            "\"You can't even carry us, Vex. You're wheezing.\""
+          ],
+          "insult": [
+            "\"Two of us and one of you, bar creep.\""
+          ],
+          "win": [
+            "You and Mara come out of Vex together in one long, slithering, tangled rush, and land in a heap in the ruined flowers."
+          ]
+        },
+        "narration": {
+          "struggle": [
+            "You climb, and Mara climbs under you, and for a second it works like a ladder.",
+            "You shove upward with Mara's hands braced flat against your back."
+          ],
+          "rage": [
+            "You and Mara go wild at the same moment, four fists and two tails, and Vex howls.",
+            "You thrash. Mara thrashes harder. Vex has no idea which one of you to squeeze."
+          ],
+          "care": [
+            "Mara wraps herself around you and takes the squeeze on her own back.",
+            "You curl up against Mara and let Vex squeeze the gaps."
+          ],
+          "rest": [
+            "You lean into Mara and breathe. Her heart is going like a drum.",
+            "You rest. Mara mutters threats into your hair the whole time, which helps, weirdly."
+          ],
+          "wait": [
+            "You wait. Mara waits. Vex hisses, and you both move.",
+            "You feel her get ready, and you squeeze Mara's hand: now."
+          ]
+        },
+        "digest_lines": [
+          "It gets very warm, and very slow, and the last thing you feel is Mara's arm locked round you, and the last thing you hear is her roaring Vex's name.\n\nMuch later, Mara gets out. She always gets out. You don't.\n\nYou've been digested."
+        ],
+        "interludes": [
+          {
+            "text": "Vex wanders round the garden with both hands on her belly, admiring her reflection in the pond. \"Look at me. LOOK at me.\"",
+            "minutes": 15
+          },
+          {
+            "text": "Vex flops back into the nest and kicks off her boots. \"Mara's blankets are SO comfy. No wonder she naps.\"",
+            "minutes": 20
+          },
+          {
+            "text": "The fireflies come out over the garden. Vex hums to herself, very pleased, and very, very full.",
+            "minutes": 20
+          }
+        ],
+        "on_win": {
+          "set_flag": [
+            "vex_double_kiss",
+            "vex_double_escape"
+          ],
+          "relationship": {
+            "mara": 1
+          }
+        }
+      }
+    },
+    "w5_vex_double_lose": {
+      "title": "The garden – Mara's nest",
+      "text": "The fireflies come out. Vex sleeps in Mara's blankets with her hands folded on her belly.",
+      "options": [
+        {
+          "text": "...",
+          "goto": "w5_mara_finale"
+        }
+      ]
+    },
+    "w5_vex_double_out": {
+      "title": "The garden – Mara's nest",
+      "character": "mara",
+      "text": "You're out. Soaked, gasping, flowers in your hair, but out, and Mara is beside you on her feet, dripping and magnificent.\n\nVex is sprawled in the nest, empty and wheezing, holding her stomach like it owes her money. She looks up at Mara. Then at you. Then at Mara again.\n\n\"Hi,\" says Vex. \"So. Funny story.\"\n\n\"Ohhh,\" says Mara, sweetly, and cracks her knuckles. \"Good try, darling. Really. You never stood a chance.\"",
+      "options": [
+        {
+          "text": "\"She's yours, Mara.\"",
+          "goto": "w5_vex_double_mara_eats",
+          "effects": {
+            "relationship": {
+              "mara": 2
+            }
+          }
+        },
+        {
+          "text": "Step in front of Mara. \"No. Mine.\"",
+          "check": {
+            "stat": "strength",
+            "target": 6,
+            "pass": "w5_vex_you_eat",
+            "fail": "w5_vex_double_mara_eats"
+          }
+        },
+        {
+          "text": "\"Let her run. It's our night. She's not worth it.\"",
+          "goto": "w5_mara_finale",
+          "reply": "\"Let her run,\" you say, and put a hand on Mara's arm. Mara is shaking with rage. Then she looks at you, soaked and grinning and still picking petals out of your hair, and breathes out, slowly. Vex is over the garden wall before anyone can change their mind. \"You're too nice,\" Mara mutters. \"It's disgusting. Come here. We were in the middle of something.\"",
+          "effects": {
+            "relationship": {
+              "mara": 1
+            },
+            "set_flag": [
+              "vex_spared_garden"
+            ]
+          }
+        }
+      ]
+    },
+    "w5_vex_double_mara_eats": {
+      "title": "The garden – Mara's nest",
+      "character": "mara",
+      "text": "Mara doesn't say another word. Vex scrambles backwards out of the nest on her elbows, and Mara follows, slow, dripping, one step at a time.\n\n\"Wait,\" says Vex. \"Wait, wait, I was going to let you BOTH out—\"\n\nIt doesn't take long. Vex is empty and exhausted, and Mara is neither. Then there's just Mara, standing in the ruined flowers with her arms folded over a round, kicking middle, breathing hard.\n\n\"Nobody,\" she says, to the garden, \"touches my nest. Or my {name}.\"\n\nThen she turns to you, and all the fury drains out of her face at once.\n\n\"You let her eat you,\" she says. \"To get to me.\"\n\n\"I didn't LET her—\"\n\n\"Shut up. It's the most romantic thing anyone's ever done.\"",
+      "options": [
+        {
+          "text": "\"Obviously.\"",
+          "goto": "w5_mara_finale",
+          "reply": "An hour later, Mara lets Vex out at the garden gate, slimy and humbled, and watches her walk all the way to the bus stop. \"Next bus out,\" Mara calls after her. \"Every bus out. Forever.\" Vex doesn't look back.",
+          "effects": {
+            "set_flag": [
+              "vex_exiled",
+              "mara_ate_vex"
+            ],
+            "relationship": {
+              "mara": 3
+            }
+          }
         }
       ]
     }
