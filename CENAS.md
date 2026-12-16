@@ -649,7 +649,7 @@ Escapando, dá para fugir, denunciar ou engolir de volta (soltar ou ficar com el
 
 O jogo termina em `w5_final`. As semanas 6 a 16 foram cortadas; cópia em `/mnt/project-files/terrarium/rascunhos/terrarium_16semanas.html`.
 Cada noite tem poucos caminhos longos (um por noite) em vez de menus com várias mini-atividades.
-Fio da Mara: Semana 2 `w2_mara_hunt` (caçada da semana; final `w2_free_mara` na tempestade), Semana 3 `w3_mara_dawn` ("open season", flag `mara_game2`; piscina `w3_private_mara`; lobo no baile `w3_ball_wolf`), Semana 4 (escada no apagão com a Rook `w4_dark_stairs`, esconderijo no terror, cobertor no pijama, roda-gigante), Semana 5 (Vex comeu a Mara no ninho `w5_month_mara`, final `w5_mara_finale`, flag `dating_mara`).
+Fio da Mara: Semana 2 `w2_mara_hunt` (caçada da semana; final `w2_free_mara` na tempestade), Semana 3 `w3_mara_dawn` ("open season", flag `mara_game2`; piscina `w3_private_mara`; lobo no baile `w3_ball_wolf`), Semana 4 (escada no apagão com a Rook `w4_dark_stairs`, esconderijo no terror, cobertor no pijama, roda-gigante), Semana 5 (Vex comeu a Mara no ninho `w5_month_mara`; se você falhar ao tentar arrancá-la, a Vex engole vocês DUAS: `w5_vex_double`, com três saídas: fugir juntas, empurrar a Mara pra fora primeiro, ou ficar de chamego com ela lá dentro; final `w5_mara_finale`, flag `dating_mara`).
 Presas novas: `mara`, `vera`, `anna`.
 
 ## Risco de digestão em todo engolimento (2026-12-11)
