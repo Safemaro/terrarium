@@ -748,3 +748,11 @@ Dificuldade dos minigames:
 ```
 
 Campos aceitos assim: `grip`, `power`, `arrows`, `reflex`, `rest_heal`, `acid`, `acid_growth`, `bored_after`, `minutes_per_turn`, `interlude_every`, `resistance`, `strength` e `moves` (pesos, somados aos do inimigo).
+
+## Semana 6: "Heat Week" (`w6_*`, 2026-12-17)
+
+Os ventiladores do domo quebram, faz calor e todo mundo fica com fome. Três dias, uma cena grande e perigosa por dia (Samuel pediu para parar no Dia 3). Começa em `w5_final` → "Begin Week Six" → `w6_wake`; termina em `w6_final` ("To be continued...").
+- **Dia 1, lago:** a Nell engole a Nala; você pula atrás (`w6_nell_double`): trégua e briga juntas, escada (pisar na cara dela), ou bate-boca que vira beijo (`w6_nell_kiss`, precisa de `b_spark`/`b_soft`/`b_kissed`/`dating_nala` ou afinidade 3). Esperar no cais = a Nala te empurra pra Nell (`w6_nell_solo`). No fim dá pra comer a Nala (`w6_nala_devour`).
+- **Dia 2, Ice House:** a Rook tomou a casa de gelo e cobra em peixe. Fuga pelos corredores (trenó de gelo, armário de peixe, câmara fria onde ela fica lenta), luta dentro dela (`w6_ice_caught`) e presa nova `rook` (`w6_rook_devour`; ficar com ela = `gone_rook`).
+- **Dia 3, Bilge:** "Pass the Parcel" da Big Bea, você é o pacote (Bea → Juno → todo mundo). Se a Vex estiver disponível (sem `gone_vex`/`vex_exiled`/`vex_banned`) ela invade e rouba o pacote (`w6_pp_vex_fight`); senão a música para na Lia (risco de digestão).
+- Atalhos: capítulos "Week Six (single)", "Test: Week 6 Day 2", "Test: Week 6 Day 3". Rascunho não usado do Dia 4 (gala com a Mara) em `rascunhos/semana6_dia4_gala.py`.
