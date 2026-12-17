@@ -28993,8 +28993,25 @@
     },
     "w5_final": {
       "title": "The Lodge – back porch",
-      "text": "The next morning, you stand on the Lodge's back porch with a cup of coffee and look out over Terrarium.\n\nOne month. One month since the bus, and the fogged window, and the gates, and the root on the garden path. You've learned the names of the streets and the residents and the drinks on the Tar Pit's board. You know which stomachs are warmest and which ones snore. You know that a tap-tap means thank you and I love you and keep going. You know that in this city, being swallowed can mean a hundred different things, and the best of them all mean the same thing: stay close.\n\nSomewhere below, the bus is grinding up the road to the gates, full of new faces pressed against the glass. Somebody on it is about to have the strangest month of their life.\n\nYou finish your coffee. It's time for your shift.\n\nEnd of Month One.\n\nTo be continued...",
-      "options": [],
+      "text": "The next morning, you stand on the Lodge's back porch with a cup of coffee and look out over Terrarium.\n\nOne month. One month since the bus, and the fogged window, and the gates, and the root on the garden path. You've learned the names of the streets and the residents and the drinks on the Tar Pit's board. You know which stomachs are warmest and which ones snore. You know that a tap-tap means thank you and I love you and keep going. You know that in this city, being swallowed can mean a hundred different things, and the best of them all mean the same thing: stay close.\n\nSomewhere below, the bus is grinding up the road to the gates, full of new faces pressed against the glass. Somebody on it is about to have the strangest month of their life.\n\nYou finish your coffee. It's time for your shift.\n\nEnd of Month One.",
+      "options": [
+        {
+          "text": "Begin Week Six",
+          "goto": "w6_wake",
+          "effects": {
+            "next_day": "07:00",
+            "stamina": 100,
+            "health": 40,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "cozy",
+              "tired",
+              "bruised"
+            ]
+          }
+        }
+      ],
       "clock": "08:00",
       "extra": [
         {
@@ -40005,6 +40022,2223 @@
           }
         }
       ]
+    },
+    "w6_wake": {
+      "title": "The Lodge – cafeteria",
+      "text": "Monday morning, the dome is broken.\n\nNot broken broken. Nothing's cracked. But somewhere in the guts of the city, the big cooling fans have stopped turning, and by seven o'clock the air inside Terrarium is thick and warm and sticky, like the inside of a mouth. Which, as Lia points out over breakfast, is a thing everyone here has an opinion about.\n\nThe cafeteria windows are fogged. Somebody has put the butter in the freezer. The triceratops twins are lying face down on the cold tiles by the drinks fridge and refuse to get up.\n\nMs. Rex stands at the head of the table, fanning herself with a clipboard.\n\n\"Engineering says the fans will be fixed by Friday,\" she announces. \"Until then: it is hot. Everyone is cranky. And everyone,\" she looks down the table, slowly, \"is hungry. Heat does that. You all know what heat does.\"\n\nEveryone nods. You don't know what heat does.\n\n\"It makes people peckish,\" Vera mutters beside you. \"And lazy. And stupid. Mostly stupid.\" She pushes her plate away. \"Worst week of the year. Somebody always ends up inside somebody they shouldn't.\"\n\n\"Assignments,\" says Ms. Rex. She runs a claw down the clipboard and stops on your name, and for a second something like pity crosses her face. \"Ah. {name}. Terrarium Holdings is sending a representative to inspect the lake for the new swimming dock. You're her escort.\" A pause. \"It's Miss Vanterpool.\"\n\nLia chokes on her toast.",
+      "clock": "07:00",
+      "effects": {
+        "set_flag": [
+          "week6"
+        ]
+      },
+      "extra": [
+        {
+          "if": {
+            "flags": [
+              "dating_nala"
+            ]
+          },
+          "text": "Lia leans over. \"Your girlfriend,\" she whispers, \"is going to inspect a LAKE. In HEELS.\""
+        },
+        {
+          "if": {
+            "flags": [
+              "dating_mara"
+            ]
+          },
+          "text": "Through the window you can see the garden, and in it, flat on her back in the shade of the fig tree with a wet towel over her face, Mara. She raises one hand without looking, as if she can feel you watching, and waves."
+        }
+      ],
+      "options": [
+        {
+          "text": "Finish your coffee and go meet her",
+          "goto": "w6_lake",
+          "effects": {
+            "time": 120
+          }
+        }
+      ]
+    },
+    "w6_lake": {
+      "title": "The lake – the old dock",
+      "character": "nala",
+      "text": "Nala Vanterpool is waiting for you at the end of the old dock under a pink lace parasol, and she has dressed for a lake inspection the way other people dress for a wedding.\n\nWhite linen coat. Pearl clip. Pink-painted thumb claws, freshly done. Heels, on a wooden dock with gaps in it. She's eating smoked fish out of a little monogrammed tin with a little monogrammed fork, and she doesn't look up when you arrive.\n\n\"Badge,\" she says. \"You're late. It's a hundred degrees, I've been standing here for four minutes, and the lake smells like a lake.\" She waves the fork at the water. \"Mother wants a swimming dock. With changing rooms. And a juice bar. I'm supposed to say if it's suitable.\" She sniffs. \"It isn't. Write that down.\"\n\nYou write it down. Then you stop writing, because out in the middle of the lake, very quietly, a long sail has come up out of the water, and it's gliding toward the dock.\n\n\"Nala.\"\n\n\"Don't interrupt me when I'm being unpleasant.\"\n\n\"Nala, step back from the edge.\"\n\nThe water by the dock swells, and Nell comes up out of it like a submarine, all wet green-black hair and lazy golden eyes and a huge, sleepy, delighted smile. She folds her arms on the planks right by Nala's heels.\n\n\"Ooh,\" says Nell. \"A snack with an umbrella.\"\n\n\"I am a SHAREHOLDER,\" says Nala.\n\n\"It's so hot,\" says Nell dreamily, to nobody. \"When it's hot I get so hungry.\" And she reaches up, and takes Nala by the ankles, and Nala has time to say one extremely rude word before she goes in, parasol and all, with a single long, contented gulp.\n\nThe last thing to vanish is one pink heel. Then that's gone too. The tin of smoked fish lands on the dock beside you with a clatter.\n\nNell burps, politely, behind her hand. Her middle bulges and kicks and is very clearly shouting about lawyers.",
+      "options": [
+        {
+          "text": "Dive in after her",
+          "goto": "w6_nell_double",
+          "reply": "You don't think. You kick off your boots and go off the end of the dock in a flat, graceless dive, straight at Nell's middle.\n\nNell, who has been eating people out of this lake for longer than you've been alive, simply opens her mouth and lets you swim into it."
+        },
+        {
+          "text": "\"Nell. Her mother is on the board. She will drain this lake.\"",
+          "random": [
+            {
+              "goto": "w6_nell_talked",
+              "weight": 1
+            },
+            {
+              "goto": "w6_nell_double",
+              "weight": 2
+            }
+          ],
+          "reply": "\"Nell,\" you say, very reasonably, crouching at the edge of the dock. \"That's Nala Vanterpool. Her mother is on the board. If you digest her, they will drain this lake. They'll put in a juice bar.\"\n\nNell thinks about this. It takes a while."
+        },
+        {
+          "text": "Sit down on the dock and wait for Nell to spit her out",
+          "goto": "w6_nell_wait",
+          "effects": {
+            "relationship": {
+              "nala": -1
+            }
+          }
+        }
+      ]
+    },
+    "w6_nell_talked": {
+      "title": "The lake – the old dock",
+      "character": "nell",
+      "text": "\"...A juice bar,\" Nell repeats, horrified, and coughs Nala up onto the dock like a cat with a hairball.\n\nNala lands on her back on the planks in a puddle of lake water and worse, with her parasol inside out and her pearl clip hanging off one ear. She lies there for a moment, staring at the sky.\n\nThen she sits up, very slowly, and looks at you.\n\n\"You negotiated,\" she says. \"For me. With a fish.\"\n\n\"She's not a fish.\"\n\n\"I'm a bit of a fish,\" says Nell fairly, and sinks out of sight.",
+      "options": [
+        {
+          "text": "Help her up",
+          "goto": "w6_nell_out",
+          "effects": {
+            "relationship": {
+              "nala": 1
+            },
+            "set_flag": [
+              "w6_nala_saved"
+            ]
+          }
+        }
+      ]
+    },
+    "w6_nell_double": {
+      "title": "The lake – inside Nell",
+      "character": "nell",
+      "text": "It's dark, and hot, and absolutely full of linen.\n\nYou come down headfirst on top of something that's all elbows and fury, and a sharp heel catches you right in the ribs, and a voice you'd know anywhere says, at a volume that makes Nell's whole stomach ring:\n\n\"Get your KNEE out of my BACK.\"\n\n\"Hi, Nala.\"\n\n\"Badge?\" A pause. You can't see her face, but you can feel her outrage change shape, slowly, into something like disbelief. \"Did you... did you come in here on PURPOSE?\"\n\n\"I dived.\"\n\n\"You DIVED.\" Another pause. \"Into a spinosaurus.\"\n\n\"It seemed like a good idea at the time.\"\n\n\"This coat,\" Nala says, through her teeth, \"cost more than your entire life.\"\n\nOutside, Nell is floating on her back in the sun with both hands folded on her middle, humming. \"Two!\" she says, to the ducks. \"Two is my favourite number. Two is a picnic.\"\n\nIt's very warm in here. It's warmer than the dome, and the dome is a hundred degrees, and it's getting warmer.",
+      "options": [
+        {
+          "text": "\"Truce. We push together, on my count.\"",
+          "goto": "w6_nell_fight",
+          "reply": "\"Truce,\" you say. \"Just until we're out.\"\n\nNala is silent for a second. Then one manicured hand finds yours in the dark and squeezes, hard, the way you'd sign a contract. \"Until we're out,\" she says. \"Then I'm suing someone.\""
+        },
+        {
+          "text": "Climb up her like a ladder",
+          "check": {
+            "stat": "strength",
+            "vs": "nala",
+            "her": "escape",
+            "pass": "w6_nell_ladder",
+            "fail": "w6_nell_ankle"
+          }
+        },
+        {
+          "text": "Argue with her. Obviously.",
+          "goto": "w6_nell_bicker"
+        }
+      ]
+    },
+    "w6_nell_bicker": {
+      "title": "The lake – inside Nell",
+      "character": "nell",
+      "text": "\"You know what?\" you say. \"I came in here to rescue you. A thank you would be nice.\"\n\n\"Rescue me? You're IN here. With me. That's not a rescue, Badge, that's a double booking.\"\n\n\"At least I didn't get eaten by a sleepy fish holding a parasol.\"\n\n\"I was holding the parasol for SHADE, it is a HUNDRED DEGREES—\"\n\nIt goes on. It goes on for quite a long time. She's good at this. She's horribly good at it: every insult is precise and expensive and has a little hook in the end, and somewhere around the fourth one you realise you're grinning in the dark, and so, from the sound of her, is she.\n\n\"You have,\" Nala says, \"the worst haircut in this city.\"\n\n\"You have smoked fish on your breath.\"\n\n\"It's IMPORTED smoked fish.\" She's breathless. She's so close that every time she breathes in, you have to breathe out. \"God, you're annoying. Why are you so annoying.\"\n\nOutside, the humming has stopped. Nell's voice drifts down to you, sleepy and plaintive.\n\n\"Are you two... fighting? In my tummy? On a hot day?\" A long, unhappy gurgle. \"I think you're giving me heartburn.\"",
+      "options": [
+        {
+          "text": "Keep arguing. Louder.",
+          "random": [
+            {
+              "goto": "w6_nell_burp",
+              "weight": 3
+            },
+            {
+              "goto": "w6_nell_nap",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "text": "Kiss her to shut her up",
+          "goto": "w6_nell_kiss",
+          "if": {
+            "any_flags": [
+              "b_spark",
+              "b_soft",
+              "b_kissed",
+              "dating_nala"
+            ]
+          }
+        },
+        {
+          "text": "Kiss her to shut her up",
+          "goto": "w6_nell_kiss",
+          "if": {
+            "relationship": {
+              "nala": 3
+            },
+            "no_flags": [
+              "b_spark",
+              "b_soft",
+              "b_kissed",
+              "dating_nala"
+            ]
+          }
+        },
+        {
+          "text": "\"Fine. Truce. Push on three.\"",
+          "goto": "w6_nell_fight",
+          "reply": "\"Truce,\" you say. \"Push on three.\"\n\n\"I push when I want to push,\" Nala snaps, and then she pushes on three, exactly, right beside you."
+        }
+      ]
+    },
+    "w6_nell_kiss": {
+      "title": "The lake – inside Nell",
+      "character": "nell",
+      "text": "You find her face in the dark with both hands and kiss her, mid-insult.\n\nNala makes a noise like a kettle. Then she goes completely, perfectly still, which you have never seen her do, not once, not even asleep.\n\nThen she grabs your collar and kisses you back, hard, furious, like she's trying to win the argument this way instead. Her pearl clip digs into your cheek. Her tail, with its little pearl ring, wraps twice round your ankle and squeezes. When she finally pulls back she's breathing like she's run up the Glass Spire stairs.\n\n\"That,\" she says shakily, \"was not a valid debating technique.\"\n\n\"You stopped talking.\"\n\n\"I'm aware I stopped talking, Badge.\"\n\nOutside, Nell has gone quiet too. Then: \"...It's gone all quiet in there,\" she says, puzzled. \"Did I win?\"",
+      "effects": {
+        "set_flag": [
+          "b_kissed",
+          "w6_nell_kiss"
+        ]
+      },
+      "options": [
+        {
+          "text": "Kiss her again",
+          "random": [
+            {
+              "goto": "w6_nell_burp",
+              "weight": 3
+            },
+            {
+              "goto": "w6_nell_nap",
+              "weight": 1
+            }
+          ],
+          "effects": {
+            "relationship": {
+              "nala": 2
+            }
+          },
+          "reply": "You kiss her again. Then she kisses you. It becomes difficult to say who's kissing whom, or whose tail is whose, and somewhere in the middle of it, Nell starts to make a very worried noise."
+        },
+        {
+          "text": "\"Now we push.\"",
+          "goto": "w6_nell_fight",
+          "effects": {
+            "relationship": {
+              "nala": 1
+            }
+          },
+          "reply": "\"Now,\" you say against her mouth, \"we push.\"\n\n\"Fine,\" breathes Nala. \"But we're finishing this argument later. Somewhere with air conditioning.\""
+        }
+      ]
+    },
+    "w6_nell_burp": {
+      "title": "The lake – the old dock",
+      "character": "nell",
+      "text": "Nell rolls over in the water with a long, miserable groan.\n\n\"No,\" she says. \"No, no. Too much. Too much feelings. Too hot for feelings.\"\n\nThe whole world heaves, and you and Nala go up and out together in one enormous, rattling, shameless burp that the ducks on the far side of the lake take personally. You land on the dock in a heap. Nala lands on top of you. Her parasol lands on top of her.\n\nNell sinks down until only her eyes are above the water, looking deeply wounded.\n\n\"Bickering,\" she says, \"is very bad for the digestion. Everybody knows that.\" And she glides away, holding her stomach.",
+      "options": [
+        {
+          "text": "Get out from under Nala",
+          "goto": "w6_nell_out",
+          "effects": {
+            "add_condition": [
+              "slimy"
+            ]
+          }
+        }
+      ]
+    },
+    "w6_nell_nap": {
+      "title": "The lake – inside Nell",
+      "character": "nell",
+      "text": "Nell doesn't burp. Nell sighs, long and slow, and you feel her settle deeper in the water, and the warmth around you changes. Gets heavier. Gets slower. Gets serious.\n\n\"Shhh,\" she murmurs. \"Nap time. Both of you. Big lunch.\"\n\nNala goes rigid against you. \"Badge,\" she says, in an entirely different voice. \"Badge, is she... is she actually...\"\n\n\"Yeah.\"\n\n\"Right.\" A breath. Then her claws sink into your sleeve, and her heels find a grip, and her voice comes back sharp as broken glass. \"Then we're leaving. NOW.\"",
+      "options": [
+        {
+          "text": "Fight your way out together",
+          "goto": "w6_nell_fight"
+        }
+      ]
+    },
+    "w6_nell_ankle": {
+      "title": "The lake – inside Nell",
+      "character": "nell",
+      "text": "You get one foot on her shoulder and one hand up toward the light, and you're nearly there, and then a manicured hand closes round your ankle like a cuff.\n\n\"Oh, no you DON'T,\" says Nala, and pulls you down, hard, on top of her. \"If I'm staying in here, YOU'RE staying in here.\"\n\n\"I was going to get help!\"\n\n\"You were going to get a SANDWICH.\"\n\nNell giggles at all the wriggling, and swallows, and the two of you slide a long way down together, still tangled, still shouting.",
+      "effects": {
+        "relationship": {
+          "nala": -1
+        }
+      },
+      "options": [
+        {
+          "text": "Fine. Fight out together.",
+          "goto": "w6_nell_fight",
+          "reply": "\"Fine,\" you snap. \"Together.\"\n\n\"Together,\" Nala snaps back. \"And if you step on my face again, I'm buying your apartment and evicting you.\"\n\n\"I live in the Lodge.\"\n\n\"I'll buy the Lodge.\""
+        }
+      ]
+    },
+    "w6_nell_ladder": {
+      "title": "The lake – the old dock",
+      "character": "nell",
+      "text": "You put one foot on Nala's shoulder, and one on her head, which she will never forgive, and you climb.\n\nIt's ugly. Nell gags, and you come up out of her in a slithering rush onto the warm planks, coughing lake water, and lie there in the sun while Nell blinks down at you in surprise.\n\n\"You stepped on her,\" Nell says. \"I felt that. You stepped right on her face.\"\n\nFrom inside Nell, very muffled, very calm, Nala says: \"Badge. When I get out of here, I am going to ruin your life.\"",
+      "effects": {
+        "relationship": {
+          "nala": -2
+        },
+        "set_flag": [
+          "w6_nala_ladder"
+        ]
+      },
+      "options": [
+        {
+          "text": "Punch Nell in the middle until she gives Nala back",
+          "check": {
+            "stat": "strength",
+            "vs": "nell",
+            "pass": "w6_nell_ladder_save",
+            "fail": "w6_nell_ladder_regulp"
+          }
+        },
+        {
+          "text": "Go and get help. Calmly. At walking pace.",
+          "goto": "w6_nell_ladder_leave"
+        }
+      ]
+    },
+    "w6_nell_ladder_save": {
+      "title": "The lake – the old dock",
+      "character": "nala",
+      "text": "You haul off and punch Nell, square in the middle, as hard as you can.\n\nNell goes \"HURK,\" and Nala comes out of her in one long white linen streak, lands on the dock on her feet, wobbles on one heel, and doesn't fall. She stands there, dripping, with lake weed in her hair and her pearl clip in her teeth.\n\nShe takes the pearl clip out of her teeth.\n\n\"You stood on my face,\" she says. \"And then you punched a spinosaurus for me.\" She tilts her head. \"I don't know whether to sue you or hire you.\"",
+      "effects": {
+        "relationship": {
+          "nala": 2
+        }
+      },
+      "options": [
+        {
+          "text": "\"Both?\"",
+          "goto": "w6_nell_out"
+        }
+      ]
+    },
+    "w6_nell_ladder_regulp": {
+      "title": "The lake – inside Nell",
+      "character": "nell",
+      "text": "You haul off and punch Nell in the middle as hard as you can.\n\n\"Ow,\" says Nell, mildly. Then she looks at you, wet and pink-cheeked and standing right on the edge of her dock, and she smiles the slow smile of somebody who's just been reminded there's dessert.\n\n\"Oh, you want to go back in,\" she says. \"Why didn't you SAY.\"\n\nOne gulp later, you land right back where you started, on top of Nala.\n\n\"Hello again,\" says Nala, with terrible sweetness. \"Welcome back. Please, step on my face. Everyone else does.\"",
+      "options": [
+        {
+          "text": "\"...Truce?\"",
+          "goto": "w6_nell_fight",
+          "reply": "\"Truce?\" you try.\n\nThere's a long, long silence. Then Nala sighs through her nose. \"Truce,\" she says. \"Because I want to be out of here more than I want you dead. Barely.\""
+        }
+      ]
+    },
+    "w6_nell_ladder_leave": {
+      "title": "The lake – the old dock",
+      "text": "You walk back to the Lodge. Calmly. At walking pace. You stop for an iced tea on the way.\n\nNala comes out of Nell around four, on her own, the way people always come out of Nell eventually, slimy and furious and with one heel missing. She walks the whole length of the lakeside boulevard barefoot, in front of the entire city, and goes straight up to the Glass Spire without a word to anyone.\n\nThat evening, a cream envelope is pushed under your door at the Lodge. Inside, on heavy monogrammed paper, in pink ink, is a single line:\n\nI will remember this, Badge.\n\nIt's signed with a little drawing of a heel.",
+      "options": [
+        {
+          "text": "Sleep it off",
+          "goto": "w6_d2_wake",
+          "effects": {
+            "next_day": "07:00",
+            "stamina": 100,
+            "health": 40,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "cozy",
+              "tired",
+              "bruised",
+              "woozy"
+            ],
+            "set_flag": [
+              "w6_nala_grudge"
+            ],
+            "relationship": {
+              "nala": -2
+            }
+          }
+        }
+      ]
+    },
+    "w6_nell_wait": {
+      "title": "The lake – the old dock",
+      "character": "nell",
+      "text": "You sit down on the warm dock, dangle your boots over the water, and wait.\n\nNell floats lazily on her back with her hands on her middle, and the middle kicks, and shouts, and at one point very clearly says the words \"my mother's lawyers,\" and Nell just hums.\n\nForty minutes later she gets bored and rolls over, and Nala comes up out of her onto the dock in a long, slimy, indignant rush, coat ruined, parasol inside out, hair full of lake.\n\nShe gets up. She walks over to where you're sitting. She looks down at you for a long moment.\n\n\"You sat,\" she says. \"You SAT.\"\n\n\"I was supervising.\"\n\nNala puts one heel against your back and shoves you off the dock.\n\nYou hit the water. You come up spluttering. You come up face to face with Nell, who is smiling at you with enormous, sleepy fondness, and who has, it turns out, still got room.\n\n\"Oh, how nice,\" says Nell. \"Dessert.\"",
+      "options": [
+        {
+          "text": "Oh no",
+          "goto": "w6_nell_solo"
+        }
+      ]
+    },
+    "w6_nell_fight": {
+      "title": "The lake – inside Nell",
+      "character": "nell",
+      "text": "You brace your back against one wall of Nell, and Nala braces hers against the other, and you push.\n\n\"Oh!\" says Nell, from outside, delighted. \"Oh, you're both kicking! It's like having twins!\"",
+      "struggle": {
+        "enemy": "nell",
+        "intent": "digest",
+        "win": "w6_nell_burp_win",
+        "lose": "w6_d2_wake",
+        "grip": 75,
+        "intro": "Nell swallowed you and Nala Vanterpool in one go, on the hottest day of the year. She's glutton-full and sleepy. Nala is furious, overdressed and, for once, on your side. Get out together.",
+        "lines": {
+          "crush": [
+            "Nell rolls onto her front in the shallows and lies on the warm mud, and you and Nala get pressed together like two letters in one envelope.",
+            "Nell floats up under the old dock and wedges herself there, nice and snug, and the planks press down on all three of you."
+          ],
+          "squeeze": [
+            "Nell wraps both arms round her middle and hugs. \"Mm. Two. Lovely.\"",
+            "Nell curls up in the water like a sleepy cat, and the walls fold in on you and Nala from every side."
+          ],
+          "shake": [
+            "Nell does a lazy barrel roll, and you and Nala tumble over each other, and Nala's heel catches you in the shin. \"SORRY.\" She isn't.",
+            "Nell paddles in a wide happy circle, and the two of you slosh from one side to the other like loose cargo."
+          ],
+          "rest": [
+            "Nell sighs and gulps, and you and Nala slide deeper together, still tangled.",
+            "\"Mm. Stay. Both of you,\" Nell murmurs, and swallows."
+          ],
+          "massage": [
+            "Nell pats two lumps in turn. \"That one's crew. That one's posh.\"",
+            "Nell rubs slow circles over the two of you and hums an old fishing song, off key."
+          ],
+          "blame": [
+            "\"You came to MY lake in HEELS,\" Nell says, sulkily. \"What did you think was going to happen?\"",
+            "\"You dived in. Nobody made you dive in. That's on you, crew.\""
+          ],
+          "distracted": [
+            "Nala braces both heels against the wall and SHOVES, and Nell wheezes and forgets to squeeze.",
+            "Nala shouts something about her mother's lawyers so loudly that Nell actually stops to listen."
+          ]
+        },
+        "follow": {
+          "crush": [
+            "Nala swears, expensively."
+          ],
+          "squeeze": [
+            "Nala's elbow ends up in your ear. Your knee ends up somewhere worse."
+          ],
+          "shake": [
+            "Something linen wraps itself round your face."
+          ],
+          "rest": [
+            "It's getting warmer, and the warmth is getting heavier."
+          ],
+          "massage": [
+            "It would be soothing, if you weren't being digested."
+          ]
+        },
+        "taunts": {
+          "start": [
+            "\"Two for lunch! On a hot day! I'm so lucky.\"",
+            "\"Welcome aboard, both of you. No refunds.\""
+          ],
+          "tease": [
+            "\"Posh one's kicking harder than crew one.\"",
+            "\"Do you two know each other? You argue like you know each other.\""
+          ],
+          "winning": [
+            "\"Shhh. Floaty time.\"",
+            "\"Getting quiet in there. Good. Too hot to wriggle.\""
+          ],
+          "losing": [
+            "\"No, no, no, I was going to have a NAP!\"",
+            "\"Stop teaming UP, it's too HOT for teamwork!\""
+          ]
+        },
+        "reactions": {
+          "hurt": [
+            "\"Ow! Heels! Who wears heels to a LAKE?\"",
+            "\"Ooh, that was the posh one.\""
+          ],
+          "slip": [
+            "\"Shhh. Just float.\"",
+            "\"Mm, that tickles.\""
+          ],
+          "stage": [
+            "\"Wait, no, come back, both of you!\""
+          ]
+        },
+        "you": {
+          "struggle": [
+            "\"Nala, push when I push!\"",
+            "\"Up! Go up!\""
+          ],
+          "rage": [
+            "\"I am NOT being digested next to your COAT!\""
+          ],
+          "care": [
+            "\"Cover your head. She's going to roll.\""
+          ],
+          "rest": [
+            "\"Breathe. She's lazy. She'll get bored.\""
+          ],
+          "wait": [
+            "\"Wait for the hum. When she hums, she's not paying attention.\""
+          ],
+          "tease": [
+            "\"Nell, you can't even close your mouth properly. You're wheezing.\""
+          ],
+          "insult": [
+            "\"You're a lake with teeth, Nell!\""
+          ],
+          "win": [
+            "You and Nala come out of Nell together in one long, sloshing, shouting rush, and land on the dock in a heap of linen and lake weed."
+          ]
+        },
+        "teased": {
+          "success": [
+            "Nell giggles, and forgets to squeeze."
+          ],
+          "fail": [
+            "\"Mm-hm,\" says Nell, not listening."
+          ],
+          "insult": [
+            "\"A LAKE?\" Nell squawks, offended, and thrashes, and leaves gaps everywhere."
+          ]
+        },
+        "talk": {
+          "you": [
+            "\"Nell. If you digest a Vanterpool, they'll build a juice bar on your lake.\"",
+            "\"Nell, you'll get heartburn. Two of us. In this heat.\""
+          ],
+          "success": [
+            "Nell thinks about it. \"...Heartburn,\" she says darkly, and coughs you both out onto the dock."
+          ],
+          "fail": [
+            "\"Shhh,\" says Nell. \"Floaty time.\""
+          ]
+        },
+        "narration": {
+          "struggle": [
+            "You climb, and Nala climbs right beside you, both of you swearing.",
+            "You shove upward with Nala's heels braced on your shoulders. She says sorry. She isn't."
+          ],
+          "rage": [
+            "You go wild, and Nala goes wilder, all claws and heels and pearls.",
+            "You and Nala thrash at the same moment, and Nell yelps."
+          ],
+          "care": [
+            "You pull Nala's head down against your shoulder and take the squeeze on your back.",
+            "You curl up tight round Nala and her ruined coat."
+          ],
+          "rest": [
+            "You lean on Nala and breathe. She's trembling, and she'll deny it later.",
+            "You rest. Nala mutters a list of everyone she's going to sue."
+          ],
+          "wait": [
+            "You wait for the hum. When it comes, you and Nala move together.",
+            "You squeeze Nala's hand: now."
+          ]
+        },
+        "interludes": [
+          {
+            "text": "Nell floats out into the middle of the lake and lies in the sun like an island. On the shore, a tour group takes photos. One of them asks why the island is shouting about lawyers.",
+            "minutes": 15
+          },
+          {
+            "text": "Nell dives, lazily, all the way down to the cool water at the bottom of the lake, and the world goes green and quiet and very, very far away.",
+            "minutes": 10
+          },
+          {
+            "text": "Nell hauls herself up onto the warm rocks on the far shore and has a little nap in the sun, snoring softly, one arm over her face.",
+            "minutes": 20
+          }
+        ],
+        "burps": [
+          "Nell burps, long and wet, and the ducks scatter. \"Pardon,\" she says. \"Posh ones are rich.\""
+        ],
+        "win_burps": [
+          "Nell lets out one long, satisfied burp and settles into the reeds for a very long nap."
+        ],
+        "escape_burps": [
+          "Nell burps in surprise as you both come up, and sinks down until only her offended eyes are above the water."
+        ],
+        "flavor": [
+          "Lake water sloshes around you with every lazy kick of her legs.",
+          "Somewhere above, a duck lands on Nell and quacks, muffled.",
+          "It smells of lake weed and imported smoked fish."
+        ],
+        "digest_lines": [
+          "It gets very warm, and very slow. The last thing you feel is Nala's hand, still gripping yours. The last thing you hear is Nell humming.\n\nMuch later, Nell spits out a single pink heel onto the dock, and pats her middle, and floats away.\n\nYou've been digested."
+        ],
+        "on_win": {
+          "set_flag": [
+            "w6_nell_escape"
+          ],
+          "relationship": {
+            "nala": 1
+          }
+        }
+      }
+    },
+    "w6_nell_burp_win": {
+      "title": "The lake – the old dock",
+      "character": "nell",
+      "text": "Nell gives up with a long, defeated groan, rolls onto her back, and coughs you both out onto the dock like two wet towels.\n\n\"Rude,\" she says weakly, from the water. \"Rude, rude. I was going to have a nap.\"",
+      "options": [
+        {
+          "text": "Get up",
+          "goto": "w6_nell_out",
+          "effects": {
+            "add_condition": [
+              "slimy"
+            ]
+          }
+        }
+      ]
+    },
+    "w6_nell_solo": {
+      "title": "The lake – inside Nell",
+      "character": "nell",
+      "text": "It's dark, and hot, and it smells very strongly of Nala's perfume, which is somehow worse.\n\nOutside, from the dock, you hear Nala laughing. Properly laughing, the way she probably hasn't since she was six.\n\n\"Take your time, Badge,\" she calls. \"I'll supervise.\"",
+      "struggle": {
+        "enemy": "nell",
+        "intent": "digest",
+        "win": "w6_nell_solo_out",
+        "lose": "w6_d2_wake",
+        "grip": 85,
+        "intro": "You left Nala in Nell, so Nala shoved you in after her. Nell is hot, hungry and thrilled about dessert. Nala is watching from the dock with a smoked fish. Get out.",
+        "lines": {
+          "crush": [
+            "Nell lies down in the warm shallows right by the dock, and the mud presses in on you from every side.",
+            "Nell rolls onto her front and settles her whole weight on top of you."
+          ],
+          "squeeze": [
+            "Nell hugs her middle and hums. \"Dessert. Lovely.\"",
+            "Nell curls up, slow and lazy, and everything gets very tight."
+          ],
+          "shake": [
+            "Nell does a slow, delighted barrel roll for Nala's benefit. Nala applauds.",
+            "Nell paddles a happy lap of the dock. You go head over heels."
+          ],
+          "rest": [
+            "Nell gulps, and you slide deeper.",
+            "\"Mm. Stay,\" Nell murmurs."
+          ],
+          "massage": [
+            "Nell pats you, fondly, like a full shopping bag.",
+            "Nell rubs slow circles and hums her fishing song."
+          ],
+          "blame": [
+            "\"You let me eat the posh one and you just SAT there,\" Nell says. \"That's not nice, crew.\"",
+            "\"She pushed you. I just caught you. That's different.\""
+          ],
+          "distracted": [
+            "Nala throws a piece of smoked fish into the lake. Nell turns to look, and forgets you for a second.",
+            "A tour boat honks on the far side of the lake and Nell lifts her head to wave."
+          ]
+        },
+        "follow": {
+          "crush": [
+            "On the dock, Nala laughs."
+          ],
+          "squeeze": [
+            "Nala's perfume is everywhere in here."
+          ],
+          "shake": [
+            "Nala shouts \"Again!\""
+          ],
+          "rest": [
+            "It's getting warmer."
+          ],
+          "massage": [
+            "It would be lovely, if it weren't Nell."
+          ]
+        },
+        "taunts": {
+          "start": [
+            "\"Dessert! And I didn't even have to chase you!\""
+          ],
+          "tease": [
+            "\"The posh one kicked harder than you.\"",
+            "\"Your friend's still on the dock. She's eating her fish. Look at her.\""
+          ],
+          "winning": [
+            "\"Shhh. Nap time.\""
+          ],
+          "losing": [
+            "\"No, no, come back, I was saving you!\""
+          ]
+        },
+        "reactions": {
+          "hurt": [
+            "\"Ow! Crew kicks are pointy!\""
+          ],
+          "slip": [
+            "\"Shhh. Float.\""
+          ],
+          "stage": [
+            "\"Wait! Come back!\""
+          ]
+        },
+        "you": {
+          "struggle": [
+            "\"Nala, HELP!\"",
+            "\"I'm coming up!\""
+          ],
+          "rage": [
+            "\"I am NOT your DESSERT!\""
+          ],
+          "care": [
+            "\"Protect your head. She's going to roll.\""
+          ],
+          "rest": [
+            "\"Breathe. She's lazy.\""
+          ],
+          "wait": [
+            "\"Wait for the hum.\""
+          ],
+          "tease": [
+            "\"You can't even finish a meal, Nell. You had to burp the last one up.\""
+          ],
+          "insult": [
+            "\"You're a pond with opinions!\""
+          ],
+          "win": [
+            "You come up out of Nell in a sloshing rush and land on the dock right at Nala's feet."
+          ]
+        },
+        "teased": {
+          "success": [
+            "Nell giggles and loses her grip."
+          ],
+          "fail": [
+            "\"Mm-hm,\" says Nell."
+          ],
+          "insult": [
+            "\"A POND?\" Nell gasps, and thrashes, and leaves gaps."
+          ]
+        },
+        "talk": {
+          "you": [
+            "\"Nell, I'm crew. Rex will fill in your diving hole.\""
+          ],
+          "success": [
+            "\"...Not the diving hole,\" Nell whimpers, and coughs you out."
+          ],
+          "fail": [
+            "\"Shhh. Floaty time.\""
+          ]
+        },
+        "narration": {
+          "struggle": [
+            "You climb toward the light and Nala's laughter.",
+            "You shove upward, hard."
+          ],
+          "rage": [
+            "You go wild, all knees and fury.",
+            "You thrash until Nell yelps."
+          ],
+          "care": [
+            "You curl up tight and let her squeeze the water.",
+            "You brace and wait."
+          ],
+          "rest": [
+            "You breathe. Outside, Nala hums along with Nell.",
+            "You rest, and plot revenge."
+          ],
+          "wait": [
+            "You wait for the hum, and you're ready.",
+            "You time it."
+          ]
+        },
+        "interludes": [
+          {
+            "text": "On the dock, Nala sits down where you were sitting, kicks off her ruined heels, dangles her feet in the water, and eats the rest of the smoked fish, one piece at a time, watching Nell's middle squirm.",
+            "minutes": 15
+          },
+          {
+            "text": "Nala leans over the edge. \"Badge,\" she calls sweetly. \"How's the supervising going?\"",
+            "minutes": 10
+          }
+        ],
+        "burps": [
+          "Nell burps. On the dock, Nala gives it a polite golf clap."
+        ],
+        "win_burps": [
+          "Nell lets out a long, satisfied burp. On the dock, Nala stops laughing."
+        ],
+        "escape_burps": [
+          "Nell burps in surprise as you tumble out."
+        ],
+        "flavor": [
+          "Lake water sloshes around you with every lazy kick of her legs.",
+          "Somewhere above, a duck lands on Nell and quacks, muffled.",
+          "It smells of lake weed and imported smoked fish."
+        ],
+        "digest_lines": [
+          "It gets very warm. Somewhere above you, Nala stops laughing, and calls your name, once, uncertainly, and then again, not laughing at all.\n\nYou've been digested."
+        ]
+      }
+    },
+    "w6_nell_solo_out": {
+      "title": "The lake – the old dock",
+      "character": "nala",
+      "text": "You come out of Nell onto the dock in a long, wet rush, and lie there, at Nala's bare feet, steaming gently in the sun.\n\nNala looks down at you over the top of her ruined parasol.\n\n\"Now,\" she says, \"we're even.\" And then, unexpectedly, she holds out her hand to pull you up, and when you take it she doesn't let go right away. \"You were in there a long time,\" she says, quieter. \"I was about to do something about it. Something brave. Probably.\"",
+      "effects": {
+        "set_flag": [
+          "b_spark",
+          "w6_nell_even"
+        ],
+        "relationship": {
+          "nala": 1
+        },
+        "add_condition": [
+          "slimy"
+        ]
+      },
+      "options": [
+        {
+          "text": "Walk her home",
+          "goto": "w6_nell_out_walk"
+        }
+      ]
+    },
+    "w6_nell_out": {
+      "title": "The lake – the old dock",
+      "character": "nala",
+      "text": "You both sit on the edge of the dock in the blazing sun, dripping.\n\nNala's coat is ruined. Not a little ruined. Lake ruined. Spinosaurus ruined. There's weed in her pearl clip and something small and alive in her left pocket. Her platinum hair is plastered flat to her head, and the pink polish on one thumb claw is chipped, and she's looking at it like it's a death in the family.\n\nOut on the lake, Nell is lying on her back in the sun, patting her empty middle sadly.\n\n\"Well,\" says Nala eventually. \"The lake is not suitable.\" She wrings out her sleeve. \"Write that down.\"\n\nYou write it down. It takes a long time, because your hands are shaking with laughter, and after a second, so are her shoulders.",
+      "options": [
+        {
+          "text": "Walk her home to the Glass Spire",
+          "goto": "w6_nell_out_walk",
+          "effects": {
+            "relationship": {
+              "nala": 1
+            }
+          }
+        },
+        {
+          "text": "\"You've got a fish in your pocket, Your Highness.\"",
+          "goto": "w6_d1_evening",
+          "effects": {
+            "set_flag": [
+              "b_spark"
+            ]
+          },
+          "reply": "\"You've got a fish in your pocket,\" you tell her. \"Your Highness.\"\n\nNala looks down. A small silver fish looks back up at her. She takes it out between two pink claws, examines it, and drops it delicately back into the lake.\n\n\"Thank you, Badge,\" she says, with icy dignity. Then she pushes you off the dock."
+        },
+        {
+          "text": "Finish what Nell started",
+          "goto": "w6_nala_devour",
+          "effects": {
+            "relationship": {
+              "nala": -1
+            }
+          }
+        }
+      ]
+    },
+    "w6_nell_out_walk": {
+      "title": "The Glass Spire – the lobby",
+      "character": "nala",
+      "text": "You walk her home along the lakeside boulevard, the two of you squelching, in front of the entire city. People stop and stare. Nala holds her head up like she's on a red carpet.\n\nAt the doors of the Glass Spire, the doorman takes one look at her and says, \"Miss Vanterpool—\"\n\n\"Not a word, Gregory.\"\n\nIn the lobby, where the air conditioning still works because of course it does, she stops and turns round. The cold air hits you both like a wave. She shivers, and then she does something strange: she takes off the ruined linen coat and drapes it over your shoulders.\n\n\"Keep it,\" she says. \"It's ruined. It's worth more ruined than everything you own.\" A pause. \"You came in after me.\"\n\n\"Somebody had to.\"\n\n\"Nobody ever has to,\" Nala says. \"That's sort of the point of me.\" Then she goes up in the glass elevator, without looking back, and you see her lean her forehead against the glass halfway up.",
+      "effects": {
+        "set_flag": [
+          "w6_nala_coat",
+          "b_soft"
+        ],
+        "relationship": {
+          "nala": 1
+        }
+      },
+      "options": [
+        {
+          "text": "Go home",
+          "goto": "w6_d1_evening"
+        }
+      ]
+    },
+    "w6_d1_evening": {
+      "title": "The Lodge – the roof",
+      "text": "That night, nobody can sleep. It's too hot. The whole crew ends up on the Lodge roof on blankets, in their underwear, passing round a bucket of ice.\n\nLia lies on her back with an ice cube on her forehead. \"So,\" she says. \"I heard you got eaten with Nala Vanterpool.\"\n\n\"Who told you?\"\n\n\"Everyone. Everyone told me. Nell told the ducks, and the ducks told Big Bea, and Big Bea told the entire Bilge.\" Lia rolls over to look at you. \"Is it true she screamed about lawyers the whole time?\"\n\n\"Not the whole time.\"\n\nLia's eyebrows climb into her hair. \"Not the WHOLE time?\"",
+      "extra": [
+        {
+          "if": {
+            "flags": [
+              "w6_nell_kiss"
+            ]
+          },
+          "text": "You throw an ice cube at her before she can ask anything else. She catches it in her teeth, crunches it, and grins at you in the dark like she knows exactly what happened. She probably does. The ducks talk."
+        }
+      ],
+      "options": [
+        {
+          "text": "Throw an ice cube at her and go to sleep",
+          "goto": "w6_d2_wake",
+          "effects": {
+            "next_day": "07:00",
+            "stamina": 100,
+            "health": 40,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "cozy",
+              "tired",
+              "bruised",
+              "woozy"
+            ]
+          }
+        }
+      ]
+    },
+    "w6_nala_devour": {
+      "title": "The lake – the old dock",
+      "character": "nala",
+      "text": "Nala sees it in your face before you move. She's been on the other end of that look her whole life, and she's never once been the one sitting on a wet dock without her heels.\n\n\"Badge,\" she says. \"Badge, don't you DARE, I've JUST been—\"\n\nShe's slippery. She's furious. She gets one pink claw into the dock planks and hangs on like a cat over a bath. But she's tired, and lake-soaked, and you're stubborn, and then there's a long, undignified gulp, and you're sitting on the dock in the sun with both arms round a middle that is very loudly drafting a lawsuit.\n\nOut on the lake, Nell claps.",
+      "devour": {
+        "prey": "nala",
+        "win": "w6_nala_ate",
+        "lose": "w6_nala_burst",
+        "intro": "You finished what Nell started. Nala Vanterpool is inside you on a hundred-degree day, soaked, with one heel. She is not going quietly. Hold on.",
+        "lines": {
+          "struggle": [
+            "Nala braces her one heel and pushes, very precisely.",
+            "Nala climbs, with a great deal of elbow and an even greater deal of language."
+          ],
+          "thrash": [
+            "Nala throws an absolute fit. The dock creaks.",
+            "Nala kicks in every direction at once, like a toddler in wet linen."
+          ],
+          "rest": [
+            "Nala goes very still and very quiet. She's plotting.",
+            "Nala stops to catch her breath and mutters, \"Twice. In one day. TWICE.\""
+          ],
+          "plead": [
+            "\"I'll buy you a CAR, Badge. A small one. Fine, a big one.\"",
+            "\"It is a HUNDRED DEGREES in here, have some DECENCY!\""
+          ],
+          "tickle": [
+            "Nala finds a ticklish spot with a pink claw and goes for it like it owes her money.",
+            "Nala tickles, sharp and mean and very, very accurate."
+          ]
+        },
+        "taunted": [
+          "\"Mother will hear about this.\"",
+          "\"You're NOT funny, Badge. Stop laughing. I can FEEL you laughing.\""
+        ],
+        "you": {
+          "taunt": [
+            "\"The lake was not suitable. I am, apparently.\"",
+            "\"Write that down, Nala.\""
+          ],
+          "burp": [
+            "You burp. It smells of imported smoked fish. Nell, out on the lake, gives it a thumbs up.",
+            "You burp, and somewhere inside you Nala screams into her sleeve."
+          ]
+        },
+        "burps": [
+          "\"That is DISGUSTING.\"",
+          "\"I can't believe Mother wanted a juice bar here.\""
+        ],
+        "narration": {
+          "hold": [
+            "You wrap both arms round your middle and lean back against a dock post.",
+            "You brace your bare feet on the warm planks."
+          ],
+          "squeeze": [
+            "You squeeze, and the kicking turns into a furious squeak.",
+            "You tense, and she loses her one-heeled footing."
+          ],
+          "soothe": [
+            "You pat her through your wet shirt. She hates it so much.",
+            "You hum Nell's fishing song. Nala makes a noise like a kettle."
+          ],
+          "rest": [
+            "You let your head fall back and squint at the sun."
+          ]
+        },
+        "follow": {
+          "struggle": [
+            "Pilates. Definitely pilates."
+          ],
+          "thrash": [
+            "The dock creaks ominously."
+          ],
+          "rest": [
+            "She's planning something expensive."
+          ],
+          "plead": [
+            "Nell, out on the lake, asks what kind of car."
+          ],
+          "tickle": [
+            "You yelp. Nell laughs so hard she sinks."
+          ]
+        }
+      }
+    },
+    "w6_nala_ate": {
+      "title": "The lake – the old dock",
+      "character": "nala",
+      "text": "Nala gives up, in the end, with a long, exhausted, dignified sigh that she somehow makes sound like a resignation letter.\n\n\"Fine,\" she says, muffled. \"Fine. You win. Again. In front of a FISH.\"\n\nYou sit on the dock with her for a while, in the sun. She stops sulking after about twenty minutes and starts telling you, in great detail, everything that's wrong with the lake, and the dock, and the juice bar idea, and her mother, and you realise somewhere in the middle of it that she's never had anyone to complain to before who couldn't walk away.\n\nAt sunset you carry her home to the Glass Spire and let her out in the lobby, under the air conditioning. She stands there dripping for a moment, then straightens her pearl clip.\n\n\"Same time next week,\" she says. \"I'll bring a different coat.\"",
+      "effects": {
+        "set_flag": [
+          "b_ate_w6"
+        ],
+        "condition_minutes": {
+          "full": 240
+        },
+        "relationship": {
+          "nala": 1
+        }
+      },
+      "options": [
+        {
+          "text": "Go home",
+          "goto": "w6_d1_evening"
+        }
+      ]
+    },
+    "w6_nala_burst": {
+      "title": "The lake – the old dock",
+      "character": "nala",
+      "text": "Nala gets one claw into the back of your throat and simply climbs, with ruthless, expensive precision, and comes out of you onto the dock like she's stepping off a yacht.\n\nShe looks down at you, coughing on the planks.\n\n\"Twice in one day,\" she says. \"Nobody eats me twice in one day.\" She picks up her inside-out parasol, flips it the right way with one flick, and walks off down the dock on one heel, without limping, which should be impossible. \"Write that down, Badge.\"",
+      "effects": {
+        "set_flag": [
+          "b_spark"
+        ]
+      },
+      "options": [
+        {
+          "text": "Write it down",
+          "goto": "w6_d1_evening"
+        }
+      ]
+    },
+    "w6_d2_wake": {
+      "title": "The Lodge – cafeteria",
+      "text": "Tuesday is hotter.\n\nThe Lodge's ice delivery didn't come. The cafeteria freezer has given up and is just a cupboard now. Anna is working at reception with her feet in a bucket of water, and Lia has been lying under the big ceiling fan in the hall since six, which doesn't help, because the ceiling fan doesn't work either.\n\nZip skids in through the front doors at half seven, dripping sweat, with an empty cooler bag.\n\n\"No ice,\" she pants. \"Anywhere. The whole city. Except the old Ice House under the market.\" She drops onto a bench. \"And you can't get in there, because Rook's taken it over.\"\n\n\"Taken it over?\" says Ms. Rex.\n\n\"She's sitting in there in a fur coat. Charging people for ice.\" Zip shudders. \"In fish.\"\n\nThere's a silence. Ms. Rex puts down her coffee and looks round the table, and then, inevitably, at you.\n\n\"{name},\" she says. \"Bring back ice. Don't get eaten.\" A pause. \"In that order.\"",
+      "clock": "07:00",
+      "extra": [
+        {
+          "if": {
+            "flags": [
+              "w6_nala_coat"
+            ]
+          },
+          "text": "You go out wearing a ruined linen coat worth more than the Lodge. Vera looks at it, and at you, and decides not to ask."
+        }
+      ],
+      "options": [
+        {
+          "text": "Grab the cooler bag and go",
+          "goto": "w6_ice",
+          "effects": {
+            "time": 60
+          }
+        }
+      ]
+    },
+    "w6_ice": {
+      "title": "The Ice House",
+      "character": "rook",
+      "text": "The old Ice House is under the market, down a ramp of wet stone, through a door like a bank vault. When you push it open, the cold hits you like a slap, and it's the best thing that's happened to you all week.\n\nInside, it's blue. Blue frost on the walls, blue light from the old lamps, long blue aisles of ice blocks stacked to the ceiling, and hooks with frozen fish hanging from them like wind chimes. Your breath smokes.\n\nRook is sitting at the end of the main aisle on a throne made of ice blocks, wrapped in an enormous moth-eaten fur coat, with her long tail coiled round the bottom of the throne like a dragon on a hoard. A pile of fish lies at her feet. She's eating one. Slowly. Looking at you.\n\n\"Crew,\" says Rook.\n\n\"Rook. The Lodge needs ice.\"\n\n\"Ice costs a fish.\"\n\n\"I don't have a fish.\"\n\nRook finishes her fish. She drops the tail onto the pile. Then she stands up, unfolding out of the fur coat, {size:rook}, and her long jaw splits into something that isn't quite a smile.\n\n\"Then,\" she says, \"you are the fish.\"",
+      "options": [
+        {
+          "text": "Grab the nearest block and run for it",
+          "check": {
+            "stat": "agility",
+            "vs": "rook",
+            "pass": "w6_ice_run",
+            "fail": "w6_ice_caught"
+          },
+          "reply": "You grab the nearest block of ice, hug it to your chest like a baby, and run."
+        },
+        {
+          "text": "\"Winner takes the ice. You and me. Right here.\"",
+          "check": {
+            "stat": "strength",
+            "vs": "rook",
+            "adjust": 1,
+            "pass": "w6_ice_pin",
+            "fail": "w6_ice_caught"
+          },
+          "reply": "\"Winner takes the ice,\" you say, and set down the cooler bag, and roll your shoulders.\n\nRook's eyes light up. It's the most expression you've ever seen on her face. She shrugs off the fur coat, and comes at you."
+        },
+        {
+          "text": "\"The cold's making you slow, Rook. I can see it.\"",
+          "goto": "w6_ice_taunt"
+        }
+      ]
+    },
+    "w6_ice_taunt": {
+      "title": "The Ice House",
+      "character": "rook",
+      "text": "\"You're shivering,\" you tell her. \"You're a lake hunter. You like it warm. You've been sitting in a freezer all night for some fish, and you're slow, and you know it.\"\n\nRook stops.\n\nIt's true. You can see it now: the way she moves, a beat behind herself. The frost in her eyelashes. The coat isn't for show. She's cold to the bone.\n\n\"Slow,\" Rook agrees, quietly. \"Still faster than you.\"\n\nThen she comes for you, and she's right, she's faster. But not by much. Not in here.",
+      "options": [
+        {
+          "text": "Lead her deeper into the cold",
+          "goto": "w6_ice_deep"
+        },
+        {
+          "text": "Stand and fight while she's sluggish",
+          "check": {
+            "stat": "strength",
+            "vs": "rook",
+            "adjust": -1,
+            "pass": "w6_ice_pin",
+            "fail": "w6_ice_caught"
+          }
+        }
+      ]
+    },
+    "w6_ice_run": {
+      "title": "The Ice House – the aisles",
+      "character": "rook",
+      "text": "You run.\n\nThe aisles of the Ice House are a maze, and it's a maze made of slippery blue walls that all look the same. Your boots skid. The block in your arms burns with cold. Behind you, you hear Rook drop to all fours, a soft, terrible, rhythmic pad, pad, pad, and the clink of frozen fish as she brushes past them.\n\nShe doesn't hurry. She doesn't need to. She's done this a thousand times in the reeds.\n\nAhead, the aisle splits three ways: up a long, steep ramp of ice toward a square of daylight; left, into a side room with a heavy door marked FISH LOCKER; and right, down, into the deep freeze, where the lamps are all blue-white and the frost is as thick as fur.",
+      "options": [
+        {
+          "text": "Throw the block down the ramp and ride it like a sled",
+          "check": {
+            "stat": "agility",
+            "target": 6,
+            "pass": "w6_ice_sled",
+            "fail": "w6_ice_caught"
+          }
+        },
+        {
+          "text": "Hide in the fish locker",
+          "random": [
+            {
+              "goto": "w6_ice_locker",
+              "weight": 1
+            },
+            {
+              "goto": "w6_ice_locker_found",
+              "weight": 2
+            }
+          ]
+        },
+        {
+          "text": "Run down into the deep freeze",
+          "goto": "w6_ice_deep"
+        }
+      ]
+    },
+    "w6_ice_sled": {
+      "title": "The market",
+      "character": "rook",
+      "text": "You slam the block down onto the ramp, jump on it belly first, and push off.\n\nIt's the fastest you have ever moved in your life. The block shoots up the... no, DOWN, it's going down, the ramp goes the other way, you've got it backwards, and the Ice House whips past you in a blue blur, and Rook's jaws snap shut on the empty air where your boots were half a second ago. Then you hit the bottom of the ramp, and the ramp turns, and there's a slope, and the slope goes straight out of the loading door into the blinding sun of the market.\n\nYou fly out into the street on a block of ice, scattering pigeons, and slide the full length of the fruit aisle, and come to a stop at Gwen's stall, upright, holding the block, like you meant it.\n\nThe whole market applauds.\n\nIn the loading doorway, in the shadows, Rook stands and watches you, coat round her shoulders. She doesn't follow you into the heat. She just raises one hand. One finger. Then she points it at you.\n\nNext time.",
+      "effects": {
+        "set_flag": [
+          "w6_ice_sled"
+        ],
+        "relationship": {
+          "rook": 1
+        }
+      },
+      "options": [
+        {
+          "text": "Carry your ice home in triumph",
+          "goto": "w6_ice_home"
+        }
+      ]
+    },
+    "w6_ice_locker": {
+      "title": "The Ice House – fish locker",
+      "character": "rook",
+      "text": "You slip into the fish locker and pull the heavy door almost shut behind you, and crouch in the dark among the frozen fish, holding your breath.\n\nPad. Pad. Pad.\n\nRook goes past. She stops right outside the door. You can see one of her eyes through the crack, gold and patient, and it looks right at you, and then, unbelievably, it moves on. She can't smell you. Nobody can smell anything in here except fish.\n\nWhen her footsteps fade, you creep out with your block of ice, and an armful of fish for good measure, and leave them in a neat pile on her throne on your way out. Payment.",
+      "effects": {
+        "set_flag": [
+          "w6_ice_paid"
+        ],
+        "relationship": {
+          "rook": 2
+        }
+      },
+      "options": [
+        {
+          "text": "Go home with the ice",
+          "goto": "w6_ice_home"
+        }
+      ]
+    },
+    "w6_ice_locker_found": {
+      "title": "The Ice House – fish locker",
+      "character": "rook",
+      "text": "You slip into the fish locker and pull the heavy door almost shut, and crouch among the frozen fish, holding your breath.\n\nPad. Pad. Pad.\n\nRook stops outside. For a long moment there's nothing at all. Then the door swings open, slowly, and she's crouched in the doorway, looking at you with her head tilted.\n\n\"Fish locker,\" she says. \"Where else would a fish hide.\"",
+      "options": [
+        {
+          "text": "Oh no",
+          "goto": "w6_ice_caught"
+        }
+      ]
+    },
+    "w6_ice_deep": {
+      "title": "The Ice House – the deep freeze",
+      "character": "rook",
+      "text": "The deep freeze is the coldest place you have ever been. The air hurts. The lamps are blue-white and humming, and frost grows on your sleeves while you watch.\n\nRook follows you down. And she slows. You can see it with every step: her movements getting heavier, stickier, like she's wading through syrup. Her breath comes out in thick white plumes. She pulls the fur coat tighter, and stops in the middle of the aisle, swaying.\n\n\"Clever,\" she says. Her teeth are chattering. \"Clever fish.\"",
+      "options": [
+        {
+          "text": "Jump her now, while she's frozen",
+          "check": {
+            "stat": "strength",
+            "vs": "rook",
+            "adjust": -2,
+            "pass": "w6_ice_pin",
+            "fail": "w6_ice_caught"
+          }
+        },
+        {
+          "text": "Lock her in the deep freeze and run",
+          "check": {
+            "stat": "agility",
+            "vs": "rook",
+            "adjust": -2,
+            "pass": "w6_ice_locked",
+            "fail": "w6_ice_caught"
+          }
+        }
+      ]
+    },
+    "w6_ice_locked": {
+      "title": "The Ice House – the deep freeze",
+      "character": "rook",
+      "text": "You dart past her, out through the deep freeze door, and slam it, and drop the bar across.\n\nThere's a thump from the other side. Then silence. Then, very quietly, through two inches of steel: \"...Crew.\"\n\n\"Sorry, Rook.\"\n\n\"I'm cold.\"\n\nYou stand there for a long moment with your hand on the bar, and the block of ice in your other arm, and the sound of her teeth chattering through the door.",
+      "options": [
+        {
+          "text": "Let her out. She's had enough.",
+          "goto": "w6_ice_home",
+          "effects": {
+            "relationship": {
+              "rook": 2
+            },
+            "set_flag": [
+              "w6_rook_mercy"
+            ]
+          },
+          "reply": "You lift the bar. Rook comes out slowly, wrapped in the fur coat, frost all over her, and looks at you for a long time.\n\n\"Take the ice,\" she says eventually. \"Take all the ice.\" She shuffles past you, up the ramp toward the hot street, and stops at the top. \"...Owe you.\""
+        },
+        {
+          "text": "Leave her for an hour. She'll be fine. She's got a coat.",
+          "goto": "w6_ice_home",
+          "effects": {
+            "relationship": {
+              "rook": -2
+            },
+            "set_flag": [
+              "rook_grudge"
+            ]
+          },
+          "reply": "You leave her for an hour. She's got a coat. When Zip goes down to check on her that afternoon, the deep freeze door is open, the bar is bent nearly double, and Rook is gone. On the throne of ice, somebody has carved a single word with a claw. Later."
+        }
+      ]
+    },
+    "w6_ice_pin": {
+      "title": "The Ice House",
+      "character": "rook",
+      "text": "You go in low, and she's a fraction of a second slow in the cold, and that fraction is everything.\n\nYou hit her round the middle and the two of you go down on the frozen floor, sliding, spinning, crashing through a stack of fish, and when you stop you're on top, with both hands pinning her wrists to the ice and a frozen trout under your knee.\n\nRook looks up at you. Frost in her eyelashes. Her chest heaving. Her teeth bared, then, slowly, not bared.\n\n\"...Hm,\" she says. \"Won.\"",
+      "effects": {
+        "set_flag": [
+          "beat_rook"
+        ]
+      },
+      "options": [
+        {
+          "text": "Take the ice and let her up",
+          "goto": "w6_ice_home",
+          "effects": {
+            "relationship": {
+              "rook": 2
+            }
+          },
+          "reply": "You let her up. You take the ice. At the vault door you hear her say, behind you, very quietly, \"Rematch.\" It isn't a threat. It's an invitation."
+        },
+        {
+          "text": "Take the ice. And the fish-hunter.",
+          "goto": "w6_rook_devour"
+        }
+      ]
+    },
+    "w6_ice_caught": {
+      "title": "The Ice House",
+      "character": "rook",
+      "text": "She's on you before you hear her move. One long arm round your waist, the other round your shoulders, lifting you off the ice like you weigh nothing, and her jaw opens wider than a jaw should, cold breath and warm throat.\n\n\"Fish,\" says Rook, satisfied, and swallows you down.\n\nAnd the stupid, terrible thing is: it's warm. It's the warmest place in the whole Ice House. After the cold, it's like climbing into a bath. For a moment, a single treacherous moment, you almost relax.\n\nThen Rook wraps herself back up in the fur coat, sits back down on her throne of ice, and you hear her pick up another fish.",
+      "struggle": {
+        "enemy": "rook",
+        "intent": "digest",
+        "win": "w6_ice_escape",
+        "lose": "w6_d3_wake",
+        "intro": "Rook ate you in the Ice House. It's the only warm spot in a freezer, she's wrapped up in a fur coat, and she means to keep you. The cold makes her slow. Use it.",
+        "lines": {
+          "crush": [
+            "Rook sits back down on her throne of ice, heavily, and the cold seeps through her into you from below.",
+            "Rook leans back against a stack of ice blocks, and the cold walls press you in tight."
+          ],
+          "squeeze": [
+            "Rook wraps the fur coat tight round her middle and hugs. \"Warm,\" she says, pleased.",
+            "Rook curls up on the throne like a cat on a stove, and squeezes."
+          ],
+          "shake": [
+            "Rook gets up and stamps round the aisle to keep warm, and you bounce with every stamp.",
+            "Rook shivers, a long, full-body shiver, and you rattle around inside it."
+          ],
+          "rest": [
+            "Rook swallows, slow and sure. \"Stay. You're warm.\"",
+            "Rook eats another frozen fish. It slides down past you, ice cold, and you yelp."
+          ],
+          "massage": [
+            "Rook rubs her middle through the fur coat, slow, like warming her hands on a mug.",
+            "Rook pats you twice, absently, and hums something tuneless."
+          ],
+          "blame": [
+            "\"No fish. You knew the price.\"",
+            "\"You came to MY Ice House. In a heatwave. With nothing.\""
+          ],
+          "distracted": [
+            "The cold gets to her: Rook's whole body stiffens, slow and sluggish, and her grip goes loose for a second.",
+            "A stack of ice blocks slides and crashes somewhere down the aisle. Rook's head snaps round."
+          ]
+        },
+        "follow": {
+          "crush": [
+            "The cold is creeping in from outside."
+          ],
+          "squeeze": [
+            "She likes you warm. You'd rather she didn't."
+          ],
+          "shake": [
+            "Something frozen jabs you in the back."
+          ],
+          "rest": [
+            "It's getting warmer. It's getting heavier."
+          ],
+          "massage": [
+            "She's warming her hands on you. Literally."
+          ]
+        },
+        "taunts": {
+          "start": [
+            "\"Fish.\"",
+            "\"Warm fish.\""
+          ],
+          "tease": [
+            "\"Kick. I don't mind. Keeps me warm.\"",
+            "\"Nobody comes down here. That's why I came down here.\""
+          ],
+          "winning": [
+            "\"Slower now. Good.\"",
+            "\"Every fish stops eventually.\""
+          ],
+          "losing": [
+            "\"...No.\"",
+            "\"Stay. It's COLD out there.\""
+          ]
+        },
+        "reactions": {
+          "hurt": [
+            "\"Hn.\"",
+            "Rook grunts, like a door being kicked."
+          ],
+          "slip": [
+            "\"Missed.\""
+          ],
+          "stage": [
+            "\"...Hm. Strong fish.\""
+          ]
+        },
+        "you": {
+          "struggle": [
+            "\"I am NOT a fish!\"",
+            "\"The Lodge needs ICE, Rook!\""
+          ],
+          "rage": [
+            "\"LET! ME! OUT!\""
+          ],
+          "care": [
+            "\"Stay warm. Make her work for it.\""
+          ],
+          "rest": [
+            "\"Breathe. She's cold. She's slow. Wait.\""
+          ],
+          "wait": [
+            "\"She stiffens before she squeezes. I can feel it coming.\""
+          ],
+          "tease": [
+            "\"You're shivering, Rook. Some hunter. Sitting in a freezer in a coat.\""
+          ],
+          "insult": [
+            "\"You're a lizard in a borrowed coat!\""
+          ],
+          "win": [
+            "You come out of Rook in a long rush and skid halfway down the aisle on the ice, steaming in the cold air."
+          ]
+        },
+        "teased": {
+          "success": [
+            "Rook snorts, and for a second forgets to squeeze."
+          ],
+          "fail": [
+            "Rook doesn't answer. Rook never answers."
+          ],
+          "insult": [
+            "\"BORROWED?\" Rook growls. It's the loudest you've ever heard her. She thrashes, and leaves gaps everywhere."
+          ]
+        },
+        "talk": {
+          "you": [
+            "\"Rook. You can't keep me. Rex knows where I went.\"",
+            "\"Rook, if you let me go, I'll bring you fish. Real ones. Fresh ones. Every week.\""
+          ],
+          "success": [
+            "Rook is silent for a long time. \"...Fresh ones,\" she says finally, and coughs you up onto the ice."
+          ],
+          "fail": [
+            "Rook doesn't answer. She eats another fish."
+          ]
+        },
+        "narration": {
+          "struggle": [
+            "You climb, hand over hand, toward the cold air.",
+            "You shove upward while she's stiff with cold."
+          ],
+          "rage": [
+            "You thrash and punch until Rook grunts.",
+            "You go wild, all fists and elbows."
+          ],
+          "care": [
+            "You curl up tight and keep your warmth to yourself.",
+            "You brace and wait for the cold to slow her."
+          ],
+          "rest": [
+            "You breathe. It's warm. It's dangerously warm.",
+            "You rest and listen to her teeth chattering."
+          ],
+          "wait": [
+            "You feel her stiffen, and you're ready.",
+            "You wait for the shiver."
+          ]
+        },
+        "interludes": [
+          {
+            "text": "A customer comes down the ramp, hesitates at the vault door, sees Rook sitting on her throne with a very round middle, and backs away without a word.",
+            "minutes": 10
+          },
+          {
+            "text": "Rook gets up, stiffly, and walks the aisles of the Ice House with both arms round her middle, checking her stock. She stops to straighten a frozen fish on its hook.",
+            "minutes": 15
+          },
+          {
+            "text": "Rook pulls the fur coat up over her head and curls up on her throne, and for a long time the only sound is the Ice House creaking and her slow, cold, contented breathing.",
+            "minutes": 20
+          }
+        ],
+        "burps": [
+          "Rook burps. A little puff of frost comes out."
+        ],
+        "win_burps": [
+          "Rook burps softly, pulls the coat tighter, and goes still on her throne for a very long time."
+        ],
+        "escape_burps": [
+          "Rook burps in surprise as you go, and stares at you from the throne, blinking frost out of her eyelashes."
+        ],
+        "flavor": [
+          "Outside her, frost cracks and creaks on the walls of the Ice House.",
+          "It's the only warm place in the whole freezer, and you're in it.",
+          "Everything smells of cold fish and old fur."
+        ],
+        "digest_lines": [
+          "It's so warm. That's the trick of it. After all that cold, you can't make yourself want to leave.\n\nThat evening, Zip finds the Ice House door open and Rook asleep on her throne, very round, wrapped in her coat. There's no ice delivery to the Lodge.\n\nYou've been digested."
+        ]
+      }
+    },
+    "w6_ice_escape": {
+      "title": "The Ice House",
+      "character": "rook",
+      "text": "You land on the ice in a long, steaming slide and skid to a stop against a stack of blocks.\n\nRook doesn't get up from the throne. She can't, not fast. She's exhausted, stiff, frost on her eyebrows, curled in the fur coat with her middle empty and her eyes half closed. She looks at you, and you can see her trying to make her legs move, and her legs saying no.\n\n\"...Hn,\" she says. \"Cold.\"",
+      "options": [
+        {
+          "text": "Take the ice and go",
+          "goto": "w6_ice_home",
+          "effects": {
+            "relationship": {
+              "rook": 1
+            }
+          },
+          "reply": "You take two blocks of ice, and on your way past the throne, you take the fur coat's collar and turn it up round her ears. She doesn't say anything. But her tail moves, once, as you go."
+        },
+        {
+          "text": "She's frozen stiff. Eat her.",
+          "goto": "w6_rook_devour"
+        }
+      ]
+    },
+    "w6_rook_devour": {
+      "title": "The Ice House",
+      "character": "rook",
+      "text": "Rook sees it coming, and she can't move fast enough to stop it, and she knows it. She bares her teeth. You bare yours back.\n\nIt isn't graceful. She's long, all legs and tail and a huge moth-eaten coat that you have to get her out of first, and the whole time she's growling, low and steady, like an engine. But she's frozen slow and you're not, and then she's gone, and you're sitting on her throne of ice with your arms round a middle that's kicking very, very hard.\n\nIt's so warm. She must think so too, because after the first kick, she hesitates.",
+      "devour": {
+        "prey": "rook",
+        "win": "w6_rook_ate",
+        "lose": "w6_rook_burst",
+        "intro": "You ate Rook, the lake hunter, on her own throne in the Ice House. She's frozen and slow. She's also Rook. Hold her.",
+        "lines": {
+          "struggle": [
+            "Rook braces her long legs and pushes, steady as a tide.",
+            "Rook climbs, slow and silent and horribly strong."
+          ],
+          "thrash": [
+            "Rook thrashes, sudden and savage, all tail.",
+            "Rook goes wild for three seconds and then stops dead, which is worse."
+          ],
+          "rest": [
+            "Rook goes still. Too still. She's waiting.",
+            "Rook curls up in the warm and breathes, slow, like she's thawing out."
+          ],
+          "plead": [
+            "\"...Fish. I'll give you all the fish.\"",
+            "\"Let me out. I won't chase you. Today.\""
+          ],
+          "tickle": [
+            "Rook drags one claw down your ribs from the inside, slow and deliberate. You squirm.",
+            "Rook finds a ticklish spot with terrible patience."
+          ]
+        },
+        "taunted": [
+          "\"Hn.\"",
+          "\"Enjoy it. It won't happen twice.\""
+        ],
+        "you": {
+          "taunt": [
+            "\"Ice costs a fish, Rook. Guess I'm paid.\"",
+            "\"Warm enough in there?\""
+          ],
+          "burp": [
+            "You burp. A little puff of frost comes out. Rook says nothing, very loudly.",
+            "You burp, and it echoes round the Ice House."
+          ]
+        },
+        "burps": [
+          "\"...Rude.\"",
+          "Rook growls, low and muffled."
+        ],
+        "narration": {
+          "hold": [
+            "You wrap both arms round your middle and plant your boots on the ice.",
+            "You brace your back against the frozen throne."
+          ],
+          "squeeze": [
+            "You squeeze, and her steady push breaks into a grunt.",
+            "You tense, and she loses her footing."
+          ],
+          "soothe": [
+            "You pat her through your shirt. She hates that it helps.",
+            "You hum, and she goes quiet, and listens."
+          ],
+          "rest": [
+            "You lean back on the throne and let the cold air cool your face."
+          ]
+        },
+        "follow": {
+          "struggle": [
+            "She's strong. She's so strong."
+          ],
+          "thrash": [
+            "A fish falls off its hook."
+          ],
+          "rest": [
+            "She's waiting for you to get tired."
+          ],
+          "plead": [
+            "You almost believe the bit about today."
+          ],
+          "tickle": [
+            "You yelp, and the Ice House echoes."
+          ]
+        }
+      }
+    },
+    "w6_rook_ate": {
+      "title": "The Ice House",
+      "character": "rook",
+      "text": "Rook stops fighting all at once, the way she does everything. Then she says, very quietly, from inside you: \"...Warm.\"\n\nIt sounds almost like thank you.\n\nYou sit on her throne of ice for a while, with your arms round your middle, listening to her thaw out. Her breathing slows. Her tail uncurls. At one point you feel her shift and settle, like someone pulling up a blanket.\n\n\"You hunt,\" Rook murmurs. \"Didn't think so. Was wrong.\"",
+      "effects": {
+        "set_flag": [
+          "ate_rook",
+          "beat_rook"
+        ],
+        "condition_minutes": {
+          "full": 300
+        }
+      },
+      "options": [
+        {
+          "text": "Let her out by the lake, thawed and grumbling",
+          "goto": "w6_ice_home",
+          "effects": {
+            "relationship": {
+              "rook": 3
+            },
+            "set_flag": [
+              "rook_rival"
+            ]
+          },
+          "reply": "You carry her home through the heat, slowly, to the reeds on the far side of the lake, and let her out in the warm shallows. Rook lies in the water for a long time, steaming gently, eyes half closed.\n\n\"Rival,\" she says at last, and it isn't a word she uses lightly. Then she slides under the water without a ripple."
+        },
+        {
+          "text": "Keep her. Nobody comes down here anyway.",
+          "goto": "w6_ice_home",
+          "effects": {
+            "set_flag": [
+              "gone_rook"
+            ],
+            "relationship": {
+              "rook": -5
+            }
+          },
+          "reply": "You don't let her out. She works it out, slowly, and then she doesn't say anything else at all. You walk out of the Ice House into the heat with two blocks of ice and a full belly, and on the far side of the lake, nobody hunts in the reeds any more."
+        }
+      ]
+    },
+    "w6_rook_burst": {
+      "title": "The Ice House",
+      "character": "rook",
+      "text": "Rook thaws out. That's the problem. The warmer she gets, the stronger she gets, and right at the end she plants her feet and simply walks up and out of you, slow and steady as a tide coming in.\n\nShe stands over you on the ice, dripping, steaming, with her coat in one hand.\n\n\"Thanks,\" she says. \"Warm now.\" And she puts the coat back on and sits back down on her throne, and gestures at the ice. \"Take some. Earned it.\"",
+      "effects": {
+        "relationship": {
+          "rook": 1
+        },
+        "set_flag": [
+          "rook_rival"
+        ]
+      },
+      "options": [
+        {
+          "text": "Take the ice and go",
+          "goto": "w6_ice_home"
+        }
+      ]
+    },
+    "w6_ice_home": {
+      "title": "The Lodge – the lawn",
+      "text": "You get back to the Lodge at noon with the ice, and it's like walking into a church carrying a miracle.\n\nThe crew comes out to meet you on the lawn. Lia actually cries. The twins carry the ice in over their heads like a trophy. Within an hour, Anna has made iced tea, Juno has sent a runner up from the Tar Pit to beg for a bucket, and Ms. Rex is sitting in a tin bath on the porch with her tail in it and her eyes closed, the happiest you've ever seen her.\n\n\"{name},\" she says, without opening her eyes. \"Good.\"\n\nFrom Ms. Rex, that's a medal.",
+      "effects": {
+        "set_flag": [
+          "w6_ice_won"
+        ],
+        "relationship": {
+          "rex": 1
+        }
+      },
+      "extra": [
+        {
+          "if": {
+            "flags": [
+              "ate_rook"
+            ],
+            "no_flags": [
+              "gone_rook"
+            ]
+          },
+          "text": "Vera looks at your middle, and at the frost still melting in your hair, and opens her mouth, and closes it again. \"I'm not going to ask,\" she says. \"I'm going to be very proud and not ask.\""
+        }
+      ],
+      "options": [
+        {
+          "text": "Spend the afternoon in the ice bath queue",
+          "goto": "w6_d3_wake",
+          "effects": {
+            "next_day": "07:00",
+            "stamina": 100,
+            "health": 40,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "cozy",
+              "tired",
+              "bruised",
+              "woozy"
+            ]
+          }
+        }
+      ]
+    },
+    "w6_d3_wake": {
+      "title": "The Bilge",
+      "text": "By Wednesday evening, the only bearable place in Terrarium is the Bilge, because it's half underwater.\n\nBig Bea has thrown the doors open onto the canal and declared a Heatwave Party, and the whole city has come down the slimy steps to sit with their feet in the water. The piano with three missing keys is being played very badly by a dockhand. Juno is here, off duty, sulking about being in a rival bar and drinking Bea's terrible beer anyway. Lia is hanging upside down from a ceiling beam by her feet, because it's cooler up there, she claims.\n\nAt nine o'clock, Bea climbs onto the bar and bangs a ladle on a pot.\n\n\"PARTY GAME,\" she bellows. \"Pass the Parcel. Bilge rules.\"\n\nA cheer goes up. You lean over to Juno. \"What are Bilge rules?\"\n\nJuno looks at you over her beer with an expression of deep, deep pity.\n\n\"The parcel,\" she says, \"is a person.\"",
+      "clock": "21:00",
+      "options": [
+        {
+          "text": "Oh no",
+          "goto": "w6_bilge"
+        }
+      ]
+    },
+    "w6_bilge": {
+      "title": "The Bilge",
+      "character": "bea",
+      "text": "The rules, as Big Bea explains them, are simple.\n\nThe parcel gets swallowed. The music plays. You count to ten, and you cough the parcel up into the next pair of arms round the circle, and they swallow it, and count to ten, and so on. When the music stops, whoever's holding the parcel wins it.\n\n\"Wins it for what?\" you ask.\n\n\"For the night,\" says Bea, and grins her gap-toothed grin. \"Winner's choice what happens to it.\"\n\nEveryone draws a straw from a tankard. You draw the short one. Of course you do.\n\n\"Crew's the parcel!\" Bea roars, and the whole Bilge cheers, and the piano strikes up a shanty, and Bea picks you up under the arms like a sack of potatoes.\n\n\"Bilge rules,\" she says, and opens her mouth. \"I go first.\"",
+      "options": [
+        {
+          "text": "Go limp and get it over with",
+          "goto": "w6_pp_bea"
+        },
+        {
+          "text": "Kick, on principle",
+          "goto": "w6_pp_bea",
+          "effects": {
+            "relationship": {
+              "bea": -1
+            }
+          },
+          "reply": "You kick, on principle. Bea laughs so hard she nearly drops you, then swallows you with one hand on your head like she's posting a parcel through a letterbox."
+        }
+      ]
+    },
+    "w6_pp_bea": {
+      "title": "The Bilge – inside Big Bea",
+      "character": "bea",
+      "text": "Bea's insides are hot, tight and absolutely full of shanty. She sings while she holds you, and the whole stomach vibrates with it, so it's like being inside a drum.\n\n\"...EIGHT, NINE, TEN!\" the Bilge shouts, and Bea coughs, and you're out, flying through hot air, slimy and dizzy, right into a pair of arms that smell of lime and bar towels.\n\n\"Hi,\" says Juno. Her frill is flat against her neck with embarrassment. \"I'm so sorry. This is a terrible bar.\" And she swallows you, fast and neat, like pouring a pint.",
+      "options": [
+        {
+          "text": "Behave. Count to ten with her.",
+          "goto": "w6_pp_juno"
+        },
+        {
+          "text": "Tickle her so she passes you faster",
+          "goto": "w6_pp_juno",
+          "effects": {
+            "relationship": {
+              "juno": -1
+            },
+            "set_flag": [
+              "w6_pp_tickle"
+            ]
+          },
+          "reply": "You tickle. Juno makes a sound you've never heard her make and coughs you out on SIX, which is cheating, and the whole Bilge boos."
+        },
+        {
+          "text": "Get comfortable. Make her want to cheat.",
+          "goto": "w6_pp_juno",
+          "effects": {
+            "relationship": {
+              "juno": 1
+            },
+            "set_flag": [
+              "w6_pp_cozy"
+            ]
+          },
+          "reply": "You curl up and rest your head against her and go still and warm. You feel her hesitate on TEN. \"Ugh,\" she mutters. \"Fine. Rules are rules.\""
+        }
+      ]
+    },
+    "w6_pp_juno": {
+      "title": "The Bilge",
+      "character": "lia",
+      "append": true,
+      "text": "Round and round you go.\n\nJuno to Lia, who swoops down off her beam, catches you in midair and gulps you upside down, giggling the whole time. Lia to one of the triceratops twins. The twin to a Bilge dockhand who tastes of engine oil. The dockhand to Nala, who has apparently come slumming, and who swallows you with an expression of exquisite disgust and then, when nobody's looking, gives you a single pat. Nala to Big Bea again. Bea to Lia.\n\nThe piano is getting faster. The crowd is getting louder. Everyone is very hot and very loud and not entirely sober, and you're starting to notice that every pair of hands you land in holds on a little longer than the last.\n\nThat's the thing about pass the parcel in a heatwave. Everyone's hungry. And everyone wants to win.\n\nInside Lia, round four, you can hear her heart going fast. \"Music's going to stop soon,\" she whispers down to you. \"I can tell. Dockhand on the piano always gets tired at about this point.\"",
+      "options": [
+        {
+          "text": "\"Then keep me, Lia. Cheat.\"",
+          "goto": "w6_pp_crash",
+          "effects": {
+            "set_flag": [
+              "w6_pp_lia_cheat"
+            ],
+            "relationship": {
+              "lia": 1
+            }
+          }
+        },
+        {
+          "text": "\"Pass me on. Rules are rules.\"",
+          "goto": "w6_pp_crash"
+        },
+        {
+          "text": "Kick your way out early and quit the game",
+          "goto": "w6_pp_crash",
+          "effects": {
+            "set_flag": [
+              "w6_pp_quit"
+            ]
+          }
+        }
+      ]
+    },
+    "w6_pp_crash": {
+      "title": "The Bilge",
+      "character": "lia",
+      "append": true,
+      "text": "And that's when the canal doors bang open.",
+      "options": [
+        {
+          "text": "...",
+          "random": [
+            {
+              "goto": "w6_pp_vex",
+              "weight": 1,
+              "if": {
+                "no_flags": [
+                  "gone_vex",
+                  "vex_exiled",
+                  "vex_banned"
+                ]
+              }
+            },
+            {
+              "goto": "w6_pp_stop",
+              "weight": 1,
+              "if": {
+                "any_flags": [
+                  "gone_vex",
+                  "vex_exiled",
+                  "vex_banned"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "w6_pp_stop": {
+      "title": "The Bilge",
+      "character": "lia",
+      "text": "It's only the wind off the canal. A hot, damp gust that knocks the lamps swinging and blows the sheet music off the piano, and the dockhand stops playing to chase it.\n\nThe music stops.\n\nThe whole Bilge turns, as one, to look at Lia, who is standing in the middle of the floor with her wings half open and a very round, very guilty middle.\n\n\"WINNER!\" roars Bea.\n\n\"Oh no,\" says Lia, delighted. \"Oh, no. What a shame. I suppose I'll have to keep this.\"",
+      "options": [
+        {
+          "text": "Tap twice. You trust her.",
+          "random": [
+            {
+              "goto": "w6_pp_lia_end",
+              "weight": 85
+            },
+            {
+              "goto": "w6_pp_lia_dg",
+              "weight": 15
+            }
+          ]
+        },
+        {
+          "text": "Wriggle. Make her work for it.",
+          "random": [
+            {
+              "goto": "w6_pp_lia_end",
+              "weight": 65
+            },
+            {
+              "goto": "w6_pp_lia_dg",
+              "weight": 35
+            }
+          ]
+        }
+      ]
+    },
+    "w6_pp_lia_end": {
+      "title": "The Bilge – the roof",
+      "character": "lia",
+      "text": "Lia keeps you till midnight, up on the Bilge roof where the breeze comes off the canal, lying on her back on the warm tiles with both hands on her middle, talking. About the stars through the glass. About the heat. About nothing.\n\nAt midnight she lets you out, very gently, onto the tiles beside her, and you lie there together, slimy and sleepy, and look at the sky.\n\n\"Best parcel ever,\" she says.",
+      "effects": {
+        "relationship": {
+          "lia": 2
+        }
+      },
+      "extra": [
+        {
+          "if": {
+            "flags": [
+              "dating_lia"
+            ]
+          },
+          "text": "She kisses you before you get up. It tastes of Bea's terrible beer. \"Mine,\" she says. \"I won you fair and square.\""
+        }
+      ],
+      "options": [
+        {
+          "text": "Go home",
+          "goto": "w6_final",
+          "effects": {
+            "next_day": "07:00",
+            "stamina": 100,
+            "health": 40,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "cozy",
+              "tired",
+              "bruised",
+              "woozy"
+            ]
+          }
+        }
+      ]
+    },
+    "w6_pp_lia_dg": {
+      "title": "The Bilge – the roof",
+      "character": "lia",
+      "text": "Lia takes you up to the Bilge roof where the breeze comes off the canal, and lies down on the warm tiles, and talks, and talks, and then she stops talking.\n\nIt's the heat. Heat makes you lazy. Heat makes you sleepy. Heat makes you forget, just for a little while, that you're holding somebody.\n\nWhen she wakes up at dawn, stiff and starving, she puts her hand on her middle, and goes very, very still.\n\nYou've been digested.",
+      "digested": true,
+      "options": []
+    },
+    "w6_pp_vex": {
+      "title": "The Bilge",
+      "character": "vex",
+      "text": "Vex is standing in the canal doorway, dripping wet, grinning her chipped grin, with her leather jacket slung over one shoulder.\n\n\"Did somebody,\" she says, \"say PRIZE?\"\n\nThe Bilge goes silent. Bea puts down her ladle. But Vex is already moving, quick as a cat, across the floor, and before Lia can even close her wings, Vex has punched her once, neatly, in the stomach.\n\nLia folds. You come flying out of her, slimy and spinning, straight up into the air, and Vex simply opens her mouth and catches you, like a grape.\n\nOne gulp. You're gone.\n\n\"MINE,\" says Vex, muffled and triumphant, and turns, and dives out of the canal doors into the dark, with the entire Bilge pouring out after her.",
+      "options": [
+        {
+          "text": "Fight",
+          "goto": "w6_pp_vex_fight"
+        }
+      ]
+    },
+    "w6_pp_vex_fight": {
+      "title": "The canal – inside Vex",
+      "character": "vex",
+      "text": "It's hot, tight and moving fast. Vex is running full tilt along the canal docks, and every stride slams you down.\n\n\"Best. Party. EVER,\" she whoops.",
+      "struggle": {
+        "enemy": "vex",
+        "intent": "digest",
+        "win": "w6_pp_vex_out",
+        "lose": "w6_final",
+        "grip": 88,
+        "intro": "Vex crashed the Bilge's party, stole the parcel, and the parcel is you. She's running along the canal with half the city chasing her. Hold on, fight, and get out before she loses them.",
+        "lines": {
+          "crush": [
+            "Vex dives flat under an upturned rowing boat to hide, and lies on her belly, crushing you into the boards.",
+            "Vex squeezes through a gap between two warehouses and you get squeezed right along with her."
+          ],
+          "squeeze": [
+            "Vex hugs her middle tight as she runs. \"Stay, prize, STAY.\"",
+            "Vex clenches round you, quick and nasty, like a fist."
+          ],
+          "shake": [
+            "Vex leaps from the dock onto a moored barge, and from the barge to the next dock, and you hit every wall of her twice.",
+            "Vex sprints up a flight of slimy steps three at a time. You don't take them three at a time. You just slam."
+          ],
+          "rest": [
+            "Vex ducks into a doorway to catch her breath, and gulps, and you slide deeper.",
+            "\"Down you go, prize,\" Vex croons, and swallows."
+          ],
+          "massage": [
+            "Vex drums on her belly as she runs, like a war drum.",
+            "Vex pats you, quick and smug. \"Won fair and square.\""
+          ],
+          "blame": [
+            "\"You were the PARCEL. Parcels get STOLEN. That's on you.\"",
+            "\"You kicked me in the ribs, you brat. Now it's personal.\""
+          ],
+          "distracted": [
+            "A boat hook from one of Bea's dockhands snags Vex's jacket and yanks, and she stumbles, and her grip slips.",
+            "Lia dives out of the dark sky, wings wide, and slams into Vex's back, and Vex goes sprawling."
+          ]
+        },
+        "follow": {
+          "crush": [
+            "Footsteps thunder past, overhead."
+          ],
+          "squeeze": [
+            "She's enjoying this way too much."
+          ],
+          "shake": [
+            "Somebody behind you yells your name."
+          ],
+          "rest": [
+            "It's getting hotter. It's getting heavier."
+          ],
+          "massage": [
+            "She's showing you off to the chasers."
+          ]
+        },
+        "taunts": {
+          "start": [
+            "\"Hi, sweetheart. Remember me?\"",
+            "\"Stealing a prize from Big Bea. I'm going to be FAMOUS.\""
+          ],
+          "tease": [
+            "\"Your friends run so slow. Listen to them.\"",
+            "\"Kick all you like. It just makes me run faster.\""
+          ],
+          "winning": [
+            "\"Shhh. I think we lost them.\"",
+            "\"Getting quiet in there. Good prize.\""
+          ],
+          "losing": [
+            "\"No, no, NO, I WON you!\"",
+            "\"Stop it! The whole canal can SEE you!\""
+          ]
+        },
+        "reactions": {
+          "hurt": [
+            "\"Ow! You little—\"",
+            "\"OK, that one landed.\""
+          ],
+          "slip": [
+            "\"Ha! Missed.\""
+          ],
+          "stage": [
+            "\"Feisty prize. Love that.\""
+          ]
+        },
+        "you": {
+          "struggle": [
+            "\"Let me OUT, you thief!\"",
+            "\"I'm not a PRIZE!\""
+          ],
+          "rage": [
+            "\"GIVE! ME! BACK!\""
+          ],
+          "care": [
+            "\"Head down. She's going to jump again.\""
+          ],
+          "rest": [
+            "\"Breathe. She's tired. She can't run forever.\""
+          ],
+          "wait": [
+            "\"She always takes a breath before she jumps.\""
+          ],
+          "tease": [
+            "\"Can't even win a party game without cheating, Vex?\""
+          ],
+          "insult": [
+            "\"You're a sore loser with a tail!\""
+          ],
+          "win": [
+            "You come out of Vex in one long, slithering rush and land on the deck of a moored barge, rolling, in the lamplight."
+          ]
+        },
+        "teased": {
+          "success": [
+            "Vex snorts and forgets to squeeze."
+          ],
+          "fail": [
+            "\"Talk all you like, prize.\""
+          ],
+          "insult": [
+            "\"SORE LOSER?\" Vex shrieks, and thrashes, and leaves gaps everywhere."
+          ]
+        },
+        "talk": {
+          "you": [
+            "\"Vex. Big Bea is behind you. With a boat hook.\"",
+            "\"The whole city saw you take me. Every single person.\""
+          ],
+          "success": [
+            "Vex glances back, sees Bea, and goes pale. \"Ugh. FINE.\" She coughs you out onto the dock and keeps running."
+          ],
+          "fail": [
+            "\"Nobody's catching me, sweetheart.\""
+          ]
+        },
+        "narration": {
+          "struggle": [
+            "You claw upward toward the air and the yelling.",
+            "You shove with both feet while she's mid-jump."
+          ],
+          "rage": [
+            "You go wild, all fists and fury.",
+            "You thrash until Vex yelps and stumbles."
+          ],
+          "care": [
+            "You curl up and protect your head.",
+            "You brace for the next jump."
+          ],
+          "rest": [
+            "You breathe. Outside, the chase thunders past.",
+            "You rest and listen to her heart, fast and smug."
+          ],
+          "wait": [
+            "You feel her take the breath, and you're ready.",
+            "You wait for her to show off."
+          ]
+        },
+        "interludes": [
+          {
+            "text": "Vex runs the whole length of the canal and up onto the old swing bridge, and stops at the top to wave at the crowd below. Somebody throws a shoe at her.",
+            "minutes": 10
+          },
+          {
+            "text": "Vex hides in an empty boathouse, crouched behind a rowing boat, one hand pressed over you to keep you quiet, while the crowd thunders past outside. Then she giggles.",
+            "minutes": 15
+          },
+          {
+            "text": "Vex stops on a dark pier, far from the Bilge, and lies down on the warm boards with both hands on her belly, panting, grinning at the glass sky. \"Lost them,\" she says. \"Just you and me now, prize.\"",
+            "minutes": 20
+          }
+        ],
+        "burps": [
+          "Vex burps, loud and proud, and the sound echoes down the canal. \"Excuse ME.\""
+        ],
+        "win_burps": [
+          "Vex lets out one long, rude burp and lies back on the pier, patting her belly, very pleased with herself."
+        ],
+        "escape_burps": [
+          "Vex burps in shock as you tumble out, and stares at you, hair wrecked, absolutely furious."
+        ],
+        "flavor": [
+          "Through her, you can hear the whole Bilge chasing, yelling, splashing.",
+          "It smells of canal water, cherry cocktails and Vex.",
+          "Every few strides she laughs, wild and breathless."
+        ],
+        "digest_lines": [
+          "Vex loses them. That's the worst of it. Somewhere far away, on a dark pier, it gets very warm and very quiet, and the last thing you hear is her humming the shanty from the Bilge.\n\nYou've been digested."
+        ],
+        "on_win": {
+          "set_flag": [
+            "w6_vex_escaped"
+          ]
+        }
+      }
+    },
+    "w6_pp_vex_out": {
+      "title": "The canal – a moored barge",
+      "character": "vex",
+      "text": "You're out, on the deck of a moored barge, soaked and steaming, and Vex is sprawled across from you, empty and wheezing.\n\nAnd behind her, coming down the dock at a steady, terrible walk, is the entire Bilge. Bea at the front, with a boat hook. Juno beside her with a bottle in each hand. Lia circling overhead. Nala, at the back, filming.\n\nVex looks at them. She looks at you.\n\n\"Hi,\" she says. \"So. Funny story.\"",
+      "options": [
+        {
+          "text": "\"Bilge rules, Bea. Thief goes in the barrel.\"",
+          "goto": "w6_pp_bea_eats",
+          "effects": {
+            "relationship": {
+              "bea": 2
+            }
+          }
+        },
+        {
+          "text": "Eat her yourself. She stole you.",
+          "goto": "w6_pp_you_eat"
+        },
+        {
+          "text": "\"Jump, Vex. Now. Before they get here.\"",
+          "goto": "w6_pp_end",
+          "effects": {
+            "set_flag": [
+              "vex_spared"
+            ],
+            "relationship": {
+              "bea": -1
+            }
+          },
+          "reply": "\"Jump,\" you tell her. \"Now.\"\n\nVex stares at you. Then she grins her chipped grin, blows you a kiss, and backflips off the barge into the canal. By the time Bea reaches the edge, there's nothing but ripples.\n\n\"Soft,\" says Bea, looking at you. \"Soft crew.\" But she claps you on the back anyway."
+        }
+      ]
+    },
+    "w6_pp_bea_eats": {
+      "title": "The canal – a moored barge",
+      "character": "bea",
+      "text": "Bea doesn't run. Bea doesn't need to run. She steps onto the barge, which sinks two inches, and Vex scrambles backwards to the rail.\n\n\"Wait,\" says Vex. \"Wait, it was a GAME, I was PLAYING—\"\n\n\"Bilge rules,\" says Bea. \"Thief goes in the barrel.\" And she pats her stomach, which is roughly the shape of a barrel, and then it's a great deal more the shape of a barrel, and kicking, and swearing.\n\nThe whole dock cheers. Bea bows. Then she turns to you, and holds out the prize: a single ticket for a free drink at the Bilge, damp.\n\n\"Parcel won,\" she says. \"Parcel gets the prize.\"",
+      "effects": {
+        "set_flag": [
+          "w6_bea_ate_vex"
+        ]
+      },
+      "options": [
+        {
+          "text": "Take the damp ticket",
+          "goto": "w6_pp_end"
+        }
+      ]
+    },
+    "w6_pp_you_eat": {
+      "title": "The canal – a moored barge",
+      "character": "vex",
+      "text": "Vex is empty, exhausted and sprawled on a barge with nowhere to run, and she's carried you halfway across the city in her stomach. You've got a grudge.\n\nShe sees it in your face. \"Oh, come ON—\"\n\nShe fights all the way down, fast and furious and without a plan, the way she always fights. It's not enough. When the Bilge arrives, they find you sitting on the barge's rail with your arms round a very round, very loud middle, and the entire dock goes silent.\n\nThen Bea starts laughing. And then everyone does.",
+      "effects": {
+        "condition_minutes": {
+          "full": 240
+        },
+        "set_flag": [
+          "ate_vex_w6"
+        ]
+      },
+      "options": [
+        {
+          "text": "Let her out at the bus stop. Every bus out.",
+          "goto": "w6_pp_end",
+          "effects": {
+            "set_flag": [
+              "vex_exiled"
+            ],
+            "relationship": {
+              "bea": 2
+            }
+          },
+          "reply": "You walk her to the bus stop at dawn, with half the Bilge following, singing, and let her out onto the bench, slimy and humbled. She gets on the first bus out without a word. The Bilge waves her off with their hats."
+        },
+        {
+          "text": "Keep her. For good.",
+          "goto": "w6_pp_end",
+          "effects": {
+            "set_flag": [
+              "gone_vex"
+            ],
+            "relationship": {
+              "bea": 1
+            }
+          },
+          "reply": "You don't let her out. She stops shouting somewhere around midnight. Bea stands you a drink with your damp ticket and doesn't say a word about it, but she looks at you a little differently afterwards, the way you'd look at someone who might one day win at arm wrestling."
+        }
+      ]
+    },
+    "w6_pp_end": {
+      "title": "The Bilge – closing time",
+      "character": "bea",
+      "text": "Long after midnight, the Bilge is quiet. The piano is shut. Bea is wiping down the bar. Juno is asleep in a booth. Lia is upside down on her beam again, snoring.\n\nBea slides you a beer you didn't order.\n\n\"Twenty years I've run that game,\" she says. \"Nobody's ever stolen the parcel before.\" She clinks her glass against yours. \"Best one yet.\"",
+      "options": [
+        {
+          "text": "Go home",
+          "goto": "w6_final",
+          "effects": {
+            "next_day": "07:00",
+            "stamina": 100,
+            "health": 40,
+            "remove_condition": [
+              "tipsy",
+              "slimy",
+              "cozy",
+              "tired",
+              "bruised",
+              "woozy"
+            ]
+          }
+        }
+      ]
+    },
+    "w6_final": {
+      "title": "The Lodge – the lawn",
+      "text": "Thursday morning, at six minutes past seven, somewhere deep in the guts of Terrarium, something goes clunk.\n\nThen whirr. Then a long, rising hum that you feel in your teeth.\n\nAnd then the wind comes. Cold, sweet, wonderful air pouring out of every vent in the dome at once, rolling down the streets and across the lake and through the open windows of the Lodge, and the whole city stops what it's doing and makes the same noise at the same time: a long, grateful, collective sigh.\n\nThe crew lies on the lawn in it. All of you. Nobody says anything for a long time.\n\n\"Three days,\" Lia says finally, to the sky. \"Three days of heat. How many times did you get eaten?\"\n\nYou count. You stop counting.\n\n\"Thought so,\" says Lia, and closes her eyes, and smiles.\n\nEnd of Week Six.\n\nTo be continued...",
+      "clock": "07:00",
+      "extra": [
+        {
+          "if": {
+            "flags": [
+              "w6_nell_kiss"
+            ]
+          },
+          "text": "A cream envelope arrives at reception at nine. Pink ink. It says only: That argument isn't finished, Badge."
+        },
+        {
+          "if": {
+            "flags": [
+              "rook_rival"
+            ],
+            "no_flags": [
+              "gone_rook"
+            ]
+          },
+          "text": "On the Lodge doorstep, somebody has left a fresh fish, wrapped in a scrap of moth-eaten fur."
+        },
+        {
+          "if": {
+            "flags": [
+              "w6_bea_ate_vex"
+            ]
+          },
+          "text": "Down by the canal, Big Bea is singing, loud enough to hear from the lawn. Somebody inside her is singing along, very reluctantly."
+        },
+        {
+          "if": {
+            "flags": [
+              "dating_mara"
+            ]
+          },
+          "text": "From the garden, faintly, you hear a low, contented rumble. Mara, cool at last, stretching out in her nest."
+        }
+      ],
+      "options": []
     }
   },
   "prey": {
@@ -40217,6 +42451,29 @@
       "on_lose": {
         "relationship": {
           "nala": -1
+        }
+      }
+    },
+    "rook": {
+      "name": "Rook",
+      "character": "rook",
+      "strength": 9,
+      "arrows": 5,
+      "moves": {
+        "struggle": 3,
+        "thrash": 2,
+        "rest": 2,
+        "plead": 1,
+        "tickle": 1
+      },
+      "on_win": {
+        "relationship": {
+          "rook": 1
+        }
+      },
+      "on_lose": {
+        "relationship": {
+          "rook": -1
         }
       }
     }
@@ -40459,6 +42716,99 @@
         "anna": 4,
         "rex": 5,
         "rook": 3
+      }
+    },
+    {
+      "id": "w6",
+      "name": "Week Six (single)",
+      "scene": "w6_wake",
+      "day": 35,
+      "time": "07:00",
+      "flags": [
+        "met_juno",
+        "met_kiki",
+        "met_vex",
+        "rook_party",
+        "tess_ally",
+        "w3_phantom_solved",
+        "w4_dot_won",
+        "why_curious",
+        "zip_stayed"
+      ],
+      "relationship": {
+        "lia": 6,
+        "vera": 6,
+        "mara": 3,
+        "juno": 5,
+        "dot": 6,
+        "tess": 7,
+        "anna": 4,
+        "rex": 5,
+        "rook": 3,
+        "nala": 3,
+        "bea": 2
+      }
+    },
+    {
+      "id": "test_w6_d2",
+      "name": "Test: Week 6 Day 2 (Ice House)",
+      "scene": "w6_d2_wake",
+      "day": 36,
+      "time": "07:00",
+      "flags": [
+        "met_juno",
+        "met_kiki",
+        "met_vex",
+        "rook_party",
+        "tess_ally",
+        "w3_phantom_solved",
+        "w4_dot_won",
+        "why_curious",
+        "zip_stayed"
+      ],
+      "relationship": {
+        "lia": 6,
+        "vera": 6,
+        "mara": 3,
+        "juno": 5,
+        "dot": 6,
+        "tess": 7,
+        "anna": 4,
+        "rex": 5,
+        "rook": 3,
+        "nala": 3,
+        "bea": 2
+      }
+    },
+    {
+      "id": "test_w6_d3",
+      "name": "Test: Week 6 Day 3 (Pass the Parcel)",
+      "scene": "w6_d3_wake",
+      "day": 37,
+      "time": "19:00",
+      "flags": [
+        "met_juno",
+        "met_kiki",
+        "met_vex",
+        "rook_party",
+        "tess_ally",
+        "w3_phantom_solved",
+        "w4_dot_won",
+        "why_curious",
+        "zip_stayed"
+      ],
+      "relationship": {
+        "lia": 6,
+        "vera": 6,
+        "mara": 3,
+        "juno": 5,
+        "dot": 6,
+        "tess": 7,
+        "anna": 4,
+        "rex": 5,
+        "rook": 3,
+        "nala": 3,
+        "bea": 2
       }
     },
     {
@@ -40922,7 +43272,8 @@
       "goto": "enc_rex_fond"
     }
   ]
-}</script>
+}
+</script>
 
 <style>
   :root {
