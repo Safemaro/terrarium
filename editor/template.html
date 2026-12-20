@@ -201,7 +201,10 @@ const IF_RULES = {
   condition:["Está com os debuffs","list"], no_condition:["Não está com os debuffs","list"],
   aptitude:["Aptidão é uma de","list"], species:["Espécie é uma de","list"],
   taller_than:["É mais alta que","list"], shorter_than:["É mais baixa que","list"],
-  stats:["Status pelo menos (ex.: strength: 7)","map"]
+  stats:["Status pelo menos (ex.: strength: 7)","map"],
+  tendency:["Tem a fama (tendências)","list"], no_tendency:["Não tem a fama","list"],
+  tally:["Contador pelo menos (ex.: ate: 3)","map"], tally_below:["Contador menor que (ex.: digested: 2)","map"],
+  perk:["Perk pelo menos (ex.: escape: 2)","map"]
 };
 /* afinidade (relationship) tem editor próprio: corações de -10 a +10 por personagem */
 const AFF_KEYS = ["relationship", "relationship_below"];
@@ -209,7 +212,8 @@ const FX_RULES = {
   health:["Vida (+/−)","num"], stamina:["Estamina (+/−)","num"], strength:["Força (+/−)","num"], agility:["Agilidade (+/−)","num"],
   time:["Avançar relógio (minutos)","num"], next_day:["Pular para o dia seguinte às (HH:MM)","str"],
   set_flag:["Dar marcas (flags)","list"], clear_flag:["Tirar marcas","list"],
-  add_condition:["Dar debuffs","list"], remove_condition:["Tirar debuffs","list"], condition_minutes:["Duração do debuff (minutos)","num"]
+  add_condition:["Dar debuffs","list"], remove_condition:["Tirar debuffs","list"], condition_minutes:["Duração do debuff (minutos)","num"],
+  perk:["Dar perk escondido (ex.: escape: 1)","map"], tally:["Somar no contador (ex.: ate: 1)","map"]
 };
 const SCENE_KEYS = ["title","character","append","clock","text","options","extra","effects","struggle","devour","digested"];
 const OPT_KEYS = ["text","goto","check","random","reply","if","effects"];
@@ -473,7 +477,23 @@ function rulesHtml(path, obj, defs, title) {
       return `<div class="rule"><select data-rk="${esc(path)}" data-old="${esc(k)}">${opts(k)}</select><input data-rv="${esc(path)}" data-k="${esc(k)}" data-type="${type}" value="${esc(toText(type, obj[k]))}"${isScene ? ' list="ids"' : ""}><button class="sm x" data-rdel="${esc(path)}" data-k="${esc(k)}" title="Remover">✕</button></div>`;
     }).join("") +
     `<button class="sm" data-radd="${esc(path)}" data-defs="${defs === IF_RULES ? "if" : "fx"}">+ adicionar</button>` +
-    (defs === IF_RULES ? affIfHtml(path, obj) : affFxHtml(path, obj)) + `</div>`;
+    (defs === IF_RULES ? affIfHtml(path, obj) + repIfHtml(path) : affFxHtml(path, obj) + repFxHtml(path)) + `</div>`;
+}
+/* ---------- fama (tendências), contadores e perks: atalhos prontos ---------- */
+const TALLY_LABELS = [["ate", "comeu alguém (vezes)"], ["escaped", "escapou de alguém (vezes)"], ["hard_escapes", "fugas difíceis"], ["hard_meals", "presas difíceis que segurou"],
+  ["swallowed", "foi engolida (vezes)"], ["digested", "foi digerida (vezes)"], ["lost", "perdeu briga e sobreviveu"], ["prey_escaped", "presa fugiu de você"],
+  ["ate_", "comeu a personagem…"], ["escaped_", "escapou da personagem…"], ["swallowed_by_", "foi engolida pela personagem…"], ["digested_by_", "foi digerida pela personagem…"]];
+const PERK_LABELS = [["escape", "Escape (te seguram menos)"], ["hold", "Hold (suas presas resistem menos)"], ["tough", "Tough (ácido machuca menos)"]];
+const tendOpts = () => (D().tendencies || []).map((t) => `<option value="${esc(t.id)}">${esc(t.id)}: ${esc(t.name || "")}</option>`).join("");
+function repIfHtml(path) {
+  return `<div class="aff"><div class="hint">Fama e contadores (escondidos): só vale se a jogadora…</div>` +
+    `<div class="affrow"><select data-reppick><option value="1">é conhecida como</option><option value="0">NÃO é conhecida como</option></select><select data-reptend>${tendOpts()}</select><button class="sm" data-repadd="${esc(path)}">+ adicionar</button></div>` +
+    `<div class="affrow"><select data-talpick>${TALLY_LABELS.map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join("")}</select><select data-talchar><option value="">(personagem)</option>${charOpts()}</select><select data-talcmp><option value="tally">pelo menos</option><option value="tally_below">menos que</option></select><input data-talnum value="3" inputmode="decimal" style="width:60px;flex:none"><button class="sm" data-taladd="${esc(path)}">+ adicionar</button></div>` +
+    `<div class="affrow"><select data-perkpick>${PERK_LABELS.map(([k, l]) => `<option value="${k}">perk ${esc(l)}</option>`).join("")}</select><span>pelo menos</span><input data-perknum value="1" inputmode="decimal" style="width:60px;flex:none"><button class="sm" data-perkifadd="${esc(path)}">+ adicionar</button></div></div>`;
+}
+function repFxHtml(path) {
+  return `<div class="aff"><div class="hint">Perks escondidos (0 a 5): a jogadora fica melhor nisso</div><div class="affrow">` +
+    PERK_LABELS.map(([k, l]) => `<button class="sm" data-perkadd="${esc(path)}" data-k="${k}" title="${esc(l)}">+1 ${esc(k)}</button>`).join("") + `</div></div>`;
 }
 /* ---------- afinidade (corações escondidos, -10..+10) ---------- */
 const charName = (k) => (D().characters || {})[k]?.name || k;
@@ -666,6 +686,10 @@ ed.addEventListener("click", (e) => {
   else if (d.affdel) act(() => { setP(s, d.affdel + "." + d.who, undefined); cleanEmpty(s, d.affdel); cleanEmpty(s, d.affdel.split(".").slice(0, -1).join(".")); });
   else if (d.affadd) act(() => { const who = t.parentElement.querySelector("[data-affpick]").value; if (!who) return; const o = getP(s, d.affadd) || {}; o[who] = (Number(o[who]) || 0) + Number(d.n); if (!o[who]) delete o[who]; setP(s, d.affadd, o); cleanEmpty(s, d.affadd); });
   else if (d.affifadd) act(() => { const row = t.parentElement, who = row.querySelector("[data-affpick]").value, [key, n] = AFF_PRESETS[Number(row.querySelector("[data-affpreset]").value)]; if (!who) return; const base = getP(s, d.affifadd) || {}; const o = base[key] || {}; o[who] = n; base[key] = o; setP(s, d.affifadd, base); });
+  else if (d.repadd) act(() => { const row = t.parentElement, id = row.querySelector("[data-reptend]").value, key = row.querySelector("[data-reppick]").value === "1" ? "tendency" : "no_tendency"; if (!id) return; const base = getP(s, d.repadd) || {}; const l = [].concat(base[key] || []); if (!l.includes(id)) l.push(id); base[key] = l; setP(s, d.repadd, base); });
+  else if (d.taladd) act(() => { const row = t.parentElement; let k = row.querySelector("[data-talpick]").value; if (k.endsWith("_")) { const who = row.querySelector("[data-talchar]").value; if (!who) return toast("Escolha a personagem."); k += who; } const key = row.querySelector("[data-talcmp]").value, n = Number(row.querySelector("[data-talnum]").value) || 1; const base = getP(s, d.taladd) || {}; base[key] = Object.assign({}, base[key], { [k]: n }); setP(s, d.taladd, base); });
+  else if (d.perkifadd) act(() => { const row = t.parentElement, k = row.querySelector("[data-perkpick]").value, n = Number(row.querySelector("[data-perknum]").value) || 1; const base = getP(s, d.perkifadd) || {}; base.perk = Object.assign({}, base.perk, { [k]: n }); setP(s, d.perkifadd, base); });
+  else if (d.perkadd) act(() => { const base = getP(s, d.perkadd) || {}; const p = Object.assign({}, base.perk); p[d.k] = (Number(p[d.k]) || 0) + 1; base.perk = p; setP(s, d.perkadd, base); });
   else if (d.odel !== undefined) act(() => s.options.splice(+d.odel, 1));
   else if (d.odup !== undefined) act(() => s.options.splice(+d.odup + 1, 0, JSON.parse(JSON.stringify(s.options[+d.odup]))));
   else if (d.omove !== undefined) act(() => { const i = +d.omove, j = i + +d.d; [s.options[i], s.options[j]] = [s.options[j], s.options[i]]; });
@@ -793,8 +817,12 @@ const COLS = {
     ["if.relationship_below", "Se a afinidade for menor que", { type: "map", hint: "ex.: mara: -5 (odeia)" }],
     ["if.flags", "E tiver as flags", { type: "list" }],
     ["repeat", "Pode repetir", { type: "select", opts: [["", "Não (só uma vez)"], ["true", "Sim"]] }]] },
+  tendencies: { label: "Fama (tendências)", note: "Etiquetas escondidas que ligam sozinhas quando a condição é verdade. Use nas cenas: 'Tem a fama'. Contadores automáticos: ate, escaped, hard_escapes, hard_meals, swallowed, digested, lost, prey_escaped, e por personagem: ate_mara, escaped_rook, swallowed_by_nell, digested_by_vex...", f: [["id", "Id"], ["name", "Como o jogo descreve (inglês)", { hint: "aparece em Relationships: \"Word around Terrarium is that you're ...\"" }], ["note", "Anotação (só para você)"],
+    ["if.tally", "Contadores pelo menos", { type: "map", hint: "ex.: ate: 4, hard_escapes: 2" }], ["if.tally_below", "Contadores menores que", { type: "map", hint: "ex.: escaped: 4" }],
+    ["if.perk", "Perks pelo menos", { type: "map", hint: "ex.: escape: 3" }], ["if.flags", "E tiver as flags", { type: "list" }]] },
   chapters: { label: "Capítulos de teste", f: [["id", "Id"], ["name", "Nome"], ["scene", "Cena", { type: "ref" }], ["day", "Dia", NUMH()], ["time", "Hora"],
-    ["flags", "Flags", { type: "list" }], ["relationship", "Relações", { type: "map", hint: "ex.: lia: 8, vera: 4" }]] }
+    ["flags", "Flags", { type: "list" }], ["relationship", "Relações", { type: "map", hint: "ex.: lia: 8, vera: 4" }],
+    ["tally", "Contadores", { type: "map", hint: "ex.: ate: 5, escaped: 7" }], ["perks", "Perks", { type: "map", hint: "ex.: escape: 2" }]] }
 };
 const DATA_TABS = [["general", "Geral"], ...Object.entries(COLS).map(([k, c]) => [k, c.label])];
 let dtab = "general";

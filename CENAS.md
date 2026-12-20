@@ -749,6 +749,46 @@ Dificuldade dos minigames:
 
 Campos aceitos assim: `grip`, `power`, `arrows`, `reflex`, `rest_heal`, `acid`, `acid_growth`, `bored_after`, `minutes_per_turn`, `interlude_every`, `resistance`, `strength` e `moves` (pesos, somados aos do inimigo).
 
+## Fama, contadores e perks (escondidos, 2026-12-20)
+
+O jogo lembra o que a jogadora fez. Nada disso aparece em número na tela: só em falas e, na tela Relationships, uma frase vaga ("Word around Terrarium is that you're a big predator.").
+
+**Contadores (`tally`)** contam sozinhos em toda briga:
+
+| Contador | Quando sobe |
+|---|---|
+| `ate`, `ate_<id>` | você comeu alguém e segurou (devour vencido) |
+| `prey_escaped`, `prey_escaped_<id>` | sua presa escapou |
+| `swallowed`, `swallowed_by_<id>` | alguém te engoliu (toda briga struggle) |
+| `escaped`, `escaped_<id>` | você escapou |
+| `hard_escapes` | escapou quase sem vida ou estamina, ou depois de 12+ turnos |
+| `hard_meals` | segurou uma presa que quase escapou |
+| `lost`, `lost_to_<id>` | perdeu e sobreviveu (brincadeira, `restart: false`) |
+| `digested`, `digested_by_<id>` | foi digerida (o dia recomeça, mas os contadores e perks ficam: a cidade lembra) |
+
+`<id>` é o id da personagem (`mara`, `nell`, `rook`...). Uma cena também pode somar contadores seus: `"effects": { "tally": { "bar_fights": 1 } }`.
+
+**Perks** (0 a 5, escondidos): `escape` (as predadoras te seguram menos), `hold` (suas presas resistem menos), `tough` (o ácido machuca menos). Sobem sozinhos: fuga difícil = +1 escape (e +1 tough se escapou quase morta); presa difícil = +1 hold. O jogo mostra uma frase tipo "You're getting slippery." Uma cena também pode dar: `"effects": { "perk": { "escape": 1 } }`.
+
+**Fama (`tendencies`, no topo do JSON):** etiquetas que ligam sozinhas quando a condição é verdade.
+
+```json
+{ "id": "big_pred", "name": "a big predator", "note": "anotação sua", "if": { "tally": { "ate": 4 } } }
+```
+
+Prontas: `big_pred` (comeu 4+), `slippery` (6 fugas, 2 difíceis), `easy_meal` (engolida 8+ vezes e menos de 4 fugas), `hunted` (digerida 3+). Mude os números à vontade ou crie novas.
+
+**Usar nas cenas:**
+
+- condição: `"if": { "tendency": ["big_pred"] }`, `"no_tendency": ["easy_meal"]`, `"tally": { "ate_mara": 1 }` (pelo menos), `"tally_below": { "digested": 2 }` (menos que), `"perk": { "escape": 2 }`
+- texto: `{rep:big_pred|she backs off a step|she grins at you}`
+- parágrafo extra: `"extra": [ { "if": { "tendency": ["slippery"] }, "text": "..." } ]`
+- briga: no inimigo/presa (ou no `struggle`/`devour` da cena), `"rep": { "big_pred": ["fala..."], "slippery": ["fala..."] }` dá uma fala no começo da briga. Sem `rep`, o jogo usa falas prontas.
+
+**No editor:** em "Quando aparece (condições)" tem a caixa "Fama e contadores" (é conhecida como..., comeu a personagem... pelo menos N, perk pelo menos N). Em "Efeitos" tem os botões +1 escape / hold / tough. A aba "Fama (tendências)" edita as etiquetas.
+
+Já tem falas de fama em 15 cenas (Mara no bar, na piscina e na roda-gigante; Nala, Nell, Rook, Vera, Vex, Anna). Atalhos: "Test: known as a big predator" e "Test: known as impossible to keep down" (Settings > New game starts at).
+
 ## Semana 6: "Heat Week" (`w6_*`, 2026-12-17)
 
 Os ventiladores do domo quebram, faz calor e todo mundo fica com fome. Três dias, uma cena grande e perigosa por dia (Samuel pediu para parar no Dia 3). Começa em `w5_final` → "Begin Week Six" → `w6_wake`; termina em `w6_final` ("To be continued...").
