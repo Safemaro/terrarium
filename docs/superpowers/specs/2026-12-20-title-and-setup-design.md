@@ -1,26 +1,23 @@
 # Title screen and character setup (2026-12-20)
 
 ## Why
-Samuel wants a fancy title screen and a setup step where the build of the
-character is the difficulty choice, with a hardcore mode for the brave.
+Samuel wants a fancy title screen and a setup step where the difficulty is part of building the character, with a hardcore mode for the brave.
 
 ## What (agreed in the thread)
-- Title: game logo + New game / Load game / Settings, animated (glass dome, mist, leaves). Single file, no assets.
-- New game -> **Setup** screen first: Species (the 6 current ones, unchanged), Size (Large/Medium/Small), Conviction (Optimistic/Steady/Unyielding).
-  Size and Conviction go from easy to hard, each with a funny blurb, no numbers.
-- Picking the hardest Size AND Conviction = **HARDCORE**: no saves, no start-of-day autosave, digestion = game over, back to title.
-- Character info panel in words: Health, Stamina, Strength, Resistance, Capacity, Modifiers.
-  - Health: size + conviction. Stamina: conviction. Strength: species. Resistance: size (damage and acid taken).
-    Capacity: species hold + hold perk. Modifiers: the hidden perks from PR 7 (escape/hold/tough).
-- Then the HR letter, then the employee form (name only). Aptitude is removed (no scene uses it).
-- Numbers stay hidden in play.
+- Title: logo + New game / Load game / Settings, animated (glass dome, mist, leaves, rain). Single file, no assets.
+- New game -> setup screen: 3 difficulty bars with 4 levels each, fancy names, never "easy/hard":
+  Size (Large, Medium, Small, Pocket-sized), Conviction (Optimistic, Steady, Unyielding, Spite-powered),
+  The city's appetite (Picky eaters, Peckish, Ravenous, Apex buffet). Species stays: the 6 current ones, not a bar.
+- All 3 bars on the last level -> a decorated confirmation (liability waiver). Signing = HARDCORE: no saves, no start-of-day autosave, digestion = game over.
+- Character info panel in words and bars: Health, Stamina, Strength, Resistance, Capacity, Modifiers.
+- Then the HR letter, then the form (name only). Aptitude removed (no scene used it).
 
 ## Approaches
-1. Sizes/convictions as new lists in the script JSON (editable like species) - **picked**: Samuel edits data, not code.
-2. Hard-coded in JS - rejected, Samuel can't tune it.
+1. Bars as data in the script JSON (`difficulty`) - picked: Samuel can rename and retune without code.
+2. Hard-coded in JS - rejected.
 
 ## Builder calls
 - Base strength/agility 5 -> 6 to make up for the lost aptitude bonus.
-- Size shifts height (+8 / 0 / -8 cm), so "taller_than" checks follow.
-- New `if` keys `size`, `conviction`, `hardcore`; text `{conviction}`.
-- Old saves load as Medium + Steady, not hardcore.
+- Size shifts height (+8 / 0 / -8 / -15 cm). Appetite scales enemy damage and grip.
+- New `if` keys `size`, `conviction`, `appetite`, `hardcore`; text `{conviction}`.
+- Old saves load as the second level of each bar, not hardcore.
