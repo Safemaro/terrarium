@@ -43973,6 +43973,103 @@
   }
 
   /* ---------- Setup (species, size, conviction) ---------- */
+
+  /* ---------- Menu screens: same greenhouse look as the title ---------- */
+  body:not(.ingame) {
+    --bg: #0b1710; --panel: rgba(14,28,17,.78); --text: #eef5e6; --muted: #a3b89b; --line: rgba(185,232,164,.22);
+    --accent: #a0e07f; --danger: #ef7a68; --warn: #e8c063; --heart-empty: rgba(255,255,255,.12);
+    background: radial-gradient(ellipse at 50% 115%, #2f5a2a 0%, #16301a 38%, #0b1710 70%, #070d09 100%) fixed;
+  }
+  body.ingame #scenery { display: none; }
+  #scenery { position: fixed; z-index: 0; transition: opacity .6s; }
+  body:not(.title) #scenery { opacity: .45; }
+  body:not(.title) #scenery .leaf:nth-child(n+6), body:not(.title) #scenery .drop { display: none; }
+  #app { position: relative; z-index: 1; }
+  #screen-title.active { background: none; z-index: 1; }
+  .screen.panel.active {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 30px 34px 26px;
+    box-shadow: 0 24px 70px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06); backdrop-filter: blur(10px);
+    animation: rise .45s ease both;
+  }
+  .screen.panel h2 { font-size: 1.7em; letter-spacing: .02em; }
+  .screen.panel .menu { display: flex; flex-wrap: wrap; gap: 10px; }
+  .screen.panel .menu li { flex: 0 1 auto; }
+  .screen.panel .menu button, .modal .menu button, .slot-btns button {
+    width: auto; padding: 9px 20px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.04);
+    letter-spacing: .06em; font-size: .9em; transition: background .2s, border-color .2s, box-shadow .2s, transform .2s;
+  }
+  .screen.panel .menu button::before, .modal .menu button::before { content: none !important; }
+  .screen.panel .menu button:hover, .screen.panel .menu button:focus-visible, .modal .menu button:hover, .modal .menu button:focus-visible,
+  .slot-btns button:hover, .slot-btns button:focus-visible {
+    background: color-mix(in srgb, var(--accent) 16%, transparent); border-color: var(--accent); box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 30%, transparent);
+    color: var(--text); outline: none; transform: translateY(-1px);
+  }
+  .screen.panel .menu li:first-child button:not(:disabled) { background: color-mix(in srgb, var(--accent) 22%, transparent); border-color: var(--accent); }
+  .screen.panel .menu button:disabled { opacity: .45; transform: none; box-shadow: none; }
+  /* fields */
+  .screen.panel label.field { background: rgba(255,255,255,.03); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .screen.panel label.field > span { color: var(--text); }
+  .screen.panel select {
+    appearance: none; -webkit-appearance: none; width: auto; min-width: 180px; padding: 7px 36px 7px 14px; border: 1px solid var(--line); border-radius: 999px;
+    background: rgba(0,0,0,.25) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23a0e07f' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center;
+    cursor: pointer;
+  }
+  .screen.panel select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); }
+  .screen.panel select option { background: #10211a; color: #eef5e6; }
+  /* saves */
+  .slot { position: relative; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px 14px 62px; margin-bottom: 10px; background: rgba(255,255,255,.03);
+    transition: border-color .2s; }
+  .slot:hover { border-color: color-mix(in srgb, var(--accent) 60%, transparent); }
+  .slot::before { content: attr(data-n); position: absolute; left: 14px; top: 14px; width: 34px; height: 34px; border-radius: 50%;
+    display: grid; place-items: center; border: 1px solid var(--line); color: var(--accent); font-size: .85em; }
+  .slot.auto::before { content: "☀"; color: var(--warn); }
+  .slot.empty { opacity: .6; border-style: dashed; }
+  .slot .slot-info { margin: 2px 0 10px; }
+  .slot-btns button { font: inherit; font-size: .8em; color: var(--text); cursor: pointer; padding: 6px 16px; }
+  .slot-btns button.danger:hover { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 14%, transparent); box-shadow: none; }
+  /* relationships */
+  .rel-row { display: flex; align-items: center; gap: 14px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-bottom: 10px !important;
+    background: rgba(255,255,255,.03); }
+  .rel-row .rel-dot { width: 38px; height: 38px; border-radius: 50%; flex: none; display: grid; place-items: center; font-size: 1.05em;
+    background: color-mix(in srgb, var(--accent) 14%, transparent); border: 1px solid var(--line); color: var(--accent); }
+  .rel-row .rel-dot.warm { color: #ff8fa0; background: rgba(255,120,140,.14); }
+  .rel-row .rel-dot.cold { color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, transparent); }
+  .rel-row .rel-word { margin-left: auto; font-style: italic; color: var(--muted); font-size: .85em; text-align: right; }
+  /* scene map */
+  .screen.panel .map { background: rgba(0,0,0,.3); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; max-height: 65vh; overflow: auto; }
+  /* letter: a sheet of company paper */
+  #screen-letter.active, #screen-create.active {
+    --text: #2a1d12; --muted: #6b5636; --line: #c9b48d; --accent: #2f6b2a;
+    background: #f3ead2; color: var(--text); border: 0; border-radius: 4px; transform: rotate(-.4deg);
+    background-image: repeating-linear-gradient(transparent 0 31px, rgba(120,90,50,.10) 31px 32px);
+    box-shadow: 0 30px 80px rgba(0,0,0,.55);
+  }
+  #screen-letter.active::before { content: "TERRARIUM"; display: block; letter-spacing: .4em; font-size: .75em; color: #2f6b2a; text-align: center;
+    border-bottom: 2px solid #2f6b2a; padding-bottom: 8px; margin-bottom: 16px; }
+  #screen-letter .mail-head b { color: #2a1d12; }
+  #screen-letter hr, #screen-create hr { border-top-color: #c9b48d; }
+  #screen-letter .menu button, #screen-create .menu button { border-color: #8a7350; color: #2a1d12; }
+  #screen-letter .menu li:first-child button, #screen-create .menu li:first-child button:not(:disabled) { background: #2f6b2a; border-color: #2f6b2a; color: #f3ead2; }
+  #screen-letter .menu button:hover, #screen-create .menu button:hover { box-shadow: 0 4px 14px rgba(47,107,42,.3); color: inherit; }
+  #screen-create input[type=text] { font-size: 1.4em; font-style: italic; border-bottom: 2px solid #8a7350; color: #2a1d12; }
+  #screen-create input[type=text]:focus { border-color: #2f6b2a; }
+  #screen-create label.field { background: none; border: 0; display: block; padding: 0; }
+  #screen-create label.field > span { color: #6b5636; }
+  /* in-game options */
+  .overlay { backdrop-filter: blur(4px); }
+  .modal { border-radius: 18px; padding: 26px 28px; max-width: 380px; background: rgba(14,28,17,.92); color: #eef5e6; border: 1px solid rgba(185,232,164,.25);
+    box-shadow: 0 24px 70px rgba(0,0,0,.6); animation: rise .3s ease both;
+    --text: #eef5e6; --muted: #a3b89b; --line: rgba(185,232,164,.25); --accent: #a0e07f; }
+  .modal h2 { font-size: 1.6em; }
+  .modal .menu { display: grid; gap: 8px; }
+  .modal .menu button { width: 100%; text-align: left; padding: 10px 18px; }
+  .modal .menu li:last-child button:hover { border-color: var(--danger); background: rgba(239,122,104,.12); box-shadow: none; }
+  @media (max-width: 600px) {
+    .screen.panel.active { padding: 22px 18px; border-radius: 14px; }
+    .screen.panel .menu li { flex: 1 1 100%; } .screen.panel .menu button { width: 100%; }
+    .screen.panel select { width: 100%; }
+  }
   body.wide #app { max-width: 1040px; }
   /* difficulty bars */
   .dbar { margin-bottom: 22px; }
@@ -44055,22 +44152,22 @@
   </defs>
 </svg>
 
+    <div class="title-bg" id="scenery" aria-hidden="true">
+  <div class="sun"></div>
+  <svg class="dome" viewBox="0 0 600 340" preserveAspectRatio="xMidYMax meet">
+    <defs><linearGradient id="glass-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe8b0" stop-opacity=".10"/><stop offset="1" stop-color="#bfe8b0" stop-opacity="0"/></linearGradient></defs>
+    <path class="glass" d="M50 340 A250 250 0 0 1 550 340 Z"/>
+    <path class="rim" d="M50 340 A250 250 0 0 1 550 340"/><path d="M300 90 A62 250 0 0 1 362 340"/><path d="M300 90 A62 250 0 0 0 238 340"/><path d="M300 90 A125 250 0 0 1 425 340"/><path d="M300 90 A125 250 0 0 0 175 340"/><path d="M300 90 A188 250 0 0 1 488 340"/><path d="M300 90 A188 250 0 0 0 112 340"/><path d="M300 90 A232 250 0 0 1 532 340"/><path d="M300 90 A232 250 0 0 0 68 340"/><path d="M300 90 V340"/><path d="M53 300 Q300 314 547 300"/><path d="M67 250 Q300 264 533 250"/><path d="M96 195 Q300 209 504 195"/><path d="M150 140 Q300 154 450 140"/>
+    <path class="hills back" d="M0 340 L0 300 Q70 262 150 292 Q230 318 300 286 Q380 252 460 290 Q530 318 600 284 L600 340 Z"/>
+    <path class="hills" d="M0 340 L0 318 Q40 300 80 314 Q120 296 150 312 L158 286 L166 312 Q220 300 270 322 Q330 304 380 318 L388 292 L396 318 Q450 302 500 320 Q560 306 600 316 L600 340 Z"/>
+  </svg>
+  <div class="mist m1"></div><div class="mist m2"></div>
+  <span class="leaf" style="--x:6%;--d:17s;--t:-2s"></span><span class="leaf" style="--x:17%;--d:23s;--t:-11s"></span><span class="leaf" style="--x:29%;--d:19s;--t:-6s"></span><span class="leaf" style="--x:41%;--d:26s;--t:-15s"></span><span class="leaf" style="--x:55%;--d:18s;--t:-3s"></span><span class="leaf" style="--x:66%;--d:24s;--t:-9s"></span><span class="leaf" style="--x:78%;--d:20s;--t:-14s"></span><span class="leaf" style="--x:90%;--d:22s;--t:-5s"></span><span class="leaf" style="--x:35%;--d:28s;--t:-20s"></span><span class="leaf" style="--x:84%;--d:16s;--t:-8s"></span><span class="drop" style="--x:12%;--d:2.6s;--t:-0.4s"></span><span class="drop" style="--x:24%;--d:3.1s;--t:-1.7s"></span><span class="drop" style="--x:38%;--d:2.8s;--t:-2.2s"></span><span class="drop" style="--x:47%;--d:3.4s;--t:-0.9s"></span><span class="drop" style="--x:59%;--d:2.7s;--t:-1.3s"></span><span class="drop" style="--x:71%;--d:3.2s;--t:-2.6s"></span><span class="drop" style="--x:83%;--d:2.9s;--t:-0.2s"></span><span class="drop" style="--x:94%;--d:3.3s;--t:-1.9s"></span>
+</div>
 <div id="app">
 
   <!-- ============ TITLE ============ -->
   <section class="screen active" id="screen-title">
-    <div class="title-bg" aria-hidden="true">
-      <div class="sun"></div>
-      <svg class="dome" viewBox="0 0 600 340" preserveAspectRatio="xMidYMax meet">
-        <defs><linearGradient id="glass-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe8b0" stop-opacity=".10"/><stop offset="1" stop-color="#bfe8b0" stop-opacity="0"/></linearGradient></defs>
-        <path class="glass" d="M50 340 A250 250 0 0 1 550 340 Z"/>
-        <path class="rim" d="M50 340 A250 250 0 0 1 550 340"/><path d="M300 90 A62 250 0 0 1 362 340"/><path d="M300 90 A62 250 0 0 0 238 340"/><path d="M300 90 A125 250 0 0 1 425 340"/><path d="M300 90 A125 250 0 0 0 175 340"/><path d="M300 90 A188 250 0 0 1 488 340"/><path d="M300 90 A188 250 0 0 0 112 340"/><path d="M300 90 A232 250 0 0 1 532 340"/><path d="M300 90 A232 250 0 0 0 68 340"/><path d="M300 90 V340"/><path d="M53 300 Q300 314 547 300"/><path d="M67 250 Q300 264 533 250"/><path d="M96 195 Q300 209 504 195"/><path d="M150 140 Q300 154 450 140"/>
-        <path class="hills back" d="M0 340 L0 300 Q70 262 150 292 Q230 318 300 286 Q380 252 460 290 Q530 318 600 284 L600 340 Z"/>
-        <path class="hills" d="M0 340 L0 318 Q40 300 80 314 Q120 296 150 312 L158 286 L166 312 Q220 300 270 322 Q330 304 380 318 L388 292 L396 318 Q450 302 500 320 Q560 306 600 316 L600 340 Z"/>
-      </svg>
-      <div class="mist m1"></div><div class="mist m2"></div>
-      <span class="leaf" style="--x:6%;--d:17s;--t:-2s"></span><span class="leaf" style="--x:17%;--d:23s;--t:-11s"></span><span class="leaf" style="--x:29%;--d:19s;--t:-6s"></span><span class="leaf" style="--x:41%;--d:26s;--t:-15s"></span><span class="leaf" style="--x:55%;--d:18s;--t:-3s"></span><span class="leaf" style="--x:66%;--d:24s;--t:-9s"></span><span class="leaf" style="--x:78%;--d:20s;--t:-14s"></span><span class="leaf" style="--x:90%;--d:22s;--t:-5s"></span><span class="leaf" style="--x:35%;--d:28s;--t:-20s"></span><span class="leaf" style="--x:84%;--d:16s;--t:-8s"></span><span class="drop" style="--x:12%;--d:2.6s;--t:-0.4s"></span><span class="drop" style="--x:24%;--d:3.1s;--t:-1.7s"></span><span class="drop" style="--x:38%;--d:2.8s;--t:-2.2s"></span><span class="drop" style="--x:47%;--d:3.4s;--t:-0.9s"></span><span class="drop" style="--x:59%;--d:2.7s;--t:-1.3s"></span><span class="drop" style="--x:71%;--d:3.2s;--t:-2.6s"></span><span class="drop" style="--x:83%;--d:2.9s;--t:-0.2s"></span><span class="drop" style="--x:94%;--d:3.3s;--t:-1.9s"></span>
-    </div>
     <div class="title-inner">
       <svg class="title-mark" viewBox="0 0 64 64" aria-hidden="true">
         <path d="M8 48 A24 24 0 0 1 56 48 Z"/><path d="M32 24 V48 M20 30 Q32 40 44 30 M14 40 Q32 50 50 40"/>
@@ -44090,7 +44187,7 @@
   </section>
 
   <!-- ============ SETUP (species, size, conviction) ============ -->
-  <section class="screen" id="screen-setup">
+  <section class="screen panel" id="screen-setup">
     <p class="kicker">Terrarium staff profile · Step 1 of 2</p>
     <h2>Who exactly are we hiring?</h2>
     <p class="muted">HR wants to know who you are. The residents want to know how you taste. Slide everything to the far end and see what happens.</p>
@@ -44127,7 +44224,8 @@
   </section>
 
   <!-- ============ SETTINGS ============ -->
-  <section class="screen" id="screen-settings">
+  <section class="screen panel" id="screen-settings">
+    <p class="kicker">Lodge control panel</p>
     <h2>Settings</h2>
     <label class="field"><span>Theme</span>
       <select id="set-theme"><option value="dark">Dark</option><option value="light">Light</option></select>
@@ -44148,14 +44246,16 @@
   </section>
 
   <!-- ============ RELATIONSHIPS ============ -->
-  <section class="screen" id="screen-rel">
+  <section class="screen panel" id="screen-rel">
+    <p class="kicker">Who's who in Terrarium</p>
     <h2>Relationships</h2>
     <div id="rel-list"></div>
     <ul class="menu"><li><button data-action="close-rel">Back</button></li></ul>
   </section>
 
   <!-- ============ SAVE SLOTS ============ -->
-  <section class="screen" id="screen-saves">
+  <section class="screen panel" id="screen-saves">
+    <p class="kicker">Records office · filed in triplicate</p>
     <h2 id="saves-title">Save game</h2>
     <p class="muted" id="saves-note"></p>
     <div id="saves-list"></div>
@@ -44167,7 +44267,8 @@
   </section>
 
   <!-- ============ SCENE MAP ============ -->
-  <section class="screen" id="screen-map">
+  <section class="screen panel" id="screen-map">
+    <p class="kicker">For writers</p>
     <h2>Scene map</h2>
     <p class="muted">Every scene and where its options lead. Options with a requirement show [if ...].</p>
     <div class="map" id="map-text"></div>
@@ -44175,7 +44276,7 @@
   </section>
 
   <!-- ============ OFFER LETTER ============ -->
-  <section class="screen" id="screen-letter">
+  <section class="screen panel" id="screen-letter">
     <div class="mail-head">
       From: <b>Human Resources &lt;hr@terrarium.city&gt;</b><br>
       To: <b>applicant</b><br>
@@ -44197,7 +44298,8 @@
   </section>
 
   <!-- ============ EMPLOYEE FORM ============ -->
-  <section class="screen" id="screen-create">
+  <section class="screen panel" id="screen-create">
+    <p class="w-from">Terrarium HR · Form 7-B · Step 2 of 2</p>
     <h2>Employee form</h2>
     <label class="field"><span>Name</span>
       <input type="text" id="char-name" maxlength="24" autocomplete="off">
@@ -44244,6 +44346,7 @@
 <!-- ============ IN-GAME OPTIONS ============ -->
 <div class="overlay hidden" id="options">
   <div class="modal" role="dialog" aria-label="Options">
+    <p class="kicker">Paused · the city waits</p>
     <h2>Options</h2>
     <ul class="menu">
       <li><button data-action="close-options">Resume</button></li>
@@ -44459,6 +44562,7 @@ function show(screenId) {
   document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("active", s.id === screenId));
   document.body.classList.toggle("ingame", screenId === "screen-scene");
   document.body.classList.toggle("wide", screenId === "screen-setup");
+  document.body.classList.toggle("title", screenId === "screen-title");
   window.scrollTo(0, 0);
 }
 let toastTimer;
@@ -46236,12 +46340,12 @@ function renderRel() {
   for (const id of met) {
     const c = R.characters[id], v = state.rel[id] || 0;
     const row = el("div", "rel-row");
-    const name = el("div", "", c.name + (state.flags.includes("dating_" + id) ? "  ♥ dating" : ""));
-    const info = el("div", "muted", relName(v));
-    info.style.fontSize = ".8em";
+    const dating = state.flags.includes("dating_" + id);
+    const dot = el("span", "rel-dot" + (dating || v >= 6 ? " warm" : v < 0 ? " cold" : ""), dating ? "♥" : (c.name || "?").charAt(0));
+    const name = el("div", "", c.name + (dating ? " · dating" : ""));
     // affinity stays hidden: only a vague word, never a number or a bar
-    row.append(name, info);
-    row.style.marginBottom = "16px";
+    const info = el("div", "rel-word", relName(v));
+    row.append(dot, name, info);
     box.append(row);
   }
   show("screen-rel");
@@ -46396,16 +46500,18 @@ function renderSaves() {
   box.textContent = "";
   if (!a) return;
   for (let i = 0; i < SLOT_COUNT; i++) {
-    const slot = a[i], row = el("div", "slot");
+    const slot = a[i], row = el("div", "slot" + (i === 0 ? " auto" : ""));
+    row.dataset.n = String(i);
     row.append(el("div", "", i === 0 ? "Start of day (auto)" : `Slot ${i}`));
     const ok = slot && validSave({ game: "terrarium", version: SAVE_VERSION, state: slot.state });
     const st = ok && slot.state;
+    if (!ok) row.classList.add("empty");
     row.append(el("div", "slot-info", ok ? `${st.character.name} · Day ${st.day}, ${toHHMM(st.minutes)} · ${slot.title} · saved ${new Date(slot.savedAt).toLocaleString()}` : "Empty"));
     const btns = el("div", "slot-btns");
-    const add = (label, fn) => { const b = el("button", "", label); b.addEventListener("click", fn); btns.append(b); };
+    const add = (label, fn, cls) => { const b = el("button", cls || "", label); b.addEventListener("click", fn); btns.append(b); };
     if (savesMode === "save" && i > 0 && currentGame()) add(ok ? "Overwrite" : "Save here", () => { writeSlot(i); renderSaves(); });
     if (ok) add("Load", () => loadState(slot.state));
-    if (ok && i > 0) add("Delete", () => { const b = readSlots() || []; b[i] = null; writeSlots(b); renderSaves(); });
+    if (ok && i > 0) add("Delete", () => { const b = readSlots() || []; b[i] = null; writeSlots(b); renderSaves(); }, "danger");
     row.append(btns);
     box.append(row);
   }
