@@ -18,9 +18,9 @@ Para ver o fluxograma, vá em **Settings → Scene map**.
   "knockout_scene": "infirmary",
   "start_day": 1,
   "start_time": "07:30",
-  "starting_stats": { "health": 100, "stamina": 100, "strength": 5, "agility": 5 },
+  "starting_stats": { "health": 100, "stamina": 100, "strength": 6, "agility": 6 },
   "species": [ ... ],
-  "aptitudes": [ ... ],
+  "difficulty": [ ... ],
   "conditions": [ ... ],
   "characters": { ... },
   "enemies": { ... },
@@ -35,7 +35,7 @@ Para ver o fluxograma, vá em **Settings → Scene map**.
 | `start_day`, `start_time` | Dia e hora iniciais (`"HH:MM"`). |
 | `starting_stats` | Status iniciais. `health` = vida (100). Os 5 corações da barra são só um desenho da vida (cada meio coração = 10%). Vida e estamina iniciais também são o máximo. |
 | `species` | Lista de `{ "id", "name" }`. |
-| `aptitudes` | Lista de `{ "id", "name", "hint", "bonus" }`. O `bonus` soma aos status, ex.: `{ "strength": 3 }`. |
+| `difficulty` | As barrinhas da tela de criação (Size, Conviction, The city's appetite). Cada uma: `{ "id", "name", "levels": [...] }`, do nível mais fácil ao mais difícil. Cada nível: `{ "id", "name", "blurb", "bonus", "mods", "height" }`. `bonus` soma aos status (`health`, `stamina`...); `mods` multiplica (`damage_taken`, `acid`, `escape`, `hold`, `reflex`, `enemy_damage`, `grip`); `height` soma cm à altura (só Size). **Todas as barras no último nível** = aviso de Hardcore (sem save; digerida = fim de jogo). A aptidão foi removida. |
 | `conditions` | Lista de `{ "id", "name" }`: debuffs mostrados no campo "Condition". |
 | `characters` | Quem aparece no quadro de retrato. |
 | `enemies` | Quem pode engolir o jogador (combate). |
@@ -97,7 +97,7 @@ continua sendo um arquivo só.
 - O nome antes dos dois-pontos (`"lodge"`) é o **id** da cena: minúsculas, sem espaço, sem acento.
 - `title`: o nome do ambiente, mostrado acima do texto.
 - `character` (opcional): id do personagem no quadro de retrato.
-- `text`: aceita `{name}`, `{species}`, `{aptitude}` e `\n` para quebrar linha. Aspas: `\"`.
+- `text`: aceita `{name}`, `{species}`, `{conviction}` e `\n` para quebrar linha. Aspas: `\"`.
 - `options`: as escolhas. Com `"options": []` a cena é um **fim** ("Back to title").
 
 ### Continuar o texto no mesmo ambiente: `append`
@@ -163,7 +163,10 @@ os testes contra o ambiente (fechadura, trilho, cartas, rolagens do RPG).
 | `any_visited` | `["d6_plaza", "d6_find_lia"]` | Passou por **pelo menos uma** dessas cenas. |
 | `condition` | `["bruised"]` | Está com todos esses debuffs. |
 | `no_condition` | `["tired"]` | Não está com nenhum. |
-| `aptitude` | `["agility", "flexibility"]` | A aptidão é uma dessas. |
+| `size` | `["small", "pocket"]` | O tamanho escolhido é um desses. |
+| `conviction` | `["unyielding"]` | A convicção é uma dessas. |
+| `appetite` | `["ravenous", "apex"]` | O apetite da cidade é um desses. |
+| `hardcore` | `true` | Está (ou não, com `false`) no modo Hardcore. |
 | `species` | `["velociraptor"]` | A espécie é uma dessas. |
 | `stats` | `{ "strength": 7 }` | O status é **pelo menos** esse valor. |
 | `relationship` | `{ "lia": 6 }` | O relacionamento com ela é **pelo menos** esse valor. |
